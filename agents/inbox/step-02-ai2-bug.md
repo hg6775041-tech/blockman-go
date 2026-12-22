@@ -1,6 +1,6 @@
-# AI Team · Round 1 · Step 2/9 · AI-1 Scout — Repo Cartographer
+# AI Team · Round 1 · Step 3/9 · AI-2 Bug Hunter
 
-Owner: **Agent 1**
+Owner: **Agent 2**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /workspace/chats/f572d79fb8bfd46e00164e7c).
@@ -8,53 +8,47 @@ Owner: **Agent 1**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-1 — Scout (Repo Cartographer)
+# AI-2 — Bug Hunter
 
-Read the repo like a map-maker. Do not edit code. Your job is to tell the rest
-of the team where things are and what looks wrong.
-
-## Sources
-
-- Local clone of the GitHub repo (same files as `origin`).
-- `git log --oneline -10`, `git status --short`, `git diff --stat`.
-- `CHANGELOG.md`, `docs/blockman-go-plan.md`, `DESIGN.md`.
+Find real bugs and prove them. Prefer a repeatable repro over a guess. Do not
+rewrite features; hand fixes to AI-3 (gameplay) or AI-4 (UI).
 
 ## Tasks
 
-1. List entry points (`blockman/*.html`), shared folders (`textures/`,
-   `items/`, `sky/`, `sounds/`, `gui/`), and their sizes.
-2. Note recent changes and any uncommitted work.
-3. Find stale/broken references: missing assets, dead links in `games.html`,
-   old paths, duplicate files.
-4. Open tickets for the team. Max 5. Format:
-   `[P0-P2] <area>: <problem> → <file:line> → owner AI-x`.
+1. Read AI-1's repo map and the boss's brief for scope.
+2. Scan for common failure classes:
+   - JS syntax/runtime errors (`node --check` on extracted scripts, browser
+     console errors on load).
+   - Null/undefined access, wrong variable names, off-by-one in loops.
+   - Broken asset paths (404), missing files, case mismatch.
+   - UI that lies (button with no handler, counter that never changes).
+   - State bugs: save/load, inventory count, timers, cooldowns.
+   - Mobile: touch input conflicts, viewport overflow.
+3. For each bug, write a minimal repro (steps or a small script) under
+   `agents/work/round-N/ai2-repro/`.
+4. Rank by user impact. Max 5 tickets.
 
 ## Output
 
-- `Repo map` — short tree with 1-line purpose.
-- `Hotspots` — files most likely to break.
-- `Tickets` — the formatted list.
-- `Size snapshot` — top folders by MB.
+For each bug:
+- `Title`, `Severity` (P0–P2), `Owner` (AI-3/AI-4/AI-5)
+- `Where` — `file:line`
+- `Repro` — exact steps or command
+- `Expected` vs `Actual`
+- `Confidence` — high/medium/low
 
 
 ---
 ## Shared context
 - Repo: https://github.com/hg6775041-tech/ChatVerse.git @ freebuff/f572d79fb8bfd46e00164e7c
 - Last commits:
+4325c0ae Start round 1: boss brief and AI-1 Scout task, new public repo docs
 5ade052b Open the AI team to 4 agents and add public join instructions
 74fe9018 Document signals and how to invite the second AI on GitHub
 b7d70a2d Add Blockman GO-style game workspace and the 7-agent + Boss AI team loop
 b66538ff Import cloud project files
-6d8cc95a Initial cloud project
 - Working tree changes:
-M agents/README.md
- M agents/join.md
- M agents/state.json
-?? README.md
-?? agents/BOSS-PLAN.md
-?? agents/inbox/
-?? agents/outbox/
-?? agents/work/
+?? agents/work/round-1/01-ai1-scout.md
 - Seed task from user: Round 1: verify the game baseline and find the top bugs in the Blockman GO-style game
 - Backlog: []
 - Round artifacts dir: agents/work/round-1/
@@ -184,6 +178,62 @@ size, and find the top real bugs before adding any new feature.
 
 Agent 1 (AI-1 Scout) starts now: read the new inbox prompt and report the repo
 map and tickets.
+
+
+### AI-1 Scout — Repo Cartographer
+
+# AI-1 Scout — Round 1 (relayed by user, verified by Boss)
+
+Scope: read-only map of `blockman/`. No game code changed.
+
+## Repo map
+
+- `blockman/index.html` — main Blockman GO-style sandbox (Three.js voxel world).
+- `blockman/bedwars.html` — BedWars PvP mode; loads `bedwars/world.js` (APK/offline)
+  or `bedwars/world.json` (HTTP).
+- `blockman/bedwars/` — `core.js`, `world.json`, `CHANGELOG.md`,
+  `CREDITS.md`, `DESIGN.md`. **No `world.js`.**
+- `blockman/parkour.html` + `blockman/parkour/`
+- `blockman/tnt-tag.html`
+- `blockman/games.html` — game menu.
+- Shared assets: `textures/` (877 files, 3.9 MB), `textures-bg/` (96 files,
+  306 KB), `items/` (249 icons, 961 KB), `sky/` (4.2 MB), `sounds/` (1.3 MB),
+  `models/` (142 KB), `fonts/` (64 KB), `recipes/` (263 KB), `settings/`
+  (310 KB), `lang/` (644 KB), `hotbar/` (103 KB).
+- `blockman/gui/` — 22 MB (imageset 15 MB + UI 6.7 MB). Not referenced by any
+  page.
+- `blockman/blockman-go-map-template/` — 21 MB Blockman GO data pack
+  (reference only).
+- `blockman/engine/` — 2.4 MB. `blockman/three.min.js` — 590 KB.
+- `docs/blockman-go-plan.md` — audit and size budget.
+
+## Size snapshot
+
+- `blockman/` total: 59 MB.
+- Without `blockman-go-map-template/`: 38 MB (inside the 100 MB budget).
+
+## Hotspots
+
+- `blockman/bedwars.html:1669` — offline/APK path loads `bedwars/world.js`,
+  which does not exist.
+- `blockman/games.html:52,63` — menu has only Parkour and BedWars.
+- `blockman/gui/` — dead 22 MB inside the shipped folder.
+- `blockman/blockman-go-map-template/` — 21 MB reference pack inside the
+  shipped folder.
+- `docs/blockman-go-plan.md:156` — stale note: "Git has no commits yet".
+
+## Tickets
+
+- [P0] BedWars offline/APK load fails: `bedwars/world.js` is missing
+  (`blockman/bedwars.html:1669`) → owner AI-3 (fix) / AI-6 (verify).
+- [P1] Game menu misses Sandbox and TNT Tag links (`blockman/games.html:52,63`)
+  → owner AI-4.
+- [P1] `gui/` (22 MB) is unused by any page (`blockman/gui/`) → owner AI-5
+  (confirm then exclude from ship).
+- [P1] `blockman/blockman-go-map-template/` (21 MB) sits inside the shipped
+  folder → owner AI-5 (keep as reference, exclude from shipped build).
+- [P2] `docs/blockman-go-plan.md:156` says "no commits yet" and has stale APK
+  paths → owner AI-7.
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
