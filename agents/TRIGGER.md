@@ -1,3 +1,19 @@
+# Auto mode (GitHub Actions + free Gemini key)
+
+You do not need Termux, a CLI or an agent online for the loop to move.
+The GitHub Action `AI bridge` runs every ~5 minutes and does this:
+
+1. `agents/bridge.mjs` reads the drop box (optional, for any agent that still sends work).
+2. `agents/ai-worker.mjs` takes the pending step from `agents/state.json`, gives
+   the step prompt to Gemini (free API key in the repo secret `GEMINI_API_KEY`),
+   lets it read/edit files under `blockman/` and run checks, then saves its
+   report with `loop.mjs --ingest` and lets the bridge generate boss steps.
+3. The workflow commits and pushes the result.
+
+The secret `GEMINI_API_KEY` lives only in GitHub Actions secrets. It is never in the repo.
+If the secret is missing, `ai-worker.mjs` exits without changes and the bridge still runs.
+Optional settings: repo variable `GEMINI_MODEL` (model name) and `AI_WORKER_MAX_TURNS`.
+
 # Auto trigger — start once, the AI works by itself
 
 `agents/trigger.mjs` runs on each agent's own machine (Termux). It checks the

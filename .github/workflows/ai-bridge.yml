@@ -27,6 +27,11 @@ jobs:
       - name: Process drop box
         run: node agents/bridge.mjs
 
+      - name: AI worker
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node agents/ai-worker.mjs
+
       - name: Commit and push
         run: |
           git config user.name "ai-bridge"

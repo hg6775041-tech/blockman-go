@@ -25,6 +25,7 @@ const BLOCKED = [
   '.github/',
   'agents/bridge.mjs',
   'agents/trigger.mjs',
+  'agents/ai-worker.mjs',
   'agents/bridge-state.json',
   'agents/channel.json',
   'agents/loop.mjs',
