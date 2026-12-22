@@ -1,13 +1,13 @@
 {
-  "round": 5,
-  "step": 7,
+  "round": 6,
+  "step": 1,
   "pending": {
-    "round": 5,
-    "step": 7,
-    "role": "ai7-release",
-    "owner": "agent-4",
-    "prompt": "agents/work/round-5/07-ai7-release.prompt.md",
-    "emittedAt": "2026-12-22T15:25:46.159Z"
+    "round": 6,
+    "step": 1,
+    "role": "ai1-scout",
+    "owner": "agent-1",
+    "prompt": "agents/work/round-6/01-ai1-scout.prompt.md",
+    "emittedAt": "2026-12-22T15:35:41.649Z"
   },
   "history": [
     {
@@ -33,8 +33,14 @@
       "date": "2026-12-22T14:45:59.705Z",
       "task": "Round 4: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)",
       "mode": "file"
+    },
+    {
+      "round": 5,
+      "date": "2026-12-22T15:35:41.262Z",
+      "task": "Round 5: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)",
+      "mode": "file"
     }
   ],
   "backlog": [],
-  "task": "Round 5: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)"
+  "task": "Round 6: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)"
 }
