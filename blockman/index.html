@@ -81,14 +81,14 @@ html,body{width:100%;height:100%;overflow:hidden;background:#87ceeb;font-family:
     <div id="powerLine" style="font-size:11px;opacity:.75">⚡ No magic item</div>
     <button id="shadowBtn" onclick="toggleShadows()" style="pointer-events:auto;margin-top:4px;padding:2px 8px;font-size:11px;cursor:pointer;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.45);color:#fff">Shadows: ON</button>
     <div style="display:flex;gap:6px;margin-top:4px;justify-content:flex-end">
-      <button onclick="location.href='parkour.html'" title="150 Level Parkour (Minecraft map)" style="pointer-events:auto;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.45);color:#fff;font-size:16px;cursor:pointer">🏃</button>
-      <button onclick="location.href='tnt-tag.html'" title="TNT Tag Practice Arena" style="pointer-events:auto;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.45);color:#fff;font-size:16px;cursor:pointer">💣</button>
-      <button onclick="toggleView()" style="pointer-events:auto;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.45);color:#fff;font-size:16px;cursor:pointer">📷</button>
-      <button id="settingsBtn" onclick="toggleSettings()" style="pointer-events:auto;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.45);color:#fff;font-size:16px;cursor:pointer">⚙</button>
-      <button id="emoteBtn" onclick="toggleEmotes()" style="pointer-events:auto;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.45);color:#fff;font-size:16px;cursor:pointer">😊</button>
-      <button id="invBtn" onclick="openInventory()" title="Inventory" style="pointer-events:auto;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.45);color:#fff;font-size:15px;cursor:pointer">▦</button>
-      <button id="vaultBtn" onclick="openVault()" title="Item Vault (3D)" style="pointer-events:auto;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.45);color:#fff;font-size:16px;cursor:pointer">🎒</button>
-      <button id="castBtn" onclick="castHeld()" title="Cast magic power" style="pointer-events:auto;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.45);color:#fff;font-size:16px;cursor:pointer">⚡</button>
+      <button onclick="location.href='parkour.html'" title="150 Level Parkour (Minecraft map)" style="pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.45);color:#fff;font-size:16px;cursor:pointer">🏃</button>
+      <button onclick="location.href='tnt-tag.html'" title="TNT Tag Practice Arena" style="pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.45);color:#fff;font-size:16px;cursor:pointer">💣</button>
+      <button onclick="toggleView()" style="pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.45);color:#fff;font-size:16px;cursor:pointer">📷</button>
+      <button id="settingsBtn" onclick="toggleSettings()" style="pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.45);color:#fff;font-size:16px;cursor:pointer">⚙</button>
+      <button id="emoteBtn" onclick="toggleEmotes()" style="pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.45);color:#fff;font-size:16px;cursor:pointer">😊</button>
+      <button id="invBtn" onclick="openInventory()" title="Inventory" style="pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.45);color:#fff;font-size:15px;cursor:pointer">▦</button>
+      <button id="vaultBtn" onclick="openVault()" title="Item Vault (3D)" style="pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.45);color:#fff;font-size:16px;cursor:pointer">🎒</button>
+      <button id="castBtn" onclick="castHeld()" title="Cast magic power" style="pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.45);color:#fff;font-size:16px;cursor:pointer">⚡</button>
     </div>
   </div>
   <div id="mcHud">
@@ -205,10 +205,10 @@ html,body{width:100%;height:100%;overflow:hidden;background:#87ceeb;font-family:
 <div id="vault" style="display:none;position:fixed;inset:0;z-index:45;background:rgba(6,10,18,.74);color:#fff;font-family:system-ui;touch-action:none">
   <div style="position:absolute;top:10px;left:16px;font-weight:800;letter-spacing:1px;font-size:14px">🎒 ITEM VAULT <span id="vaultCount" style="font-weight:400;opacity:.6;font-size:11px"></span></div>
   <div style="position:absolute;top:8px;right:12px;display:flex;gap:8px;align-items:center">
-    <button id="vaultPrev" style="width:34px;height:30px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.5);color:#fff">◀</button>
+    <button id="vaultPrev" style="width:44px;height:44px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.5);color:#fff">◀</button>
     <span id="vaultPage" style="font-size:11px;opacity:.8"></span>
-    <button id="vaultNext" style="width:34px;height:30px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.5);color:#fff">▶</button>
-    <button id="vaultClose" style="width:34px;height:30px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.5);color:#fff">✕</button>
+    <button id="vaultNext" style="width:44px;height:44px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.5);color:#fff">▶</button>
+    <button id="vaultClose" style="width:44px;height:44px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.5);color:#fff">✕</button>
   </div>
   <div id="vaultInfo" style="position:absolute;bottom:16px;left:0;right:0;text-align:center;font-size:11.5px;opacity:.8;pointer-events:none">Tap item to select · swipe to change page</div>
   <div style="position:absolute;bottom:44px;left:0;right:0;display:flex;justify-content:center;gap:10px">
