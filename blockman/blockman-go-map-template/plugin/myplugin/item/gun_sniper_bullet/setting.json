@@ -1,0 +1,8 @@
+{
+  "baseDesc": "myplugin/bullet_base_desc",
+  "canAbandon": true,
+  "desc": "{myplugin/bullet_base_desc}\n",
+  "icon": "icon_sniper_bullet.png",
+  "itemname": "myplugin/gun_sniper_bullet",
+  "stack_count_max": 64
+}

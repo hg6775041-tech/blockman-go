@@ -1,0 +1,250 @@
+{
+    "frames": {
+        "reward_bg": {
+            "frame": {
+                "y": 344, 
+                "x": 0, 
+                "w": 696, 
+                "h": 373
+            }, 
+            "sourceSize": {
+                "h": 373, 
+                "w": 696
+            }, 
+            "offset": {
+                "y": 0, 
+                "x": 0, 
+                "w": 696, 
+                "h": 373
+            }
+        }, 
+        "reward_name": {
+            "frame": {
+                "y": 0, 
+                "x": 147, 
+                "w": 167, 
+                "h": 40
+            }, 
+            "sourceSize": {
+                "h": 40, 
+                "w": 167
+            }, 
+            "offset": {
+                "y": 0, 
+                "x": 0, 
+                "w": 167, 
+                "h": 40
+            }
+        }, 
+        "smallking": {
+            "frame": {
+                "y": 0, 
+                "x": 406, 
+                "w": 60, 
+                "h": 50
+            }, 
+            "sourceSize": {
+                "h": 50, 
+                "w": 60
+            }, 
+            "offset": {
+                "y": 0, 
+                "x": 0, 
+                "w": 60, 
+                "h": 50
+            }
+        }, 
+        "ic_honor_lv2": {
+            "frame": {
+                "y": 122, 
+                "x": 182, 
+                "w": 149, 
+                "h": 131
+            }, 
+            "sourceSize": {
+                "h": 131, 
+                "w": 149
+            }, 
+            "offset": {
+                "y": 0, 
+                "x": 0, 
+                "w": 149, 
+                "h": 131
+            }
+        }, 
+        "ic_honor_lv1": {
+            "frame": {
+                "y": 122, 
+                "x": 331, 
+                "w": 155, 
+                "h": 133
+            }, 
+            "sourceSize": {
+                "h": 133, 
+                "w": 155
+            }, 
+            "offset": {
+                "y": 0, 
+                "x": 0, 
+                "w": 155, 
+                "h": 133
+            }
+        }, 
+        "reward_text": {
+            "frame": {
+                "y": 55, 
+                "x": 0, 
+                "w": 772, 
+                "h": 67
+            }, 
+            "sourceSize": {
+                "h": 67, 
+                "w": 772
+            }, 
+            "offset": {
+                "y": 0, 
+                "x": 0, 
+                "w": 772, 
+                "h": 67
+            }
+        }, 
+        "smallyin": {
+            "frame": {
+                "y": 0, 
+                "x": 350, 
+                "w": 56, 
+                "h": 48
+            }, 
+            "sourceSize": {
+                "h": 48, 
+                "w": 56
+            }, 
+            "offset": {
+                "y": 0, 
+                "x": 0, 
+                "w": 56, 
+                "h": 48
+            }
+        }, 
+        "reward_icon": {
+            "frame": {
+                "y": 0, 
+                "x": 314, 
+                "w": 36, 
+                "h": 40
+            }, 
+            "sourceSize": {
+                "h": 40, 
+                "w": 36
+            }, 
+            "offset": {
+                "y": 0, 
+                "x": 0, 
+                "w": 36, 
+                "h": 40
+            }
+        }, 
+        "reward_jiantou": {
+            "frame": {
+                "y": 122, 
+                "x": 0, 
+                "w": 182, 
+                "h": 121
+            }, 
+            "sourceSize": {
+                "h": 121, 
+                "w": 182
+            }, 
+            "offset": {
+                "y": 0, 
+                "x": 0, 
+                "w": 182, 
+                "h": 121
+            }
+        }, 
+        "reward_close": {
+            "frame": {
+                "y": 0, 
+                "x": 466, 
+                "w": 54, 
+                "h": 55
+            }, 
+            "sourceSize": {
+                "h": 55, 
+                "w": 54
+            }, 
+            "offset": {
+                "y": 0, 
+                "x": 0, 
+                "w": 54, 
+                "h": 55
+            }
+        }, 
+        "reward_icon_bg": {
+            "frame": {
+                "y": 0, 
+                "x": 0, 
+                "w": 147, 
+                "h": 27
+            }, 
+            "sourceSize": {
+                "h": 27, 
+                "w": 147
+            }, 
+            "offset": {
+                "y": 0, 
+                "x": 0, 
+                "w": 147, 
+                "h": 27
+            }
+        }, 
+        "flag_honor_lv2": {
+            "frame": {
+                "y": 122, 
+                "x": 669, 
+                "w": 179, 
+                "h": 222
+            }, 
+            "sourceSize": {
+                "h": 222, 
+                "w": 179
+            }, 
+            "offset": {
+                "y": 0, 
+                "x": 0, 
+                "w": 179, 
+                "h": 222
+            }
+        }, 
+        "flag_honor_lv1": {
+            "frame": {
+                "y": 122, 
+                "x": 486, 
+                "w": 183, 
+                "h": 222
+            }, 
+            "sourceSize": {
+                "h": 222, 
+                "w": 183
+            }, 
+            "offset": {
+                "y": 0, 
+                "x": 0, 
+                "w": 183, 
+                "h": 222
+            }
+        }
+    }, 
+    "meta": {
+        "scale": "1", 
+        "format": "RGBA8888", 
+        "app": "https://www.codeandweb.com/texturepacker", 
+        "version": "1.0", 
+        "type": "frame", 
+        "image": "bedwar_season_reward.png", 
+        "size": {
+            "h": 717, 
+            "w": 848
+        }
+    }
+}

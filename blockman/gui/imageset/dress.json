@@ -1,0 +1,119 @@
+{"frames": {
+
+"bag_bg":
+{
+	"frame": {"x":925,"y":135,"w":416,"h":408},
+	"offset": {"x":0,"y":0,"w":416,"h":408},
+	"sourceSize": {"w":416,"h":408}
+},
+"btn_close":
+{
+	"frame": {"x":114,"y":0,"w":63,"h":66},
+	"offset": {"x":0,"y":0,"w":63,"h":66},
+	"sourceSize": {"w":63,"h":66}
+},
+"btn_green":
+{
+	"frame": {"x":1129,"y":0,"w":185,"h":76},
+	"offset": {"x":0,"y":0,"w":185,"h":76},
+	"sourceSize": {"w":185,"h":76}
+},
+"btn_orange":
+{
+	"frame": {"x":1314,"y":0,"w":185,"h":76},
+	"offset": {"x":0,"y":0,"w":185,"h":76},
+	"sourceSize": {"w":185,"h":76}
+},
+"btn_purple":
+{
+	"frame": {"x":944,"y":0,"w":185,"h":76},
+	"offset": {"x":0,"y":0,"w":185,"h":76},
+	"sourceSize": {"w":185,"h":76}
+},
+"clip_frame":
+{
+	"frame": {"x":177,"y":0,"w":166,"h":38},
+	"offset": {"x":0,"y":0,"w":166,"h":38},
+	"sourceSize": {"w":166,"h":38}
+},
+"level":
+{
+	"frame": {"x":37,"y":0,"w":39,"h":49},
+	"offset": {"x":0,"y":0,"w":39,"h":49},
+	"sourceSize": {"w":39,"h":49}
+},
+"lock_icon":
+{
+	"frame": {"x":76,"y":0,"w":38,"h":52},
+	"offset": {"x":0,"y":0,"w":38,"h":52},
+	"sourceSize": {"w":38,"h":52}
+},
+"main_bg":
+{
+	"frame": {"x":0,"y":698,"w":1114,"h":662},
+	"offset": {"x":0,"y":0,"w":1114,"h":662},
+	"sourceSize": {"w":1114,"h":662}
+},
+"mode_frame":
+{
+	"frame": {"x":454,"y":135,"w":234,"h":272},
+	"offset": {"x":0,"y":0,"w":234,"h":272},
+	"sourceSize": {"w":234,"h":272}
+},
+"new_num":
+{
+	"frame": {"x":0,"y":0,"w":37,"h":36},
+	"offset": {"x":0,"y":0,"w":37,"h":36},
+	"sourceSize": {"w":37,"h":36}
+},
+"platform":
+{
+	"frame": {"x":506,"y":0,"w":200,"h":39},
+	"offset": {"x":0,"y":0,"w":200,"h":39},
+	"sourceSize": {"w":200,"h":39}
+},
+"right_bg1":
+{
+	"frame": {"x":688,"y":135,"w":237,"h":563},
+	"offset": {"x":0,"y":0,"w":237,"h":563},
+	"sourceSize": {"w":237,"h":563}
+},
+"right_bg2":
+{
+	"frame": {"x":1499,"y":0,"w":192,"h":135},
+	"offset": {"x":0,"y":0,"w":192,"h":135},
+	"sourceSize": {"w":192,"h":135}
+},
+"tab_normal":
+{
+	"frame": {"x":825,"y":0,"w":119,"h":77},
+	"offset": {"x":0,"y":0,"w":119,"h":77},
+	"sourceSize": {"w":119,"h":77}
+},
+"tab_select":
+{
+	"frame": {"x":706,"y":0,"w":119,"h":77},
+	"offset": {"x":0,"y":0,"w":119,"h":77},
+	"sourceSize": {"w":119,"h":77}
+},
+"title_bg":
+{
+	"frame": {"x":0,"y":135,"w":454,"h":62},
+	"offset": {"x":0,"y":0,"w":454,"h":62},
+	"sourceSize": {"w":454,"h":62}
+},
+"use_text":
+{
+	"frame": {"x":343,"y":0,"w":163,"h":47},
+	"offset": {"x":0,"y":0,"w":163,"h":47},
+	"sourceSize": {"w":163,"h":47}
+}},
+"meta": {
+	"app": "https://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "dress.png",
+	"format": "RGBA8888",
+	"size": {"w":2048,"h":2048},
+	"scale": "1"
+}
+}

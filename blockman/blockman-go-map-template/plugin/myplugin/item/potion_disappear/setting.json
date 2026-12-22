@@ -1,0 +1,57 @@
+{
+    "base": "item_base",
+    "baseDesc": "myplugin/potion_disappear_base_desc",
+    "basePropDesc": {
+        "stealth_duration": [
+            30.0,
+            "stealth_duration_unit"
+        ],
+        "use_cd": [
+            8.0,
+            "use_cd_unit"
+        ]
+    },
+    "matItem_first": {
+        "scale": 2,
+        "translate": {
+            "x": 0.4,
+            "y": -0.4,
+            "z": -0.2
+        },
+        "rotateX": 0,
+        "rotateY": 0
+    },
+    "mesh": "yinshenyaoshui.mesh",
+    "canAbandon": true,
+    "canUse": true,
+    "cooldown": 160,
+    "desc": "{myplugin/potion_disappear_base_desc}\n{stealth_duration}30.0{stealth_duration_unit}\n{use_cd}8.0{use_cd_unit}\n",
+    "editBaseFunc": "hideDrugPropEdit",
+    "icon": "potion_bottle_green.png",
+    "itemintroduction": "item.potion_disappear.intro",
+    "itemname": "myplugin/potion_disappear_itemname",
+    "model": 46,
+    "settingUI": {
+        "tabList": [
+            {
+                "leftName": "editor.ui.baseProp",
+                "wndName": "BaseProp"
+            }
+        ]
+    },
+    "skill": [
+        "myplugin/eat_green_potion"
+    ],
+    "skillName": "myplugin/potion_disappear2",
+    "stack_count_max": 64,
+    "useTime": 20,
+    "brightnessScale": 1.3,
+    "dropMatItem": {
+        "scale": 0.8,
+        "translate": {
+            "x": 0,
+            "y": 0,
+            "z": 0.1
+        }
+    }
+}

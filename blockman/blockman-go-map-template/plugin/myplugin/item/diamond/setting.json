@@ -1,0 +1,8 @@
+{
+  "baseDesc": "myplugin/diamond_base_desc",
+  "canAbandon": true,
+  "desc": "{myplugin/diamond_base_desc}\n",
+  "icon": "diamond_icon.png",
+  "itemname": "myplugin/diamond_itemname",
+  "stack_count_max": 64
+}

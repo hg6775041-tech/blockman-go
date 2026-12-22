@@ -1,0 +1,27 @@
+{
+  "2001": {
+    "RefreshPrice": {
+      "uniqueId": 200100,
+      "coinId": 5,
+      "price": 20
+    },
+    "LuckyTimes": [
+      {
+        "times": [1],
+        "poolId": 1
+      },
+      {
+        "times": [4, 5],
+        "poolId": 4
+      },
+      {
+        "times": [5, 6, 7],
+        "poolId": 5
+      },
+      {
+        "times": [9, 10, 11],
+        "poolId": 4
+      }
+    ]
+  }
+}

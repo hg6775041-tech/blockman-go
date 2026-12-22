@@ -1,0 +1,63 @@
+{
+    "base": "food_base",
+    "baseDesc": "food_strawberry_desc",
+    "basePropDesc": {
+        "jump_bonus_duration": [
+            0.0,
+            "jump_bonus_duration_unit"
+        ],
+        "props_accelerate_bonus": [
+            0
+        ],
+        "props_attack": [
+            0
+        ],
+        "props_defense_bonus": [
+            0
+        ],
+        "props_jump": [
+            0
+        ],
+        "recover_vp": [
+            5
+        ],
+        "restore_hp": [
+            5
+        ]
+    },
+    "buffContinueTime": 0,
+    "canAbandon": true,
+    "canUse": true,
+    "desc": "{food_strawberry_desc}\n{recover_vp}5\n{restore_hp}5\n{jump_bonus_duration}0.0{jump_bonus_duration_unit}\n",
+    "dropMatItem": {
+        "scale": 0.8,
+        "translate": {
+            "x": 0,
+            "y": 0,
+            "z": 0.1
+        }
+    },
+    "food_buff": "myplugin/item_buff_food_strawberry[food_buff",
+    "icon": "food_Strawberry1.png",
+    "itemname": "food_strawberry",
+    "matItem_first": {
+        "scale": 2.5,
+        "translate": {
+            "x": 0.5,
+            "y": -0.4,
+            "z": -0.1
+        }
+    },
+    "matItem_third": {
+        "scale": 1.5,
+        "translate": {
+            "x": 0,
+            "y": 0.2,
+            "z": 0
+        }
+    },
+    "mesh": "caomei.mesh",
+    "needSave": true,
+    "recoverHpStep": 5,
+    "recoverVpStep": 5
+}

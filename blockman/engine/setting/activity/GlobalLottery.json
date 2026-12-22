@@ -1,0 +1,501 @@
+{
+	"?配置说明": {
+		"condition": "条件：许愿活动Id=许愿进度",
+		"price": "价格",
+		"bodyParts": "附加部位",
+		"reward": "奖励详情",
+		"luckyPid": "幸运池Id",
+		"luckyPrice": "幸运池随机价格",
+		"rewardPid": "奖励池Id",
+		"?reward": {
+			"?items": {
+				"rank": "递增就行",
+				"condition": "条件：许愿活动Id=许愿进度",
+				"weight": "抽奖概率权重，n分之100，例：10000000=1/100000"
+			}
+		}
+	},
+	"1004": {
+		"price": "1501#0#10",
+		"condition": {
+			"start": "1003=0",
+			"finish": "1003=5500000"
+		},
+		"luckyPid": 1,
+		"luckyPrice": 3,
+		"noneModel": "set:island_global_lottery1.json image:img_none_model",
+		"rewardPid": 101,
+		"actorSkill": "g1048_show_lucky_weapon",
+		"bodyParts": [
+			{
+				"masterName": "gun",
+				"slaveName" : "show_lucky_weapon"
+			}
+		],
+		"reward": {
+			"rewardId": 41409,
+			"rewardCount": 1,
+			"items": [
+				{
+					"rank": 1,
+					"weight": 5000000
+				},
+				{
+					"rank": 2,
+					"weight": 7500000
+				},
+				{
+					"rank": 3,
+					"weight": 9000000
+				},
+				{
+					"rank": 4,
+					"weight": 7500000
+				},
+				{
+					"rank": 5,
+					"weight": 12000000
+				},
+				{
+					"rank": 6,
+					"weight": 15000000
+				}
+			]
+		}
+	},
+	"1006": {
+		"price": "1501#0#10",
+		"condition": {
+			"start": "1003=5000000",
+			"finish": "1005=5500000"
+		},
+		"luckyPid": 1,
+		"luckyPrice": 3,
+		"noneModel": "set:island_global_lottery1.json image:img_none_model",
+		"rewardPid": 101,
+		"actorSkill": "g1048_show_lucky_weapon",
+		"bodyParts": [
+			{
+				"masterName": "gun",
+				"slaveName" : "show_lucky_weapon"
+			}
+		],
+		"reward": {
+			"rewardId": 41409,
+			"rewardCount": 1,
+			"items": [
+				{
+					"rank": 1,
+					"weight": 7500000,
+					"condition": "1005=0"
+				},
+				{
+					"rank": 2,
+					"weight": 15000000,
+					"condition": "1005=500000"
+				},
+				{
+					"rank": 3,
+					"weight": 9000000,
+					"condition": "1005=1200000"
+				},
+				{
+					"rank": 4,
+					"weight": 12000000,
+					"condition": "1005=2200000"
+				},
+				{
+					"rank": 5,
+					"weight": 12000000,
+					"condition": "1005=3000000"
+				},
+				{
+					"rank": 6,
+					"weight": 15000000,
+					"condition": "1005=4200000"
+				}
+			]
+		}
+	},
+	"1008": {
+		"price": "1501#0#10",
+		"condition": {
+			"start": "1005=5000000",
+			"finish": "1007=10000000"
+		},
+		"luckyPid": 1,
+		"luckyPrice": 3,
+		"noneModel": "set:island_global_lottery1.json image:img_none_model",
+		"rewardPid": 101,
+		"actorSkill": "g1048_show_lucky_weapon",
+		"bodyParts": [
+			{
+				"masterName": "gun",
+				"slaveName" : "show_lucky_weapon"
+			}
+		],
+		"reward": {
+			"rewardId": 41409,
+			"rewardCount": 1,
+			"items": [
+				{
+					"rank": 1,
+					"weight": 7500000,
+					"condition": "1007=0"
+				},
+				{
+					"rank": 2,
+					"weight": 15000000,
+					"condition": "1007=500000"
+				},
+				{
+					"rank": 3,
+					"weight": 9000000,
+					"condition": "1007=1200000"
+				},
+				{
+					"rank": 4,
+					"weight": 12000000,
+					"condition": "1007=2200000"
+				},
+				{
+					"rank": 5,
+					"weight": 12000000,
+					"condition": "1007=3000000"
+				},
+				{
+					"rank": 6,
+					"weight": 15000000,
+					"condition": "1007=4200000"
+				}
+			]
+		}
+	},
+	"1010": {
+		"price": "1913#0#10",
+		"condition": {
+			"start": "1009=0",
+			"finish": "1009=300000"
+		},
+		"luckyPid": 1,
+		"luckyPrice": 3,
+		"noneModel": "set:rainbow_castle_lottery.json image:img_none_model",
+		"rewardPid": 201,
+		"actorSkill": "g1048_show_lucky_coins",
+		"bodyParts": [],
+		"reward": {
+			"rewardId": 12001,
+			"rewardCount": 800000000,
+			"items": [
+				{
+					"rank": 1,
+					"weight": 800000,
+					"condition": "1009=0"
+				},
+				{
+					"rank": 2,
+					"weight": 800000,
+					"condition": "1009=0"
+				},
+				{
+					"rank": 3,
+					"weight": 1200000,
+					"condition": "1009=20000"
+				},
+				{
+					"rank": 4,
+					"weight": 1200000,
+					"condition": "1009=20000"
+				},
+				{
+					"rank": 5,
+					"weight": 1200000,
+					"condition": "1009=48000"
+				},
+				{
+					"rank": 6,
+					"weight": 1200000,
+					"condition": "1009=48000"
+				},
+				{
+					"rank": 7,
+					"weight": 800000,
+					"condition": "1009=88000"
+				},
+				{
+					"rank": 8,
+					"weight": 800000,
+					"condition": "1009=88000"
+				},
+				{
+					"rank": 9,
+					"weight": 800000,
+					"condition": "1009=88000"
+				},
+				{
+					"rank": 10,
+					"weight": 1200000,
+					"condition": "1009=120000"
+				},
+				{
+					"rank": 11,
+					"weight": 1200000,
+					"condition": "1009=120000"
+				},
+				{
+					"rank": 12,
+					"weight": 1200000,
+					"condition": "1009=120000"
+				},
+				{
+					"rank": 13,
+					"weight": 1500000,
+					"condition": "1009=168000"
+				},
+				{
+					"rank": 14,
+					"weight": 1500000,
+					"condition": "1009=168000"
+				},
+				{
+					"rank": 15,
+					"weight": 1500000,
+					"condition": "1009=168000"
+				},
+				{
+					"rank": 16,
+					"weight": 1200000,
+					"condition": "1009=200000"
+				},
+				{
+					"rank": 17,
+					"weight": 1200000,
+					"condition": "1009=200000"
+				},
+				{
+					"rank": 18,
+					"weight": 1200000,
+					"condition": "1009=200000"
+				}
+			]
+		}
+	},
+	"1012": {
+		"price": "1913#0#10",
+		"condition": {
+			"start": "1011=0",
+			"finish": "1011=60000"
+		},
+		"luckyPid": 1,
+		"luckyPrice": 3,
+		"noneModel": "set:rainbow_castle_lottery.json image:img_none_model",
+		"rewardPid": 201,
+		"actorSkill": "g1048_show_lucky_coins",
+		"bodyParts": [],
+		"reward": {
+			"rewardId": 12001,
+			"rewardCount": 800000000,
+			"items": [
+				{
+					"rank": 1,
+					"weight": 2400000,
+					"condition": "1011=0"
+				},
+				{
+					"rank": 2,
+					"weight": 2400000,
+					"condition": "1011=0"
+				},
+				{
+					"rank": 3,
+					"weight": 3000000,
+					"condition": "1011=8000"
+				},
+				{
+					"rank": 4,
+					"weight": 3000000,
+					"condition": "1011=8000"
+				},
+				{
+					"rank": 5,
+					"weight": 2400000,
+					"condition": "1011=12000"
+				},
+				{
+					"rank": 6,
+					"weight": 2400000,
+					"condition": "1011=12000"
+				},
+				{
+					"rank": 7,
+					"weight": 3000000,
+					"condition": "1011=16000"
+				},
+				{
+					"rank": 8,
+					"weight": 3000000,
+					"condition": "1011=16000"
+				},
+				{
+					"rank": 9,
+					"weight": 3000000,
+					"condition": "1011=16000"
+				},
+				{
+					"rank": 10,
+					"weight": 2400000,
+					"condition": "1011=20000"
+				},
+				{
+					"rank": 11,
+					"weight": 2400000,
+					"condition": "1011=20000"
+				},
+				{
+					"rank": 12,
+					"weight": 2400000,
+					"condition": "1011=20000"
+				},
+				{
+					"rank": 13,
+					"weight": 3000000,
+					"condition": "1011=24000"
+				},
+				{
+					"rank": 14,
+					"weight": 3000000,
+					"condition": "1011=24000"
+				},
+				{
+					"rank": 15,
+					"weight": 3000000,
+					"condition": "1011=24000"
+				},
+				{
+					"rank": 16,
+					"weight": 300000,
+					"condition": "1011=30000"
+				},
+				{
+					"rank": 17,
+					"weight": 2400000,
+					"condition": "1011=30000"
+				},
+				{
+					"rank": 18,
+					"weight": 2400000,
+					"condition": "1011=30000"
+				}
+			]
+		}
+	},
+	"1014": {
+		"price": "1913#0#10",
+		"condition": {
+			"start": "1013=0",
+			"finish": "1013=60000"
+		},
+		"luckyPid": 1,
+		"luckyPrice": 3,
+		"noneModel": "set:rainbow_castle_lottery.json image:img_none_model",
+		"rewardPid": 201,
+		"actorSkill": "g1048_show_lucky_coins",
+		"bodyParts": [],
+		"reward": {
+			"rewardId": 12001,
+			"rewardCount": 800000000,
+			"items": [
+				{
+					"rank": 1,
+					"weight": 1800000,
+					"condition": "1013=0"
+				},
+				{
+					"rank": 2,
+					"weight": 1800000,
+					"condition": "1013=0"
+				},
+				{
+					"rank": 3,
+					"weight": 3600000,
+					"condition": "1013=3000"
+				},
+				{
+					"rank": 4,
+					"weight": 3600000,
+					"condition": "1013=3000"
+				},
+				{
+					"rank": 5,
+					"weight": 2200000,
+					"condition": "1013=7200"
+				},
+				{
+					"rank": 6,
+					"weight": 2200000,
+					"condition": "1013=7200"
+				},
+				{
+					"rank": 7,
+					"weight": 3000000,
+					"condition": "1013=13200"
+				},
+				{
+					"rank": 8,
+					"weight": 3000000,
+					"condition": "1013=13200"
+				},
+				{
+					"rank": 9,
+					"weight": 3000000,
+					"condition": "1013=13200"
+				},
+				{
+					"rank": 10,
+					"weight": 2200000,
+					"condition": "1013=18000"
+				},
+				{
+					"rank": 11,
+					"weight": 2200000,
+					"condition": "1013=18000"
+				},
+				{
+					"rank": 12,
+					"weight": 2200000,
+					"condition": "1013=18000"
+				},
+				{
+					"rank": 13,
+					"weight": 3600000,
+					"condition": "1013=25200"
+				},
+				{
+					"rank": 14,
+					"weight": 3600000,
+					"condition": "1013=25200"
+				},
+				{
+					"rank": 15,
+					"weight": 3600000,
+					"condition": "1013=25200"
+				},
+				{
+					"rank": 16,
+					"weight": 3000000,
+					"condition": "1013=30000"
+				},
+				{
+					"rank": 17,
+					"weight": 3000000,
+					"condition": "1013=30000"
+				},
+				{
+					"rank": 18,
+					"weight": 3000000,
+					"condition": "1013=30000"
+				}
+			]
+		}
+	}
+}

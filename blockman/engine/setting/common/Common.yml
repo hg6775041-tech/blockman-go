@@ -1,0 +1,42 @@
+# 特殊地点对应的开放世界区域Id
+locRegion:
+  g1048: 48000
+  g1049: 49000
+  g1050: 50001
+  g1066: 66001
+  g1067: 67000
+  hall: 48000
+  ore_island: 48000
+  g1048_noob: 48000
+  g1048_noob_room1: 48000
+  g1048_noob_room2: 48000
+  ore_district_v1: 49000
+  ore_district_v2: 50001
+
+# 特殊地点对应的开放世界进入坐标（不配置使用区域出生点坐标）
+locEnterPos:
+  ore_island: "1081.5:54.5:489.5:175"
+  g1048_noob: "1094.5:77.5:61.5:225"
+  g1048_noob_room1: "1131.5:77.5:55:275"
+  g1048_noob_room2: "1163.5:78.5:45:260"
+
+# 可以丢道具的游戏
+dropItemGameType: ["g1048", "g1049", "g1050", "g1066", "g1067", "g1068"]
+# 死亡掉落道具的游戏
+diedDropGameType: ["g1049"]
+# 允许受伤的游戏
+canHurtGameType: ["g1048", "g1049", "g1050", "g1066", "g1068"]
+# 可以PVP的游戏
+canPvpGameType: ["g1048", "g1049", "g1050", "g1066", "g1068"]
+#鱼竿Cd
+fishHookCd: 1.5
+#成长基金价格（商品ID：90909）
+fundPrice: 99
+
+gameMapIcon:
+    g1066: "set:event_map_icon.json image:img_escape_button"
+
+mapUpdateIcon:
+    icon: "set:game_items_hd_event_9.json image:g1048_whale_chest"
+    startDate: "2026,6,28,08,00,00"
+    endDate: "2026,07,31,23,59,59"

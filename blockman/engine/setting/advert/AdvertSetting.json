@@ -1,0 +1,9 @@
+{
+	"?petIncubatorAd":"#宠物蛋孵化广告奖励",
+	"PetIncubatorAd":{
+		"tip": "gui.pet.incubator.ad.tip",
+		"value": 0.2
+	},
+	"?WatchAdvertCd": "全局看广告Cd(秒)",
+	"WatchAdvertCd": 300
+}

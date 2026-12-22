@@ -1,0 +1,25 @@
+{
+	"8": {
+		"cycleTime": 604800,
+		"products": [
+			{
+				"productId": 1001,
+                "coinType": 3,
+                "onceCount": 10000,
+                "rest": 0.04,
+                "saveTimes": 10,
+                "monthCardTimes": 10,
+                "saveTip": "gui.piggy.bank.save.tip1"
+			},
+            {
+              "productId": 1002,
+              "coinType": 5,
+              "onceCount": 100,
+              "rest": 0.04,
+              "saveTimes": 5,
+              "monthCardTimes": 5,
+              "saveTip": "gui.piggy.bank.save.tip2"
+            }
+		]
+	}
+}

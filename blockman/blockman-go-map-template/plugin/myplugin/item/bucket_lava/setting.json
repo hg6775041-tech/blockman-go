@@ -1,0 +1,23 @@
+{
+    "baseDesc": "myplugin/bucket_lava_base_desc",
+    "boundingVolume": {
+        "params": [
+            1,
+            1,
+            1
+        ],
+        "type": "Box"
+    },
+    "skill": [
+        "myplugin/bucket_lava_skill"
+    ],
+    "canAbandon": true,
+    "desc": "myplugin/bucket_lava_base_desc",
+    "handBuff": "myplugin/handbuff_bucket",
+    "icon": "bucket_lava.png",
+    "isDropItem": true,
+    "itemintroduction": "item.bucket_lava.intro",
+    "itemname": "myplugin/bucket_lava_itemname",
+    "showBoundBox": true,
+    "stack_count_max": 1
+}

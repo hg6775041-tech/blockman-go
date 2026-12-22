@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#101A1C">
+<title>Isleward (Working title) — BlockWorld GO</title>
+<style>
+  @font-face{font-family:'PK Display';src:url('fonts/pk-display-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+  @font-face{font-family:'PK Body';src:url('fonts/pk-body-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+  @font-face{font-family:'PK Body';src:url('fonts/pk-body-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+  :root{--bg:#101A1C;--surface:#1C2B2E;--primary:#F2B45C;--secondary:#74BDB4;--success:#8FD694;--danger:#EE8175;--text:#F3EFE6;--muted:#A7B6B2;--on-accent:#1D1509;--line:rgba(243,239,230,.16);--line-strong:rgba(243,239,230,.34);--hud:rgba(22,35,38,.92);--scrim:rgba(10,17,19,.82);--font-display:'PK Display',system-ui,sans-serif;--font-body:'PK Body',system-ui,sans-serif;--sat:env(safe-area-inset-top,0px);--sar:env(safe-area-inset-right,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px)}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font:400 14px/1.45 var(--font-body);touch-action:none;user-select:none;-webkit-user-select:none}
+  [hidden]{display:none!important}
+  #game{position:fixed;inset:0;background:var(--bg)}
+  #game canvas{display:block;touch-action:none}
+  button{font:inherit;color:inherit;background:none;border:none;padding:0;cursor:pointer}
+  .disp{font-family:var(--font-display);font-weight:600;font-variant-numeric:tabular-nums}
+  .overlay{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(950px 540px at 50% 18%,#1d3a44,#080f11)}
+  .card{width:min(560px,95vw);max-height:94vh;overflow-y:auto;background:rgba(18,30,33,.95);border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:0 24px 64px rgba(0,0,0,.55)}
+  .card h1{font:600 30px/1.05 var(--font-display);margin:0 0 4px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 16px;border-radius:11px;border:1px solid transparent;font:700 15px/1 var(--font-body);cursor:pointer;width:100%;margin:4px 0}
+  .btn--primary{background:var(--primary);color:var(--on-accent)}
+  .btn--secondary{background:rgba(243,239,230,.06);border-color:var(--line);color:var(--text)}
+  #hud{position:fixed;inset:0;z-index:20;pointer-events:none}
+  .topbar{position:absolute;top:calc(8px + var(--sat));left:calc(8px + var(--sal));right:calc(8px + var(--sar));display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
+  .res{display:flex;gap:4px;flex-wrap:wrap;max-width:40vw}
+  .rchip{display:flex;align-items:center;gap:4px;background:var(--hud);border:1px solid var(--line);border-radius:8px;padding:4px 8px;font:700 12px/1 var(--font-body);font-variant-numeric:tabular-nums}
+  .teamstrip{display:flex;gap:4px;align-items:center;background:var(--hud);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+  .bedicon{width:18px;height:12px;border-radius:2px;border:1px solid #fff}
+  .timer{font:600 13px/1 var(--font-display);margin-left:6px}
+  .pausebtn{pointer-events:auto;width:40px;height:40px;border-radius:8px;background:var(--hud);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:18px}
+  .hotbar{position:absolute;bottom:calc(8px + var(--sab));left:50%;transform:translateX(-50%);display:flex;gap:4px;pointer-events:auto}
+  .slot{width:48px;height:48px;border-radius:8px;background:var(--hud);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font:700 11px/1 var(--font-body);position:relative}
+  .slot.sel{border-color:var(--primary);box-shadow:0 0 0 2px var(--primary)}
+  .slot .cnt{position:absolute;bottom:2px;right:3px;font-size:9px}
+  .healthbar{position:absolute;bottom:calc(62px + var(--sab));left:50%;transform:translateX(-50%);width:240px;height:8px;background:rgba(0,0,0,.5);border-radius:4px;overflow:hidden}
+  .healthfill{height:100%;background:var(--danger);width:100%}
+  .crosshair{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:16px;height:16px;pointer-events:none}
+  .crosshair::before,.crosshair::after{content:'';position:absolute;background:#fff;opacity:.8}
+  .crosshair::before{left:7px;top:0;width:2px;height:16px}
+  .crosshair::after{top:7px;left:0;height:2px;width:16px}
+  .controls{position:absolute;inset:0;pointer-events:none}
+  .dpad{position:absolute;left:calc(12px + var(--sal));bottom:calc(70px + var(--sab));width:120px;height:120px;pointer-events:auto}
+  .dpad button{position:absolute;width:38px;height:38px;border-radius:8px;background:var(--hud);border:1px solid var(--line);color:var(--text);font-size:14px}
+  .dpad .up{left:41px;top:0}.dpad .down{left:41px;bottom:0}.dpad .left{left:0;top:41px}.dpad .right{right:0;top:41px}
+  .rightbtns{position:absolute;right:calc(12px + var(--sar));bottom:calc(70px + var(--sab));display:flex;flex-direction:column;gap:8px;align-items:flex-end;pointer-events:auto}
+  .rbtn{width:68px;height:68px;border-radius:50%;background:var(--hud);border:1px solid var(--line);color:var(--text);font:700 12px/1 var(--font-body);display:flex;align-items:center;justify-content:center}
+  .rbtn.hit{width:76px;height:76px;background:rgba(238,129,117,.25);border-color:var(--danger)}
+  .sprintbtn{position:absolute;left:calc(12px + var(--sal));bottom:calc(195px + var(--sab));width:44px;height:30px;border-radius:8px;background:var(--hud);border:1px solid var(--line);color:var(--text);font:700 10px/1 var(--font-body);pointer-events:auto}
+  .hint{position:absolute;bottom:calc(120px + var(--sab));left:50%;transform:translateX(-50%);background:var(--hud);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:12px;pointer-events:none;max-width:80vw;text-align:center}
+  .shop{position:fixed;inset:0;z-index:50;background:var(--scrim);display:flex;align-items:center;justify-content:center;padding:12px}
+  .shoppanel{width:min(640px,95vw);max-height:90vh;overflow-y:auto;background:rgba(18,30,33,.97);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .shoptabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+  .shoptab{padding:6px 12px;border-radius:8px;background:rgba(243,239,230,.06);border:1px solid var(--line);font:700 12px/1 var(--font-body);cursor:pointer}
+  .shoptab.active{background:var(--primary);color:var(--on-accent)}
+  .shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px}
+  .shopitem{background:rgba(243,239,230,.05);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-size:11px}
+  .shopitem .price{color:var(--primary);font-weight:700;margin-top:4px}
+  .shopitem.cant{opacity:.4}
+  .shopitem.owned{border-color:var(--success)}
+  .endcard{position:fixed;inset:0;z-index:70;background:var(--scrim);display:flex;align-items:center;justify-content:center}
+  .endbox{width:min(480px,92vw);background:rgba(18,30,33,.97);border:1px solid var(--line);border-radius:18px;padding:24px;text-align:center}
+  .endbox h1{font:600 36px/1 var(--font-display);margin:0 0 6px}
+  .endstats{display:flex;gap:8px;justify-content:center;margin:12px 0;flex-wrap:wrap}
+  .estat{background:rgba(243,239,230,.06);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:12px}
+  .lobby{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:radial-gradient(950px 540px at 50% 18%,#1d3a44,#080f11)}
+  .lobbybox{width:min(480px,92vw);background:rgba(18,30,33,.97);border:1px solid var(--line);border-radius:18px;padding:24px}
+  .lobbybox h1{font:600 32px/1 var(--font-display);margin:0 0 4px}
+  .diffbtns{display:flex;gap:8px;margin:12px 0}
+  .diffbtn{flex:1;padding:10px;border-radius:10px;background:rgba(243,239,230,.06);border:1px solid var(--line);font:700 13px/1 var(--font-body);cursor:pointer}
+  .diffbtn.active{background:var(--primary);color:var(--on-accent)}
+</style>
+</head>
+<body>
+<div id="game"></div>
+<div id="hud" hidden>
+  <div class="topbar">
+    <div class="res" id="res"></div>
+    <div class="teamstrip" id="teamstrip"></div>
+    <button class="pausebtn" id="pausebtn">||</button>
+  </div>
+  <div class="healthbar"><div class="healthfill" id="hpfill"></div></div>
+  <div class="crosshair"></div>
+  <div class="hotbar" id="hotbar"></div>
+  <div class="controls">
+    <div class="dpad">
+      <button class="up" data-d="up">^</button>
+      <button class="down" data-d="down">v</button>
+      <button class="left" data-d="left">&lt;</button>
+      <button class="right" data-d="right">&gt;</button>
+    </div>
+    <button class="sprintbtn" id="sprintbtn">SPRINT</button>
+    <div class="rightbtns">
+      <button class="rbtn hit" id="hitbtn">HIT</button>
+      <button class="rbtn" id="jumpbtn">JUMP</button>
+      <button class="rbtn" id="placebtn">PLACE</button>
+    </div>
+  </div>
+  <div class="hint" id="hint" hidden></div>
+</div>
+<div id="shop" class="shop" hidden>
+  <div class="shoppanel">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <b class="disp" style="font-size:18px">Shop</b>
+      <button id="shopclose" style="font-size:20px;padding:4px 10px">X</button>
+    </div>
+    <div class="shoptabs" id="shoptabs"></div>
+    <div class="shopgrid" id="shopgrid"></div>
+  </div>
+</div>
+<div id="end" class="endcard" hidden>
+  <div class="endbox">
+    <h1 id="endtitle">Result</h1>
+    <p id="endcause"></p>
+    <div class="endstats" id="endstats"></div>
+    <button class="btn btn--primary" id="playagain">Play again</button>
+    <button class="btn btn--secondary" id="exitbtn">Exit</button>
+  </div>
+</div>
+<div id="lobby" class="lobby">
+  <div class="lobbybox">
+    <h1>Isleward</h1>
+    <p style="color:var(--muted);font-size:13px">Working title. Protect your bed. Last team standing wins.</p>
+    <div class="diffbtns">
+      <button class="diffbtn" data-diff="easy">Easy</button>
+      <button class="diffbtn active" data-diff="normal">Normal</button>
+      <button class="diffbtn" data-diff="hard">Hard</button>
+    </div>
+    <button class="btn btn--primary" id="startbtn">Start match</button>
+    <p style="font-size:11px;color:var(--muted);margin-top:8px">Low preset: 30 FPS, DPR 1, res scale 0.8, no shadows.</p>
+  </div>
+</div>
+<script src="three.min.js"></script>
+<script src="bedwars/core.js"></script>
+<script>
+const C = window.BWCore;
+const CFG = C.CFG;
+const TEAMS = C.TEAMS;
+let M = null, diff = 'normal', renderer, scene, camera, running = false, lastT = 0;
+const keys = {up:false,down:false,left:false,right:false};
+let yaw = 0, pitch = 0, dragging = false, lastPX = 0, lastPY = 0;
+let selectedSlot = 0;
+
+// ---- renderer setup (Low preset) ----
+function initRenderer(){
+  const canvas = document.createElement('canvas');
+  document.getElementById('game').appendChild(canvas);
+  renderer = new THREE.WebGLRenderer({canvas, antialias:false});
+  renderer.setPixelRatio(1);
+  renderer.setSize(window.innerWidth*0.8, window.innerHeight*0.8, false);
+  renderer.setSize(window.innerWidth, window.innerHeight, false);
+  renderer.shadowMap.enabled = false;
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x87CEEB);
+  camera = new THREE.PerspectiveCamera(70, window.innerWidth/window.innerHeight, 0.1, 200);
+  const amb = new THREE.AmbientLight(0xffffff, 0.9);
+  scene.add(amb);
+  const sun = new THREE.DirectionalLight(0xffffff, 0.6);
+  sun.position.set(5,10,5); scene.add(sun);
+  window.addEventListener('resize', onResize);
+}
+function onResize(){
+  camera.aspect = window.innerWidth/window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight, false);
+}
+
+// ---- build scene from core grid ----
+const blockMeshes = new Map(); // "x,y,z" -> mesh
+function cellColor(v){
+  if(v===1) return 0x6b7a5a; // ground
+  if(v===2) return 0x8a7a6a; // placed block
+  if(v===3) return 0xcc3333; // bed (team color set later)
+  return null;
+}
+function buildArena(){
+  // clear
+  while(scene.children.length>2) scene.remove(scene.children[2]);
+  blockMeshes.clear();
+  // ground cells (instanced to keep draw calls low)
+  const geo = new THREE.BoxGeometry(1,1,1);
+  const mat = new THREE.MeshLambertMaterial({color:0x6b7a5a});
+  let count = 0;
+  for(let z=CFG.gridZ0; z<CFG.gridZ0+CFG.gh; z++) for(let x=CFG.gridX0; x<CFG.gridX0+CFG.gw; x++) if(M.grid[C.idx(x,z)]!==0) count++;
+  const inst = new THREE.InstancedMesh(geo, mat, count);
+  const dummy = new THREE.Object3D();
+  let k = 0;
+  for(let z=CFG.gridZ0; z<CFG.gridZ0+CFG.gh; z++){
+    for(let x=CFG.gridX0; x<CFG.gridX0+CFG.gw; x++){
+      if(M.grid[C.idx(x,z)]===0) continue;
+      dummy.position.set(x+0.5, -0.5, z+0.5);
+      dummy.updateMatrix();
+      inst.setMatrixAt(k++, dummy.matrix);
+    }
+  }
+  inst.instanceMatrix.needsUpdate = true;
+  scene.add(inst);
+  // beds
+  for(const t of TEAMS){
+    const bed = M.beds[t];
+    if(!bed.alive) continue;
+    for(const c of bed.cells){
+      const m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({color: teamColor(t)}));
+      m.position.set(c[0]+0.5, 0.5, c[1]+0.5);
+      scene.add(m);
+    }
+  }
+  // gens + shops as markers
+  for(const t of TEAMS){
+    const T = M.teams[t];
+    const g = new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.3,0.6,8), new THREE.MeshLambertMaterial({color:0xffd84d}));
+    g.position.set(T.genX, 0.3, T.genZ); scene.add(g);
+    const s = new THREE.Mesh(new THREE.BoxGeometry(0.6,1.2,0.6), new THREE.MeshLambertMaterial({color:0x74BDB4}));
+    s.position.set(T.shopX, 0.6, T.shopZ); scene.add(s);
+  }
+  // neutral gens
+  for(const g of M.ngens){
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(0.4,0.4,0.8,8), new THREE.MeshLambertMaterial({color: g.res==='diamond'?0x4dd0e1:0x50c878}));
+    m.position.set(g.x, 0.4, g.z); scene.add(m);
+  }
+}
+function teamColor(t){ return {blue:0x4a90d9,red:0xd94a4a,green:0x4ad94a,yellow:0xd9d94a}[t]; }
+
+// ---- sync dynamic blocks ----
+function syncBlocks(){
+  // remove old placed meshes
+  // (simple: rebuild arena each frame is too heavy; just add new blocks)
+  // For Phase 1 whitebox, rebuild arena on block change via blockVer check
+}
+
+// ---- update camera from blue agent ----
+function updateCamera(){
+  const a = M.agents[0];
+  if(!a.alive){ return; }
+  camera.position.set(a.x, 1.6, a.z);
+  camera.rotation.order = 'YXZ';
+  camera.rotation.y = a.yaw || 0;
+  camera.rotation.x = a.pitch || 0;
+}
+
+// ---- input handling ----
+function setInput(f,s,sprint){ M.input.f=f; M.input.s=s; M.input.sprint=sprint; }
+const dpadState = {up:false,down:false,left:false,right:false};
+function updateInput(){
+  let f=0,s=0;
+  if(dpadState.up) f+=1;
+  if(dpadState.down) f-=1;
+  if(dpadState.left) s-=1;
+  if(dpadState.right) s+=1;
+  setInput(f,s, document.getElementById('sprintbtn').classList.contains('on'));
+}
+document.querySelectorAll('.dpad button').forEach(b=>{
+  const d = b.dataset.d;
+  const set = (v)=>{ dpadState[d]=v; updateInput(); b.style.background = v?'var(--primary)':'var(--hud)'; };
+  b.addEventListener('pointerdown', e=>{e.preventDefault();set(true);});
+  b.addEventListener('pointerup', e=>{e.preventDefault();set(false);});
+  b.addEventListener('pointerleave', e=>set(false));
+  b.addEventListener('pointercancel', e=>set(false));
+});
+document.getElementById('sprintbtn').addEventListener('click', function(){ this.classList.toggle('on'); updateInput(); });
+document.getElementById('jumpbtn').addEventListener('pointerdown', e=>{ e.preventDefault(); if(M) M.humanJump(); });
+document.getElementById('hitbtn').addEventListener('pointerdown', e=>{ e.preventDefault(); if(M){ M.humanAttack(); } });
+document.getElementById('placebtn').addEventListener('pointerdown', e=>{ e.preventDefault(); if(M){ M.humanPlace(); } });
+
+// aim drag on right half
+const gameEl = document.getElementById('game');
+gameEl.addEventListener('pointerdown', e=>{
+  const x = e.clientX;
+  if(x < window.innerWidth*0.5) return;
+  dragging = true; lastPX = x; lastPY = e.clientY;
+});
+gameEl.addEventListener('pointermove', e=>{
+  if(!dragging) return;
+  const dx = e.clientX - lastPX, dy = e.clientY - lastPY;
+  lastPX = e.clientX; lastPY = e.clientY;
+  yaw -= dx*0.005;
+  pitch -= dy*0.005;
+  pitch = Math.max(-1.2, Math.min(1.2, pitch));
+  if(M){ M.humanYaw = yaw; M.humanPitch = pitch; }
+});
+gameEl.addEventListener('pointerup', e=>{ dragging=false; });
+gameEl.addEventListener('pointercancel', e=>{ dragging=false; });
+
+// keyboard (optional)
+window.addEventListener('keydown', e=>{
+  if(e.key==='w'||e.key==='W') dpadState.up=true;
+  if(e.key==='s'||e.key==='S') dpadState.down=true;
+  if(e.key==='a'||e.key==='A') dpadState.left=true;
+  if(e.key==='d'||e.key==='D') dpadState.right=true;
+  if(e.key===' ') { e.preventDefault(); if(M) M.humanJump(); }
+  updateInput();
+});
+window.addEventListener('keyup', e=>{
+  if(e.key==='w'||e.key==='W') dpadState.up=false;
+  if(e.key==='s'||e.key==='S') dpadState.down=false;
+  if(e.key==='a'||e.key==='A') dpadState.left=false;
+  if(e.key==='d'||e.key==='D') dpadState.right=false;
+  updateInput();
+});
+
+// ---- hotbar ----
+function buildHotbar(){
+  const hb = document.getElementById('hotbar'); hb.innerHTML='';
+  const items = M ? M.teams.blue.inv : {};
+  const slots = C.SLOTS || [];
+  for(let i=0;i<9;i++){
+    const d = document.createElement('div');
+    d.className = 'slot' + (i===selectedSlot?' sel':'');
+    d.textContent = i+1;
+    d.addEventListener('click', ()=>{ selectedSlot=i; if(M) M.selectSlot(i); buildHotbar(); });
+    hb.appendChild(d);
+  }
+}
+function updateHUD(){
+  if(!M) return;
+  // resources
+  const T = M.teams.blue;
+  const res = document.getElementById('res');
+  res.innerHTML='';
+  const chips = [{k:'iron',c:'iron'},{k:'gold',c:'gold'},{k:'diamond',c:'diamond'},{k:'emerald',c:'emerald'}];
+  for(const ch of chips){
+    if((T.res[ch.k]||0)===0) continue;
+    const d = document.createElement('div');
+    d.className = 'rchip '+ch.c;
+    d.textContent = ch.k[0].toUpperCase()+ch.k.slice(1)+' '+T.res[ch.k];
+    res.appendChild(d);
+  }
+  // team strip
+  const ts = document.getElementById('teamstrip');
+  ts.innerHTML='';
+  for(const t of TEAMS){
+    const bed = M.beds[t];
+    const d = document.createElement('div');
+    d.className = 'bedicon';
+    d.style.background = bed.alive ? teamColorHex(t) : '#555';
+    if(!bed.alive) d.style.textDecoration='line-through';
+    ts.appendChild(d);
+  }
+  const tm = document.createElement('span');
+  tm.className='timer disp';
+  tm.textContent = Math.floor(M.time/60)+':'+String(Math.floor(M.time%60)).padStart(2,'0');
+  ts.appendChild(tm);
+  // health
+  const a = M.agents[0];
+  const hp = a.alive ? a.hp/20*100 : 0;
+  document.getElementById('hpfill').style.width = hp+'%';
+  buildHotbar();
+}
+
+function teamColorHex(t){ return {blue:'#4a90d9',red:'#d94a4a',green:'#4ad94a',yellow:'#d9d94a'}[t]; }
+
+// ---- shop ----
+const SHOP_TABS = ['Blocks','Weapons','Armor','Tools','Utility'];
+let shopTab = 'Blocks';
+function openShop(){
+  document.getElementById('shop').hidden = false;
+  renderShop();
+}
+function closeShop(){ document.getElementById('shop').hidden = true; }
+function renderShop(){
+  const tabs = document.getElementById('shoptabs');
+  tabs.innerHTML='';
+  for(const t of SHOP_TABS){
+    const b = document.createElement('button');
+    b.className = 'shoptab' + (t===shopTab?' active':'');
+    b.textContent = t;
+    b.addEventListener('click', ()=>{ shopTab=t; renderShop(); });
+    tabs.appendChild(b);
+  }
+  const grid = document.getElementById('shopgrid');
+  grid.innerHTML='';
+  const items = C.ITEMS || [];
+  for(const it of items){
+    if(it.tab && it.tab!==shopTab) continue;
+    const d = document.createElement('div');
+    const st = C.itemState(M,'blue',it.id);
+    d.className = 'shopitem' + (st==='poor'?' cant':'') + (st==='owned'?' owned':'');
+    d.innerHTML = '<div>'+it.name+'</div><div class="price">'+JSON.stringify(it.cost).replace(/[{}"]+/g,'').replace(/,/g,' ')+'</div>';
+    d.addEventListener('click', ()=>{ if(M){ C.buy(M,'blue',it.id); renderShop(); } });
+    grid.appendChild(d);
+  }
+}
+document.getElementById('shopclose').addEventListener('click', closeShop);
+
+// ---- end screen ----
+function showEnd(){
+  const el = document.getElementById('end');
+  el.hidden = false;
+  document.getElementById('endtitle').textContent = M.win ? 'Victory' : 'Defeat';
+  document.getElementById('endcause').textContent = M.endReason || '';
+  const stats = document.getElementById('endstats');
+  stats.innerHTML='';
+  const a = M.agents[0];
+  const items = [['Time', Math.floor(M.time/60)+':'+String(Math.floor(M.time%60)).padStart(2,'0')],['Beds broken', (M.stats.bedBreaks||[]).length],['Kills', M.stats.kills||0]];
+  for(const [k,v] of items){
+    const d = document.createElement('div');
+    d.className='estat'; d.textContent = k+': '+v;
+    stats.appendChild(d);
+  }
+}
+document.getElementById('playagain').addEventListener('click', ()=>{ document.getElementById('end').hidden=true; startMatch(); });
+document.getElementById('exitbtn').addEventListener('click', ()=>{ document.getElementById('end').hidden=true; document.getElementById('lobby').hidden=false; document.getElementById('hud').hidden=true; });
+
+// ---- match flow ----
+function startMatch(){
+  document.getElementById('lobby').hidden = true;
+  M = C.createMatch({seed:1000 + Math.floor(Math.random()*1000), level: diff, policy:'good'});
+  // blue is the player; bots use difficulty profile
+  yaw = 0; pitch = 0;
+  if(M.agents[0]){ M.agents[0].yaw = 0; M.agents[0].pitch = 0; }
+  buildArena();
+  document.getElementById('hud').hidden = false;
+  document.getElementById('end').hidden = true;
+  document.getElementById('shop').hidden = true;
+  running = true;
+  lastT = performance.now();
+  requestAnimationFrame(loop);
+}
+document.getElementById('startbtn').addEventListener('click', startMatch);
+document.querySelectorAll('.diffbtn').forEach(b=>{
+  b.addEventListener('click', ()=>{ document.querySelectorAll('.diffbtn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); diff=b.dataset.diff; });
+});
+
+// ---- main loop ----
+function loop(now){
+  if(!running) return;
+  const dt = Math.min(0.05, (now-lastT)/1000);
+  lastT = now;
+  if(M && !M.over){
+    C.step(M, dt);
+    M.events.forEach(e=>{
+      if(e.type==='end') showEnd();
+      if(e.type==='buy' && e.team==='blue') { /* feedback */ }
+    });
+    M.events.length=0;
+    updateCamera();
+    updateHUD();
+  } else if(M && M.over && !document.getElementById('end').hidden===false){
+    // ensure end shown
+  }
+  renderer.render(scene, camera);
+  requestAnimationFrame(loop);
+}
+
+// ---- init ----
+initRenderer();
+window.__BW = { start: (d)=>{ diff=d||diff; startMatch(); }, info: ()=>M, perf: ()=>({drawCalls:renderer.info.render.calls, triangles:renderer.info.render.triangles}) };
+</script>
+</body>
+</html>

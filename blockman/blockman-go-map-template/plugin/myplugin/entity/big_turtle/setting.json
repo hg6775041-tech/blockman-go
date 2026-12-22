@@ -1,0 +1,124 @@
+{
+  "actorName": "mob_new_bowser.actor",
+  "addScore": 100,
+  "attackEffect": "attack_range.effect",
+  "attackNpc": false,
+  "autoAttack": true,
+  "base": "monster_base",
+  "baseDesc": "big_turtle_desc",
+  "basePropDesc": {
+    "momster_collision_damage": [
+      false
+    ],
+    "monster_attack": [
+      3
+    ],
+    "monster_hp": [
+      10
+    ],
+    "monster_score": [
+      100
+    ]
+  },
+  "bodyTurnMax": 150,
+  "bodyTurnMin": 3,
+  "boundingVolume": {
+    "params": [
+      1.2,
+      1.5,
+      1.2
+    ],
+    "type": "Box"
+  },
+  "canClick": false,
+  "canJump": false,
+  "canKill": true,
+  "chaseDistance": 10,
+  "collision": true,
+  "damage": 3,
+  "damageByCollision": false,
+  "deadActions": {
+    "die": {
+      "name": "die",
+      "time": 26
+    },
+    "squashed": {
+      "scaleY": 0.4
+    }
+  },
+  "deadSound": {
+    "loop": false,
+    "path": "resource/sound/bigturtle_death.mp3",
+    "selfOnly": false,
+    "sound": "",
+    "volume": 0.6
+  },
+  "deathEffect": {
+    "delayTime": 18,
+    "effect": "Burst_mario_die.effect",
+    "pos": {
+      "x": 0,
+      "y": 0.5,
+      "z": 0
+    },
+    "time": 80
+  },
+  "defense": 0,
+  "desc": "{big_turtle_desc}\n{monster_score}100\n{monster_attack}3\n{monster_hp}10\n",
+  "destroyTime": 26,
+  "dieInColor": {
+    "a": 255,
+    "b": 255,
+    "g": 255,
+    "r": 255
+  },
+  "disableShadow": true,
+  "enableAI": true,
+  "entityDerive": "monster",
+  "hideHp": 1,
+  "homeSize": 10,
+  "hpBarWidth": 2,
+  "hurtResistantTime ": 5,
+  "hurtSound": {
+    "path": "resource/sound/bigturtle_hurt.mp3",
+    "sound": "",
+    "volume": 0.5
+  },
+  "icon": "big_turtle.png",
+  "idleProb": 0.2,
+  "maxHp": 10,
+  "maxVisualAngle": 360,
+  "missDuringDay": true,
+  "moveSpeed": 0.1,
+  "name": "",
+  "patrolDistance": 10,
+  "posSyncDelay": 1,
+  "ShowSettingUI": true,
+  "skillList": [
+    {
+      "attackDis": 7,
+      "fullName": "myplugin/big_turtle_attack",
+      "hpRateMax": 1,
+      "hpRateMin": 0,
+      "moveTarget": true,
+      "prioity": 1
+    },
+    {
+      "attackDis": 7,
+      "fullName": "myplugin/big_turtle_fire_attack",
+      "hpRateMax": 1,
+      "hpRateMin": 0,
+      "hurtStop": true,
+      "prioity": 1,
+      "sameLevel": true,
+      "startOffest": {
+        "x": 0,
+        "y": 0.5,
+        "z": 0
+      }
+    }
+  ],
+  "textHeight": 2,
+  "uiType": "1",
+  "viewDistance": 32
+}

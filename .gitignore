@@ -1,0 +1,24 @@
+/freebuff-sites-build/
+# heavy local-only folders (builds, downloaded apks/src, site bundles)
+/android-apk/
+/android/
+/download/
+/luanti-src/
+/engine10039/
+/data/
+/artifacts/
+/blockman-apk/
+/bedwars-apk/
+/bedwars-apk2/
+/parkour-apk/
+/parkour-site/
+/parkour-src/
+/site/
+/isleward-site/
+/backups/
+/doomsday/
+# binaries
+*.apk
+*.a
+*.jar
+*.zip

@@ -1,0 +1,11 @@
+{
+  "baseDesc": "myplugin/green_currency_base_desc",
+  "candrop": true,
+  "desc": "{myplugin/green_currency_base_desc}\n",
+  "droplifetime": 100,
+  "icon": "green_currency.png",
+  "isAddItem": true,
+  "itemintroduction": "item.diamond_axe.intro",
+  "itemname": "myplugin/green_currency_itemname",
+  "stack_count_max": 64
+}

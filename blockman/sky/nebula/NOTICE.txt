@@ -1,0 +1,13 @@
+Nebula Sky - Custom Sky (Transparent Version)
+Author: Sodvic
+Source: https://www.curseforge.com/minecraft-bedrock/texture-packs/nebula-sky
+File: NebulaSky-Transparent.mcpack (26.60, Dec 6 2026), 512x subpack
+
+Files used here:
+- cubemap_0.png ... cubemap_5.png (overworld cubemap faces)
+- sun.png (sun texture)
+- clouds.png (1x1 transparent cloud texture)
+
+License: All Rights Reserved (CurseForge project 1313494).
+These files are third-party work. They are bundled at the project owner's
+request. Public distribution needs permission from the author.

@@ -1,0 +1,17 @@
+#箱子上限
+chestLimit: 70
+
+initChests:
+  - pos: [ 87, 100, 100 ]
+    items:
+      - id: 280
+        meta: 0
+        num: 1
+  - pos: [ 77, 110, 115 ]
+    items:
+      - id: 2287
+        meta: 0
+        num: 1
+      - id: 4051
+        meta: 0
+        num: 1

@@ -1,0 +1,17 @@
+{"frames": {
+
+"bedWarNewBg":
+{
+	"frame": {"x":0,"y":0,"w":1137,"h":561},
+	"offset": {"x":0,"y":0,"w":1137,"h":561},
+	"sourceSize": {"w":1137,"h":561}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "bedwarbg.png",
+	"format": "RGBA8888",
+	"size": {"w":2048,"h":1024},
+	"scale": "1"
+}
+}

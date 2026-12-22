@@ -1,0 +1,40 @@
+{
+    "base": "item_base",
+    "baseDesc": "myplugin/bridge_egg_base_desc",
+    "basePropDesc": {
+        "golden_apple_hardness": [
+            1.0
+        ]
+    },
+    "canAbandon": true,
+    "canUse": true,
+    "desc": "{myplugin/bridge_egg_base_desc}\n{golden_apple_hardness}1.0\n",
+    "editBaseFunc": "egg_block",
+    "handBuff": "myplugin/preview_egg_bridge",
+    "icon": "bridgeEgg.png",
+    "isAddItem": true,
+    "itemintroduction": "item.bridgeEgg.intro",
+    "itemname": "myplugin/bridge_egg_itemname",
+    "settingUI": {
+        "tabList": [
+            {
+                "leftName": "editor.ui.baseProp",
+                "wndName": "BaseProp"
+            }
+        ]
+    },
+    "mesh": "daqiaodan.mesh",
+    "stack_count_max": 64,
+    "useTime": 20,
+    "matItem_first": {
+        "scale": 2.5,
+        "translate": {
+            "x": 0.4,
+            "y": -0.5,
+            "z": -0.2
+        },
+        "rotateY": 0,
+        "rotateZ": 500,
+        "rotateX": 360
+    }
+}

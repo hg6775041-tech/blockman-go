@@ -1,0 +1,20 @@
+{
+	"?配置说明": {
+		"taskKey": "任务组Key",
+		"showTime": "购买、展示限制时间",
+		"priceType": "购买货币类型",
+		"price": "购买价格",
+		"worth": "总价值",
+		"rewardId": "额外奖励Id",
+		"rewardCount": "额外奖励数量(时间)"
+	},
+	"4002": {
+		"taskKey": "app_check_in_fund",
+		"showTime": 604800,
+		"priceType": 1,
+		"price": 99,
+		"worth": 1200,
+        "rewardId": 70016,
+        "rewardCount": 604800
+	}
+}

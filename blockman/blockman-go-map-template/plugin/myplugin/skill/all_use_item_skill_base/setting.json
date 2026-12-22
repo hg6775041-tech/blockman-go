@@ -1,0 +1,7 @@
+{
+    "type": "",
+	"icon": "set:bed_mainui_icon.json image:icon_throw_nor.png",
+	"pushImage": "set:bed_mainui_icon.json image:icon_throw_act.png",
+	"jack": 3,
+	"castAction": ""
+}

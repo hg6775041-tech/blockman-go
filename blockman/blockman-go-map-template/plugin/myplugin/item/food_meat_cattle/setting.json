@@ -1,0 +1,55 @@
+{
+  "base": "food_base",
+  "baseDesc": "food_meat_cattle_desc",
+  "basePropDesc": {
+    "jump_bonus_duration": [
+      10.0,
+      "jump_bonus_duration_unit"
+    ],
+    "props_accelerate_bonus": [
+      0
+    ],
+    "props_attack": [
+      0
+    ],
+    "props_defense_bonus": [
+      0
+    ],
+    "props_jump": [
+      0
+    ],
+    "recover_vp": [
+      10
+    ],
+    "restore_hp": [
+      10
+    ]
+  },
+  "buffContinueTime": 200.0,
+  "canAbandon": true,
+  "canUse": true,
+  "desc": "{food_meat_cattle_desc}\n{jump_bonus_duration}10.0{jump_bonus_duration_unit}\n{recover_vp}10\n{restore_hp}10\n",
+  "dropMatItem": {
+    "scale": 0.8,
+    "translate": {
+      "x": 0,
+      "y": 0,
+      "z": 0.1
+    }
+  },
+  "food_buff": "myplugin/item_buff_food_meat_cattle[food_buff",
+  "icon": "meat_cattle.png",
+  "itemname": "food_meat_cattle",
+  "matItem_first": {
+    "scale": 1.5,
+    "translate": {
+      "x": 0.4,
+      "y": -0.5,
+      "z": 0
+    }
+  },
+  "mesh": "niurou.mesh",
+  "needSave": true,
+  "recoverHpStep": 10,
+  "recoverVpStep": 10
+}

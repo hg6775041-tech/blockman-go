@@ -1,0 +1,23 @@
+{
+    "baseDesc": "myplugin/bucket_empty_base_desc",
+    "boundingVolume": {
+        "params": [
+            1,
+            1,
+            1
+        ],
+        "type": "Box"
+    },
+    "skill": [
+        "myplugin/bucket_empty_skill"
+    ],
+    "canAbandon": true,
+    "desc": "myplugin/bucket_empty_base_desc",
+    "handBuff": "myplugin/handbuff_bucket",
+    "icon": "bucket_empty.png",
+    "isDropItem": true,
+    "itemintroduction": "item.bucket_empty.intro",
+    "itemname": "myplugin/bucket_empty_itemname",
+    "showBoundBox": true,
+    "stack_count_max": 1
+}

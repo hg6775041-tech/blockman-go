@@ -1,0 +1,750 @@
+{
+ "meta": {
+  "cell": 32,
+  "cols": 8,
+  "rows": 8,
+  "atlas1x": "icons-atlas.png",
+  "atlas2x": "icons-atlas@2x.png",
+  "atlas1xPx": 256,
+  "atlas2xPx": 512,
+  "count": 57,
+  "style": "32x32 pixel art, 1px outline, 3-tone, red rim light"
+ },
+ "layout": {
+  "designW": 1672,
+  "designH": 420,
+  "slots": [
+   {
+    "x": 175,
+    "y": 190,
+    "w": 138,
+    "h": 138
+   },
+   {
+    "x": 323,
+    "y": 190,
+    "w": 138,
+    "h": 138
+   },
+   {
+    "x": 471,
+    "y": 190,
+    "w": 138,
+    "h": 138
+   },
+   {
+    "x": 619,
+    "y": 190,
+    "w": 138,
+    "h": 138
+   },
+   {
+    "x": 767,
+    "y": 190,
+    "w": 138,
+    "h": 138
+   },
+   {
+    "x": 915,
+    "y": 190,
+    "w": 138,
+    "h": 138
+   },
+   {
+    "x": 1063,
+    "y": 190,
+    "w": 138,
+    "h": 138
+   },
+   {
+    "x": 1211,
+    "y": 190,
+    "w": 138,
+    "h": 138
+   },
+   {
+    "x": 1359,
+    "y": 190,
+    "w": 138,
+    "h": 138
+   }
+  ],
+  "hearts": [
+   {
+    "x": 112,
+    "y": 124,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "x": 168,
+    "y": 124,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "x": 224,
+    "y": 124,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "x": 280,
+    "y": 124,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "x": 336,
+    "y": 124,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "x": 392,
+    "y": 124,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "x": 448,
+    "y": 124,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "x": 504,
+    "y": 124,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "x": 560,
+    "y": 124,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "x": 616,
+    "y": 124,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "pips": [
+   {
+    "x": 1098,
+    "y": 122,
+    "w": 52,
+    "h": 52
+   },
+   {
+    "x": 1162,
+    "y": 122,
+    "w": 52,
+    "h": 52
+   },
+   {
+    "x": 1226,
+    "y": 122,
+    "w": 52,
+    "h": 52
+   },
+   {
+    "x": 1290,
+    "y": 122,
+    "w": 52,
+    "h": 52
+   },
+   {
+    "x": 1354,
+    "y": 122,
+    "w": 52,
+    "h": 52
+   },
+   {
+    "x": 1418,
+    "y": 122,
+    "w": 52,
+    "h": 52
+   }
+  ],
+  "selMargin": 24,
+  "exports": {
+   "1": 760,
+   "2": 1140
+  }
+ },
+ "icons": {
+  "wpn_blade_wood": {
+   "x": 0,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "col": 0,
+   "row": 0,
+   "name": "Wood Blade",
+   "kind": "weapon"
+  },
+  "wpn_blade_stone": {
+   "x": 32,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "col": 1,
+   "row": 0,
+   "name": "Stone Blade",
+   "kind": "weapon"
+  },
+  "wpn_blade_iron": {
+   "x": 64,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "col": 2,
+   "row": 0,
+   "name": "Iron Blade",
+   "kind": "weapon"
+  },
+  "wpn_blade_crystal": {
+   "x": 96,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "col": 3,
+   "row": 0,
+   "name": "Crystal Blade",
+   "kind": "weapon"
+  },
+  "wpn_blade_crimson": {
+   "x": 128,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "col": 4,
+   "row": 0,
+   "name": "Crimson Blade",
+   "kind": "weapon"
+  },
+  "wpn_bow": {
+   "x": 160,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "col": 5,
+   "row": 0,
+   "name": "Shortbow",
+   "kind": "weapon"
+  },
+  "wpn_arrow": {
+   "x": 192,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "col": 6,
+   "row": 0,
+   "name": "Arrow",
+   "kind": "weapon"
+  },
+  "wpn_ember_orb": {
+   "x": 224,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "col": 7,
+   "row": 0,
+   "name": "Ember Orb",
+   "kind": "weapon"
+  },
+  "wpn_shield": {
+   "x": 0,
+   "y": 32,
+   "w": 32,
+   "h": 32,
+   "col": 0,
+   "row": 1,
+   "name": "Roundshield",
+   "kind": "weapon"
+  },
+  "tool_axe_wood": {
+   "x": 32,
+   "y": 32,
+   "w": 32,
+   "h": 32,
+   "col": 1,
+   "row": 1,
+   "name": "Wood Axe",
+   "kind": "tool"
+  },
+  "tool_axe_stone": {
+   "x": 64,
+   "y": 32,
+   "w": 32,
+   "h": 32,
+   "col": 2,
+   "row": 1,
+   "name": "Stone Axe",
+   "kind": "tool"
+  },
+  "tool_axe_iron": {
+   "x": 96,
+   "y": 32,
+   "w": 32,
+   "h": 32,
+   "col": 3,
+   "row": 1,
+   "name": "Iron Axe",
+   "kind": "tool"
+  },
+  "tool_axe_crystal": {
+   "x": 128,
+   "y": 32,
+   "w": 32,
+   "h": 32,
+   "col": 4,
+   "row": 1,
+   "name": "Crystal Axe",
+   "kind": "tool"
+  },
+  "tool_pick_wood": {
+   "x": 160,
+   "y": 32,
+   "w": 32,
+   "h": 32,
+   "col": 5,
+   "row": 1,
+   "name": "Wood Pickaxe",
+   "kind": "tool"
+  },
+  "tool_pick_stone": {
+   "x": 192,
+   "y": 32,
+   "w": 32,
+   "h": 32,
+   "col": 6,
+   "row": 1,
+   "name": "Stone Pickaxe",
+   "kind": "tool"
+  },
+  "tool_pick_iron": {
+   "x": 224,
+   "y": 32,
+   "w": 32,
+   "h": 32,
+   "col": 7,
+   "row": 1,
+   "name": "Iron Pickaxe",
+   "kind": "tool"
+  },
+  "tool_pick_crystal": {
+   "x": 0,
+   "y": 64,
+   "w": 32,
+   "h": 32,
+   "col": 0,
+   "row": 2,
+   "name": "Crystal Pickaxe",
+   "kind": "tool"
+  },
+  "tool_shears_wood": {
+   "x": 32,
+   "y": 64,
+   "w": 32,
+   "h": 32,
+   "col": 1,
+   "row": 2,
+   "name": "Wood Shears",
+   "kind": "tool"
+  },
+  "tool_shears_stone": {
+   "x": 64,
+   "y": 64,
+   "w": 32,
+   "h": 32,
+   "col": 2,
+   "row": 2,
+   "name": "Stone Shears",
+   "kind": "tool"
+  },
+  "tool_shears_iron": {
+   "x": 96,
+   "y": 64,
+   "w": 32,
+   "h": 32,
+   "col": 3,
+   "row": 2,
+   "name": "Iron Shears",
+   "kind": "tool"
+  },
+  "tool_shears_crystal": {
+   "x": 128,
+   "y": 64,
+   "w": 32,
+   "h": 32,
+   "col": 4,
+   "row": 2,
+   "name": "Crystal Shears",
+   "kind": "tool"
+  },
+  "blk_wool_blue": {
+   "x": 160,
+   "y": 64,
+   "w": 32,
+   "h": 32,
+   "col": 5,
+   "row": 2,
+   "name": "Blue Wool",
+   "kind": "block"
+  },
+  "blk_wool_red": {
+   "x": 192,
+   "y": 64,
+   "w": 32,
+   "h": 32,
+   "col": 6,
+   "row": 2,
+   "name": "Red Wool",
+   "kind": "block"
+  },
+  "blk_wool_green": {
+   "x": 224,
+   "y": 64,
+   "w": 32,
+   "h": 32,
+   "col": 7,
+   "row": 2,
+   "name": "Green Wool",
+   "kind": "block"
+  },
+  "blk_wool_yellow": {
+   "x": 0,
+   "y": 96,
+   "w": 32,
+   "h": 32,
+   "col": 0,
+   "row": 3,
+   "name": "Yellow Wool",
+   "kind": "block"
+  },
+  "blk_planks": {
+   "x": 32,
+   "y": 96,
+   "w": 32,
+   "h": 32,
+   "col": 1,
+   "row": 3,
+   "name": "Oak Planks",
+   "kind": "block"
+  },
+  "blk_brick": {
+   "x": 64,
+   "y": 96,
+   "w": 32,
+   "h": 32,
+   "col": 2,
+   "row": 3,
+   "name": "Stone Brick",
+   "kind": "block"
+  },
+  "blk_glass": {
+   "x": 96,
+   "y": 96,
+   "w": 32,
+   "h": 32,
+   "col": 3,
+   "row": 3,
+   "name": "Glass Pane",
+   "kind": "block"
+  },
+  "blk_warded": {
+   "x": 128,
+   "y": 96,
+   "w": 32,
+   "h": 32,
+   "col": 4,
+   "row": 3,
+   "name": "Warded Block",
+   "kind": "block"
+  },
+  "blk_ladder": {
+   "x": 160,
+   "y": 96,
+   "w": 32,
+   "h": 32,
+   "col": 5,
+   "row": 3,
+   "name": "Ladder",
+   "kind": "block"
+  },
+  "blk_ledge": {
+   "x": 192,
+   "y": 96,
+   "w": 32,
+   "h": 32,
+   "col": 6,
+   "row": 3,
+   "name": "Ledge Slab",
+   "kind": "block"
+  },
+  "arm_chest_cloth": {
+   "x": 224,
+   "y": 96,
+   "w": 32,
+   "h": 32,
+   "col": 7,
+   "row": 3,
+   "name": "Cloth Chestpiece",
+   "kind": "armor"
+  },
+  "arm_chest_chain": {
+   "x": 0,
+   "y": 128,
+   "w": 32,
+   "h": 32,
+   "col": 0,
+   "row": 4,
+   "name": "Chain Chestpiece",
+   "kind": "armor"
+  },
+  "arm_chest_iron": {
+   "x": 32,
+   "y": 128,
+   "w": 32,
+   "h": 32,
+   "col": 1,
+   "row": 4,
+   "name": "Iron Chestpiece",
+   "kind": "armor"
+  },
+  "arm_chest_crystal": {
+   "x": 64,
+   "y": 128,
+   "w": 32,
+   "h": 32,
+   "col": 2,
+   "row": 4,
+   "name": "Crystal Chestpiece",
+   "kind": "armor"
+  },
+  "ui_pip_off": {
+   "x": 96,
+   "y": 128,
+   "w": 32,
+   "h": 32,
+   "col": 3,
+   "row": 4,
+   "name": "Armor Pip (empty)",
+   "kind": "misc"
+  },
+  "ui_pip_on": {
+   "x": 128,
+   "y": 128,
+   "w": 32,
+   "h": 32,
+   "col": 4,
+   "row": 4,
+   "name": "Armor Pip (filled)",
+   "kind": "misc"
+  },
+  "use_apple": {
+   "x": 160,
+   "y": 128,
+   "w": 32,
+   "h": 32,
+   "col": 5,
+   "row": 4,
+   "name": "Gilded Apple",
+   "kind": "consumable"
+  },
+  "use_tonic_health": {
+   "x": 192,
+   "y": 128,
+   "w": 32,
+   "h": 32,
+   "col": 6,
+   "row": 4,
+   "name": "Health Tonic",
+   "kind": "consumable"
+  },
+  "use_tonic_speed": {
+   "x": 224,
+   "y": 128,
+   "w": 32,
+   "h": 32,
+   "col": 7,
+   "row": 4,
+   "name": "Swift Tonic",
+   "kind": "consumable"
+  },
+  "use_egg_bridge": {
+   "x": 0,
+   "y": 160,
+   "w": 32,
+   "h": 32,
+   "col": 0,
+   "row": 5,
+   "name": "Bridge Egg",
+   "kind": "consumable"
+  },
+  "use_bubble": {
+   "x": 32,
+   "y": 160,
+   "w": 32,
+   "h": 32,
+   "col": 1,
+   "row": 5,
+   "name": "Ward Bubble",
+   "kind": "consumable"
+  },
+  "res_iron": {
+   "x": 64,
+   "y": 160,
+   "w": 32,
+   "h": 32,
+   "col": 2,
+   "row": 5,
+   "name": "Iron Ingot",
+   "kind": "resource"
+  },
+  "res_gold": {
+   "x": 96,
+   "y": 160,
+   "w": 32,
+   "h": 32,
+   "col": 3,
+   "row": 5,
+   "name": "Gold Ingot",
+   "kind": "resource"
+  },
+  "res_crystal": {
+   "x": 128,
+   "y": 160,
+   "w": 32,
+   "h": 32,
+   "col": 4,
+   "row": 5,
+   "name": "Sky Crystal",
+   "kind": "resource"
+  },
+  "res_emerald": {
+   "x": 160,
+   "y": 160,
+   "w": 32,
+   "h": 32,
+   "col": 5,
+   "row": 5,
+   "name": "Grove Gem",
+   "kind": "resource"
+  },
+  "bed_blue": {
+   "x": 192,
+   "y": 160,
+   "w": 32,
+   "h": 32,
+   "col": 6,
+   "row": 5,
+   "name": "Blue Bed",
+   "kind": "misc"
+  },
+  "bed_red": {
+   "x": 224,
+   "y": 160,
+   "w": 32,
+   "h": 32,
+   "col": 7,
+   "row": 5,
+   "name": "Red Bed",
+   "kind": "misc"
+  },
+  "bed_green": {
+   "x": 0,
+   "y": 192,
+   "w": 32,
+   "h": 32,
+   "col": 0,
+   "row": 6,
+   "name": "Green Bed",
+   "kind": "misc"
+  },
+  "bed_yellow": {
+   "x": 32,
+   "y": 192,
+   "w": 32,
+   "h": 32,
+   "col": 1,
+   "row": 6,
+   "name": "Yellow Bed",
+   "kind": "misc"
+  },
+  "ui_heart_full": {
+   "x": 64,
+   "y": 192,
+   "w": 32,
+   "h": 32,
+   "col": 2,
+   "row": 6,
+   "name": "Heart (full)",
+   "kind": "misc"
+  },
+  "ui_heart_half": {
+   "x": 96,
+   "y": 192,
+   "w": 32,
+   "h": 32,
+   "col": 3,
+   "row": 6,
+   "name": "Heart (half)",
+   "kind": "misc"
+  },
+  "ui_heart_empty": {
+   "x": 128,
+   "y": 192,
+   "w": 32,
+   "h": 32,
+   "col": 4,
+   "row": 6,
+   "name": "Heart (empty)",
+   "kind": "misc"
+  },
+  "ui_heart_flash": {
+   "x": 160,
+   "y": 192,
+   "w": 32,
+   "h": 32,
+   "col": 5,
+   "row": 6,
+   "name": "Heart (flash)",
+   "kind": "misc"
+  },
+  "ui_bag": {
+   "x": 192,
+   "y": 192,
+   "w": 32,
+   "h": 32,
+   "col": 6,
+   "row": 6,
+   "name": "Shop Bag",
+   "kind": "misc"
+  },
+  "ui_compass": {
+   "x": 224,
+   "y": 192,
+   "w": 32,
+   "h": 32,
+   "col": 7,
+   "row": 6,
+   "name": "Tracker Compass",
+   "kind": "misc"
+  },
+  "ui_chip": {
+   "x": 0,
+   "y": 224,
+   "w": 32,
+   "h": 32,
+   "col": 0,
+   "row": 7,
+   "name": "Coin Chip",
+   "kind": "misc"
+  }
+ }
+}

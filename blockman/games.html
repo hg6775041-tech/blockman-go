@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>BlockWorld GO — Game Menu</title>
+<style>
+  :root{--ink:#eaf2ff;--muted:#a9bede;--line:rgba(120,170,255,.26);--card1:rgba(22,34,58,.97);--card2:rgba(12,20,36,.97)}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);
+    background:radial-gradient(1100px 620px at 50% 0%,#1b3a63,#060a14 72%);display:flex;flex-direction:column;
+    align-items:center;justify-content:center;padding:18px 20px;overflow:hidden}
+  .head{text-align:center;margin-bottom:18px}
+  .logo{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:900;font-size:30px;letter-spacing:.4px}
+  .logo svg{width:38px;height:38px;flex:none}
+  .logo span{background:linear-gradient(90deg,#ffd36e,#4ff0a8,#38a3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .head p{margin:6px 0 0;color:var(--muted);font-size:13px}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:min(820px,100%)}
+  .game{display:flex;flex-direction:column;text-decoration:none;color:inherit;position:relative;overflow:hidden;
+    background:linear-gradient(180deg,var(--card1),var(--card2));border:1px solid var(--line);border-radius:20px;
+    padding:20px 20px 18px;box-shadow:0 22px 60px rgba(0,0,0,.5);transition:transform .12s ease,border-color .12s ease}
+  .game:active{transform:scale(.985);border-color:rgba(79,240,168,.55)}
+  .badge{position:absolute;top:14px;right:14px;font-size:10.5px;font-weight:800;letter-spacing:.4px;padding:4px 9px;border-radius:99px;
+    background:rgba(79,240,168,.12);color:#8ff0c4;border:1px solid rgba(79,240,168,.3)}
+  .art{height:112px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;border:1px solid var(--line)}
+  .art svg{width:74px;height:74px}
+  .art--parkour{background:radial-gradient(260px 120px at 50% 110%,rgba(79,240,168,.28),transparent 70%),linear-gradient(160deg,#123c34,#0b1a2a)}
+  .art--bedwars{background:radial-gradient(260px 120px at 50% 110%,rgba(255,120,120,.26),transparent 70%),linear-gradient(160deg,#3a1622,#0b1a2a)}
+  .game h2{margin:0 0 4px;font-size:21px;letter-spacing:.2px}
+  .game p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.55;min-height:38px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 14px}
+  .chip{font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:99px;background:rgba(56,163,255,.12);color:#9fd6ff;border:1px solid rgba(56,163,255,.28)}
+  .play{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;border-radius:13px;font-weight:900;font-size:15.5px;color:#04121f;
+    background:linear-gradient(145deg,#4ff0a8,#38a3ff);box-shadow:0 8px 22px rgba(56,163,255,.3)}
+  .game--bedwars .play{background:linear-gradient(145deg,#ffd36e,#ff7a7a);box-shadow:0 8px 22px rgba(255,122,122,.3)}
+  .play svg{width:18px;height:18px}
+  .foot{margin-top:16px;color:#8fa7c9;font-size:11.5px;text-align:center}
+  @media (max-width:640px){.grid{grid-template-columns:1fr;gap:12px}.art{height:86px}.game p{min-height:0}.logo{font-size:25px}}
+</style>
+</head>
+<body>
+  <div class="head">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#ffd36e" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.5 21 7.4v9.2L12 21.5 3 16.6V7.4z"/><path d="M3 7.4l9 4.9 9-4.9M12 12.3v9.2" stroke="#4ff0a8"/></svg>
+      <span>BlockWorld GO</span>
+    </div>
+    <p>Pick a game. Everything runs offline.</p>
+  </div>
+
+  <div class="grid">
+    <a class="game game--parkour" href="parkour.html">
+      <span class="badge">100 LEVELS</span>
+      <div class="art art--parkour">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#4ff0a8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 5h12l-2.5 3.5L17 12H5" fill="rgba(79,240,168,.22)"/><path d="M2.5 21h7" stroke="#ffd36e"/></svg>
+      </div>
+      <h2>Parkour</h2>
+      <p>100 levels from Easy to Insane, plus the full map world.</p>
+      <div class="chips"><span class="chip">Easy → Insane</span><span class="chip">Map World</span><span class="chip">Best times</span></div>
+      <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>Play Parkour</span>
+    </a>
+
+    <a class="game game--bedwars" href="bedwars.html">
+      <span class="badge">NEW · 4v4</span>
+      <div class="art art--bedwars">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ffd36e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6.5A2.5 2.5 0 0 1 5.5 9h13A2.5 2.5 0 0 1 21 11.5V18"/><path d="M3 15h18M3 18v2.5M21 18v2.5"/><rect x="5.5" y="6" width="6" height="3.6" rx="1.2" fill="rgba(255,122,122,.35)" stroke="#ff7a7a"/><path d="M15.5 6.2l4.2 4.2M19.7 6.2l-4.2 4.2" stroke="#ff7a7a"/></svg>
+      </div>
+      <h2>BedWars</h2>
+      <p>Elves War 4v4 map. Protect your bed, break all three enemy beds.</p>
+      <div class="chips"><span class="chip">Elves War 4v4</span><span class="chip">Shop</span><span class="chip">3 bots</span></div>
+      <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>Play BedWars</span>
+    </a>
+  </div>
+
+  <div class="foot">BlockWorld GO · offline games</div>
+</body>
+</html>

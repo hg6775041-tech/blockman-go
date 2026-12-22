@@ -1,0 +1,33 @@
+{
+    "?配置说明": {
+        "title": "标题",
+        "background": "背景图",
+        "desc": "活动描述",
+        "shopInfo": "商店跳转信息",
+        "tasks": {
+            "?": "任务配置",
+            "title": "任务标题",
+            "key": "任务组Key"
+        }
+    },
+    "5003": {
+        "title": "g1048_event_desert_survival_title",
+        "background": "set:desert_survival.json image:img_bg2",
+        "desc": "g1048_event_desert_survival_desc",
+        "tip": "g1048_event_desert_survival_tips",
+        "shopInfo": "GUILuckyLottery#3001",
+        "shopIcon": "set:special_mode_coin.json image:icon_coin_big_10001",
+        "shopName": "g1048_escape_lottery",
+        "battleGameType": "g1066",
+        "tasks": [
+            {
+                "title": "g1048_event_vote_daily_task",
+                "key": "activity_daily_5003"
+            },
+            {
+                "title": "g1048_event_vote_weekly_task",
+                "key": "activity_weekly_5003"
+            }
+        ]
+    }
+}

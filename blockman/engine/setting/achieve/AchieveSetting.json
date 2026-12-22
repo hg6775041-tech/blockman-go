@@ -1,0 +1,24 @@
+{
+  "?tasks": "组合任务子任务统一到key=achieve_child里面",
+  "tasks": [
+    {
+      "key": "achieve_collect",
+      "lang": "gui.achieve.task.collect"
+    }
+  ],
+  "?talent": "天赋配置",
+  "talent": {
+    "?columns": "列数",
+    "columns": 11,
+    "?itemSize": "格子大小",
+    "itemSize": 85,
+    "?resetConsume": "消耗材料，道具，10000=金币",
+    "resetConsume": {
+      "money": 500000,
+      "items": [
+        "3846,0,50",
+        "3847,0,3"
+      ]
+    }
+  }
+}

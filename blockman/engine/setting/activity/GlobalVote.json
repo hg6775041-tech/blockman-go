@@ -1,0 +1,73 @@
+{
+    "?配置说明": {
+        "title": "标题",
+        "background": "背景图",
+        "voteEndDate": "投票结束时间",
+        "minVoteCnt": "最少投票数",
+        "ticket": {
+            "?": "投票券配置",
+            "rewardId": "投票权对应的奖励Id",
+            "currency": "每次投票获得的空岛币"
+        },
+        "camps": {
+            "?": "阵营配置",
+            "campId": "阵营Id",
+            "name": "阵营名字",
+            "icon": "阵营图标",
+            "actor": "阵营模型",
+            "rewards": "阵营奖励"
+        },
+        "tasks": {
+            "?": "任务配置",
+            "title": "任务标题",
+            "key": "任务组Key"
+        }
+    },
+    "1016": {
+        "title": "g1048_event_vote_title",
+        "background": "set:global_vote_2026.json image:img_bg",
+        "desc": "g1048_event_vote_desc",
+        "voteEndDate": "2026,3,6,20,00,00",
+        "minVoteCnt": 25,
+        "ticket": {
+            "rewardId": 42698,
+            "currency": 1000
+        },
+        "camps": [
+            {
+                "campId": 1,
+                "name": "g1048_event_vote_oldskyblock",
+                "icon": "set:global_vote_2026.json image:img_faction_left",
+                "actor": "g1048_vote_oldskyblock_title.actor",
+                "rewards": [
+                    "42705#1",
+                    "12001#30000"
+                ]
+            },
+            {
+                "campId": 2,
+                "name": "g1048_event_vote_newskyblock",
+                "icon": "set:global_vote_2026.json image:img_faction_right",
+                "actor": "g1048_vote_newskyblock_title.actor",
+                "rewards": [
+                    "42706#1",
+                    "12001#30000"
+                ]
+            }
+        ],
+        "tasks": [
+            {
+                "title": "g1048_event_vote_daily_task",
+                "key": "activity_daily_1016"
+            },
+            {
+                "title": "g1048_event_vote_weekly_task",
+                "key": "activity_weekly_1016"
+            },
+            {
+                "title": "g1048_event_vote_exchange_task",
+                "key": "activity_exchange_1016"
+            }
+        ]
+    }
+}

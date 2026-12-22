@@ -1,0 +1,8 @@
+{
+  "baseDesc": "myplugin/emerald_base_desc",
+  "canAbandon": true,
+  "desc": "{myplugin/emerald_base_desc}\n",
+  "icon": "emerald.png",
+  "itemname": "myplugin/emerald_itemname",
+  "stack_count_max": 64
+}

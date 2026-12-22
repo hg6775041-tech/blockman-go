@@ -1,0 +1,20 @@
+{
+  "boss": {
+    "name": "Freebuff (Boss + Web Designer)",
+    "note": "Sets priorities, design direction and the final verdict. Does not need a separate runtime."
+  },
+  "agents": [
+    {
+      "id": "agent-1",
+      "name": "Termux Agent 1",
+      "note": "Has internet + own Termux.",
+      "roles": ["ai1-scout", "ai3-game", "ai5-assets"]
+    },
+    {
+      "id": "agent-2",
+      "name": "Termux Agent 2",
+      "note": "Has internet + own Termux.",
+      "roles": ["ai2-bug", "ai4-ui", "ai6-verify", "ai7-release"]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "base": "food_base",
+  "baseDesc": "food_cocoaBeans_desc",
+  "basePropDesc": {
+    "jump_bonus_duration": [
+      10,
+      "jump_bonus_duration_unit"
+    ],
+    "props_accelerate_bonus": [
+      0
+    ],
+    "props_attack": [
+      0
+    ],
+    "props_defense_bonus": [
+      0
+    ],
+    "props_jump": [
+      0
+    ],
+    "recover_vp": [
+      10
+    ],
+    "restore_hp": [
+      5
+    ]
+  },
+  "buffContinueTime": 200,
+  "canAbandon": true,
+  "canUse": true,
+  "desc": "{food_cocoaBeans_desc}\n{jump_bonus_duration}10{jump_bonus_duration_unit}\n{recover_vp}10\n{restore_hp}5\n",
+  "dropMatItem": {
+    "rotateX": 90,
+    "rotateZ": 90,
+    "scale": 0.7,
+    "translate": {
+      "x": 0,
+      "y": 0,
+      "z": 0.1
+    }
+  },
+  "food_buff": "myplugin/item_buff_food_cocoaBeans[food_buff",
+  "icon": "food_cocoaBeans.png",
+  "itemname": "food_cocoaBeans",
+  "matItem_first": {
+    "rotateY": 90,
+    "scale": 3,
+    "translate": {
+      "x": 0.4,
+      "y": -0.6,
+      "z": -0.1
+    }
+  },
+  "matItem_third": {
+    "rotateY": 90,
+    "scale": 1.1,
+    "translate": {
+      "x": 0.08,
+      "y": -0.1,
+      "z": 0
+    }
+  },
+  "mesh": "kekedou.mesh",
+  "needSave": true,
+  "recoverHpStep": 5,
+  "recoverVpStep": 10
+}

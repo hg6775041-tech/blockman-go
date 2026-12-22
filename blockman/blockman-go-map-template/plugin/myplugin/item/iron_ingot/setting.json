@@ -1,0 +1,8 @@
+{
+  "baseDesc": "myplugin/iron_ingot_base_desc",
+  "canAbandon": true,
+  "desc": "{myplugin/iron_ingot_base_desc}\n",
+  "icon": "iron_ingot.png",
+  "itemname": "myplugin/iron_ingot_itemname",
+  "stack_count_max": 64
+}

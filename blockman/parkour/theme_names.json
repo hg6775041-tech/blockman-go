@@ -1,0 +1,24 @@
+{
+  "note": "Placeholder names written for the redesign. Edit names freely. Levels stay in the same order: world 1 = levels 1-10, world 2 = levels 11-20, and so on.",
+  "levelsPerWorld": 10,
+  "unlock": "sequential",
+  "par": {
+    "base": 1.6,
+    "spanPerSec": 5.6,
+    "perBlock": 0.18,
+    "three": 1.22,
+    "two": 1.85
+  },
+  "worlds": [
+    { "name": "First Light",    "color": "#E8C766", "skyTop": "#5C93B8", "skyBottom": "#F0D5A8", "sun": "#FFF1D0", "waterDeep": "#2F6A6A", "waterShallow": "#7DB7A6", "hemiSky": "#FFF3E0", "hemiGround": "#6B6A5A", "sunLight": "#FFF6E6" },
+    { "name": "Moss Steps",     "color": "#8FBF6A", "skyTop": "#6FA3A0", "skyBottom": "#DCE3B8", "sun": "#FFF6D8", "waterDeep": "#2E6468", "waterShallow": "#86B79C", "hemiSky": "#F4F7E4", "hemiGround": "#5E6450", "sunLight": "#FFF8E8" },
+    { "name": "Cedar Walk",     "color": "#4F9D82", "skyTop": "#4E8A8C", "skyBottom": "#CFE0CF", "sun": "#FFF3DA", "waterDeep": "#285C62", "waterShallow": "#78AE9E", "hemiSky": "#EAF3EA", "hemiGround": "#4F5C4A", "sunLight": "#FFF6E4" },
+    { "name": "Warm Rooftops",  "color": "#D98F62", "skyTop": "#C98A6A", "skyBottom": "#F4D7B0", "sun": "#FFE6B8", "waterDeep": "#356468", "waterShallow": "#86B2A0", "hemiSky": "#FFEEDC", "hemiGround": "#6A594C", "sunLight": "#FFE9CC" },
+    { "name": "Harbor Bells",   "color": "#6FA8C9", "skyTop": "#5E8FB0", "skyBottom": "#D9E2E0", "sun": "#FFF4E2", "waterDeep": "#2A5E6C", "waterShallow": "#7FB4B2", "hemiSky": "#EDF4F6", "hemiGround": "#56606A", "sunLight": "#FFF5E8" },
+    { "name": "Amber Quarry",   "color": "#D9A441", "skyTop": "#B07A4A", "skyBottom": "#F0CC96", "sun": "#FFE2AE", "waterDeep": "#3A6160", "waterShallow": "#8FB49A", "hemiSky": "#FFEED8", "hemiGround": "#6B5A48", "sunLight": "#FFE4C0" },
+    { "name": "Wind Terraces",  "color": "#A3B87A", "skyTop": "#7FA6A0", "skyBottom": "#DDE4C6", "sun": "#FFF5DC", "waterDeep": "#2F6566", "waterShallow": "#84B6A4", "hemiSky": "#F2F5E6", "hemiGround": "#5E6250", "sunLight": "#FFF7E6" },
+    { "name": "Sunset Foundry", "color": "#E0795E", "skyTop": "#B36A5E", "skyBottom": "#F2B98A", "sun": "#FFD9A6", "waterDeep": "#3B5A62", "waterShallow": "#93AD9E", "hemiSky": "#FFE6D4", "hemiGround": "#66544C", "sunLight": "#FFDDBB" },
+    { "name": "Ember Ridge",    "color": "#C96A5A", "skyTop": "#9C4F4A", "skyBottom": "#E89A72", "sun": "#FFCE96", "waterDeep": "#3D525C", "waterShallow": "#9BA79A", "hemiSky": "#FFDDCF", "hemiGround": "#5F4C48", "sunLight": "#FFD3AE" },
+    { "name": "Last Horizon",   "color": "#B08BC9", "skyTop": "#5B4E7A", "skyBottom": "#D9A7B0", "sun": "#FFE0C4", "waterDeep": "#3A4A66", "waterShallow": "#9A98B0", "hemiSky": "#F0E2EE", "hemiGround": "#544C62", "sunLight": "#FFE8D6" }
+  ]
+}

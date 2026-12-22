@@ -1,0 +1,8 @@
+{
+  "baseDesc": "myplugin/gold_ingot_base_desc",
+  "canAbandon": true,
+  "desc": "{myplugin/gold_ingot_base_desc}\n",
+  "icon": "gold_ingot.png",
+  "itemname": "myplugin/gold_ingot_itemname",
+  "stack_count_max": 64
+}

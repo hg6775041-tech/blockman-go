@@ -1,0 +1,1 @@
+{"disableShadow":true,"gravity":0,"monster_base":{"guideLineMaxDistance":200},"boundingVolume":{"params":[0.01,0.01,0.01],"type":"Box"},"door_entity":{"guideLineMaxDistance":200},"actorName":"boytouming.actor","viewDistance":32}

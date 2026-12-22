@@ -1,0 +1,50 @@
+{
+    "base": "item_base",
+    "baseDesc": "myplugin/flame_bomb_base_desc",
+    "basePropDesc": {
+        "flame_bomb_continuous_damage": [
+            4.0,
+            "flame_bomb_continuous_damage_unit"
+        ],
+        "flame_bomb_continuous_time": [
+            5,
+            "flame_bomb_continuous_time_unit"
+        ],
+        "flame_bomb_explosion_damage": [
+            5.0
+        ],
+        "use_cd": [
+            8,
+            "use_cd_unit"
+        ]
+    },
+    "canAbandon": true,
+    "cooldown": 160,
+    "desc": "{myplugin/flame_bomb_base_desc}\n{flame_bomb_continuous_damage}4.0{flame_bomb_continuous_damage_unit}\n{use_cd}8{use_cd_unit}\n{flame_bomb_explosion_damage}5.0\n{flame_bomb_continuous_time}5{flame_bomb_continuous_time_unit}\n",
+    "editBaseFunc": "fireBulletPropEdit",
+    "handBuff": "myplugin/handbuff_flame_bomb",
+    "icon": "fire_small.png",
+    "isClick": true,
+    "isSwings": false,
+    "itemintroduction": "item.flame_bomb.intro",
+    "itemname": "myplugin/flame_bomb_itemname",
+    "matItem_third": {
+        "scale": 0.85,
+        "translate": {
+            "x": 0,
+            "y": 0.1,
+            "z": 0
+        }
+    },
+    "mesh": "bed_fire.mesh",
+    "settingUI": {
+        "tabList": [
+            {
+                "leftName": "editor.ui.baseProp",
+                "wndName": "BaseProp"
+            }
+        ]
+    },
+    "skillName": "myplugin/flame_bomb_skill",
+    "stack_count_max": 64
+}

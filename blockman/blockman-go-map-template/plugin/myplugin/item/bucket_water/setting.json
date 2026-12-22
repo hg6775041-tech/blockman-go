@@ -1,0 +1,23 @@
+{
+  "baseDesc": "myplugin/bucket_water_base_desc",
+  "boundingVolume": {
+    "params": [
+      1,
+      1,
+      1
+    ],
+    "type": "Box"
+  },
+  "skill": [
+    "myplugin/bucket_water_skill"
+  ],
+  "canAbandon": true,
+  "desc": "{myplugin/bucket_water_base_desc}\n",
+  "handBuff": "myplugin/handbuff_bucket",
+  "icon": "bucket_water.png",
+  "isDropItem": true,
+  "itemintroduction": "item.bucket_water.intro",
+  "itemname": "myplugin/bucket_water_itemname",
+  "showBoundBox": true,
+  "stack_count_max": 1
+}

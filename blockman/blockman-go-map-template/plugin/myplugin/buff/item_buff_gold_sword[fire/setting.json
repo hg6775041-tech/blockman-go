@@ -1,0 +1,1 @@
+{"attachType":"fire","continueDamage":8,"desc_index":2027,"dataUIList":[{"type":"slider","index":2027,"value":3},{"type":"slider","index":3002,"value":3}],"sysConvert":[20],"showIcon":"set:buff_icon.json image:flame_self.png","fixTime":"max","name":"editor.buff.fire_buff","edit_icon":"image\/attach\/flame_self.png","base":"fire_effect","continueTime":120}

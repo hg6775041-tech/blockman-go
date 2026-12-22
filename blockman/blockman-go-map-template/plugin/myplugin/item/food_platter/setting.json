@@ -1,0 +1,58 @@
+{
+    "base": "food_base",
+    "baseDesc": "food_platter_desc",
+    "basePropDesc": {
+        "jump_bonus_duration": [
+            10.0,
+            "jump_bonus_duration_unit"
+        ],
+        "props_accelerate_bonus": [
+            0
+        ],
+        "props_attack": [
+            0
+        ],
+        "props_defense_bonus": [
+            0
+        ],
+        "props_jump": [
+            0
+        ],
+        "recover_vp": [
+            100
+        ],
+        "restore_hp": [
+            100
+        ]
+    },
+    "buffContinueTime": 200,
+    "canAbandon": true,
+    "canUse": true,
+    "desc": "{food_platter_desc}\n{recover_vp}100\n{restore_hp}100\n{jump_bonus_duration}10.0{jump_bonus_duration_unit}\n",
+    "food_buff": "myplugin/item_buff_food_platter[food_buff",
+    "icon": "food_platter.png",
+    "itemname": "food_platter",
+    "needSave": true,
+    "mesh": "meishipinpan.mesh",
+    "matItem_first": {
+        "scale": 2,
+        "translate": {
+            "x": 0.5,
+            "y": -0.4,
+            "z": -0.18
+        },
+        "rotateX": 70
+    },
+    "recoverHpStep": 100,
+    "recoverVpStep": 100,
+    "dropMatItem": {
+        "scale": 0.6,
+        "rotateX": 90,
+        "rotateZ": 90,
+        "translate": {
+            "x": 0,
+            "y": 0,
+            "z": 0.1
+        }
+    }
+}

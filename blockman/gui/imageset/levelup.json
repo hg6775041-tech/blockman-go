@@ -1,0 +1,41 @@
+{"frames": {
+
+"0":
+{
+	"frame": {"x":0,"y":0,"w":178,"h":166},
+	"offset": {"x":0,"y":0,"w":178,"h":166},
+	"sourceSize": {"w":178,"h":166}
+},
+"1":
+{
+	"frame": {"x":178,"y":0,"w":376,"h":71},
+	"offset": {"x":0,"y":0,"w":376,"h":71},
+	"sourceSize": {"w":376,"h":71}
+},
+"2":
+{
+	"frame": {"x":554,"y":0,"w":166,"h":72},
+	"offset": {"x":0,"y":0,"w":166,"h":72},
+	"sourceSize": {"w":166,"h":72}
+},
+"yaoshi":
+{
+	"frame": {"x":720,"y":0,"w":115,"h":114},
+	"offset": {"x":0,"y":0,"w":115,"h":114},
+	"sourceSize": {"w":115,"h":114}
+},
+"6":
+{
+	"frame": {"x":0,"y":166,"w":1283,"h":475},
+	"offset": {"x":0,"y":0,"w":1283,"h":475},
+	"sourceSize": {"w":1283,"h":475}
+}},
+"meta": {
+	"app": "https://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "levelup.png",
+	"format": "RGBA8888",
+	"size": {"w":1283,"h":641},
+	"scale": "1"
+}
+}

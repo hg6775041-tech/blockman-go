@@ -1,0 +1,128 @@
+{
+    "base": "sword_base",
+    "mesh": "chujigongjian.mesh",
+    "baseDesc": "myplugin/bow_standby_base_desc",
+    "basePropDesc": {
+        "props_accelerate_bonus": [
+            0.0
+        ],
+        "props_attack": [
+            5
+        ],
+        "props_defense_bonus": [
+            0
+        ],
+        "props_jump": [
+            0
+        ],
+        "props_max_hp": [
+            0
+        ],
+        "props_shield_bonus": [
+            0
+        ]
+    },
+    "consumeItem": "myplugin/arrow",
+    "desc": "{myplugin/bow_standby_base_desc}\n{props_attack}5\n",
+    "equipTemporaryShield": 0,
+    "handBuff": "myplugin/handbuff_bow_standby",
+    "icon": "bow_standby.png",
+    "iconArray": [
+        {
+            "icon": "bow_pulling_0.png",
+            "mesh": "chujigongjian1.mesh",
+            "matItem_first": {
+                "rotateX": 85,
+                "rotateY": -50,
+                "rotateZ": 0,
+                "scale": 0.5,
+                "translate": {
+                    "x": 0.6,
+                    "y": -0.4,
+                    "z": -0.5
+                }
+            }
+        },
+        {
+            "mesh": "chujigongjian1.mesh",
+            "icon": "bow_pulling_1.png",
+            "matItem_first": {
+                "rotateX": 85,
+                "rotateY": -50,
+                "rotateZ": 0,
+                "scale": 0.5,
+                "translate": {
+                    "x": 0.6,
+                    "y": -0.4,
+                    "z": -0.5
+                }
+            }
+        },
+        {
+            "mesh": "chujigongjian1.mesh",
+            "icon": "bow_pulling_1.png",
+            "matItem_first": {
+                "rotateX": 85,
+                "rotateY": -50,
+                "rotateZ": 0,
+                "scale": 0.5,
+                "translate": {
+                    "x": 0.6,
+                    "y": -0.4,
+                    "z": -0.5
+                }
+            }
+        },
+        {
+            "mesh": "chujigongjian1.mesh",
+            "icon": "bow_pulling_2.png",
+            "matItem_first": {
+                "rotateX": 85,
+                "rotateY": -50,
+                "rotateZ": 0,
+                "scale": 0.5,
+                "translate": {
+                    "x": 0.6,
+                    "y": -0.4,
+                    "z": -0.5
+                }
+            }
+        }
+    ],
+    "isSwings": true,
+    "itemintroduction": "item.bow_standby.intro",
+    "itemname": "myplugin/bow_standby_itemname",
+    "matItem_third": {
+        "rotateX": 0,
+        "rotateY": 0,
+        "rotateZ": 0,
+        "scale": 0.85,
+        "translate": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+        }
+    },
+    "noAttackBuff": true,
+    "stack_count_max": 1,
+    "useTime": 50,
+    "matItem_first": {
+        "rotateX": 0,
+        "rotateY": 0,
+        "rotateZ": 270,
+        "scale": 1,
+        "translate": {
+            "x": 0.4,
+            "y": -0.5,
+            "z": 0
+        }
+    },
+    "dropMatItem": {
+        "scale": 0.3,
+        "translate": {
+            "x": 0,
+            "y": 0,
+            "z": 0.6
+        }
+    }
+}

@@ -1,0 +1,6 @@
+{
+	"type": "MeleeAttack",
+	"range":3.5,
+	"frontSight":"myplugin/frontsight_1",
+	"-diffuseVal":100
+}

@@ -1,0 +1,71 @@
+{
+  "base": "food_base",
+  "baseDesc": "food_chocolate_desc",
+  "basePropDesc": {
+    "jump_bonus_duration": [
+      30.0,
+      "jump_bonus_duration_unit"
+    ],
+    "props_accelerate_bonus": [
+      0
+    ],
+    "props_attack": [
+      0
+    ],
+    "props_defense_bonus": [
+      0
+    ],
+    "props_jump": [
+      0
+    ],
+    "recover_vp": [
+      50
+    ],
+    "restore_hp": [
+      10
+    ]
+  },
+  "buffContinueTime": 600.0,
+  "canAbandon": true,
+  "canUse": true,
+  "desc": "{food_chocolate_desc}\n{jump_bonus_duration}30.0{jump_bonus_duration_unit}\n{recover_vp}50\n{restore_hp}10\n",
+  "dropMatItem": {
+    "rotateX": 90,
+    "rotateZ": 90,
+    "scale": 0.6,
+    "translate": {
+      "x": 0,
+      "y": 0,
+      "z": 0.1
+    }
+  },
+  "food_buff": "myplugin/item_buff_food_chocolate[food_buff",
+  "icon": "food_chocolate.png",
+  "itemname": "food_chocolate",
+  "matItem_first": {
+    "rotateX": 0,
+    "rotateY": 90,
+    "rotateZ": 10,
+    "scale": 1.5,
+    "translate": {
+      "x": 0.5,
+      "y": -0.5,
+      "z": -0.1
+    }
+  },
+  "matItem_third": {
+    "rotateX": 180,
+    "rotateY": 90,
+    "rotateZ": 10,
+    "scale": 0.9,
+    "translate": {
+      "x": 0.15,
+      "y": 0,
+      "z": 0
+    }
+  },
+  "mesh": "qiaokeli.mesh",
+  "needSave": true,
+  "recoverHpStep": 10,
+  "recoverVpStep": 50
+}
