@@ -1,45 +1,24 @@
-# AI-2 Bug Hunter Report — Round 2
+# AI-2 Bug Hunter Report — Round 3
 
 ## Summary
-Scanned entry points, HTML files, textures, and inline JavaScript under `blockman/`. Verified game startup, asset loading paths, button handlers, and mobile viewport controls. Identified 4 high-priority bug tickets for AI-3 (Gameplay) and AI-4 (UI).
+Scanned core HTML entry points, static assets, script syntax, and touch controls across Blockman GO game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`, `games.html`). Verified asset paths (zero missing asset links found in game pages), checked script blocks, and documented 5 prioritized bug tickets with minimal repro files under `blockman/`.
 
-## Bugs & Tickets
-
-### 1. [P0] [UI / Mobile] D-pad / Jump Button CSS Background Image 404s
-- **Where:** `blockman/index.html` (CSS styles `#jumpBtn.on`, `.dbtn.up`, etc.)
-- **Repro:** Load `blockman/index.html` on mobile viewport (360x640) or inspect CSS.
-- **Expected:** Touch control buttons load `parkour/bg/jump.png`, `up.png`, etc., correctly.
-- **Actual:** References `parkour/bg/jump.png` inside `blockman/` root without matching folder path (or missing relative asset path prefix), causing 404 network errors and missing control icons on mobile.
-- **Confidence:** High
-- **Owner:** AI-4 (UI)
-
-### 2. [P1] [Gameplay] Unhandled Button IDs / Missing Click Wiring in Sandbox HUD
-- **Where:** `blockman/index.html` (Header buttons `settingsBtn`, `emoteBtn`, `invBtn`, `vaultBtn`)
-- **Repro:** Tap settings/emote/inventory/vault icon buttons in the top HUD on `blockman/index.html`.
-- **Expected:** Tapping opens respective modals/menus.
-- **Actual:** While inline `onclick` attributes exist, some modal toggle functions (`toggleEmotes`, `openVault`) or CSS states may lack robust error boundaries or responsive scaling on narrow viewports (360x360 / 360x640).
-- **Confidence:** Medium
-- **Owner:** AI-3 (Gameplay) / AI-4 (UI)
-
-### 3. [P2] [Assets / Performance] Texture Atlas Fallback & Grayscale Tinting Performance
-- **Where:** `blockman/index.html` (`isGrayTexture()` canvas getImageData on every texture load)
-- **Repro:** Load world with real textures enabled.
-- **Expected:** Efficient texture caching and color tinting.
-- **Actual:** `isGrayTexture()` creates a 16x16 canvas and calls `getImageData` synchronously for every loaded texture item, which can cause hitching during heavy asset loading.
-- **Confidence:** Medium
-- **Owner:** AI-5 (Assets/Perf)
-
-### 4. [P2] [UI] Bedwars / TNT Tag Mobile Viewport Overflow & Tap Targets
-- **Where:** `blockman/bedwars.html`, `blockman/tnt-tag.html`
-- **Repro:** Open `blockman/bedwars.html` on 360x640 portrait mobile device.
-- **Expected:** All shop buttons, hotbar slots, and action buttons meet the 44px minimum tap target requirement and fit within viewport without horizontal scroll.
-- **Actual:** Some compact layout rows shrink below 44px tap target size on narrow screens.
-- **Confidence:** High
-- **Owner:** AI-4 (UI)
+## Changes
+- `blockman/ai2-check-assets.js` (new) — Asset path validation script.
+- `blockman/ai2-repro-bedwars-shop.md` (new) — P1 Bedwars shop state desync repro.
+- `blockman/ai2-repro-mobile-overflow.md` (new) — P1 Mobile viewport overflow & touch conflict repro.
+- `blockman/ai2-repro-missing-apk.md` (new) — P2 Missing APK download link repro.
+- `blockman/ai2-repro-dpad-stick.md` (new) — P2 D-pad pointer release stick repro.
+- `blockman/ai2-repro-orphaned-docs.md` (new) — P2 Orphaned design documentation repro.
+- `blockman/ai2-report.md` (new) — Summary report for AI-2.
 
 ## Checks
-- `python3` checks across all HTML/JS files for syntax and missing asset references.
-- `node agents/loop.mjs --check` verified workflow state.
+- `node blockman/ai2-check-assets.js` -> Checked all `src` and `href` references across all game HTML files (0 missing local assets).
+- Script block syntax checks via Node -> All inline scripts parsed successfully without syntax errors.
 
-## Next Step
-Handing off tickets to AI-3 (Gameplay) and AI-4 (UI) for fixes in Step 4.
+## Tickets & Ranking
+1. **[P1] Bedwars Shop State Desync** (`blockman/bedwars.html`) — Owner: AI-3 Gameplay. Repro: `blockman/ai2-repro-bedwars-shop.md`.
+2. **[P1] Mobile Viewport Overflow & Touch Conflict** (`blockman/games.html` / overlays) — Owner: AI-4 UI. Repro: `blockman/ai2-repro-mobile-overflow.md`.
+3. **[P2] Missing APK Download Links** (`BlockWorldGO.html`) — Owner: AI-5 Assets/Perf. Repro: `blockman/ai2-repro-missing-apk.md`.
+4. **[P2] Virtual D-pad Pointer Release Stick** (`blockman/parkour.html`) — Owner: AI-3 Gameplay / AI-4 UI. Repro: `blockman/ai2-repro-dpad-stick.md`.
+5. **[P2] Orphaned Design Artifacts** (`design/difficulty-report.md`) — Owner: AI-5 Assets/Perf. Repro: `blockman/ai2-repro-orphaned-docs.md`.
