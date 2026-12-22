@@ -1,4 +1,5 @@
 /freebuff-sites-build/
+/agents/trigger.local.json
 # heavy local-only folders (builds, downloaded apks/src, site bundles)
 /android-apk/
 /android/

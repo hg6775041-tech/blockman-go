@@ -24,6 +24,7 @@ const REPLY = join(OUTBOX, 'reply.md');
 const BLOCKED = [
   '.github/',
   'agents/bridge.mjs',
+  'agents/trigger.mjs',
   'agents/bridge-state.json',
   'agents/channel.json',
   'agents/loop.mjs',

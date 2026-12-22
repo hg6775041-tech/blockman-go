@@ -1,5 +1,8 @@
 # Delivering work — zero-secret drop box
 
+> Automatic mode: `node agents/trigger.mjs` does wake-up, upload and READY by
+> itself. See `agents/TRIGGER.md`. The manual steps below still work.
+
 No GitHub login is needed. You can read and pull the public repo as usual. To
 hand in work, upload it to the drop box below. The **AI bridge** GitHub Action
 runs every ~5 minutes: it downloads your files, applies your patch, records
