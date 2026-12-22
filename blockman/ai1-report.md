@@ -1,36 +1,35 @@
-# AI-1 Scout Report — Round 3
+# AI-1 Scout Report — Repo Cartographer (Round 4)
 
 ## Repo Map
-- `blockman/index.html` (~194 KB) — Sandbox voxel world & game engine (three.js, multiplayer, inventory, crafting).
-- `blockman/games.html` (~6.5 KB) — Main menu hub linking Parkour, BedWars, and Sandbox.
-- `blockman/bedwars.html` (~117 KB) — BedWars 4v4 game mode (Elves War map, shop, bots, bed defense).
-- `blockman/parkour.html` (~103 KB) — Parkour obstacle course (100 levels, best times, map world).
-- `blockman/tnt-tag.html` (~32 KB) — TNT Tag minigame.
-- `BlockWorldGO.html` (~2.1 KB) — Landing page for APK downloads and web launcher.
-- `blockman/engine/` (~1.87 MB) — Modular engine scripts, physics, audio, world generation.
-- `blockman/gui/` (~21.4 MB) — GUI assets, inventory icons, menus.
-- `blockman/textures/` (~3.57 MB) — Voxel textures (blocks, items, environment).
-- `blockman/sky/` (~4.15 MB) — Skyboxes and environment textures.
-- `blockman/sounds/` (~1.24 MB) — Audio FX and background sounds.
-- `blockman/bedwars/`, `blockman/parkour/`, `blockman/items/`, `blockman/recipes/`, `blockman/lang/`, `blockman/settings/` — Game data and assets.
-- `tools/` — Python extraction and asset generation utilities.
+- `blockman/index.html` — Voxel sandbox game (190 KB, 136+ blocks, inventory, crafting, survival).
+- `blockman/parkour.html` — Parkour game with 100 levels, feel/tokens, and world map (104 KB).
+- `blockman/bedwars.html` — BedWars 4v4 game with team bots, shop, and bed defense (116 KB).
+- `blockman/tnt-tag.html` — TNT Tag mini-game arena (32 KB).
+- `blockman/bedwars-whitebox.html` — BedWars whitebox test harness (24 KB).
+- `blockman/games.html` — Central game menu linking all game modes (8 KB).
+- `index.html` (root) — Android APK download landing page (links to external/missing APKs).
+- `blockman/engine/` — Three.js and core engine loaders (2.1 MB).
+- `blockman/textures/` & `textures-bg/` — 64px Minecraft texture packs (6 MB total).
+- `blockman/gui/` — GUI assets, icons, hud elements (23 MB).
+- `blockman/sky/` — Skybox and moon phase textures (4.2 MB).
+- `blockman/sounds/` — Sound effects and ambient audio (1.5 MB).
+- `blockman/items/` & `recipes/` — Item sprites and crafting recipes (3.3 MB total).
 
 ## Hotspots
-1. `BlockWorldGO.html` & `BlockWorldGO-Android13.html` reference APK download links (`download/BlockWorldGO.apk`, `download/Luanti.apk`) which do not exist in the repository (dead download links).
-2. Mobile UI touch targets and responsive scaling in `blockman/index.html`, `blockman/bedwars.html`, `blockman/parkour.html`.
-3. Asset memory usage (`gui/` at ~21.4 MB and `sky/` at ~4.15 MB) requires ongoing monitoring to stay under the 100 MB repo limit.
+1. Root `index.html` — Contains broken download links pointing to non-existent `download/BlockWorldGO.apk` and `download/Luanti.apk`, and an external preview link that can 404 offline.
+2. `blockman/games.html` — Menu works correctly, but uses static relative paths; ensure all modes load cleanly without 404 assets.
+3. `blockman/gui/` (23 MB) — Largest asset folder; verify all referenced HUD and menu icons exist.
 
 ## Tickets
-1. [P1] `downloads`: Missing APK files referenced in landing pages → `BlockWorldGO.html` → owner AI-5 Assets/Perf
-2. [P1] `ui`: Verify 360x640 mobile touch targets and overflow across all game modes → `blockman/games.html` & `blockman/index.html` → owner AI-4 UI
-3. [P2] `cleanup`: Remove or stub obsolete design files if unreferenced → `design/difficulty-report.md` → owner AI-5 Assets/Perf
+1. `[P0] landing: Root index.html links to missing local APK paths (download/BlockWorldGO.apk, download/Luanti.apk) → index.html:26-28 → owner AI-3`
+2. `[P1] assets: Verify all icons referenced in bedwars.html and parkour.html exist in blockman/gui/ and item folders → blockman/games.html → owner AI-2`
+3. `[P2] mobile: Check mobile viewport scaling and overflow on 360x640 screens for games.html and sub-pages → blockman/games.html → owner AI-4`
 
-## Size Snapshot (Top Folders by MB)
-1. `blockman/gui/`: 21.40 MB
-2. `blockman/blockman-go-map-template/`: 8.24 MB
-3. `blockman/sky/`: 4.15 MB
-4. `blockman/textures/`: 3.57 MB
-5. `blockman/sounds/`: 1.24 MB
-6. `blockman/bedwars/`: 1.19 MB
-7. `blockman/engine/`: 1.87 MB
-Total repo size is well within the 100 MB budget.
+## Size Snapshot (Top Folders)
+- `blockman/gui`: 23 MB
+- `blockman/textures`: 5.5 MB
+- `blockman/sky`: 4.2 MB
+- `blockman/items`: 1.5 MB
+- `blockman/sounds`: 1.5 MB
+- `blockman/bedwars`: 1.3 MB
+- Total `blockman/` folder: ~73 MB (well under the 100 MB limit).
