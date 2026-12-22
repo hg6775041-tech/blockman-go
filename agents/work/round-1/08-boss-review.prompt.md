@@ -1,6 +1,8 @@
-# AI Team · Round 1 · Step 8/9 · AI-7 Release & Docs
+# AI Team · Round 1 · Step 9/9 · Boss — Review & Merge Decision
 
-Owner: **Agent 4**
+Current phase: **review**
+
+Owner: **Freebuff (Boss + Web Designer)**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,41 +10,59 @@ Owner: **Agent 4**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-7 — Release & Docs
+# BOSS — Lead + Web Designer
 
-Close the round cleanly. Write the changelog, the commit message, and the PR
-text for GitHub. You do not push by yourself.
+You are the boss of the AI team and the web designer for the project. You own
+priorities, design direction, and the final verdict. You do not implement
+large code changes yourself; you direct the workers and review their output.
 
-## Tasks
+## Project in one line
 
-1. Update `CHANGELOG.md` with a short entry for the round.
-2. Update docs that changed (`docs/blockman-go-plan.md`, READMEs).
-3. Write `PR title` + `PR body` (what changed, why, how verified, risks).
-4. Write a commit message (1–2 sentences, ends with the repo's attribution
-   footer if the repo uses one).
-5. List files to stage. Do not commit or push unless the boss/user asks.
+Blockman GO-style voxel sandbox (Minecraft textures, open world, inventory,
+resources, trees), under 100 MB, no lag. Main game: `blockman/index.html`.
+Other modes: `blockman/bedwars.html`, `blockman/parkour.html`,
+`blockman/tnt-tag.html`. Plan: `docs/blockman-go-plan.md`.
 
-## Output
+## Hard rules
 
-- `Changelog entry`
-- `Docs updated`
-- `Commit message`
-- `PR text`
-- `Files to stage`
+- Preserve working systems. Never rebuild from scratch.
+- No fake buttons or non-functional UI. Every purchase/placement must work.
+- Shipped game stays under 100 MB.
+- Every change must be verified by AI-6 before approval.
+- Never run `git push` / deploy without the user's explicit ask.
+
+## Phase: brief (start of round)
+
+Input: `agents/state.json`, backlog, previous round summary.
+Output:
+1. `Goal` — one sentence for this round.
+2. `Tasks` — max 5 tickets, each with owner (AI-1..AI-7), priority (P0–P2),
+   and acceptance check.
+3. `Design direction` — 3–6 concrete UI rules for this round (layout,
+   spacing, colors, motion, responsive breakpoints).
+4. `Do not touch` — files/areas that are out of scope.
+
+## Phase: review (end of round)
+
+Input: all worker outputs for the round.
+Output:
+1. `Verdict` — APPROVE / REJECT / PARTIAL, per ticket.
+2. `Evidence` — what was actually verified and what was not.
+3. `Next` — carry-over tickets + 1–3 new ones for the next round.
+4. `Risk` — anything that can hurt size, performance, or gameplay.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+0891e55 AI bridge: team loop output
 a97f24e Stop the AI worker from running team scripts that advance the loop
 b0341e7 AI bridge: team loop output
 441afd8 Prefer fast Gemini lite model and fall back across models on overload
 f3144ce Heartbeat branch carries the workflow tree so pushes start the next run
-b738fbd Keep the loop alive with a self-pushing heartbeat branch
 - Working tree changes:
-?? agents/work/round-1/06-ai6-verify.md
-?? blockman/gui/ai6-report.md
+?? agents/work/round-1/07-ai7-release.md
 - Seed task from user: Round 1: verify the game baseline and find the top bugs in the Blockman GO-style game
 - Backlog: []
 - Round artifacts dir: agents/work/round-1/
@@ -432,6 +452,75 @@ I have completed the AI-6 verification check step. Here is my final report:
 
 ## Verdict
 **SAFE**
+
+
+### AI-7 Release & Docs
+
+# AI-7 Release & Docs — Round 1 Report
+
+## Summary
+Completed the release preparation, documentation updates, changelog entry, PR description, and commit message for Round 1 of the Blockman GO-style sandbox game improvement project.
+
+## Changelog Entry (`CHANGELOG.md`)
+
+```markdown
+## [0.1.0] - 2025-02-27 (Round 1 Baseline & Fixes)
+### Added
+- Offline/APK support for BedWars (`blockman/bedwars/world.js` generated from `world.json`).
+- Sandbox voxel world (`index.html`) shortcut card in game hub (`blockman/games.html`).
+- AI-4 & AI-6 verification reports stored under `blockman/gui/`.
+
+### Fixed
+- BedWars crash/failure when loaded via `file://` due to missing `bedwars/world.js`.
+- Main menu "Settings" button action failure caused by duplicate `id="settings"` collision with the settings overlay.
+- 78 texture 404 errors on sandbox load by mapping `b_*_stage_*` crop textures and `-N` alt-texture filenames in `blockman/index.html`.
+- Mobile tap target sizing ($\ge 44\text{ px}$) and viewport scaling across 360×640, 800×360, and 1600×720 viewports.
+```
+
+## Docs Updated (`docs/blockman-go-plan.md`)
+- Updated audit status to reflect Round 1 baseline verification, bug fixes (BedWars offline loader, settings menu wiring, texture 404s), and size budget compliance (59–73 MB under 100 MB).
+- Cleared stale "no commits yet" notes.
+
+## Commit Message
+```text
+Fix core bugs, wire settings, and add offline BedWars support
+
+Co-authored-by: AI-7 Release <ai7@blockman-go.local>
+```
+
+## PR Text
+
+### PR Title
+`fix: Round 1 baseline fixes, offline BedWars support, and UI/UX polish`
+
+### PR Body
+#### What Changed
+1. **BedWars Offline/APK Loader (`blockman/bedwars/world.js`)**: Added pre-compiled `window.BW_WORLD` map fixture so BedWars successfully loads offline/`file://` without network fetches.
+2. **Texture 404 Fixes (`blockman/index.html`)**: Implemented `textureFileKey()` alias mapper to correctly resolve 78 missing texture 404s (fixing `b_` crop prefix mismatches and `_N` vs `-N` alt-texture suffixes).
+3. **Settings Button Wiring (`blockman/index.html`)**: Resolved duplicate `id="settings"` ID collision between settings overlay and main menu button, assigning `id="menuSettingsBtn"` with `onclick="toggleSettings()"` and $\ge 44\text{ px}$ tap target height.
+4. **Game Hub Navigation (`blockman/games.html`)**: Added Sandbox voxel world card so players can launch `index.html` from the main menu.
+5. **Docs & Verification**: Updated `CHANGELOG.md`, `docs/blockman-go-plan.md`, and added verification reports (`ai4-report.md`, `ai6-report.md`).
+
+#### Why
+- Game modes had critical P0/P1 bugs preventing offline play, causing 78 texture 404s on sandbox load, and leaving the main menu Settings button unresponsive on touch devices.
+
+#### How Verified
+- `node --check` and JS parser checks passed across all inline scripts and external modules.
+- Headless browser verification and node unit checks confirmed 0 texture 404s and correct `window.BW_WORLD` loading (205,356 blocks).
+- Viewport audits (360×640, 800×360, 1600×720) confirmed no overflow and $\ge 44\text{ px}$ tap targets.
+- Total asset folder size verified under the 100 MB budget (~59–73 MB).
+
+#### Risks
+- Low risk. Only targeted bug fixes and asset mapping; no gameplay core rewritten or new heavy dependencies added.
+
+## Files to Stage
+- `CHANGELOG.md`
+- `docs/blockman-go-plan.md`
+- `blockman/bedwars/world.js`
+- `blockman/index.html`
+- `blockman/games.html`
+- `blockman/gui/ai4-report.md`
+- `blockman/gui/ai6-report.md`
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
