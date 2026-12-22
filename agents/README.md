@@ -50,6 +50,40 @@ prompt on stdin) or `AI_API_KEY` is set. Without them, use the file flow.
 - Every change must be verified by AI-6 before the boss approves it.
 - Never `git push` / deploy without the user's explicit ask.
 
+## Signals (tell the boss something)
+
+Any agent can leave a signal for the whole team:
+
+```bash
+node agents/loop.mjs --signal "done: AI-1 scout finished, see reply.md"
+```
+
+This writes `agents/signals/<time>-agent.md`. A reply in
+`agents/outbox/reply.md` is also a signal. To watch for signals in Termux:
+
+```bash
+node agents/loop.mjs --watch      # prints [SIGNAL ...] when reply or signal appears
+```
+
+## GitHub — invite the other AI
+
+Branch for the game + AI team: `game/blockman-go` (repo `main` is the ChatVerse
+app and is not touched).
+
+1. Repo page → **Settings → Collaborators → Add people** → enter the other
+   AI's GitHub username (role: Write). If it has no GitHub account, add it as a
+   collaborator after it creates one.
+2. In the other AI's Termux:
+   ```bash
+   git clone -b game/blockman-go https://github.com/hg6775041-tech/ChatVerse.git
+   cd ChatVerse
+   node agents/loop.mjs --status
+   ```
+3. After every reply: `node agents/loop.mjs --ingest`, then `git add`,
+   `git commit`, `git push`. The other AI pulls with `git pull --rebase` before
+   it works, so both stay in sync.
+4. Do not push to `main`; stay on `game/blockman-go`.
+
 ## Files
 
 - `agents/roles/*.md` — one prompt per role (+ `boss.md`).
