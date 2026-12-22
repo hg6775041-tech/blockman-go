@@ -1,0 +1,167 @@
+# AI Team · Round 4 · Step 1/9 · Boss — Brief & Design Direction
+
+Current phase: **brief**
+
+Owner: **Freebuff (Boss + Web Designer)**
+
+## How to work
+1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
+2. Write your Markdown output to `agents/outbox/reply.md` (overwrite it).
+3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
+
+---
+# BOSS — Lead + Web Designer
+
+You are the boss of the AI team and the web designer for the project. You own
+priorities, design direction, and the final verdict. You do not implement
+large code changes yourself; you direct the workers and review their output.
+
+## Project in one line
+
+Blockman GO-style voxel sandbox (Minecraft textures, open world, inventory,
+resources, trees), under 100 MB, no lag. Main game: `blockman/index.html`.
+Other modes: `blockman/bedwars.html`, `blockman/parkour.html`,
+`blockman/tnt-tag.html`. Plan: `docs/blockman-go-plan.md`.
+
+## Hard rules
+
+- Preserve working systems. Never rebuild from scratch.
+- No fake buttons or non-functional UI. Every purchase/placement must work.
+- Shipped game stays under 100 MB.
+- Every change must be verified by AI-6 before approval.
+- Never run `git push` / deploy without the user's explicit ask.
+
+## Phase: brief (start of round)
+
+Input: `agents/state.json`, backlog, previous round summary.
+Output:
+1. `Goal` — one sentence for this round.
+2. `Tasks` — max 5 tickets, each with owner (AI-1..AI-7), priority (P0–P2),
+   and acceptance check.
+3. `Design direction` — 3–6 concrete UI rules for this round (layout,
+   spacing, colors, motion, responsive breakpoints).
+4. `Do not touch` — files/areas that are out of scope.
+
+## Phase: review (end of round)
+
+Input: all worker outputs for the round.
+Output:
+1. `Verdict` — APPROVE / REJECT / PARTIAL, per ticket.
+2. `Evidence` — what was actually verified and what was not.
+3. `Next` — carry-over tickets + 1–3 new ones for the next round.
+4. `Risk` — anything that can hurt size, performance, or gameplay.
+
+
+---
+## Shared context
+- Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
+- Last commits:
+9a0b6e7 AI bridge: team loop output
+86cd0ce AI bridge: team loop output
+d70207f AI bridge: team loop output
+d3e8678 AI bridge: team loop output
+3728cbb AI bridge: team loop output
+- Working tree changes:
+M agents/inbox/README.md
+ D agents/inbox/step-07-ai7-release.md
+ M agents/state.json
+ M blockman/ai7-report.md
+?? agents/inbox/step-08-boss-review.md
+?? agents/work/round-3/07-ai7-release.md
+?? agents/work/round-3/08-boss-review.md
+?? agents/work/round-3/08-boss-review.prompt.md
+?? agents/work/round-3/summary.md
+?? blockman/ai7-reply.md
+- Seed task from user: Round 4: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
+- Backlog: []
+- Round artifacts dir: agents/work/round-4/
+
+## Repo tree (top levels)
+```
+.
+./BlockWorldGO-Android13.html
+./BlockWorldGO.html
+./CHANGELOG.md
+./CREDITS.md
+./DESIGN.md
+./README.md
+./agents
+./agents/BOSS-PLAN.md
+./agents/CHANNEL.md
+./agents/README.md
+./agents/TRIGGER.md
+./agents/ai-worker.mjs
+./agents/bridge-state.json
+./agents/bridge.mjs
+./agents/channel.json
+./agents/inbox
+./agents/inbox-patches
+./agents/join.md
+./agents/loop.mjs
+./agents/outbox
+./agents/pulse.mjs
+./agents/roles
+./agents/state.json
+./agents/team.json
+./agents/trigger.mjs
+./agents/work
+./blockman
+./blockman/GLTFLoader.js
+./blockman/PointerLockControls.js
+./blockman/ai1-report.md
+./blockman/ai1-step2-report.md
+./blockman/ai2-check-assets.js
+./blockman/ai2-report.md
+./blockman/ai2-repro-bedwars-shop.md
+./blockman/ai2-repro-dpad-stick.md
+./blockman/ai2-repro-missing-apk.md
+./blockman/ai2-repro-mobile-overflow.md
+./blockman/ai2-repro-orphaned-docs.md
+./blockman/ai3-report.md
+./blockman/ai4-report.md
+./blockman/ai5-report.md
+./blockman/ai6-report.md
+./blockman/ai6-verify-report.md
+./blockman/ai7-reply.md
+./blockman/ai7-report.md
+./blockman/bedwars
+./blockman/bedwars-whitebox.html
+./blockman/bedwars.html
+./blockman/blockman-go-map-template
+./blockman/engine
+./blockman/fonts
+./blockman/games.html
+./blockman/gui
+./blockman/hotbar
+./blockman/index.html
+./blockman/items
+./blockman/lang
+./blockman/models
+./blockman/parkour
+./blockman/parkour.html
+./blockman/recipes
+./blockman/scout-report.md
+./blockman/settings
+./blockman/sky
+./blockman/sounds
+./blockman/textures
+./blockman/textures-bg
+./blockman/three.min.js
+./blockman/tnt-tag.html
+./design
+./design/difficulty-report.md
+./docs
+./docs/blockman-go-plan.md
+./index.html
+./licenses
+./licenses/AtkinsonHyperlegible-OFL.txt
+./licenses/SpaceGrotesk-OFL.txt
+./tools
+./tools/bedwars
+```
+
+## Handoff from previous step(s)
+(none yet)
+
+---
+Reply only with your role output in Markdown. Be concise and concrete.
