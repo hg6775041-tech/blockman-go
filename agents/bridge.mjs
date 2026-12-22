@@ -26,6 +26,7 @@ const BLOCKED = [
   'agents/bridge.mjs',
   'agents/trigger.mjs',
   'agents/ai-worker.mjs',
+  'agents/pulse.mjs',
   'agents/bridge-state.json',
   'agents/channel.json',
   'agents/loop.mjs',

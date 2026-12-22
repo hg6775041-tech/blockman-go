@@ -1,8 +1,9 @@
 name: AI bridge
 
 on:
+  push:
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '*/10 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -14,32 +15,67 @@ concurrency:
 
 jobs:
   bridge:
+    # Push events only matter for the heartbeat branch that keeps the loop alive.
+    if: github.event_name != 'push' || github.ref == 'refs/heads/ai-heartbeat'
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
 
+      - name: Use deploy key (for heartbeat push)
+        env:
+          LOOP_SSH_KEY: ${{ secrets.LOOP_SSH_KEY }}
+        run: |
+          if [ -z "$LOOP_SSH_KEY" ]; then
+            echo "No deploy key secret; heartbeat chain is off."
+            echo "NO_SSH=1" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          mkdir -p ~/.ssh
+          printf '%s\n' "$LOOP_SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts 2>/dev/null || true
+          git remote set-url origin "git@github.com:${GITHUB_REPOSITORY}.git"
+          git config user.name "ai-bridge"
+          git config user.email "ai-bridge@users.noreply.github.com"
+
+      - name: Wait for next beat
+        if: env.NO_SSH != '1'
+        run: node agents/pulse.mjs wait
+
       - name: Process drop box
         run: node agents/bridge.mjs
 
       - name: AI worker
+        id: worker
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: node agents/ai-worker.mjs
+        run: |
+          set +e
+          node agents/ai-worker.mjs
+          code=$?
+          if [ "$code" != "0" ]; then
+            echo "WORKER_FAIL=1" >> "$GITHUB_ENV"
+          fi
+          exit 0
 
       - name: Commit and push
         run: |
-          git config user.name "ai-bridge"
-          git config user.email "ai-bridge@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then
             echo "No changes"
           else
-            git commit -m "AI bridge: process drop box"
+            git commit -m "AI bridge: team loop output"
             git push origin HEAD:main
           fi
+
+      - name: Heartbeat
+        if: env.NO_SSH != '1'
+        run: node agents/pulse.mjs push

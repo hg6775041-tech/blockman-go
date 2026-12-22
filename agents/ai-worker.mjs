@@ -310,6 +310,14 @@ async function main() {
   }];
   const sys = { parts: [{ text: systemPrompt(pending.role, round, pending.step) }] };
 
+  const fail = (msg) => {
+    log(msg);
+    // Leave no half-done edits behind; the next run retries the same step.
+    run('git', ['checkout', '--', 'blockman']);
+    run('git', ['clean', '-fd', '--', 'blockman']);
+    process.exitCode = 3;
+  };
+
   let reply = '';
   for (let turn = 1; turn <= MAX_TURNS; turn++) {
     const body = {
@@ -323,7 +331,7 @@ async function main() {
     try {
       resp = await generate(model, body);
     } catch (e) {
-      log('generate failed:', e.message.slice(0, 300));
+      fail('generate failed: ' + e.message.slice(0, 300));
       return;
     }
     const cand = resp?.candidates?.[0];
@@ -355,7 +363,7 @@ async function main() {
     await sleep(GAP_MS);
   }
 
-  if (!reply) { log('no final answer from the model; state unchanged.'); return; }
+  if (!reply) { fail('no final answer from the model; state unchanged.'); return; }
 
   const changed = (run('git', ['status', '--short', '--', 'blockman']).stdout || '').trim();
   log('changed files in blockman/:\n' + (changed || '(none)'));
@@ -369,11 +377,11 @@ async function main() {
   writeFileSync(REPLY, reply.trim() + '\n');
   const ing = run('node', [join('agents', 'loop.mjs'), '--ingest']);
   if (ing.stdout) process.stdout.write(ing.stdout);
-  if (ing.status !== 0) { log('loop --ingest failed: ' + (ing.stderr || '').slice(0, 300)); return; }
+  if (ing.status !== 0) { fail('loop --ingest failed: ' + (ing.stderr || '').slice(0, 300)); return; }
 
   const br = run('node', [join('agents', 'bridge.mjs')]);
   if (br.stdout) process.stdout.write(br.stdout);
   if (br.status !== 0) log('bridge post-step run failed: ' + (br.stderr || '').slice(0, 300));
 }
 
-main().catch((e) => { console.error('[ai-worker] fatal:', e); process.exit(0); });
+main().catch((e) => { console.error('[ai-worker] fatal:', e); process.exitCode = 3; });

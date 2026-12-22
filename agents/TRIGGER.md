@@ -14,6 +14,17 @@ The secret `GEMINI_API_KEY` lives only in GitHub Actions secrets. It is never in
 If the secret is missing, `ai-worker.mjs` exits without changes and the bridge still runs.
 Optional settings: repo variable `GEMINI_MODEL` (model name) and `AI_WORKER_MAX_TURNS`.
 
+## Why the loop keeps running (no cron needed)
+
+GitHub cron was not firing for this repo. Instead the workflow runs on every
+push to the `ai-heartbeat` branch. At the end of each run, `agents/pulse.mjs`
+pushes one small heartbeat commit to that branch with a write deploy key
+(secret `LOOP_SSH_KEY`), and that push starts the next run. Idle gap is about
+150 s; after a failed AI step the gap is 15 min so the daily API quota is not burned.
+
+To pause the loop, delete the `ai-heartbeat` branch or remove the deploy key
+(Settings -> Deploy keys). To resume, push any commit to `ai-heartbeat` again.
+
 # Auto trigger — start once, the AI works by itself
 
 `agents/trigger.mjs` runs on each agent's own machine (Termux). It checks the
