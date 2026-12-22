@@ -53,6 +53,8 @@ function loadConfig() {
       ['codex', 'codex exec --full-auto'],
       ['gemini', 'gemini --yolo -p "$(cat "$PROMPT_FILE")"'],
       ['opencode', 'opencode run "$(cat "$PROMPT_FILE")"'],
+      ['aider', 'aider --yes --message "$(cat "$PROMPT_FILE")"'],
+      ['qwen', 'qwen -y -p "$(cat "$PROMPT_FILE")"'],
     ];
     for (const [bin, cmd] of known) {
       if (bash(`command -v ${bin}`).status === 0) { aiCmd = cmd; break; }

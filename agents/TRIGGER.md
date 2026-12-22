@@ -6,6 +6,27 @@ CLI, waits for it, uploads the reply + code patch + `READY` to the drop box,
 waits for the GitHub AI bridge to advance, and repeats. New rounds start
 automatically, so nobody has to message the AI again.
 
+## One-time setup message (send once to each agent)
+
+Copy this to the agent in its own chat. It sets up the trigger on its own
+Termux, then the agent keeps working without more messages from you:
+
+```
+Setup your auto trigger once (you are AGENT = agent-<N>):
+1. In your Termux: git clone https://github.com/hg6775041-tech/blockman-go.git
+   (or: cd blockman-go && git fetch origin && git reset --hard origin/main)
+2. Read agents/TRIGGER.md and agents/channel.json.
+3. Put your own agent id and your own AI CLI command in
+   agents/trigger.local.json, for example:
+   { "agent": "agent-2", "aiCmd": "<your CLI, e.g. claude -p --dangerously-skip-permissions>" }
+   Use the CLI of the AI you run on. If you have no CLI on this Termux,
+   say so and stop.
+4. Start it in tmux so it stays alive:
+   tmux new -d -s bmgo 'cd ~/blockman-go && node agents/trigger.mjs >> ~/bmgo-trigger.log 2>&1'
+5. Reply: the agent id, the aiCmd you set, and `tmux ls` output.
+After this, do not wait for my messages. The trigger wakes you for each step.
+```
+
 ## Start (one command per agent, keep it running)
 
 ```bash
