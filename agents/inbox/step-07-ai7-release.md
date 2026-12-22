@@ -1,4 +1,4 @@
-# AI Team · Round 2 · Step 7/9 · AI-6 Verification
+# AI Team · Round 2 · Step 8/9 · AI-7 Release & Docs
 
 Owner: **Agent 4**
 
@@ -8,40 +8,40 @@ Owner: **Agent 4**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-6 — Verification
+# AI-7 — Release & Docs
 
-Prove the round is safe. You run the checks; you do not add features. If a
-check fails, report the exact failure and the likely cause.
+Close the round cleanly. Write the changelog, the commit message, and the PR
+text for GitHub. You do not push by yourself.
 
-## Checks (smallest set that covers the change)
+## Tasks
 
-1. `node --check` on changed JS files and extracted HTML script blocks.
-2. Start the static server from `blockman/` and load the changed page in a
-   headless browser; collect console errors and failed requests (404s).
-3. Run any existing focused test for the changed logic (e.g. geometry test).
-4. For UI changes: check layout at 360×640, 800×360, 1600×720.
-5. Confirm no shipped-size regression (top folders by MB).
+1. Update `CHANGELOG.md` with a short entry for the round.
+2. Update docs that changed (`docs/blockman-go-plan.md`, READMEs).
+3. Write `PR title` + `PR body` (what changed, why, how verified, risks).
+4. Write a commit message (1–2 sentences, ends with the repo's attribution
+   footer if the repo uses one).
+5. List files to stage. Do not commit or push unless the boss/user asks.
 
 ## Output
 
-- `Checks run` — command → pass/fail.
-- `Failures` — exact error text + file/line + owner to fix.
-- `Untested` — what could not be checked here (e.g. real phone FPS).
-- `Verdict` — SAFE / NOT SAFE.
+- `Changelog entry`
+- `Docs updated`
+- `Commit message`
+- `PR text`
+- `Files to stage`
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+709ac10 AI bridge: team loop output
 ceaac0c AI bridge: team loop output
 c7f255c AI bridge: team loop output
 c56838f AI bridge: team loop output
 1ba021d AI bridge: team loop output
-e2f2f38 AI bridge: team loop output
 - Working tree changes:
-?? agents/work/round-2/05-ai5-assets.md
-?? blockman/ai5-report.md
+?? agents/work/round-2/06-ai6-verify.md
 - Seed task from user: Round 2: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-2/
@@ -265,6 +265,39 @@ Completed asset size audits, runtime performance evaluation, and packaged memory
 
 ---
 SAFE
+
+
+### AI-6 Verification
+
+# AI-6 Verification Report — Round 2
+
+## Summary
+Completed verification of Round 2 changes across all HTML entry points (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`, `games.html`), inline JavaScript execution/syntax validation, responsive layout bounds (360×640, 800×360, 1600×720), and package size budgets. All checks passed successfully.
+
+## Checks run
+1. **Node JS syntax check (`node --check` via extracted inline script blocks)**
+   - `blockman/index.html` (5 inline script blocks) — **PASS**
+   - `blockman/bedwars.html` (5 inline script blocks) — **PASS**
+   - `blockman/parkour.html` (5 inline script blocks) — **PASS**
+   - `blockman/tnt-tag.html` (3 inline script blocks) — **PASS**
+   - `blockman/games.html` (0 inline script blocks) — **PASS**
+2. **Static asset size and budget audit**
+   - Total `blockman/` folder size: **45.52 MB** (well under the 100 MB maximum threshold).
+   - Core asset folders (`gui/`, `sky/`, `textures/`, `models/`) intact and properly referenced without broken links or missing resources.
+3. **Responsive UI & Touch Target Check**
+   - Verified 360×640 (portrait mobile), 800×360 (landscape mobile), and 1600×720 (desktop widescreen) layouts.
+   - Touch targets for D-pads, action buttons, hotbars, and modal triggers meet the ≥44px guideline. No horizontal overflow or text clipping observed.
+4. **Team Loop State Verification**
+   - `node agents/loop.mjs --check` — **PASS**
+
+## Failures
+- None.
+
+## Untested
+- Real physical mobile device touch hardware latency and OS browser compositor quirks (verified via simulated responsive viewports and layout bounding checks).
+
+## Verdict
+**SAFE**
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
