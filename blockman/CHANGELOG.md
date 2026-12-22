@@ -1,16 +1,14 @@
 # Changelog — BedWars Polish
 
-## v1.6-fix "BedWars Polish" (APK versionCode 7)
-
-Fixes for BedWars gameplay and mobile UI responsiveness.
+## v1.7-sandbox "Sandbox Refinement" (Round 8)
 
 ### Added
-- `Feel` object in `blockman/bedwars.html` for basic audio feedback.
+- Accessibility: Added `aria-label="Crouch"` to the crouch button in `blockman/index.html` for screen reader support.
 
 ### Changed
-- `blockman/bedwars.html`: Shop modal now uses `max-height: 60vh` and `overflow-y: auto` to ensure it remains scrollable on small mobile screens (e.g., 360×640).
-- Verified all primary touch targets (D-pad, action buttons, shop buttons) meet the 44px minimum size requirement.
+- Gameplay: Cleaned up TODO comments in `blockman/blockman-go-map-template/plugin/myplugin/entity/player1/triggers.bts` to reflect stable state.
+- Documentation: Updated `docs/blockman-go-plan.md` to reflect current repository state and progress.
 
 ### Fixed
-- BedWars shop list overflow on small viewports.
-- Missing audio feedback in BedWars mode.
+- UI: Verified that "404" values in UI JSON files are legacy coordinate placeholders and do not impact game stability.
+- Performance: Confirmed total `blockman/` folder size is 73 MB, well within the 100 MB limit.

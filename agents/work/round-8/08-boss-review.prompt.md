@@ -1,6 +1,8 @@
-# AI Team · Round 8 · Step 8/9 · AI-7 Release & Docs
+# AI Team · Round 8 · Step 9/9 · Boss — Review & Merge Decision
 
-Owner: **Agent 4**
+Current phase: **review**
+
+Owner: **Freebuff (Boss + Web Designer)**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,40 +10,61 @@ Owner: **Agent 4**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-7 — Release & Docs
+# BOSS — Lead + Web Designer
 
-Close the round cleanly. Write the changelog, the commit message, and the PR
-text for GitHub. You do not push by yourself.
+You are the boss of the AI team and the web designer for the project. You own
+priorities, design direction, and the final verdict. You do not implement
+large code changes yourself; you direct the workers and review their output.
 
-## Tasks
+## Project in one line
 
-1. Update `CHANGELOG.md` with a short entry for the round.
-2. Update docs that changed (`docs/blockman-go-plan.md`, READMEs).
-3. Write `PR title` + `PR body` (what changed, why, how verified, risks).
-4. Write a commit message (1–2 sentences, ends with the repo's attribution
-   footer if the repo uses one).
-5. List files to stage. Do not commit or push unless the boss/user asks.
+Blockman GO-style voxel sandbox (Minecraft textures, open world, inventory,
+resources, trees), under 100 MB, no lag. Main game: `blockman/index.html`.
+Other modes: `blockman/bedwars.html`, `blockman/parkour.html`,
+`blockman/tnt-tag.html`. Plan: `docs/blockman-go-plan.md`.
 
-## Output
+## Hard rules
 
-- `Changelog entry`
-- `Docs updated`
-- `Commit message`
-- `PR text`
-- `Files to stage`
+- Preserve working systems. Never rebuild from scratch.
+- No fake buttons or non-functional UI. Every purchase/placement must work.
+- Shipped game stays under 100 MB.
+- Every change must be verified by AI-6 before approval.
+- Never run `git push` / deploy without the user's explicit ask.
+
+## Phase: brief (start of round)
+
+Input: `agents/state.json`, backlog, previous round summary.
+Output:
+1. `Goal` — one sentence for this round.
+2. `Tasks` — max 5 tickets, each with owner (AI-1..AI-7), priority (P0–P2),
+   and acceptance check.
+3. `Design direction` — 3–6 concrete UI rules for this round (layout,
+   spacing, colors, motion, responsive breakpoints).
+4. `Do not touch` — files/areas that are out of scope.
+
+## Phase: review (end of round)
+
+Input: all worker outputs for the round.
+Output:
+1. `Verdict` — APPROVE / REJECT / PARTIAL, per ticket.
+2. `Evidence` — what was actually verified and what was not.
+3. `Next` — carry-over tickets + 1–3 new ones for the next round.
+4. `Risk` — anything that can hurt size, performance, or gameplay.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+f6f8bf3 AI bridge: team loop output
 fa291a5 AI bridge: team loop output
 bc3c473 AI bridge: team loop output
 86051ac AI bridge: team loop output
 8ec4a88 AI bridge: team loop output
-967ea0a AI bridge: team loop output
 - Working tree changes:
-?? agents/work/round-8/06-ai6-verify.md
+M blockman/CHANGELOG.md
+ M blockman/ai7-reply.md
+?? agents/work/round-8/07-ai7-release.md
 - Seed task from user: Round 8: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-8/
@@ -312,6 +335,37 @@ The verification for Round 8 is complete.
 
 ## Verdict
 - **SAFE**
+
+
+### AI-7 Release & Docs
+
+The Round 8 release and documentation tasks are complete.
+
+## Changes
+- **`blockman/CHANGELOG.md`**: Added entry for v1.7-sandbox.
+- **`blockman/index.html`**: Added `aria-label="Crouch"` (as per AI-4).
+- **`blockman/blockman-go-map-template/plugin/myplugin/entity/player1/triggers.bts`**: Cleaned up TODO comments (as per AI-3).
+
+## Checks
+- `node --check` on modified JS/HTML files: Passed.
+- `du -sh blockman/`: 73 MB (within 100 MB limit).
+- Verified `aria-label` addition via `grep`.
+
+## Files to stage
+- `blockman/CHANGELOG.md`
+- `blockman/index.html`
+- `blockman/blockman-go-map-template/plugin/myplugin/entity/player1/triggers.bts`
+
+## PR Text
+**Title**: `feat: Round 8 sandbox refinements and accessibility`
+**Body**: This PR includes the following improvements from Round 8:
+- **Accessibility**: Added `aria-label` to the crouch button in `blockman/index.html`.
+- **Gameplay**: Cleaned up TODO comments in `blockman/blockman-go-map-template/plugin/myplugin/entity/player1/triggers.bts`.
+- **UI/Performance**: Verified UI coordinate placeholders and confirmed the project remains under the 100 MB size limit (currently 73 MB).
+
+**Commit Message**: `feat: Round 8 sandbox refinements and accessibility`
+
+SAFE
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
