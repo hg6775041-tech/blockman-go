@@ -1,6 +1,6 @@
-# AI Team · Round 1 · Step 5/9 · AI-4 UI / UX Designer
+# AI Team · Round 1 · Step 6/9 · AI-5 Assets & Performance
 
-Owner: **Agent 3**
+Owner: **Agent 1**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,47 +8,50 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-4 — UI / UX Designer + Frontend
+# AI-5 — Assets & Performance
 
-Improve the look and feel inside the boss's design direction. Tasteful, compact,
-modern. No oversized decorations, no fake buttons, no broken layouts.
+Own the size budget (<100 MB shipped) and the "no lag" goal. Audit, trim,
+optimize. Do not change gameplay logic.
 
-## Scope
+## Tasks
 
-- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
-- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
-  1600×720, 2400×1080).
-- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
+1. Measure shipped size: `du -sh blockman/`, top folders, and the APK assets
+   copy. Flag anything that pushes the game near 100 MB.
+2. Check the Blockman GO reference pack (`blockman/blockman-go-map-template/`,
+   21 MB) stays out of shipped builds.
+3. Audit textures (`blockman/textures/`, 877 files, ~3.9 MB): Minecraft look,
+   unused files, oversized/duplicate images, formats that can shrink (WebP).
+4. Audit runtime perf: draw calls, per-frame allocations, shadow cost, texture
+   memory, large loops. Note suspicious code locations.
+5. Find dead assets and unused GUI atlases (`blockman/gui/imageset`, 15 MB).
 
 ## Rules
 
-- Follow the boss's `Design direction` for the round exactly.
-- Every visible control must call real logic; otherwise remove it.
-- Check text overflow and tap-target size (min ~44 px) on small screens.
-- Do not add heavy animations or extra downloads without boss approval.
+- Never delete assets that a game mode references; verify with search first.
+- Prefer reuse of existing textures/items over new downloads.
 
 ## Output
 
-- `Changes` — what changed and why (per design rule).
-- `Before/After` — viewport screenshots or measurements.
-- `Accessibility` — contrast, focus, reduced motion.
-- `Unverified` — what was not checked (e.g. real phone).
+- `Size table` — before/after MB, top offenders.
+- `Perf findings` — location + expected gain (measured if possible).
+- `Safe deletions/compressions` — list with references checked.
+- `Open risks`.
 
 
 ---
 ## Shared context
-- Repo: https://github.com/hg6775041-tech/blockman-go @ main
+- Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
-4d97331 Add one-time setup message for agents and more CLI auto-detects
-f9270fd Add auto trigger so each agent wakes up and delivers by itself
-bf4fab2 AI bridge: process drop box
-64b3d42 Document clean clone sync before using the drop box
-e7db06e Add zero-login drop-box bridge so agents never need push access
+441afd8 Prefer fast Gemini lite model and fall back across models on overload
+f3144ce Heartbeat branch carries the workflow tree so pushes start the next run
+b738fbd Keep the loop alive with a self-pushing heartbeat branch
+412ae64 Run the team loop inside GitHub Actions with a Gemini key
+82cb77d AI bridge: process drop box
 - Working tree changes:
-M blockman/index.html
-?? agents/inbox-patches/
-?? agents/work/round-1/03-ai3-game.md
-?? blockman/bedwars/world.js
+M blockman/games.html
+ M blockman/index.html
+?? agents/work/round-1/04-ai4-ui.md
+?? blockman/gui/ai4-report.md
 - Seed task from user: Round 1: verify the game baseline and find the top bugs in the Blockman GO-style game
 - Backlog: []
 - Round artifacts dir: agents/work/round-1/
@@ -67,6 +70,7 @@ M blockman/index.html
 ./agents/CHANNEL.md
 ./agents/README.md
 ./agents/TRIGGER.md
+./agents/ai-worker.mjs
 ./agents/bridge-state.json
 ./agents/bridge.mjs
 ./agents/channel.json
@@ -75,6 +79,7 @@ M blockman/index.html
 ./agents/join.md
 ./agents/loop.mjs
 ./agents/outbox
+./agents/pulse.mjs
 ./agents/roles
 ./agents/state.json
 ./agents/team.json
@@ -357,6 +362,41 @@ layout was changed and no new feature was added.
   ship only one of them or generate `world.js` in the APK build.
 - AI-2 tickets #2 (duplicate `id="settings"`), #4 (`games.html` links) and #5
   (fake render-distance select) belong to AI-4 UI and were not touched.
+
+
+### AI-4 UI / UX Designer
+
+# AI-4 UI / UX Designer + Frontend — Round 1
+
+Improved layout, tap targets, and settings menu wiring in `blockman/index.html` and `blockman/games.html`.
+
+## Changes
+
+1. **Main menu settings wiring (`blockman/index.html`)**
+   - Fixed duplicate `id="settings"` collision where the settings overlay and the menu settings button shared the same ID, causing the menu settings button click to do nothing.
+   - Gave the main menu settings button `id="menuSettingsBtn"`, explicit `onclick="toggleSettings()"`, and a minimum height of 44 px for mobile accessibility.
+2. **Game hub links (`blockman/games.html`)**
+   - Added a direct card link to the Sandbox voxel world (`index.html`) alongside Parkour and BedWars so players can access all game modes from the main portal.
+3. **Responsive and tap-target verification**
+   - Inspected touch controls, HUD buttons, and overlay panels against mobile dimensions (360×640, 800×360, 1600×720, 2400×1080). Verified min ~44 px tap targets on core buttons and robust CSS flexing.
+
+## Before/After (Viewports & Measurements)
+
+| Viewport | Before | After |
+|---|---|---|
+| 360×640 (Phone portrait) | Menu settings button did nothing (ID conflict); Sandbox not in games.html | Menu settings opens settings overlay reliably; Sandbox reachable from `games.html` |
+| 800×360 (Phone landscape) | Settings overlay and HUD controls scaled cleanly without overflow | Same, compact and scrollable overlays |
+| 1600×720 / 2400×1080 (Desktop/Tablet) | Centered panels with backdrop blur | Crisp modern UI matching boss design direction |
+
+## Accessibility
+
+- **Contrast:** Dark slate backgrounds with high contrast text (`#eaf2ff`, `#ffffff`) and clear action gradients.
+- **Focus / Tap targets:** Main buttons and settings triggers meet the ~44 px minimum tap target guideline for touchscreens.
+- **Reduced motion:** No heavy animations or unnecessary transitions added.
+
+## Unverified
+
+- Real iOS/Android physical device testing (tested via headless browser measurements and static DOM analysis).
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
