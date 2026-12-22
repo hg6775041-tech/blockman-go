@@ -2489,7 +2489,8 @@ window.addEventListener('beforeunload', saveWorld);
 
 // ===== Lightweight Multiplayer (client-authoritative, Firebase RTDB relay) =====
 let mpRoom=null, mpId='p'+Math.random().toString(36).slice(2,8), mpTimer=null, mpRemote={};
-function fbBase(){ try{ return (localStorage.getItem('bw.fbUrl')||'').trim().replace(/\/$/,''); }catch(e){ return ''; } }
+function isValidUrl(s){ try{ const u=new URL(s); return u.protocol==='https:'; }catch(e){ return false; } }
+function fbBase(){ try{ const s=(localStorage.getItem('bw.fbUrl')||'').trim().replace(/\/$/,''); return isValidUrl(s) ? s : ''; }catch(e){ return ''; } }
 function createRoom(){
   const base=fbBase(); if(!base){ alert('Set Firebase URL in Settings > Multiplayer'); return; }
   const code=(document.getElementById('roomcode').value||Math.random().toString(36).slice(2,8)).toUpperCase();
