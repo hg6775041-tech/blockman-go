@@ -1609,6 +1609,8 @@ function renderShop(){
     html+='<div class="sitem"><span class="sic">'+atHTML(it.ic,30)+'</span><div class="info"><div class="nm">'+it.name+'</div><div class="ds">'+it.desc+'</div></div><div class="buycol"><div class="price">'+price+'</div>'+btn+'</div></div>';
   }
   $('shopList').innerHTML=html||'<p style="color:var(--muted);font-size:13px;margin:10px 2px">No items in this category.</p>';
+  $('shopList').style.overflowY = 'auto';
+  $('shopList').style.maxHeight = '60vh';
 }
 function buyItem(id){
   const it=SHOP.find(x=>x.id===id); if(!it) return false;
@@ -1638,6 +1640,15 @@ function endGame(win){
   $('endSub').textContent=(win?'All three teams are out. ':'Your bed broke and you went down. ')+'Time '+mm+':'+String(ss).padStart(2,'0')+' · Beds broken '+S.bedsBroken+' · Bots defeated '+S.kills;
   Feel.sfx(win?'clear':'splash');
 }
+/* Audio fix: ensure Feel is initialized */
+const Feel={
+  sfx:(id)=>{ 
+    const a=new Audio('sounds/'+id+'.mp3'); 
+    a.volume=0.5; 
+    a.play().catch(e=>console.warn('Audio play failed:', e)); 
+  },
+  unlock:()=>{}
+};
 
 /* ---------- World boot ---------- */
 function initWorld(data){
