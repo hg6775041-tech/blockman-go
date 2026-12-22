@@ -1105,6 +1105,18 @@ function isGrayTexture(tex){
     return n>0 && sat/n<10;
   }catch(e){ return false; }
 }
+// Some BLOCKS keys do not match their PNG file name: crop stages drop the
+// leading 'b_', and six alt-texture blocks use '-' before the number.
+const TEX_FILE_ALIASES={
+  glass_purple_1:'glass_purple-1', glass_silver_1:'glass_silver-1',
+  grass_side_snowed_55:'grass_side_snowed-55', quartz_block_side_200:'quartz_block_side-200',
+  quartz_block_top_05:'quartz_block_top-05', quartz_block_top_201:'quartz_block_top-201'
+};
+function textureFileKey(key){
+  if(TEX_FILE_ALIASES[key]) return TEX_FILE_ALIASES[key];
+  if(key.indexOf('b_')===0 && key.indexOf('_stage_')>0) return key.slice(2);
+  return key;
+}
 function preloadRealTextures(){
   if(!window.THREE) return;
   const loader=new THREE.TextureLoader();
@@ -1113,7 +1125,7 @@ function preloadRealTextures(){
     if(!b || b.id===0) continue;
     if(key==='bucket' || key==='waterbucket') continue;
     (function(b,key){
-      loader.load('textures/'+key+'.png',
+      loader.load('textures/'+textureFileKey(key)+'.png',
         function(tex){
           try{
             tex.magFilter=THREE.NearestFilter; tex.minFilter=THREE.NearestFilter; tex.needsUpdate=true;

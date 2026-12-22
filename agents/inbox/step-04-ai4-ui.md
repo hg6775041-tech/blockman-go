@@ -1,4 +1,4 @@
-# AI Team · Round 1 · Step 4/9 · AI-3 Gameplay Engineer
+# AI Team · Round 1 · Step 5/9 · AI-4 UI / UX Designer
 
 Owner: **Agent 3**
 
@@ -8,44 +8,47 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-3 — Gameplay Engineer
+# AI-4 — UI / UX Designer + Frontend
 
-Fix gameplay/logic bugs and small features approved by the boss. Work in small
-diffs. Preserve every working system. Do not change UI layout (that is AI-4).
+Improve the look and feel inside the boss's design direction. Tasteful, compact,
+modern. No oversized decorations, no fake buttons, no broken layouts.
 
 ## Scope
 
-- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
-- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
-- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
+- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
+  1600×720, 2400×1080).
+- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
 
 ## Rules
 
-- Read the relevant code first. Edit existing files before creating new ones.
-- No fake features. If a control exists, it must do real work.
-- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
-  cap loops, reuse objects.
-- Check with `node --check` on any changed JS/HTML script block.
+- Follow the boss's `Design direction` for the round exactly.
+- Every visible control must call real logic; otherwise remove it.
+- Check text overflow and tap-target size (min ~44 px) on small screens.
+- Do not add heavy animations or extra downloads without boss approval.
 
 ## Output
 
-- `Tickets done` — id + what changed.
-- `Files changed` — list.
-- `How verified` — command/test output (or say "not verified").
-- `Carry-over` — anything left.
+- `Changes` — what changed and why (per design rule).
+- `Before/After` — viewport screenshots or measurements.
+- `Accessibility` — contrast, focus, reduced motion.
+- `Unverified` — what was not checked (e.g. real phone).
 
 
 ---
 ## Shared context
 - Repo: https://github.com/hg6775041-tech/blockman-go @ main
 - Last commits:
+4d97331 Add one-time setup message for agents and more CLI auto-detects
+f9270fd Add auto trigger so each agent wakes up and delivers by itself
+bf4fab2 AI bridge: process drop box
 64b3d42 Document clean clone sync before using the drop box
 e7db06e Add zero-login drop-box bridge so agents never need push access
-898e229 Record AI-1 Scout report for round 1 and emit the AI-2 Bug Hunter task
-4325c0a Start round 1: boss brief and AI-1 Scout task, new public repo docs
-5ade052 Open the AI team to 4 agents and add public join instructions
 - Working tree changes:
-?? agents/work/round-1/02-ai2-bug.md
+M blockman/index.html
+?? agents/inbox-patches/
+?? agents/work/round-1/03-ai3-game.md
+?? blockman/bedwars/world.js
 - Seed task from user: Round 1: verify the game baseline and find the top bugs in the Blockman GO-style game
 - Backlog: []
 - Round artifacts dir: agents/work/round-1/
@@ -63,15 +66,19 @@ e7db06e Add zero-login drop-box bridge so agents never need push access
 ./agents/BOSS-PLAN.md
 ./agents/CHANNEL.md
 ./agents/README.md
+./agents/TRIGGER.md
+./agents/bridge-state.json
 ./agents/bridge.mjs
 ./agents/channel.json
 ./agents/inbox
+./agents/inbox-patches
 ./agents/join.md
 ./agents/loop.mjs
 ./agents/outbox
 ./agents/roles
 ./agents/state.json
 ./agents/team.json
+./agents/trigger.mjs
 ./agents/work
 ./blockman
 ./blockman/GLTFLoader.js
@@ -280,6 +287,76 @@ JS syntax: all inline scripts and external JS files pass `node --check`
   - 72 crop keys have a `b_` prefix in code, e.g. `b_100001_wheat_stage_0` (`:401`), but the files are `textures/100001_wheat_stage_0.png` (no `b_`).
   - 6 keys use `_N`, the files use `-N`: `glass_purple_1`→`glass_purple-1.png`, `glass_silver_1`→`glass_silver-1.png`, `grass_side_snowed_55`→`grass_side_snowed-55.png`, `quartz_block_side_200`→`quartz_block_side-200.png`, `quartz_block_top_05`→`quartz_block_top-05.png`, `quartz_block_top_201`→`quartz_block_top-201.png` (all six target files exist).
 - **Impact:** Missing textures fall back to `makeTexProcedural` (`:1032`) with `color: 0xffffff`, so these 78 blocks re
+
+### AI-3 Gameplay Engineer
+
+# AI-3 Gameplay — Round 1
+
+Read: `agents/BOSS-PLAN.md`, `agents/roles/ai3-gameplay.md`, the boss brief, AI-1
+scout report and AI-2 bug report (`agents/work/round-1/02-ai2-bug.md`). No UI
+layout was changed and no new feature was added.
+
+## Tickets done
+
+1. **[P0, AI-2 #1] BedWars cannot load from `file://` (offline / APK) —
+   `bedwars/world.js` missing.** `blockman/bedwars.html:1669` loads
+   `bedwars/world.js` on `file:`, but the folder only had `world.json`.
+   - Added `blockman/bedwars/world.js` (591,187 bytes) generated from
+     `world.json` as `window.BW_WORLD = {...};`. Same map data (205,356 block
+     rows, beds, shops, gold signs, keys).
+   - Regenerate after a `world.json` change:
+     `node -e "const fs=require('fs');fs.writeFileSync('blockman/bedwars/world.js','window.BW_WORLD = '+JSON.stringify(JSON.parse(fs.readFileSync('blockman/bedwars/world.json','utf8')))+';\n')"`
+   - HTTP path (`fetch('bedwars/world.json')`) is unchanged.
+2. **[P1, AI-2 #3] 78 block textures 404 on sandbox load.**
+   `blockman/index.html` `preloadRealTextures()` requested `textures/<key>.png`
+   for every `BLOCKS` key. 72 crop-stage keys have a `b_` prefix in code but not
+   in the file name; 6 alt-texture keys use `_N` in code but `-N` in the file
+   name. Added `textureFileKey()` (a 6-entry alias table + strip `b_` from
+   `*_stage_*` keys) and use it for the texture URL. The fallback procedural
+   texture and all other blocks are untouched.
+
+## Files changed
+
+- `blockman/bedwars/world.js` — new file, generated map for the `file:` path.
+- `blockman/index.html` — `TEX_FILE_ALIASES` + `textureFileKey()`, used at the
+  texture load call only (+13 / -1 lines).
+
+## How verified
+
+- `node --check blockman/bedwars/world.js` → OK.
+- Node `vm` run of `world.js`: `window.BW_WORLD` deep-equals `world.json`
+  (`blocks: 205356`) → `true`.
+- Static check over all 684 `BLOCKS` keys (textures folder listed):
+  missing PNGs before fix = 78, after fix = 0.
+- Inline script of `blockman/index.html` extracted and checked with
+  `node --check` → OK.
+- Headless Chromium (Playwright 1.49.1, SwiftShader WebGL) on
+  `file://.../blockman/bedwars.html`: `window.BW_WORLD` is defined
+  (`name,pal,keys,blocks,beds,shops,goldSigns`), `#start` overlay is shown
+  (`hidden=false`), and `bedwars/world.js` no longer fails to load. It used to
+  show `World did not load (bedwars/world.js missing).`
+- Headless Chromium over local HTTP on `index.html`: during page load and the
+  first seconds of the world, **0 failed requests, 0 texture 404s, 0 console
+  errors** (was 78 × 404 and 82 console error lines per AI-2). The test tab
+  then closed under software WebGL on this test machine before my page probe
+  ran, so I could not collect the full post-load runtime log here.
+- Size: `du -sm blockman` = 59 MB after the change (under 100 MB).
+- Not verified: Android WebView / APK build, and a full play session.
+
+## Carry-over
+
+- On `file://` in desktop Chromium, image textures (`hotbar/icons-atlas.png`,
+  `textures-bg/*.png`) still fail: the browser blocks `file://` images for
+  WebGL (`net::ERR_FAILED`, then `texImage2D` SecurityError if CORS is
+  disabled). This is a browser restriction, not a missing asset. The intended
+  offline path is the Android WebView APK (`setAllowFileAccessFromFileURLs`),
+  which I could not test here. Over HTTP all textures load. I tried disabling
+  `crossOrigin` for `file:` and reverted it: images loaded but WebGL then
+  rejected them, so no code change was kept for this.
+- `world.js` duplicates `world.json` (~591 KB). AI-5 / release can decide to
+  ship only one of them or generate `world.js` in the APK build.
+- AI-2 tickets #2 (duplicate `id="settings"`), #4 (`games.html` links) and #5
+  (fake render-distance select) belong to AI-4 UI and were not touched.
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
