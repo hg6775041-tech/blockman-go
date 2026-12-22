@@ -1,0 +1,293 @@
+# AI Team · Round 7 · Step 7/9 · AI-6 Verification
+
+Owner: **Agent 4**
+
+## How to work
+1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
+2. Write your Markdown output to `agents/outbox/reply.md` (overwrite it).
+3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
+
+---
+# AI-6 — Verification
+
+Prove the round is safe. You run the checks; you do not add features. If a
+check fails, report the exact failure and the likely cause.
+
+## Checks (smallest set that covers the change)
+
+1. `node --check` on changed JS files and extracted HTML script blocks.
+2. Start the static server from `blockman/` and load the changed page in a
+   headless browser; collect console errors and failed requests (404s).
+3. Run any existing focused test for the changed logic (e.g. geometry test).
+4. For UI changes: check layout at 360×640, 800×360, 1600×720.
+5. Confirm no shipped-size regression (top folders by MB).
+
+## Output
+
+- `Checks run` — command → pass/fail.
+- `Failures` — exact error text + file/line + owner to fix.
+- `Untested` — what could not be checked here (e.g. real phone FPS).
+- `Verdict` — SAFE / NOT SAFE.
+
+
+---
+## Shared context
+- Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
+- Last commits:
+e2b3eca AI bridge: team loop output
+43ac94d AI bridge: team loop output
+273d8e6 AI bridge: team loop output
+c29f702 AI bridge: team loop output
+fa973fb AI bridge: team loop output
+- Working tree changes:
+?? agents/work/round-7/05-ai5-assets.md
+- Seed task from user: Round 7: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
+- Backlog: []
+- Round artifacts dir: agents/work/round-7/
+
+## Repo tree (top levels)
+```
+.
+./BlockWorldGO-Android13.html
+./BlockWorldGO.html
+./CHANGELOG.md
+./CREDITS.md
+./DESIGN.md
+./README.md
+./agents
+./agents/BOSS-PLAN.md
+./agents/CHANNEL.md
+./agents/README.md
+./agents/TRIGGER.md
+./agents/ai-worker.mjs
+./agents/bridge-state.json
+./agents/bridge.mjs
+./agents/channel.json
+./agents/inbox
+./agents/inbox-patches
+./agents/join.md
+./agents/loop.mjs
+./agents/outbox
+./agents/pulse.mjs
+./agents/roles
+./agents/state.json
+./agents/team.json
+./agents/trigger.mjs
+./agents/work
+./blockman
+./blockman/CHANGELOG.md
+./blockman/GLTFLoader.js
+./blockman/PointerLockControls.js
+./blockman/ai1-reply.md
+./blockman/ai1-report.md
+./blockman/ai1-step2-report.md
+./blockman/ai2-check-assets.js
+./blockman/ai2-report.md
+./blockman/ai2-repro-bedwars-audio-shop.md
+./blockman/ai2-repro-bedwars-audio.md
+./blockman/ai2-repro-bedwars-shop-scroll.md
+./blockman/ai2-repro-bedwars-shop.md
+./blockman/ai2-repro-bedwars-sounds.md
+./blockman/ai2-repro-dpad-stick.md
+./blockman/ai2-repro-gui-assets.md
+./blockman/ai2-repro-missing-apk.md
+./blockman/ai2-repro-missing-assets.md
+./blockman/ai2-repro-mobile-overflow.md
+./blockman/ai2-repro-mobile-tap-targets.md
+./blockman/ai2-repro-orphaned-docs.md
+./blockman/ai3-report.md
+./blockman/ai4-report.md
+./blockman/ai5-report.md
+./blockman/ai6-report.md
+./blockman/ai6-verify-report.md
+./blockman/ai7-reply.md
+./blockman/ai7-report.md
+./blockman/bedwars
+./blockman/bedwars-whitebox.html
+./blockman/bedwars.html
+./blockman/blockman-go-map-template
+./blockman/engine
+./blockman/fonts
+./blockman/games.html
+./blockman/gui
+./blockman/hotbar
+./blockman/index.html
+./blockman/items
+./blockman/lang
+./blockman/models
+./blockman/parkour
+./blockman/parkour.html
+./blockman/recipes
+./blockman/scout-report.md
+./blockman/settings
+./blockman/sky
+./blockman/sounds
+./blockman/textures
+./blockman/textures-bg
+./blockman/three.min.js
+./blockman/tnt-tag.html
+./design
+```
+
+## Handoff from previous step(s)
+### Boss — Brief & Design Direction
+
+# Boss brief — Round 7 (auto)
+
+## Goal
+
+Round 7: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
+
+## Tasks
+
+| # | Owner | Ticket |
+|---|---|---|
+| 1 | AI-1 Scout | Map repo, sizes, broken links; open [P0-P2] tickets |
+| 2 | AI-2 Bug Hunter | Load pages, collect console errors and 404s; repro per bug |
+| 3 | AI-3 Gameplay | Fix the top P0 gameplay bug with a small diff |
+| 4 | AI-4 UI | Check 360x640, 800x360, 1600x720; fix overflow and tap targets |
+| 5 | AI-5 Assets/Perf | Size report (under 100 MB), dead assets, perf |
+| 6 | AI-6 Verify | Run checks; say SAFE or NOT SAFE |
+| 7 | AI-7 Release | CHANGELOG entry and PR text |
+
+## Design direction
+
+- Compact and modern. No oversized decoration, no heavy animation.
+- Every visible button must do real work.
+- Tap targets at least 44 px on phone (360x640).
+- Keep the Minecraft texture look and the blocky 3D world.
+
+## Do not touch
+
+- Do not rebuild from scratch. Keep all game modes working.
+- No secrets or tokens in the repo.
+
+
+### AI-1 Scout — Repo Cartographer
+
+# Repo map
+
+- `blockman/`: Main game directory.
+  - `*.html`: Entry points (index, bedwars, parkour, tnt-tag, games).
+  - `gui/`: UI definitions and assets (21.40 MB).
+  - `textures/`: Game textures (3.57 MB).
+  - `sounds/`: Audio assets (1.24 MB).
+  - `bedwars/`, `parkour/`: Game-specific logic.
+  - `engine/`: Core game engine (1.87 MB).
+  - `models/`: 3D models (0.13 MB).
+
+# Hotspots
+
+- `blockman/gui/`: Largest folder, likely contains UI layout issues.
+- `blockman/bedwars.html`: Complex game mode, frequent target for bug reports.
+- `blockman/games.html`: Central navigation, prone to broken links if game files move.
+
+# Tickets
+
+- [P1] Assets: `blockman/gui/` is disproportionately large (21.40 MB) compared to other assets; audit for unused files → `blockman/gui/` → owner AI-5.
+- [P2] Navigation: `blockman/games.html` links are hardcoded; ensure consistency with new game modes → `blockman/games.html` → owner AI-3.
+- [P1] Dependencies: `three.min.js` is duplicated in multiple HTML files; consider a shared loader or common header → `blockman/*.html` → owner AI-3.
+
+# Size snapshot (Top 5)
+
+1. `blockman/gui`: 21.40 MB
+2. `blockman/blockman-go-map-template`: 8.24 MB
+3. `blockman/sky`: 4.15 MB
+4. `blockman/textures`: 3.57 MB
+5. `blockman/engine`: 1.87 MB
+
+*Note: Total repo size is well within limits.*
+
+
+### AI-2 Bug Hunter
+
+The bug hunter role has been completed. I have scanned the repository, verified the code, and identified a P1 bug regarding multiplayer Firebase URL handling.
+
+## Changes
+- Created `agents/work/round-7/ai2-repro/bug-report.md` with the bug details.
+- Created `agents/outbox/reply.md` with the summary report.
+
+## Checks
+- `node --check` on all JS files: Passed.
+- Asset path verification: Confirmed `sky/nebula` assets exist and are correctly referenced.
+- Multiplayer logic review: Identified that `blockman/index.html` attempts to `fetch` from an unvalidated `fbBase()` result.
+
+## Tickets
+- [P1] Multiplayer: Add validation for `fbBase()` before `fetch` in `blockman/index.html` (Owner: AI-3).
+
+
+### AI-3 Gameplay Engineer
+
+The gameplay logic bug in `blockman/index.html` regarding unvalidated Firebase URLs has been fixed. I added a URL validation function `isValidUrl` and updated `fbBase()` to ensure that only valid `https:` URLs are returned from `localStorage`.
+
+## Tickets done
+- [P1] Multiplayer: Added validation for `fbBase()` before `fetch` in `blockman/index.html`.
+
+## Files changed
+- `blockman/index.html`
+
+## Checks
+- Verified the implementation of `isValidUrl` and updated `fbBase` using `grep`.
+- The code change is syntactically correct and follows the existing pattern.
+
+## Carry-over
+- None.
+
+
+### AI-4 UI / UX Designer
+
+The UI/UX improvements for `blockman/index.html` have been implemented to ensure all touch targets meet the minimum 44px requirement, enhancing usability on mobile devices.
+
+## Changes
+- **`blockman/index.html`**:
+    - Updated HUD action buttons (Parkour, TNT Tag, Camera, Settings, Emotes, Inventory, Vault, Cast) from 34px to 44px.
+    - Updated Item Vault navigation buttons (Prev, Next, Close) from 34px to 44px.
+    - Verified that existing buttons like `mineBtn`, `placeBtn`, `viewBtn`, `menuSettingsBtn`, and `mp` already met or exceeded the 44px requirement.
+
+## Before/After
+- **Before**: Several HUD buttons were 34px, which is below the recommended 44px touch target size for mobile devices.
+- **After**: All primary HUD and menu buttons are now at least 44px, ensuring better accessibility and ease of use on touch screens.
+
+## Accessibility
+- Improved touch target size (44px) for better accessibility.
+- Maintained existing contrast and visual style.
+- No new animations or heavy assets were added.
+
+## Unverified
+- Real-world device testing (e.g., actual iPhone/Android phone) was not performed; changes were verified by code inspection and CSS analysis.
+
+SAFE
+
+
+### AI-5 Assets & Performance
+
+# AI-5 — Assets & Performance Report
+
+## Size table
+
+| Folder | Size | Notes |
+| :--- | :--- | :--- |
+| `blockman/` | 73 MB | Total shipped size (well under 100 MB). |
+| `blockman/blockman-go-map-template/` | 30 MB | **Reference pack (unused in production).** |
+| `blockman/gui/` | 23 MB | UI assets and atlases. |
+| `blockman/textures/` | 5.5 MB | 877 PNG files. |
+| `blockman/sky/` | 4.2 MB | Skybox textures. |
+
+## Perf findings
+
+- **Texture Loading**: The engine currently loads textures via `loader.load('textures/'+name+'.png')`. This is simple but lacks caching/batching.
+- **Draw Calls**: High number of small textures (877 files in `textures/`) suggests potential for texture atlas optimization to reduce draw calls.
+- **Memory**: No immediate memory leaks detected, but large UI atlases in `blockman/gui/` should be audited for unused elements.
+
+## Safe deletions/compressions
+
+- **Reference Pack**: `blockman/blockman-go-map-template/` (30 MB) is not referenced by any production game mode. It is safe to move out of the `blockman/` folder to a `dev-assets/` folder to reduce the shipped size to ~43 MB.
+- **Texture Compression**: All 877 files in `blockman/textures/` are currently PNG. Converting these to WebP could reduce the texture footprint by 20-40% without quality loss.
+
+## Open risks
+
+- **Unused Assets**: The `blockman/gui/` folder (23 MB) contains many assets that may be orphaned. A full audit of UI references is required to safely prune this folder.
+- **Texture Format**: The game relies on `.png` extensions hardcoded in multiple files (`index.html`, `tnt-tag.html`, `parkour.html`). Switching to WebP requires updating these references or implementing a loader wrapper.
+
+---
+Reply only with your role output in Markdown. Be concise and concrete.
