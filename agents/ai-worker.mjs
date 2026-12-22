@@ -204,7 +204,7 @@ async function api(path, opts) {
   const res = await fetch(API_BASE + path, {
     ...opts,
     headers: { 'content-type': 'application/json', 'x-goog-api-key': KEY, ...(opts?.headers || {}) },
-    signal: AbortSignal.timeout(240000),
+    signal: AbortSignal.timeout(90000),
   });
   const text = await res.text();
   if (!res.ok) {
@@ -215,45 +215,59 @@ async function api(path, opts) {
   return text ? JSON.parse(text) : {};
 }
 
-async function pickModel() {
-  if (process.env.GEMINI_MODEL) return process.env.GEMINI_MODEL.trim();
+// Returns an ordered list of candidate models. The worker starts with the
+// first one and moves to the next when a model fails (503 overload, 404 gone, timeout).
+// Free tier note: gemini-flash-latest is often overloaded; the lite alias is fast.
+async function pickModels() {
+  const out = [];
+  const add = (m) => {
+    m = String(m || '').trim().replace(/^models\//, '');
+    if (m && !out.includes(m)) out.push(m);
+  };
+  const env = (process.env.GEMINI_MODEL || '').split(',').map((s) => s.trim()).filter(Boolean);
+  for (const m of env) add(m);
   try {
     const data = await api('/models', { method: 'GET' });
     const names = (data.models || [])
       .filter((m) => (m.supportedGenerationMethods || []).includes('generateContent'))
       .map((m) => String(m.name || '').replace(/^models\//, ''));
-    const alias = names.find((n) => n === 'gemini-flash-latest' || n === 'gemini-flash-latest-preview');
-    if (alias) return alias;
+    const has = (n) => names.includes(n);
+    if (!env.length) {
+      if (has('gemini-flash-lite-latest')) add('gemini-flash-lite-latest');
+      if (has('gemini-flash-latest')) add('gemini-flash-latest');
+    }
     const score = (n) => {
       if (!/flash/.test(n)) return -100;
+      if (/tts|image|audio|live|embed/.test(n)) return -100;
       let s = 0;
-      if (/latest/.test(n)) s += 5;
-      if (/lite/.test(n)) s -= 2;
-      if (/preview|experimental|exp\b/.test(n)) s -= 1;
+      if (/latest/.test(n)) s += 8;
+      if (/lite/.test(n)) s += 1;
+      if (/preview|experimental|exp\b/.test(n)) s -= 2;
       const v = /gemini-(\d+)(?:\.(\d+))?/.exec(n);
       if (v) s += Number(v[1]) + Number(v[2] || 0) / 10;
       return s;
     };
-    const best = names.filter((n) => score(n) > -100).sort((a, b) => score(b) - score(a))[0];
-    if (best) return best;
+    for (const n of names.filter((n) => score(n) > -100).sort((a, b) => score(b) - score(a))) add(n);
   } catch (e) {
     log('model list failed:', e.message.slice(0, 200));
   }
-  return 'gemini-flash-latest';
+  add('gemini-flash-lite-latest');
+  add('gemini-flash-latest');
+  return out;
 }
 
 async function generate(model, body) {
-  for (let attempt = 1; attempt <= 4; attempt++) {
+  for (let attempt = 1; attempt <= 3; attempt++) {
     try {
       return await api(`/models/${encodeURIComponent(model)}:generateContent`, {
         method: 'POST',
         body: JSON.stringify(body),
       });
     } catch (e) {
-      const retry = e.status === 429 || e.status === 500 || e.status === 503 || e.status === 504 || /timeout|fetch failed/i.test(e.message);
-      if (!retry || attempt === 4) throw e;
-      const wait = 15000 * attempt;
-      log(`retry ${attempt}/3 after ${wait} ms: ${e.message.slice(0, 120)}`);
+      const retry = e.status === 429 || e.status === 500 || e.status === 503 || e.status === 504 || /timeout|fetch failed|aborted/i.test(e.message);
+      if (!retry || attempt === 3) throw e;
+      const wait = 8000 * attempt;
+      log(`retry ${attempt}/2 after ${wait} ms: ${e.message.slice(0, 120)}`);
       await sleep(wait);
     }
   }
@@ -301,8 +315,9 @@ async function main() {
   if (!existsSync(promptAbs)) { log('prompt file missing: ' + promptRel); return; }
   const promptText = truncate(readFileSync(promptAbs, 'utf8'), 60000);
 
-  const model = await pickModel();
-  log(`round ${round} step ${pending.step + 1} role ${pending.role} owner ${pending.owner}: starting with ${model}`);
+  const models = await pickModels();
+  let modelIdx = 0;
+  log(`round ${round} step ${pending.step + 1} role ${pending.role} owner ${pending.owner}: starting with ${models[0]} (fallbacks: ${models.slice(1, 4).join(', ')})`);
 
   const contents = [{
     role: 'user',
@@ -328,11 +343,16 @@ async function main() {
       generationConfig: { temperature: 0.25, maxOutputTokens: 8192 },
     };
     let resp;
-    try {
-      resp = await generate(model, body);
-    } catch (e) {
-      fail('generate failed: ' + e.message.slice(0, 300));
-      return;
+    for (;;) {
+      try {
+        resp = await generate(models[modelIdx], body);
+        break;
+      } catch (e) {
+        const next = modelIdx + 1 < models.length;
+        log(`model ${models[modelIdx]} failed: ${e.message.slice(0, 160)}${next ? '; trying ' + models[modelIdx + 1] : ''}`);
+        if (!next) { fail('generate failed: ' + e.message.slice(0, 300)); return; }
+        modelIdx++;
+      }
     }
     const cand = resp?.candidates?.[0];
     const parts = cand?.content?.parts || [];
