@@ -52,7 +52,11 @@ function cmdPush() {
   const idx = '/tmp/pulse.index';
   spawnSync('rm', ['-f', idx]);
   const env = { ...process.env, GIT_INDEX_FILE: idx };
-  git(['read-tree', '--empty'], { env });
+  // Build the heartbeat tree from main's tree plus agents/heartbeat.json, so the
+  // branch also carries .github/workflows (GitHub reads workflow files from the
+  // pushed branch). The workflow itself always checks out main for the work.
+  const rt = git(['read-tree', 'origin/main'], { env });
+  if (rt.status !== 0) { log('read-tree origin/main failed: ' + (rt.stderr || '').slice(0, 200)); process.exitCode = 1; return; }
   const upd = git(['update-index', '--add', '--cacheinfo', `100644,${blob},agents/heartbeat.json`], { env });
   if (upd.status !== 0) { log('update-index failed: ' + (upd.stderr || '').slice(0, 200)); process.exitCode = 1; return; }
   const tree = git(['write-tree'], { env }).stdout.trim();
