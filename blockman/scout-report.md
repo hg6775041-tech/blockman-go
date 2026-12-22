@@ -1,32 +1,31 @@
-# AI-1 Scout Report — Round 2
+# AI-1 Scout Report — Round 3
 
-## Repo map
-- `blockman/games.html` — Central game mode selector hub (Parkour, BedWars, Sandbox).
-- `blockman/index.html` — Main Blockman GO sandbox voxel world & survival/creative engine.
-- `blockman/parkour.html` — 100-level parkour challenge + map world.
-- `blockman/bedwars.html` — BedWars 4v4 Elves War combat mode with bots, shop, and bed defense.
-- `blockman/tnt-tag.html` — Fast-paced explosive tag minigame.
-- `blockman/bedwars-whitebox.html` — Experimental/whitebox test environment for BedWars physics.
-- `blockman/engine/` — Core voxel engine, rendering, controls, and physics helpers.
-- `blockman/textures/`, `blockman/gui/`, `blockman/sky/`, `blockman/sounds/`, `blockman/items/`, `blockman/models/` — Asset repositories.
-- `tools/` — Asset generators and extractors.
+## Repo Map
+- `blockman/index.html` (~194 KB) — Sandbox voxel world & game engine.
+- `blockman/games.html` (~6.5 KB) — Main menu hub linking Parkour, BedWars, and Sandbox.
+- `blockman/bedwars.html` (~117 KB) — BedWars 4v4 game mode.
+- `blockman/parkour.html` (~103 KB) — Parkour obstacle course.
+- `blockman/tnt-tag.html` (~32 KB) — TNT Tag minigame.
+- `blockman/engine/` (~1.87 MB) — Modular engine scripts.
+- `blockman/gui/` (~21.4 MB) — GUI assets, inventory icons, menus.
+- `blockman/textures/` (~3.57 MB) — Voxel textures.
+- `blockman/sky/` (~4.15 MB) — Skyboxes.
+- `blockman/sounds/` (~1.24 MB) — Audio FX.
 
 ## Hotspots
-- `blockman/games.html` omits `tnt-tag.html` from the visual card grid.
-- `blockman/bedwars.html` and `blockman/parkour.html` share Three.js runtime.
-- Large `blockman/gui/` folder (21.4 MB).
-
-## Size snapshot
-- `blockman/gui`: 21.40 MB
-- `blockman/sky`: 4.15 MB
-- `blockman/textures`: 3.57 MB
-- `blockman/engine`: 1.87 MB
-- `blockman/sounds`: 1.24 MB
-- `blockman/bedwars`: 1.19 MB
-- `blockman/items`: 0.86 MB
-- Total `blockman/` size: **73 MB** (< 100 MB).
+1. Landing pages reference missing APK files (`download/BlockWorldGO.apk`).
+2. Mobile UI touch targets and responsive scaling across HTML games.
+3. Asset folder sizes (`gui/` and `sky/`).
 
 ## Tickets
-1. [P1] ui: Add TNT Tag card to `blockman/games.html` grid → `blockman/games.html:35` → owner AI-4 UI.
-2. [P2] gameplay: Verify bot navigation in `blockman/bedwars.html` → `blockman/bedwars.html` → owner AI-3 Gameplay.
-3. [P2] perf: Audit asset sizes in `blockman/gui/` → `blockman/gui/` → owner AI-5 Assets/Perf.
+1. [P1] `downloads`: Missing APK files referenced in landing pages → `BlockWorldGO.html` → owner AI-5 Assets/Perf
+2. [P1] `ui`: Verify 360x640 mobile touch targets and overflow → `blockman/games.html` → owner AI-4 UI
+3. [P2] `cleanup`: Check unreferenced design files → `design/difficulty-report.md` → owner AI-5 Assets/Perf
+
+## Size Snapshot
+1. `blockman/gui/`: 21.40 MB
+2. `blockman/blockman-go-map-template/`: 8.24 MB
+3. `blockman/sky/`: 4.15 MB
+4. `blockman/textures/`: 3.57 MB
+5. `blockman/sounds/`: 1.24 MB
+6. `blockman/engine/`: 1.87 MB
