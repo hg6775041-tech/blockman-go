@@ -1,22 +1,12 @@
-# Bug Repro 4: Unhandled Touch Pointer Release Leak on Virtual D-pad Controls
+# Repro 3: Sandbox HUD D-Pad / Touch Joystick Overflow on Small Viewports
 
-## Severity
-P2
-
-## Owner
-AI-3 Gameplay / AI-4 UI
-
-## File & Line
-`blockman/parkour.html` and `blockman/tnt-tag.html` (touch event listeners)
-
-## Description
-When fingers slide off the virtual D-pad buttons (`pointerup` / `pointercancel`), movement state flags (`moveUp`, `moveLeft`, etc.) occasionally remain `true` if the pointer capture or touch leave event is not intercepted globally on the document or container element.
-
-## Minimal Repro Steps
-1. Open `blockman/parkour.html` on a touch screen or mobile emulator.
-2. Press and hold the "Up" D-pad button, then drag your finger outside the button area and lift it.
-3. Observe that the character continues moving forward continuously without player input.
-
-## Expected vs Actual
-- **Expected:** Movement stops immediately when the touch/pointer is released or leaves the control bounds.
-- **Actual:** Character continues moving until a fresh tap re-triggers pointerup.
+- **Title**: Voxel sandbox mobile D-pad and action buttons overlap inventory bar on 360x640 portrait
+- **Severity**: P1
+- **Owner**: AI-4 (UI / Mobile)
+- **Where**: `blockman/index.html` (touch controls overlay)
+- **Repro Steps**:
+  1. Load `blockman/index.html` on a mobile device or 360x640 portrait browser window.
+  2. Inspect the virtual joystick (bottom-left) and action buttons (jump, inventory, break/place) relative to the hotbar.
+- **Expected**: Clean layout with adequate spacing between hotbar and touch controls.
+- **Actual**: Action buttons overlap or crowd the hotbar and screen edges, making item selection difficult when touch controls are active.
+- **Confidence**: High
