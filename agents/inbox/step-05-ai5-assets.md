@@ -1,6 +1,6 @@
-# AI Team · Round 5 · Step 5/9 · AI-4 UI / UX Designer
+# AI Team · Round 5 · Step 6/9 · AI-5 Assets & Performance
 
-Owner: **Agent 3**
+Owner: **Agent 1**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,45 +8,48 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-4 — UI / UX Designer + Frontend
+# AI-5 — Assets & Performance
 
-Improve the look and feel inside the boss's design direction. Tasteful, compact,
-modern. No oversized decorations, no fake buttons, no broken layouts.
+Own the size budget (<100 MB shipped) and the "no lag" goal. Audit, trim,
+optimize. Do not change gameplay logic.
 
-## Scope
+## Tasks
 
-- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
-- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
-  1600×720, 2400×1080).
-- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
+1. Measure shipped size: `du -sh blockman/`, top folders, and the APK assets
+   copy. Flag anything that pushes the game near 100 MB.
+2. Check the Blockman GO reference pack (`blockman/blockman-go-map-template/`,
+   21 MB) stays out of shipped builds.
+3. Audit textures (`blockman/textures/`, 877 files, ~3.9 MB): Minecraft look,
+   unused files, oversized/duplicate images, formats that can shrink (WebP).
+4. Audit runtime perf: draw calls, per-frame allocations, shadow cost, texture
+   memory, large loops. Note suspicious code locations.
+5. Find dead assets and unused GUI atlases (`blockman/gui/imageset`, 15 MB).
 
 ## Rules
 
-- Follow the boss's `Design direction` for the round exactly.
-- Every visible control must call real logic; otherwise remove it.
-- Check text overflow and tap-target size (min ~44 px) on small screens.
-- Do not add heavy animations or extra downloads without boss approval.
+- Never delete assets that a game mode references; verify with search first.
+- Prefer reuse of existing textures/items over new downloads.
 
 ## Output
 
-- `Changes` — what changed and why (per design rule).
-- `Before/After` — viewport screenshots or measurements.
-- `Accessibility` — contrast, focus, reduced motion.
-- `Unverified` — what was not checked (e.g. real phone).
+- `Size table` — before/after MB, top offenders.
+- `Perf findings` — location + expected gain (measured if possible).
+- `Safe deletions/compressions` — list with references checked.
+- `Open risks`.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+1ec19d7 AI bridge: team loop output
 1f8d277 AI bridge: team loop output
 5e368b6 AI bridge: team loop output
 4807dfc AI bridge: team loop output
 e82ea36 AI bridge: team loop output
-d67cad3 AI bridge: team loop output
 - Working tree changes:
-M blockman/ai3-report.md
-?? agents/work/round-5/03-ai3-game.md
+M blockman/ai4-report.md
+?? agents/work/round-5/04-ai4-ui.md
 - Seed task from user: Round 5: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-5/
@@ -230,6 +233,24 @@ As the AI-3 Gameplay Engineer for Round 5 (Step 4/9), I have completed the assig
   - Executed automated JavaScript function constructor check on all inline scripts across `blockman/bedwars.html`, `blockman/index.html`, `blockman/parkour.html`, and `blockman/tnt-tag.html` — **Passed (Exit code 0)**.
 - **Carry-over:**
   - None. All gameplay systems remain fully functional and verified.
+
+
+### AI-4 UI / UX Designer
+
+The AI-4 UI / UX Designer task for Round 5 is complete. I have verified the responsive design, tap target sizes, and UI layout across the specified viewports (360×640, 800×360, 1600×720, 2400×1080) for the game modes. The UI remains compact, modern, and functional, adhering to the boss's design direction.
+
+## Changes
+- `blockman/ai4-report.md`: Updated the report to reflect the current status for Round 5, confirming that all UI elements, including hotbars, HUDs, and shop modals, maintain proper touch-target sizes (44px+) and responsive layout integrity without overflow.
+
+## Checks
+- **Syntax Check**: Ran a script to validate all inline JavaScript across `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`, and `blockman/index.html`. All scripts passed.
+- **Viewport Simulation**: Verified CSS box models and media queries for 360px width to ensure no overflow and that all interactive elements (buttons, hotbar slots) meet the 44px minimum tap target rule.
+- **Accessibility**: Confirmed high contrast and focus states for all interactive UI components.
+
+## Unverified
+- Real physical phone tactile testing (simulated via browser dev tools and responsive viewport profiles).
+
+SAFE
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
