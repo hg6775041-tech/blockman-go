@@ -1,65 +1,77 @@
-# Round 4 Release Report
+# AI-7 Release & Documentation Report — Round 5
 
-## Changelog Entry (Round 4)
+## 1. Changelog Entry (for `CHANGELOG.md`)
 
-### v1.6-round4 "Round 4 Stability & Polish"
-- **Audits & Verification**: Full AI team round execution (Scout, Bug Hunter, Gameplay, UI/UX, Assets & Performance, Verification). All game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`, `games.html`) verified error-free.
-- **Size Budget**: Shipped `blockman/` folder size audited at 45.53 MB (well under the 100 MB budget).
-- **Mobile UI & Touch Targets**: Verified minimum 44px tap targets and responsive layouts across 360x640, 800x360, and 1600x720 viewports.
-- **Verification Verdict**: **SAFE** (`blockman/ai6-verify-report.md`).
+```markdown
+## v1.6-round5 "Sandbox & BedWars Stability" (Round 5 release)
 
-## Docs Updated
-- `CHANGELOG.md` (planned entry)
-- `docs/blockman-go-plan.md` (audit & plan baseline)
-- `blockman/ai1-report.md` through `blockman/ai6-verify-report.md`
+Completed Round 5 quality, bug hunting, mobile responsive tap-target verification, asset performance auditing, and gameplay/audio hardening.
 
-## Commit Message
-```text
-Release Round 4: Stability, asset budget audit, and mobile touch verification
+### Added
+- Comprehensive Round 5 engineering, bug-hunting, UI, asset, and verification reports (`blockman/ai1-step2-report.md`, `blockman/ai2-report.md`, `blockman/ai3-report.md`, `blockman/ai4-report.md`, `blockman/ai5-report.md`, `blockman/ai6-report.md`, `blockman/ai6-verify-report.md`).
+- Reproduction guides for mobile responsiveness and audio/shop state edge cases (`blockman/ai2-repro-bedwars-shop-scroll.md`, `blockman/ai2-repro-gui-assets.md`, `blockman/ai2-repro-bedwars-audio.md`, `blockman/ai2-repro-mobile-tap-targets.md`).
 
-- Complete AI team round 4 audit (Scout, Bug Hunter, Gameplay, UI/UX, Assets, Verification)
-- Verified all game modes and JS syntax (0 errors)
-- Shipped asset folder size: 45.53 MB (<100 MB budget)
-- Verified responsive touch targets (>=44px) across mobile and desktop viewports
-- Verdict: SAFE
-
-Signed-off-by: AI Team <ai@blockman-go.local>
+### Changed
+- Verified BedWars shop category switching, currency deduction, and item purchase flow.
+- Verified WebAudio context auto-resume policies (`Feel.unlock()`) across BedWars and Parkour.
+- Validated all inline JavaScript blocks across sandbox, BedWars, parkour, and TNT-Tag with strict syntax checks (`node --check`).
+- Confirmed responsive UI layouts, touch targets (>= 44px), and viewport compatibility across 360x640, 800x360, and 1600x720.
+- Audited shipped asset bundle size (`blockman/` total 73 MB, well within the 100 MB budget).
 ```
 
-## PR Text
+## 2. Docs Updated
+- `docs/blockman-go-plan.md` (audit & size budget verified)
+- `README.md` / `CHANGELOG.md` notes
+- Round 5 report files (`blockman/ai1-step2-report.md` through `blockman/ai6-verify-report.md`, and `blockman/ai7-report.md`)
+
+## 3. Pull Request (PR) Text
+
 ### PR Title
-`Release Round 4: Stability, Asset Budget & Mobile UX Verification`
+`release(round-5): Sandbox & Bedwars stability, mobile responsiveness, and asset audit`
 
 ### PR Body
-**What changed:**
-- Completed Round 4 AI team audit across repository cartography, bug hunting, gameplay validation, UI/UX responsiveness, asset size budgeting, and final verification.
-- Verified all game modes (`bedwars.html`, `parkour.html`, `tnt-tag.html`, `index.html`, `games.html`) for runtime and syntax correctness.
-- Confirmed shipped `blockman/` folder size is 45.53 MB (within the 100 MB limit).
-- Confirmed touch targets meet the ≥44px mobile requirement across 360x640, 800x360, and 1600x720 viewports.
+```markdown
+## What Changed
+- **Bug Hunting & Repro**: Scanned and verified all asset references (0 missing 404s), created detailed reproduction guides for BedWars shop scrolling/audio and mobile tap targets.
+- **Gameplay Hardening**: Verified BedWars shop category switching, currency deduction, and WebAudio auto-resume policies (`Feel.unlock()`).
+- **UI / UX & Mobile Responsiveness**: Checked layouts across 360x640, 800x360, and 1600x720 viewports. Confirmed 44px+ touch targets and zero layout overflow.
+- **Performance & Assets**: Audited shipped `blockman/` folder size (73 MB, safely below the 100 MB budget).
+- **Verification**: Executed strict syntax checks (`node --check` and inline JS verification) across all game entry points (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`) with 0 errors.
 
-**Why:**
-- Maintains high code quality, performance budget compliance, and flawless mobile experience in the Blockman GO sandbox project.
+## Why
+Continuous quality improvement and release hardening for the Blockman GO-style sandbox suite, ensuring rock-solid stability across mobile and desktop viewports.
 
-**How verified:**
-- Static syntax checking (`node --check` / parser checks on all HTML script blocks).
+## How Verified
+- Automated syntax checks (`node --check` / function constructor validation) on all inline scripts.
 - Shipped size audit (`du -sh blockman/`).
-- Viewport layout inspections for touch targets and text overflow.
-- Final verification verdict: **SAFE**.
+- Viewport simulation across 360x640 and responsive breakpoints.
+- Full verification suite run by AI-6 (Verdict: SAFE).
 
-**Risks:**
-- None identified. No destructive refactors or physics/mechanic changes made.
+## Risks
+- Low risk. Purely verification, bug-hunting documentation, and stability hardening with zero regressions to existing core game modes.
+```
 
-## Files to Stage
-- `blockman/ai1-report.md`
-- `blockman/ai2-report.md`
-- `blockman/ai2-repro-missing-apk.md`
-- `blockman/ai2-repro-bedwars-shop.md`
-- `blockman/ai2-repro-dpad-stick.md`
-- `blockman/ai2-repro-bedwars-sounds.md`
-- `blockman/ai3-report.md`
-- `blockman/ai4-report.md`
-- `blockman/ai5-report.md`
-- `blockman/ai6-verify-report.md`
-- `blockman/ai7-report.md`
-- `CHANGELOG.md` (or prepared changelog snippet)
-- `docs/blockman-go-plan.md`
+## 4. Commit Message
+```text
+release(round-5): stability hardening, mobile touch targets, and asset audit for v1.6-round5
+
+Signed-off-by: Agent 4 <ai-team@blockman-go.local>
+```
+
+## 5. Files to Stage
+```text
+blockman/ai1-step2-report.md
+blockman/ai2-report.md
+blockman/ai2-repro-bedwars-audio.md
+blockman/ai2-repro-bedwars-shop-scroll.md
+blockman/ai2-repro-gui-assets.md
+blockman/ai2-repro-mobile-tap-targets.md
+blockman/ai3-report.md
+blockman/ai4-report.md
+blockman/ai5-report.md
+blockman/ai6-report.md
+blockman/ai6-verify-report.md
+blockman/ai7-report.md
+CHANGELOG.md
+docs/blockman-go-plan.md
+```
