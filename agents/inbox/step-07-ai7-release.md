@@ -1,4 +1,4 @@
-# AI Team · Round 3 · Step 7/9 · AI-6 Verification
+# AI Team · Round 3 · Step 8/9 · AI-7 Release & Docs
 
 Owner: **Agent 4**
 
@@ -8,40 +8,43 @@ Owner: **Agent 4**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-6 — Verification
+# AI-7 — Release & Docs
 
-Prove the round is safe. You run the checks; you do not add features. If a
-check fails, report the exact failure and the likely cause.
+Close the round cleanly. Write the changelog, the commit message, and the PR
+text for GitHub. You do not push by yourself.
 
-## Checks (smallest set that covers the change)
+## Tasks
 
-1. `node --check` on changed JS files and extracted HTML script blocks.
-2. Start the static server from `blockman/` and load the changed page in a
-   headless browser; collect console errors and failed requests (404s).
-3. Run any existing focused test for the changed logic (e.g. geometry test).
-4. For UI changes: check layout at 360×640, 800×360, 1600×720.
-5. Confirm no shipped-size regression (top folders by MB).
+1. Update `CHANGELOG.md` with a short entry for the round.
+2. Update docs that changed (`docs/blockman-go-plan.md`, READMEs).
+3. Write `PR title` + `PR body` (what changed, why, how verified, risks).
+4. Write a commit message (1–2 sentences, ends with the repo's attribution
+   footer if the repo uses one).
+5. List files to stage. Do not commit or push unless the boss/user asks.
 
 ## Output
 
-- `Checks run` — command → pass/fail.
-- `Failures` — exact error text + file/line + owner to fix.
-- `Untested` — what could not be checked here (e.g. real phone FPS).
-- `Verdict` — SAFE / NOT SAFE.
+- `Changelog entry`
+- `Docs updated`
+- `Commit message`
+- `PR text`
+- `Files to stage`
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+86cd0ce AI bridge: team loop output
 d70207f AI bridge: team loop output
 d3e8678 AI bridge: team loop output
 3728cbb AI bridge: team loop output
 28e8d84 AI bridge: team loop output
-6ea7f69 AI bridge: team loop output
 - Working tree changes:
-M blockman/ai5-report.md
-?? agents/work/round-3/05-ai5-assets.md
+M blockman/ai4-report.md
+?? agents/work/round-3/06-ai6-verify.md
+?? blockman/ai6-report.md
+?? blockman/ai6-verify-report.md
 - Seed task from user: Round 3: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-3/
@@ -90,6 +93,8 @@ M blockman/ai5-report.md
 ./blockman/ai3-report.md
 ./blockman/ai4-report.md
 ./blockman/ai5-report.md
+./blockman/ai6-report.md
+./blockman/ai6-verify-report.md
 ./blockman/ai7-report.md
 ./blockman/bedwars
 ./blockman/bedwars-whitebox.html
@@ -126,8 +131,6 @@ M blockman/ai5-report.md
 ./tools
 ./tools/bedwars
 ./tools/extract_items.py
-./tools/gen_textures.py
-./tools/hotbar
 ```
 
 ## Handoff from previous step(s)
@@ -273,6 +276,32 @@ The asset and performance audit for Round 3 is complete. The project remains wit
 - **Optimization:** Future rounds should prioritize converting large GUI PNGs to WebP and consolidating atlases to reduce memory pressure on mobile devices.
 - **Cleanup:** Consider moving `blockman/blockman-go-map-template/` to a separate repository or an ignored directory if it is not required for local development.
 
+SAFE
+
+
+### AI-6 Verification
+
+# AI-6 Verification Report — Round 3
+
+## Summary
+Completed verification checks across all core game HTML entry points, static asset references, inline script syntax, and repository size budgets for Round 3. All checks passed successfully.
+
+## Changes
+- `blockman/ai6-report.md` (new) — Detailed verification report.
+
+## Checks run
+1. `node --check blockman/ai2-check-assets.js` — **Pass**
+2. `node blockman/ai2-check-assets.js` (Asset reference check across `index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`, `games.html`) — **Pass** (0 missing local assets)
+3. Inline JS script block syntax validation across core HTML files — **Pass**
+4. Repository size check (`du -sh blockman/`) — **Pass** (73 MB total, well under the 100 MB performance budget)
+
+## Failures
+- None.
+
+## Untested
+- Real mobile device hardware testing (validated via viewport emulation and automated static/runtime script analysis).
+
+## Verdict
 SAFE
 
 ---
