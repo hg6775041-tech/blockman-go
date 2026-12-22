@@ -122,6 +122,9 @@ function toolRunCommand({ command } = {}) {
   if (typeof command !== 'string' || !command.trim()) throw new Error('command must be a non-empty string');
   const cmd = command.trim();
   if (BAD_CMD.test(cmd)) throw new Error('command not allowed: ' + cmd.slice(0, 80));
+  // Team scripts advance the loop state. Only --check and --status are read-only.
+  const teamScript = /(?:^|[\s/])(?:[\w.-]+\/)*(?:loop|bridge|pulse|trigger|ai-worker)\.mjs\b(?:\s+(--check|--status)\b)?/.exec(cmd);
+  if (teamScript && !teamScript[1]) throw new Error('do not run team scripts (loop/bridge/pulse/trigger/ai-worker) yourself; the workflow runs them after your report');
   const first = cmd.split(/\s+/)[0];
   if (!ALLOWED_CMD.has(first)) throw new Error(`command "${first}" is not allowed; allowed: ${[...ALLOWED_CMD].join(', ')}`);
   const r = run('bash', ['-lc', cmd], { timeout: 150000, maxBuffer: 16 * 1024 * 1024 });
@@ -289,6 +292,7 @@ function systemPrompt(role, round, step) {
     '- No network calls, no new dependencies, no large binaries. Keep the blockman/ folder under 100 MB total.',
     '- Make the smallest useful diff. If the prompt asks only for a report or verification, do not edit game files unless the prompt says to fix something.',
     '- Do not invent test results. Only say you checked something if a command actually ran.',
+    '- Do not run the team scripts (agents/loop.mjs, bridge.mjs, pulse.mjs, trigger.mjs, ai-worker.mjs) except the read-only `node agents/loop.mjs --check` and `--status`. Writing the final report is enough; the workflow ingests it.',
     '',
     'When the work is done, stop calling tools and write your final report as Markdown in the reply text.',
     'The report is saved as this step\'s output (agents/work/round-<n>/<step>-<role>.md). Start with a short summary, then "## Changes" (files and lines), then "## Checks" (exact commands and results), then any tickets/notes for the next step.',

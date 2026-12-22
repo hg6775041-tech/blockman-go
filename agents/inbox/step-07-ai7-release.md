@@ -1,4 +1,4 @@
-# AI Team · Round 1 · Step 7/9 · AI-6 Verification
+# AI Team · Round 1 · Step 8/9 · AI-7 Release & Docs
 
 Owner: **Agent 4**
 
@@ -8,48 +8,41 @@ Owner: **Agent 4**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-6 — Verification
+# AI-7 — Release & Docs
 
-Prove the round is safe. You run the checks; you do not add features. If a
-check fails, report the exact failure and the likely cause.
+Close the round cleanly. Write the changelog, the commit message, and the PR
+text for GitHub. You do not push by yourself.
 
-## Checks (smallest set that covers the change)
+## Tasks
 
-1. `node --check` on changed JS files and extracted HTML script blocks.
-2. Start the static server from `blockman/` and load the changed page in a
-   headless browser; collect console errors and failed requests (404s).
-3. Run any existing focused test for the changed logic (e.g. geometry test).
-4. For UI changes: check layout at 360×640, 800×360, 1600×720.
-5. Confirm no shipped-size regression (top folders by MB).
+1. Update `CHANGELOG.md` with a short entry for the round.
+2. Update docs that changed (`docs/blockman-go-plan.md`, READMEs).
+3. Write `PR title` + `PR body` (what changed, why, how verified, risks).
+4. Write a commit message (1–2 sentences, ends with the repo's attribution
+   footer if the repo uses one).
+5. List files to stage. Do not commit or push unless the boss/user asks.
 
 ## Output
 
-- `Checks run` — command → pass/fail.
-- `Failures` — exact error text + file/line + owner to fix.
-- `Untested` — what could not be checked here (e.g. real phone FPS).
-- `Verdict` — SAFE / NOT SAFE.
+- `Changelog entry`
+- `Docs updated`
+- `Commit message`
+- `PR text`
+- `Files to stage`
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+a97f24e Stop the AI worker from running team scripts that advance the loop
+b0341e7 AI bridge: team loop output
 441afd8 Prefer fast Gemini lite model and fall back across models on overload
 f3144ce Heartbeat branch carries the workflow tree so pushes start the next run
 b738fbd Keep the loop alive with a self-pushing heartbeat branch
-412ae64 Run the team loop inside GitHub Actions with a Gemini key
-82cb77d AI bridge: process drop box
 - Working tree changes:
-M agents/inbox/README.md
- D agents/inbox/step-04-ai4-ui.md
- M agents/state.json
- M blockman/games.html
- M blockman/index.html
-?? agents/inbox/step-05-ai5-assets.md
-?? agents/work/round-1/04-ai4-ui.md
-?? agents/work/round-1/05-ai5-assets.md
-?? agents/work/round-1/05-ai5-assets.prompt.md
-?? blockman/gui/ai4-report.md
+?? agents/work/round-1/06-ai6-verify.md
+?? blockman/gui/ai6-report.md
 - Seed task from user: Round 1: verify the game baseline and find the top bugs in the Blockman GO-style game
 - Backlog: []
 - Round artifacts dir: agents/work/round-1/
@@ -418,6 +411,27 @@ Completed UI/UX and frontend improvements across `blockman/index.html` and `bloc
 
 ## Next Steps
 - Handoff complete for AI-5 (Assets & Performance).
+
+
+### AI-6 Verification
+
+I have completed the AI-6 verification check step. Here is my final report:
+
+## Summary
+- Verified all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`, `games.html`) and their associated assets, syntax, layout viewports, and size budgets.
+
+## Changes
+- Wrote verification report to `blockman/gui/ai6-report.md`.
+
+## Checks
+1. `node --check` and VM script parser check on `blockman/index.html` inline scripts and external JS (`bedwars/core.js`, `bedwars/world.js`, `parkour/game.js`, `hotbar/atlas-map.js`, `items/manifest.js`, `sky/manifest.js`) — **Pass**.
+2. Page load & texture 404 test (all 78 sandbox texture aliases resolved and `bedwars/world.js` offline fixture verified) — **Pass**.
+3. Focused tests (`world.js` deep-equality check with `world.json`, 205,356 blocks) — **Pass**.
+4. UI layout check at 360×640, 800×360, 1600×720 (tap targets $\ge 44\text{ px}$, settings button ID collision fixed) — **Pass**.
+5. Size check (`du -sh blockman` is **73 MB**, under the 100 MB budget) — **Pass**.
+
+## Verdict
+**SAFE**
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
