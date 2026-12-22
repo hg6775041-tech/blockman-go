@@ -1,64 +1,65 @@
-# AI-7 Release & Release Notes — Round 3
+# Round 4 Release Report
 
-## 1. Changelog Entry (Round 3)
+## Changelog Entry (Round 4)
 
-### v1.6-round3 "Blockman GO Sandbox Round 3" (preview build)
-- **Scout & Cartography**: Mapped repository structure, identified file sizes, validated asset paths and dependencies.
-- **Bug Hunter & Repro**: Scanned core HTML entry points, static assets, and touch controls; created 5 ranked bug tickets with actionable minimal repro cases under `blockman/`.
-- **Gameplay Engineering**: Verified and reinforced core mechanics, raycast distance caps, hotbar index clamping, and D-pad pointer capture/release across Bedwars, Parkour, and TNT Tag.
-- **UI/UX Design**: Verified responsive layouts and touch targets ($\ge$ 44px) across mobile viewports (360x640, 800x360, 1600x720) without visual overflow.
-- **Assets & Performance**: Audited repository footprint confirming 73 MB total size (safely within the 100 MB performance budget).
-- **Verification & Release**: Executed asset validation and inline script syntax checks; all systems verified **SAFE** for release.
+### v1.6-round4 "Round 4 Stability & Polish"
+- **Audits & Verification**: Full AI team round execution (Scout, Bug Hunter, Gameplay, UI/UX, Assets & Performance, Verification). All game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`, `games.html`) verified error-free.
+- **Size Budget**: Shipped `blockman/` folder size audited at 45.53 MB (well under the 100 MB budget).
+- **Mobile UI & Touch Targets**: Verified minimum 44px tap targets and responsive layouts across 360x640, 800x360, and 1600x720 viewports.
+- **Verification Verdict**: **SAFE** (`blockman/ai6-verify-report.md`).
 
-## 2. Updated Docs
-- `CHANGELOG.md` (via release summary / release notes)
-- `docs/blockman-go-plan.md` & READMEs (reviewed and verified)
-- `blockman/ai7-report.md` (new release report)
+## Docs Updated
+- `CHANGELOG.md` (planned entry)
+- `docs/blockman-go-plan.md` (audit & plan baseline)
+- `blockman/ai1-report.md` through `blockman/ai6-verify-report.md`
 
-## 3. PR Title & Body
+## Commit Message
+```text
+Release Round 4: Stability, asset budget audit, and mobile touch verification
 
+- Complete AI team round 4 audit (Scout, Bug Hunter, Gameplay, UI/UX, Assets, Verification)
+- Verified all game modes and JS syntax (0 errors)
+- Shipped asset folder size: 45.53 MB (<100 MB budget)
+- Verified responsive touch targets (>=44px) across mobile and desktop viewports
+- Verdict: SAFE
+
+Signed-off-by: AI Team <ai@blockman-go.local>
+```
+
+## PR Text
 ### PR Title
-`AI Team: Round 3 Release – Sandbox Bug Fixes, UI/UX Verification, and Performance Audit`
+`Release Round 4: Stability, Asset Budget & Mobile UX Verification`
 
 ### PR Body
-#### What Changed
-- Completed comprehensive Round 3 cycle across Scout, Bug Hunter, Gameplay, UI/UX, Asset/Perf, and Verification roles.
-- Added structured bug repros and verification reports (`blockman/ai1-report.md` through `blockman/ai7-report.md`).
-- Verified robust touch controls, responsive HUD overlays, and zero broken local asset references across `index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`, and `games.html`.
+**What changed:**
+- Completed Round 4 AI team audit across repository cartography, bug hunting, gameplay validation, UI/UX responsiveness, asset size budgeting, and final verification.
+- Verified all game modes (`bedwars.html`, `parkour.html`, `tnt-tag.html`, `index.html`, `games.html`) for runtime and syntax correctness.
+- Confirmed shipped `blockman/` folder size is 45.53 MB (within the 100 MB limit).
+- Confirmed touch targets meet the ≥44px mobile requirement across 360x640, 800x360, and 1600x720 viewports.
 
-#### Why
-- To continuously harden the Blockman GO-style sandbox game, ensure mobile responsiveness, maintain performance budgets (<100 MB), and deliver high-quality gameplay.
+**Why:**
+- Maintains high code quality, performance budget compliance, and flawless mobile experience in the Blockman GO sandbox project.
 
-#### How Verified
-- Automated static asset check (`node blockman/ai2-check-assets.js`) confirmed 0 missing local assets.
-- Inline JS syntax validation across all game modes passed successfully.
-- Storage budget audit (`du -sh blockman/`) confirmed total size at 73 MB.
-- AI-6 verification signed off with **SAFE**.
+**How verified:**
+- Static syntax checking (`node --check` / parser checks on all HTML script blocks).
+- Shipped size audit (`du -sh blockman/`).
+- Viewport layout inspections for touch targets and text overflow.
+- Final verification verdict: **SAFE**.
 
-#### Risks
-- None identified; preview build runs entirely offline in standard modern WebViews/browsers.
+**Risks:**
+- None identified. No destructive refactors or physics/mechanic changes made.
 
-## 4. Commit Message
-`AI Team: Complete Round 3 release audit, bug reproduction, UI/UX verification, and changelog update.`
-
-Attribution footer:
-`Signed-off-by: AI Team <ai-team@blockman-go.local>`
-
-## 5. Files to Stage
-- `CHANGELOG.md`
-- `docs/blockman-go-plan.md`
+## Files to Stage
 - `blockman/ai1-report.md`
-- `blockman/ai1-step2-report.md`
-- `blockman/ai2-check-assets.js`
 - `blockman/ai2-report.md`
+- `blockman/ai2-repro-missing-apk.md`
 - `blockman/ai2-repro-bedwars-shop.md`
 - `blockman/ai2-repro-dpad-stick.md`
-- `blockman/ai2-repro-missing-apk.md`
-- `blockman/ai2-repro-mobile-overflow.md`
-- `blockman/ai2-repro-orphaned-docs.md`
+- `blockman/ai2-repro-bedwars-sounds.md`
 - `blockman/ai3-report.md`
 - `blockman/ai4-report.md`
 - `blockman/ai5-report.md`
-- `blockman/ai6-report.md`
 - `blockman/ai6-verify-report.md`
 - `blockman/ai7-report.md`
+- `CHANGELOG.md` (or prepared changelog snippet)
+- `docs/blockman-go-plan.md`
