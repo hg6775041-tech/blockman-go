@@ -1,4 +1,4 @@
-# AI Team · Round 9 · Step 4/9 · AI-3 Gameplay Engineer
+# AI Team · Round 9 · Step 5/9 · AI-4 UI / UX Designer
 
 Owner: **Agent 3**
 
@@ -8,45 +8,45 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-3 — Gameplay Engineer
+# AI-4 — UI / UX Designer + Frontend
 
-Fix gameplay/logic bugs and small features approved by the boss. Work in small
-diffs. Preserve every working system. Do not change UI layout (that is AI-4).
+Improve the look and feel inside the boss's design direction. Tasteful, compact,
+modern. No oversized decorations, no fake buttons, no broken layouts.
 
 ## Scope
 
-- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
-- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
-- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
+- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
+  1600×720, 2400×1080).
+- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
 
 ## Rules
 
-- Read the relevant code first. Edit existing files before creating new ones.
-- No fake features. If a control exists, it must do real work.
-- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
-  cap loops, reuse objects.
-- Check with `node --check` on any changed JS/HTML script block.
+- Follow the boss's `Design direction` for the round exactly.
+- Every visible control must call real logic; otherwise remove it.
+- Check text overflow and tap-target size (min ~44 px) on small screens.
+- Do not add heavy animations or extra downloads without boss approval.
 
 ## Output
 
-- `Tickets done` — id + what changed.
-- `Files changed` — list.
-- `How verified` — command/test output (or say "not verified").
-- `Carry-over` — anything left.
+- `Changes` — what changed and why (per design rule).
+- `Before/After` — viewport screenshots or measurements.
+- `Accessibility` — contrast, focus, reduced motion.
+- `Unverified` — what was not checked (e.g. real phone).
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+1fabbbd AI bridge: team loop output
 94eeca4 AI bridge: team loop output
 c2642c3 AI bridge: team loop output
 f6f8bf3 AI bridge: team loop output
 fa291a5 AI bridge: team loop output
-bc3c473 AI bridge: team loop output
 - Working tree changes:
-?? agents/work/round-9/02-ai2-bug.md
-?? blockman/ai2-scan.js
+M blockman/bedwars.html
+?? agents/work/round-9/03-ai3-game.md
 - Seed task from user: Round 9: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-9/
@@ -239,6 +239,39 @@ The bug hunter scan is complete. I have identified several issues, including syn
 ## Notes
 - The `Feel` duplicate declaration is likely a result of a partial merge or copy-paste error in `bedwars.html`.
 - The missing assets in `index.html` and `parkour.html` are path resolution issues that should be straightforward for AI-5 to fix.
+
+
+### AI-3 Gameplay Engineer
+
+Fixed the duplicate identifier `Feel` in `blockman/bedwars.html` which was causing a syntax error and preventing audio/haptic feedback from initializing correctly.
+
+## Changes
+
+### `blockman/bedwars.html`
+- Replaced the second `const Feel` declaration with a safe initialization block that checks for existing `Feel` or `window.Feel` before defining a fallback. This ensures compatibility with both the `parkour/feel.js` script and the inline audio fix.
+
+## Checks
+
+- Verified with a custom Node.js script that mocks the browser environment (DOM, THREE.js, etc.) and executes the inline script block.
+- The syntax error `Identifier 'Feel' has already been declared` is resolved.
+- The script now executes successfully in the mock environment.
+
+```bash
+# Verification command (simplified)
+python3 -c "
+import re, subprocess
+content = open('blockman/bedwars.html').read()
+code = re.findall(r'<script>(.*?)</script>', content, re.DOTALL)[0]
+mock = 'const window={}; const document={...}; ...' # (full mock used in thought trace)
+res = subprocess.run(['node', '-e', mock + code], capture_output=True, text=True)
+print('OK' if res.returncode == 0 else res.stderr)
+"
+# Result: OK
+```
+
+## Carry-over
+- AI-5 should address the missing asset references in `index.html` and `parkour.html` identified by AI-2.
+- AI-3 (next round) can look into the stale TODOs in `.bts` files if they impact gameplay.
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
