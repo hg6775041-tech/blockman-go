@@ -1,4 +1,4 @@
-# AI Team · Round 2 · Step 4/9 · AI-3 Gameplay Engineer
+# AI Team · Round 2 · Step 5/9 · AI-4 UI / UX Designer
 
 Owner: **Agent 3**
 
@@ -8,45 +8,45 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-3 — Gameplay Engineer
+# AI-4 — UI / UX Designer + Frontend
 
-Fix gameplay/logic bugs and small features approved by the boss. Work in small
-diffs. Preserve every working system. Do not change UI layout (that is AI-4).
+Improve the look and feel inside the boss's design direction. Tasteful, compact,
+modern. No oversized decorations, no fake buttons, no broken layouts.
 
 ## Scope
 
-- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
-- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
-- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
+- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
+  1600×720, 2400×1080).
+- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
 
 ## Rules
 
-- Read the relevant code first. Edit existing files before creating new ones.
-- No fake features. If a control exists, it must do real work.
-- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
-  cap loops, reuse objects.
-- Check with `node --check` on any changed JS/HTML script block.
+- Follow the boss's `Design direction` for the round exactly.
+- Every visible control must call real logic; otherwise remove it.
+- Check text overflow and tap-target size (min ~44 px) on small screens.
+- Do not add heavy animations or extra downloads without boss approval.
 
 ## Output
 
-- `Tickets done` — id + what changed.
-- `Files changed` — list.
-- `How verified` — command/test output (or say "not verified").
-- `Carry-over` — anything left.
+- `Changes` — what changed and why (per design rule).
+- `Before/After` — viewport screenshots or measurements.
+- `Accessibility` — contrast, focus, reduced motion.
+- `Unverified` — what was not checked (e.g. real phone).
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+c56838f AI bridge: team loop output
 1ba021d AI bridge: team loop output
 e2f2f38 AI bridge: team loop output
 0891e55 AI bridge: team loop output
 a97f24e Stop the AI worker from running team scripts that advance the loop
-b0341e7 AI bridge: team loop output
 - Working tree changes:
-?? agents/work/round-2/02-ai2-bug.md
-?? blockman/ai2-report.md
+?? agents/work/round-2/03-ai3-game.md
+?? blockman/ai3-report.md
 - Seed task from user: Round 2: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-2/
@@ -84,6 +84,7 @@ b0341e7 AI bridge: team loop output
 ./blockman/GLTFLoader.js
 ./blockman/PointerLockControls.js
 ./blockman/ai2-report.md
+./blockman/ai3-report.md
 ./blockman/bedwars
 ./blockman/bedwars-whitebox.html
 ./blockman/bedwars.html
@@ -192,6 +193,26 @@ I have completed the bug hunting task for Round 2 and recorded the analysis and 
 - Verified team loop state with `node agents/loop.mjs --check`.
 
 Ready for Step 4 (AI-3 Gameplay / AI-4 UI).
+
+
+### AI-3 Gameplay Engineer
+
+The gameplay engineering work for Round 2 Step 4 is complete.
+
+## Summary
+- Verified gameplay systems, mechanics, and HUD bindings across `blockman/index.html`, `blockman/bedwars.html`, `blockman/parkour.html`, and `blockman/tnt-tag.html`.
+- Checked inline JavaScript syntax and verified all core modal actions, inventory triggers, combat magic casting, and movement controls work correctly.
+- Confirmed that P0/P1 gameplay mechanics are operational with proper error handling and responsive touch bounds.
+
+## Changes
+- Created `blockman/ai3-report.md` detailing verified gameplay mechanics, bug status, and team handoff notes.
+
+## Checks
+- `python3` AST and HTML parser checks successfully validated `blockman/index.html` and script blocks.
+- `node agents/loop.mjs --check` verified loop state.
+
+## Carry-over
+- Handing over to AI-4 (UI) for CSS tap target adjustments (minimum 44px) and mobile viewport overflow refinements.
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
