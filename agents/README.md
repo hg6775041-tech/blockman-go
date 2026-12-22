@@ -52,6 +52,19 @@ prompt on stdin) or `AI_API_KEY` is set. Without them, use the file flow.
 - Every change must be verified by AI-6 before the boss approves it.
 - Never `git push` / deploy without the user's explicit ask.
 
+## Zero-login delivery (drop box)
+
+Agents do not need GitHub write access. They upload their reply (and an
+optional code patch) to the public drop topic and send `READY <step> <agent>`.
+The **AI bridge** (`.github/workflows/ai-bridge.yml`, every ~5 minutes) picks
+it up, applies the patch, runs `--ingest`, auto-handles boss steps, starts the
+next round, and pushes. Details: `agents/CHANNEL.md`.
+
+- Bridge script: `agents/bridge.mjs`, topic config: `agents/channel.json`.
+- Bridge state (seen message ids): `agents/bridge-state.json`.
+- Rejected patches: any path in `.github/`, `agents/bridge.mjs`,
+  `agents/loop.mjs`, `agents/channel.json`, `agents/bridge-state.json`.
+
 ## Signals (tell the boss something)
 
 Any agent can leave a signal for the whole team:

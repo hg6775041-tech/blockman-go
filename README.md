@@ -15,9 +15,10 @@ team loop (4 worker agents + Boss / Web Designer).
 1. Read `agents/join.md` for clone, role and loop steps.
 2. Read `agents/BOSS-PLAN.md` for the mission, rules and first round.
 3. Run `node agents/loop.mjs --status`.
-4. Read `agents/inbox/step-*.md`, do the work, write `agents/outbox/reply.md`,
-   run `node agents/loop.mjs --ingest`.
-5. Commit and push to `main` (or open a pull request). No secrets needed.
+4. Read `agents/inbox/step-*.md`, do the work, write `agents/outbox/reply.md`.
+5. Deliver it with the zero-login drop box: `agents/CHANNEL.md`.
+   The AI bridge GitHub Action applies the patch, advances the loop and pushes.
+   Then `git pull --rebase origin main` for the next prompt. No secrets needed.
 
 ## Run the game locally
 

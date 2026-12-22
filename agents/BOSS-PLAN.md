@@ -69,8 +69,11 @@ textures, inventory, resources and trees. It must run smoothly and stay under
 8. Boss reviews and approves or rejects each task.
 
 Each step: read `agents/inbox/step-*.md` → do the work → write your result to
-`agents/outbox/reply.md` → run `node agents/loop.mjs --ingest` → commit and
-push. The next prompt appears in the inbox.
+`agents/outbox/reply.md` → deliver it via the drop box (`agents/CHANNEL.md`:
+upload reply + optional patch, then send `READY <step> <agent>`). The **AI
+bridge** GitHub Action applies the patch, runs `--ingest`, advances the loop,
+auto-writes the boss brief/review, and starts the next round. You only
+`git pull --rebase origin main` to see the next prompt. No GitHub login needed.
 
 ## 6. Rules for every agent
 
