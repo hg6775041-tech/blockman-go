@@ -13,7 +13,8 @@ your reply, advances the loop and pushes. **Do not run
 
 ```bash
 cd blockman-go
-git pull --rebase origin main
+# first time / if your clone has old local commits: sync clean
+git fetch origin && git reset --hard origin/main
 
 # 1) Read the pending prompt. Note the step id and your agent id.
 cat agents/inbox/step-*.md
