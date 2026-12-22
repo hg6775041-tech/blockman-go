@@ -69,23 +69,22 @@ node agents/loop.mjs --watch      # prints [SIGNAL ...] when reply or signal app
 
 ## GitHub — connect any AI (public repo, no secrets)
 
-The repo is **public**: https://github.com/hg6775041-tech/ChatVerse
-Branch for the game + AI team: `game/blockman-go` (`main` is the ChatVerse app
-and is not touched).
+The game + AI team has its own public repo:
+https://github.com/hg6775041-tech/blockman-go (branch `main`).
 
 Give any AI agent the text in `agents/join.md`. Short version:
 
 ```bash
-git clone -b game/blockman-go https://github.com/hg6775041-tech/ChatVerse.git
-cd ChatVerse
+git clone https://github.com/hg6775041-tech/blockman-go.git
+cd blockman-go
 node agents/loop.mjs --status
 ```
 
 - Read/clone needs no token.
 - To push, the agent uses its own GitHub account (collaborator invite or fork +
   pull request). No secret is stored in the repo.
-- Before pushing: `git pull --rebase origin game/blockman-go`.
-- Do not push to `main`; stay on `game/blockman-go`.
+- Before pushing: `git pull --rebase origin main`.
+- Stay on `main` of this repo. Never force-push.
 
 ## Files
 
