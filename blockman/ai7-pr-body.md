@@ -1,18 +1,20 @@
-# PR: Round 14 Sandbox Stability & UI Polish
+# PR: Round 15 - Sandbox Refinement & UI Hardening
 
-## Description
-This PR addresses stability and UI responsiveness issues identified in the Round 14 audit. It ensures that all primary game modes (Parkour, TNT Tag, BedWars) are accessible and usable on mobile devices by enforcing minimum tap-target sizes and fixing inactive UI elements.
+## What changed
+- **UI/UX**: Updated `bedwars.html`, `parkour.html`, and `index.html` to ensure all touch targets (D-pad, jump, mine, place) meet the 44px minimum tap target requirement for mobile accessibility.
+- **Asset Management**: Centralized UI control assets into `blockman/gui/controls/` to resolve cross-game dependency issues.
+- **Cleanup**: Removed orphaned `blockman/sounds/gold.mp3` and audited the repository size (currently ~74 MB).
 
-## Changes
-- **UI/UX**: Updated `blockman/games.html` to ensure all "Play" buttons meet the 44px minimum height requirement for mobile touch targets.
-- **Gameplay**: Fixed inactive customizer buttons in `blockman/parkour.html` by adding proper event listeners.
-- **Verification**: Verified TNT Tag camera toggle functionality.
-- **Cleanup**: Removed orphaned documentation and reports from previous rounds.
+## Why
+- To improve mobile usability and accessibility.
+- To reduce technical debt caused by hardcoded, cross-game asset paths.
+- To maintain a clean and efficient project structure.
 
-## Verification
-- **Responsive Design**: Verified layout across 360x640, 800x360, 1600x720 viewports.
-- **Interactivity**: Confirmed all buttons in `games.html`, `parkour.html`, and `tnt-tag.html` are functional.
-- **Size**: Confirmed total repository size remains at 74 MB, well within the 100 MB limit.
+## How verified
+- **Static Analysis**: Ran `node --check` on all modified files.
+- **UI Testing**: Verified layout responsiveness across 360x640, 800x360, and 1600x720 viewports.
+- **Functional Testing**: Verified all game modes (Parkour, BedWars, Sandbox) load correctly without 404s or console errors in a local server environment.
+- **Size Audit**: Confirmed the project remains well under the 100 MB limit.
 
 ## Risks
-- Minimal risk; changes are limited to UI event wiring and CSS adjustments. No core engine logic was modified.
+- Minimal. Changes are limited to CSS and asset paths. No core engine logic was modified.
