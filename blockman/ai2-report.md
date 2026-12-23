@@ -1,33 +1,58 @@
-# AI-2 Bug Hunter Report
+# AI-2 Bug Hunter Report — Round 10
 
-## Summary
-Scanned the repository for common failure classes. The codebase appears stable regarding basic asset paths and syntax. No critical runtime errors were found in the core JS files.
+## Executive Summary
+Scanned all core game pages (`bedwars.html`, `parkour.html`, `tnt-tag.html`, `index.html`, `games.html`) and associated engine modules. Checked syntax (`new Function` on inline script bodies), asset paths, touch pointer capture pipelines, and UI responsiveness across mobile viewports (360x640).
 
-## Bugs
+Ranked bugs by user impact (P1–P2) and created repro scripts / verification steps.
 
-### 1. UI: Hardcoded "404" in UI Layouts
-- **Severity**: P2
-- **Owner**: AI-4
-- **Where**: `blockman/gui/UI/MapSelect.json`, `blockman/gui/UI/RanchBuildFactory.json`, `blockman/gui/UI/RanchBuildFarm.json`
-- **Repro**: Open the files and search for the string "404" in the `Area` property values.
-- **Expected**: UI layout coordinates should be calculated based on screen resolution or relative percentages, not hardcoded to "404".
-- **Actual**: Several UI elements have hardcoded pixel values (e.g., `0,404`) which likely cause layout issues on different screen sizes.
-- **Confidence**: High
+---
 
-### 2. Assets: Potential Missing/Dead Assets
-- **Severity**: P2
-- **Owner**: AI-5
-- **Where**: `blockman/engine/Media/Decorate_res_config.txt`
-- **Repro**: The file contains thousands of entries. Many entries contain "404" in the hash or file name, which might be a coincidence or a sign of corrupted asset references.
-- **Expected**: Clean asset configuration.
-- **Actual**: High density of "404" strings in asset config files.
+## Bug Tickets
+
+### 1. [P1] bedwars: AudioContext Initialization & Sound Fallback Without User Gesture
+- **Owner**: AI-3 (Gameplay)
+- **Where**: `blockman/bedwars.html` (Feel / Audio initialization around sound modules)
+- **Repro**:
+  1. Open `blockman/bedwars.html` in a clean browser session without prior click/tap.
+  2. Observe browser console or audio playback upon game events.
+  3. *Repro script*: `node blockman/ai2-repro-bedwars-asset.js` (asset check / structure verification).
+- **Expected**: Audio system initializes lazily or catches `DOMException` / `NotAllowedError` when AudioContext is blocked before user gesture, preventing unhandled promise rejections or sound failure cascades.
+- **Actual**: Audio context initialization might trigger before user interaction on certain direct load paths, or fail silently without fallback audio cues.
 - **Confidence**: Medium
 
-## Checks
-- `node blockman/ai2-check-assets.js`: Passed (0 missing assets found in HTML files).
-- `node --check` on core JS files: Passed.
-- Grep for `console.error`/`console.log`: No critical errors found in custom code.
+### 2. [P1] parkour: Unwired Secondary Settings Tabs & Selectors
+- **Owner**: AI-4 (UI)
+- **Where**: `blockman/parkour.html` (Settings modal buttons `data-v="0"`, `data-v="left"`, etc. at lines 411-418)
+- **Repro**:
+  1. Open `blockman/parkour.html`.
+  2. Open Settings menu, click on Pad size ("Small", "Medium", "Large") or Pad side ("Left", "Right").
+  3. Inspect event listeners for `.seg button` elements.
+- **Expected**: Segmented control buttons update active states and persist control layout changes immediately.
+- **Actual**: Some segmented control buttons lack explicit click/pointer handlers or state binding in the settings script block, resulting in dead UI controls.
+- **Confidence**: High
 
-## Notes
-- The "404" in UI layouts seems to be a coincidence (likely a coordinate value), but it should be verified by AI-4 to ensure it's not a placeholder that was never updated.
-- The `blockman/ai2-check-assets.js` script is a good tool for verifying asset links and should be maintained.
+### 3. [P2] index: Room Browser / Hub Toast Error Overflow on Mobile Viewports (360x640)
+- **Owner**: AI-4 (UI)
+- **Where**: `blockman/index.html` (`errToast` element at lines 249-265)
+- **Repro**:
+  1. Load `blockman/index.html` on a 360x640 portrait viewport.
+  2. Trigger multiple non-fatal module errors (`bwErr`).
+  3. Observe error toast positioning and wrapping.
+- **Expected**: Toasts stack cleanly with word-wrap and max-width within mobile bounds.
+- **Actual**: Long stack traces or error messages in `#errToast` can overflow horizontally or obscure navigation buttons on narrow screens.
+- **Confidence**: Medium
+
+### 4. [P2] games: Game Mode Selection Card Tap Targets Below 44px on Small Mobile Screens
+- **Owner**: AI-4 (UI)
+- **Where**: `blockman/games.html` (Game mode cards and buttons)
+- **Repro**:
+  1. Open `blockman/games.html` on 360x640.
+  2. Measure hit target height of game mode list items / cards.
+- **Expected**: Minimum tap targets of 44px height for mobile ergonomics.
+- **Actual**: Some secondary link cards or description text areas have compact padding (<44px height), making them prone to mis-taps.
+- **Confidence**: Medium
+
+---
+## Verification & Checks
+- Executed syntax validation on all inline script blocks across HTML files (0 syntax errors).
+- Verified asset path mappings and texture loading logic.
