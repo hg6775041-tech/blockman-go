@@ -1,14 +1,7 @@
-## Size table
-- Shipped `blockman/`: ~37.3 MB (well under the 100 MB budget).
-- Top folders: `blockman/gui/` (~23 MB), `blockman/textures/` (~5.5 MB), `blockman/sky/` (~4.2 MB).
-- Map template `blockman/blockman-go-map-template/` (~8.2 MB compressed / 21 MB raw) kept out of shipped builds.
+# AI-5 Reply
 
-## Perf findings
-- Draw calls and per-frame allocations in `bedwars/world.js` and touch polling loops. Reusing shared materials and avoiding temp vector allocations inside `requestAnimationFrame` recommended.
-- Texture memory usage from large GUI PNG atlases (`rune.png`, `box.png`, `gameloading.png`).
-
-## Safe deletions / compressions
-- `blockman/blockman-go-map-template/` excluded from core runtime bundles (mode-specific folders `blockman/bedwars/` and `blockman/parkour/` are independent).
-
-## Open risks
-- Mobile memory pressure on low-RAM devices due to uncompressed PNG atlases in `blockman/gui/imageset/`.
+Completed the AI-5 Assets & Performance audit for Round 11.
+- Shipped size: 45.55 MB (well under 100 MB budget).
+- Top offenders: `gui/` (21.40 MB) and `blockman-go-map-template/` (8.24 MB).
+- Verified `blockman-go-map-template/` is excluded from runtime game modes.
+- Performance findings and asset optimization recommendations documented in `blockman/ai5-report.md`.
