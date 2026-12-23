@@ -56,12 +56,12 @@ html,body{width:100%;height:100%;overflow:hidden;background:#87ceeb;font-family:
 </style>
 <style>
 /* Blockman Go texture pack: 2D D-pad + jump button (pressed states) */
-.dpad[data-key="KeyW"].on{background-image:url(parkour/bg/up_pressed.png)!important}
-.dpad[data-key="KeyS"].on{background-image:url(parkour/bg/down_pressed.png)!important}
-.dpad[data-key="KeyA"].on{background-image:url(parkour/bg/left_pressed.png)!important}
-.dpad[data-key="KeyD"].on{background-image:url(parkour/bg/right_pressed.png)!important}
+.dpad[data-key="KeyW"].on{background-image:url(gui/controls/up_pressed.png)!important}
+.dpad[data-key="KeyS"].on{background-image:url(gui/controls/down_pressed.png)!important}
+.dpad[data-key="KeyA"].on{background-image:url(gui/controls/left_pressed.png)!important}
+.dpad[data-key="KeyD"].on{background-image:url(gui/controls/right_pressed.png)!important}
 .dpad.on,#jumpBtn.on{transform:scale(.95)}
-#jumpBtn.on{background-image:url(parkour/bg/jump_pressed.png)!important}
+#jumpBtn.on{background-image:url(gui/controls/jump_pressed.png)!important}
 </style>
 </head>
 <body>
@@ -109,16 +109,16 @@ html,body{width:100%;height:100%;overflow:hidden;background:#87ceeb;font-family:
   <div id="touchControls" style="position:fixed;bottom:24px;left:24px;pointer-events:auto;z-index:20;touch-action:none">
     <!-- D-Pad (plus shape) -->
     <div id="dpad" style="position:relative;width:150px;height:150px">
-      <button class="dpad" data-key="KeyW" aria-label="Move forward" style="position:absolute;top:0;left:50px;width:50px;height:50px;border:none;border-radius:0;background:transparent url(parkour/bg/up.png) center/contain no-repeat;color:transparent;font-size:0;cursor:pointer;touch-action:none;padding:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))"></button>
-      <button class="dpad" data-key="KeyA" aria-label="Move left" style="position:absolute;top:50px;left:0;width:50px;height:50px;border:none;border-radius:0;background:transparent url(parkour/bg/left.png) center/contain no-repeat;color:transparent;font-size:0;cursor:pointer;touch-action:none;padding:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))"></button>
+      <button class="dpad" data-key="KeyW" aria-label="Move forward" style="position:absolute;top:0;left:50px;width:50px;height:50px;border:none;border-radius:0;background:transparent url(gui/controls/up.png) center/contain no-repeat;color:transparent;font-size:0;cursor:pointer;touch-action:none;padding:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))"></button>
+      <button class="dpad" data-key="KeyA" aria-label="Move left" style="position:absolute;top:50px;left:0;width:50px;height:50px;border:none;border-radius:0;background:transparent url(gui/controls/left.png) center/contain no-repeat;color:transparent;font-size:0;cursor:pointer;touch-action:none;padding:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))"></button>
       <button id="crouchBtn" style="position:absolute;top:53px;left:53px;width:46px;height:46px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.4);color:#fff;font-size:16px;cursor:pointer;touch-action:none;opacity:.9" aria-label="Crouch">⬇</button>
-      <button class="dpad" data-key="KeyD" aria-label="Move right" style="position:absolute;top:50px;left:100px;width:50px;height:50px;border:none;border-radius:0;background:transparent url(parkour/bg/right.png) center/contain no-repeat;color:transparent;font-size:0;cursor:pointer;touch-action:none;padding:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))"></button>
-      <button class="dpad" data-key="KeyS" aria-label="Move back" style="position:absolute;top:100px;left:50px;width:50px;height:50px;border:none;border-radius:0;background:transparent url(parkour/bg/down.png) center/contain no-repeat;color:transparent;font-size:0;cursor:pointer;touch-action:none;padding:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))"></button>
+      <button class="dpad" data-key="KeyD" aria-label="Move right" style="position:absolute;top:50px;left:100px;width:50px;height:50px;border:none;border-radius:0;background:transparent url(gui/controls/right.png) center/contain no-repeat;color:transparent;font-size:0;cursor:pointer;touch-action:none;padding:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))"></button>
+      <button class="dpad" data-key="KeyS" aria-label="Move back" style="position:absolute;top:100px;left:50px;width:50px;height:50px;border:none;border-radius:0;background:transparent url(gui/controls/down.png) center/contain no-repeat;color:transparent;font-size:0;cursor:pointer;touch-action:none;padding:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))"></button>
     </div>
     <!-- Joystick (hidden by default) -->
     <div id="joystick" style="display:none;position:relative;width:150px;height:150px">
-      <div id="joyBase" style="position:absolute;inset:0;background:transparent url(parkour/bg/joystick_frame.png) center/contain no-repeat"></div>
-      <div id="joyKnob" style="position:absolute;top:50px;left:50px;width:50px;height:50px;background:transparent url(parkour/bg/joystick_knob.png) center/contain no-repeat;pointer-events:none"></div>
+      <div id="joyBase" style="position:absolute;inset:0;background:transparent url(gui/controls/joystick_frame.png) center/contain no-repeat"></div>
+      <div id="joyKnob" style="position:absolute;top:50px;left:50px;width:50px;height:50px;background:transparent url(gui/controls/joystick_knob.png) center/contain no-repeat;pointer-events:none"></div>
     </div>
   </div>
   <!-- Jump + secondary actions (bottom-right) -->
@@ -128,7 +128,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#87ceeb;font-family:
       <button id="placeBtn" style="width:44px;height:44px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.4);color:#fff;font-size:12px;font-weight:700;cursor:pointer;touch-action:none;opacity:.9">Place</button>
       <button id="viewBtn" style="width:44px;height:44px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.4);color:#fff;font-size:12px;font-weight:700;cursor:pointer;touch-action:none;opacity:.9">View</button>
     </div>
-    <button id="jumpBtn" data-key="Space" aria-label="Jump" style="width:80px;height:80px;border:none;border-radius:0;background:transparent url(parkour/bg/jump.png) center/contain no-repeat;color:transparent;font-size:0;cursor:pointer;touch-action:none;padding:0;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45));display:block"></button>
+    <button id="jumpBtn" data-key="Space" aria-label="Jump" style="width:80px;height:80px;border:none;border-radius:0;background:transparent url(gui/controls/jump.png) center/contain no-repeat;color:transparent;font-size:0;cursor:pointer;touch-action:none;padding:0;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45));display:block"></button>
   </div>
 </div>
 <!-- Emotes overlay -->
