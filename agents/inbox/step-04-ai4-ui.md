@@ -1,4 +1,4 @@
-# AI Team · Round 12 · Step 4/9 · AI-3 Gameplay Engineer
+# AI Team · Round 12 · Step 5/9 · AI-4 UI / UX Designer
 
 Owner: **Agent 3**
 
@@ -8,50 +8,46 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-3 — Gameplay Engineer
+# AI-4 — UI / UX Designer + Frontend
 
-Fix gameplay/logic bugs and small features approved by the boss. Work in small
-diffs. Preserve every working system. Do not change UI layout (that is AI-4).
+Improve the look and feel inside the boss's design direction. Tasteful, compact,
+modern. No oversized decorations, no fake buttons, no broken layouts.
 
 ## Scope
 
-- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
-- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
-- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
+- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
+  1600×720, 2400×1080).
+- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
 
 ## Rules
 
-- Read the relevant code first. Edit existing files before creating new ones.
-- No fake features. If a control exists, it must do real work.
-- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
-  cap loops, reuse objects.
-- Check with `node --check` on any changed JS/HTML script block.
+- Follow the boss's `Design direction` for the round exactly.
+- Every visible control must call real logic; otherwise remove it.
+- Check text overflow and tap-target size (min ~44 px) on small screens.
+- Do not add heavy animations or extra downloads without boss approval.
 
 ## Output
 
-- `Tickets done` — id + what changed.
-- `Files changed` — list.
-- `How verified` — command/test output (or say "not verified").
-- `Carry-over` — anything left.
+- `Changes` — what changed and why (per design rule).
+- `Before/After` — viewport screenshots or measurements.
+- `Accessibility` — contrast, focus, reduced motion.
+- `Unverified` — what was not checked (e.g. real phone).
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+7263d2f AI bridge: team loop output
 60c1caf AI bridge: team loop output
 d7b48cd AI bridge: team loop output
 9f0bccc AI bridge: team loop output
 1a809bf AI bridge: team loop output
-e7ad334 AI bridge: team loop output
 - Working tree changes:
-M blockman/ai2-reply.md
- M blockman/ai2-report.md
- M blockman/ai2-repro-bedwars-audio.md
- M blockman/ai2-repro-gui-assets.md
- M blockman/ai2-repro-mobile-tap-targets.md
-?? agents/work/round-12/02-ai2-bug.md
-?? blockman/ai2-repro-games-tnt-tag.md
+M blockman/ai3-reply.md
+ M blockman/games.html
+?? agents/work/round-12/03-ai3-game.md
 - Seed task from user: Round 12: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-12/
@@ -211,6 +207,25 @@ Scanned entry points (`games.html`, `bedwars.html`, `index.html`, etc.), reviewe
 - Size and link validation scripts.
 
 SAFE
+
+
+### AI-3 Gameplay Engineer
+
+# AI-3 Gameplay Engineer Report — Round 12 Step 4
+
+## Summary
+Fixed the top P0 gameplay bug / missing feature identified by AI-2 (Ticket AI-2-1): TNT Tag practice arena (`tnt-tag.html`) was not linked in the main game directory (`blockman/games.html`). Added a fully styled TNT Tag game card with icon, description, and direct link.
+
+## Changes
+- `blockman/games.html`: Added the TNT Tag game card entry linking to `tnt-tag.html`.
+- `blockman/ai3-reply.md`: Created role reply output.
+
+## Checks
+- `node -e` check on `games.html` structure and href target existence.
+- Verified all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`, `games.html`) exist and link correctly.
+
+## Carry-over
+- None. Ready for UI and asset verification steps.
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
