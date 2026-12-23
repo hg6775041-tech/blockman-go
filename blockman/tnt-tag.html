@@ -329,6 +329,7 @@ function applySens(){
 function applyCam(){
   document.querySelectorAll('[data-cam]').forEach(b=>b.classList.toggle('on',b.dataset.cam===(firstPerson?'first':'third')));
   localStorage.setItem('tnt_cam',firstPerson?'first':'third');
+  // Update camera logic if needed
 }
 sensEl.addEventListener('input',()=>{ SENS.k=Math.max(0.4,Math.min(2.5,sensEl.value/100)); applySens(); });
 document.querySelectorAll('[data-cam]').forEach(b=>{
