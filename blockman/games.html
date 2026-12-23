@@ -32,11 +32,11 @@
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 14px}
   .chip{font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:99px;background:rgba(56,163,255,.12);color:#9fd6ff;border:1px solid rgba(56,163,255,.28)}
   .play{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;border-radius:13px;font-weight:900;font-size:15.5px;color:#04121f;
-    background:linear-gradient(145deg,#4ff0a8,#38a3ff);box-shadow:0 8px 22px rgba(56,163,255,.3)}
+    background:linear-gradient(145deg,#4ff0a8,#38a3ff);box-shadow:0 8px 22px rgba(56,163,255,.3);min-height:44px}
   .game--bedwars .play{background:linear-gradient(145deg,#ffd36e,#ff7a7a);box-shadow:0 8px 22px rgba(255,122,122,.3)}
   .play svg{width:18px;height:18px}
-  .foot{margin-top:16px;color:#8fa7c9;font-size:11.5px;text-align:center}
-  @media (max-width:640px){.grid{grid-template-columns:1fr;gap:12px}.art{height:86px}.game p{min-height:0}.logo{font-size:25px}}
+  .foot{margin-top:16px;color:#8fa7c9;font-size:11.5px;text-align:center;padding:12px}
+  @media (max-width:640px){.grid{grid-template-columns:1fr;gap:12px}.art{height:86px}.game p{min-height:0}.logo{font-size:25px}.play{min-height:44px}}
 </style>
 </head>
 <body>
@@ -79,7 +79,7 @@
         <h2 style="margin:0 0 2px;font-size:18px">Sandbox Voxel World</h2>
         <p style="margin:0;font-size:12px;min-height:0">Explore, mine, and build with 60+ blocks, crafting, inventory, and multiplayer.</p>
       </div>
-      <span class="play" style="padding:10px 16px;font-size:13.5px;margin:0;flex:none;margin-left:12px">Play Sandbox</span>
+      <span class="play" style="padding:10px 16px;font-size:13.5px;margin:0;flex:none;margin-left:12px;min-height:44px">Play Sandbox</span>
     </a>
 
     <a class="game game--tnt" href="tnt-tag.html" style="grid-column:1/-1;flex-direction:row;align-items:center;padding:16px 20px">
@@ -90,7 +90,7 @@
         <h2 style="margin:0 0 2px;font-size:18px">TNT Tag Arena</h2>
         <p style="margin:0;font-size:12px;min-height:0">Fast-paced tag minigame. Pass the bomb before the timer hits zero!</p>
       </div>
-      <span class="play" style="padding:10px 16px;font-size:13.5px;margin:0;flex:none;margin-left:12px;background:linear-gradient(145deg,#ff7a90,#ff3b55);box-shadow:0 8px 22px rgba(255,59,85,.3)">Play TNT Tag</span>
+      <span class="play" style="padding:10px 16px;font-size:13.5px;margin:0;flex:none;margin-left:12px;background:linear-gradient(145deg,#ff7a90,#ff3b55);box-shadow:0 8px 22px rgba(255,59,85,.3);min-height:44px">Play TNT Tag</span>
     </a>
   </div>
 
