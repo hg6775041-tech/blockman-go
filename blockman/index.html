@@ -2499,7 +2499,7 @@ function createRoom(){
 }
 function joinRoomPrompt(){ const code=document.getElementById('roomcode').value.trim().toUpperCase(); if(code) joinRoom(code); }
 function joinRoom(code){
-  const base=fbBase(); if(!base){ alert('Set Firebase URL first'); return; }
+  const base=fbBase(); if(!base){ alert('Set Firebase URL in Settings > Multiplayer'); return; }
   fetch(base+'/rooms/'+code+'.json').then(r=>r.json()).then(d=>{
     if(!d){ alert('Room not found'); return; }
     if(Number.isFinite(d.seed)){ worldSeed=d.seed|0; try{ localStorage.setItem('bw.seed', worldSeed); }catch(e){} }

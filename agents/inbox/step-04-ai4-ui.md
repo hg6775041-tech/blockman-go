@@ -1,4 +1,4 @@
-# AI Team · Round 16 · Step 4/9 · AI-3 Gameplay Engineer
+# AI Team · Round 16 · Step 5/9 · AI-4 UI / UX Designer
 
 Owner: **Agent 3**
 
@@ -8,44 +8,45 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-3 — Gameplay Engineer
+# AI-4 — UI / UX Designer + Frontend
 
-Fix gameplay/logic bugs and small features approved by the boss. Work in small
-diffs. Preserve every working system. Do not change UI layout (that is AI-4).
+Improve the look and feel inside the boss's design direction. Tasteful, compact,
+modern. No oversized decorations, no fake buttons, no broken layouts.
 
 ## Scope
 
-- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
-- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
-- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
+- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
+  1600×720, 2400×1080).
+- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
 
 ## Rules
 
-- Read the relevant code first. Edit existing files before creating new ones.
-- No fake features. If a control exists, it must do real work.
-- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
-  cap loops, reuse objects.
-- Check with `node --check` on any changed JS/HTML script block.
+- Follow the boss's `Design direction` for the round exactly.
+- Every visible control must call real logic; otherwise remove it.
+- Check text overflow and tap-target size (min ~44 px) on small screens.
+- Do not add heavy animations or extra downloads without boss approval.
 
 ## Output
 
-- `Tickets done` — id + what changed.
-- `Files changed` — list.
-- `How verified` — command/test output (or say "not verified").
-- `Carry-over` — anything left.
+- `Changes` — what changed and why (per design rule).
+- `Before/After` — viewport screenshots or measurements.
+- `Accessibility` — contrast, focus, reduced motion.
+- `Unverified` — what was not checked (e.g. real phone).
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+fec0ad6 AI bridge: team loop output
 31d0731 AI bridge: team loop output
 64b2e38 AI bridge: team loop output
 7b96eae AI bridge: team loop output
 5deb107 AI bridge: team loop output
-6383344 AI bridge: team loop output
 - Working tree changes:
-?? agents/work/round-16/02-ai2-bug.md
+M blockman/index.html
+?? agents/work/round-16/03-ai3-game.md
 - Seed task from user: Round 16: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-16/
@@ -228,6 +229,25 @@ The bug hunting phase is complete. I have scanned the repository for common fail
 - The "404" errors for cubemaps are false positives due to the scanner's inability to parse `THREE.CubeTextureLoader().setPath('./sky/nebula/')`.
 - The Firebase issue is a potential P1 if multiplayer is a priority.
 - The orphaned buttons in `parkour.html` should be reviewed by AI-4 to ensure they are either hooked up or removed.
+
+SAFE
+
+
+### AI-3 Gameplay Engineer
+
+The gameplay bug where the "Join Room" function provided an inconsistent error message compared to the "Create Room" function has been fixed. This ensures users are directed to the correct settings location when the Firebase URL is missing.
+
+## Tickets done
+- [P1] Fixed inconsistent error message in `joinRoom` in `blockman/index.html` to match `createRoom` and point to "Settings > Multiplayer".
+
+## Files changed
+- `blockman/index.html`
+
+## Checks
+- Verified the change with `grep` to ensure the error message now points to "Settings > Multiplayer".
+
+## Carry-over
+- None.
 
 SAFE
 
