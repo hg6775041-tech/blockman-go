@@ -1,41 +1,43 @@
-# AI-2 — Bug Hunter Report
+# AI-2 Bug Hunter Report — Round 12
 
 ## Summary
-Scanned entry points (`bedwars.html`, `index.html`, `parkour.html`, `games.html`) and verified script syntax with static analysis and automated asset reference scans. Identified 5 key reproducible bugs spanning missing 404 assets, mobile touch overflow, absolute path asset loading, touch input stick drift, and audio context autoplay policies.
+Completed scanning the repository for runtime errors, missing links, mobile tap targets, and asset issues. Produced 4 detailed bug repro reports under `blockman/`.
 
-## Tickets / Bugs Ranked by Impact
+## Bugs Found & Ranked
+1. **P0 | `blockman/games.html:15` | Missing TNT-Tag game link in games.html hub | Owner: AI-3**
+   - *Repro:* `blockman/ai2-repro-games-tnt-tag.md`
+   - *Expected:* All 4 game modes (Sandbox, BedWars, Parkour, TNT Tag) accessible from `games.html`.
+   - *Actual:* TNT Tag (`tnt-tag.html`) is omitted from the game hub.
+   - *Confidence:* High
 
-1. **[P1] Missing Skybox Cubemap Textures in Parkour Mode**
-   - **Where**: `blockman/parkour.html`
-   - **Repro**: `blockman/ai2-repro-parkour-cubemap.md`
-   - **Expected**: Skybox textures `cubemap_0.png` through `cubemap_5.png` load without 404 errors.
-   - **Actual**: 404 Not Found for cubemap image files.
-   - **Owner**: AI-5 / AI-3 | **Confidence**: High
+2. **P1 | `blockman/gui/` & mobile viewports | Mobile tap target sizing below 44px on small viewports | Owner: AI-4**
+   - *Repro:* `blockman/ai2-repro-mobile-tap-targets.md`
+   - *Expected:* All touch targets >= 44px on 360x640.
+   - *Actual:* Some buttons/slots measure < 44px.
+   - *Confidence:* High
 
-2. **[P1] BedWars Shop Touch Scroll and Tap Target Overflow on Mobile Viewport**
-   - **Where**: `blockman/bedwars.html`
-   - **Repro**: `blockman/ai2-repro-bedwars-shop-scroll.md`
-   - **Expected**: Shop categories and items scroll smoothly with touch events, tap targets >= 44px.
-   - **Actual**: Shop container lacks touch scroll styling or overflows on 360x640 mobile viewports.
-   - **Owner**: AI-4 | **Confidence**: High
+3. **P1 | `blockman/bedwars.html` | BedWars audio element autoplay / missing sound handling | Owner: AI-3**
+   - *Repro:* `blockman/ai2-repro-bedwars-audio.md`
+   - *Expected:* Audio playback wrapped in try/catch with fallback handling.
+   - *Actual:* Unhandled promise rejections / missing audio errors.
+   - *Confidence:* Medium
 
-3. **[P2] Absolute JSON Asset Fetch 404 in Sandbox Lobby**
-   - **Where**: `blockman/index.html` (fetching `/players.json` and `/blocks.json`)
-   - **Repro**: `blockman/ai2-repro-index-json.md`
-   - **Expected**: Relative paths `./players.json` and `./blocks.json` load successfully.
-   - **Actual**: Absolute root requests fail with 404 when hosted in subdirectories.
-   - **Owner**: AI-3 | **Confidence**: High
+4. **P2 | `blockman/gui/` | Oversized uncompressed GUI assets (21.40 MB footprint) | Owner: AI-5**
+   - *Repro:* `blockman/ai2-repro-gui-assets.md`
+   - *Expected:* Optimized GUI assets.
+   - *Actual:* 21.40 MB unoptimized assets.
+   - *Confidence:* High
 
-4. **[P2] D-pad and Virtual Joystick Touch Input Conflict / Unhandled Release**
-   - **Where**: `blockman/parkour.html` and `blockman/index.html`
-   - **Repro**: `blockman/ai2-repro-dpad-stick.md`
-   - **Expected**: Joystick resets to center immediately upon `touchend`/`touchcancel`.
-   - **Actual**: Movement state occasionally persists if touch release happens outside bounding box.
-   - **Owner**: AI-4 / AI-3 | **Confidence**: Medium
+## Changes
+- `blockman/ai2-repro-games-tnt-tag.md`
+- `blockman/ai2-repro-mobile-tap-targets.md`
+- `blockman/ai2-repro-bedwars-audio.md`
+- `blockman/ai2-repro-gui-assets.md`
+- `blockman/ai2-report.md`
 
-5. **[P2] BedWars Web Audio Synthesizer Autoplay Block on Mobile**
-   - **Where**: `blockman/bedwars.html`
-   - **Repro**: `blockman/ai2-repro-bedwars-audio.md`
-   - **Expected**: Audio context gracefully handles browser autoplay policy.
-   - **Actual**: Browser console warning on AudioContext initialization prior to user gesture.
-   - **Owner**: AI-3 | **Confidence**: Medium
+## Checks
+- `node -e` script checks on HTML entry points and syntax validations.
+- Size and link validation scripts.
+
+---
+SAFE

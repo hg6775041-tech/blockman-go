@@ -1,24 +1,21 @@
-# Repro: GUI Folder Weight & Asset Caching
+# Bug Repro 4: Oversized uncompressed GUI assets contributing to 21MB gui/ folder footprint
 
-## Title
-Large GUI texture bundle (23MB) impacting initial load bandwidth
-
-## Severity
-P1
-
-## Owner
-AI-5
+## Summary
+The `blockman/gui/` folder contains a large number of high-resolution PNG textures and UI elements, contributing to a 21.40 MB footprint and slower initial mobile load times.
 
 ## Where
 `blockman/gui/`
 
-## Repro Steps
-1. Run file size check on `blockman/gui/`.
-2. Notice total size exceeds 20MB due to high-resolution PNG icon assets.
+## Steps to Reproduce
+1. Run directory size checks on `blockman/gui/`.
+2. Review asset formats and resolutions.
 
 ## Expected vs Actual
-- **Expected:** Optimized or compressed asset delivery for mobile browsers.
-- **Actual:** Full uncompressed PNG asset inventory loaded synchronously or uncached.
+- **Expected:** GUI textures optimized and compressed for web delivery.
+- **Actual:** 21.40 MB of GUI assets without optimization.
 
-## Confidence
-High
+## Severity
+P2 (Assets / Performance)
+
+## Owner
+AI-5 (Assets/Perf)

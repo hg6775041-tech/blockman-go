@@ -1,6 +1,6 @@
-# AI Team · Round 12 · Step 3/9 · AI-2 Bug Hunter
+# AI Team · Round 12 · Step 4/9 · AI-3 Gameplay Engineer
 
-Owner: **Agent 2**
+Owner: **Agent 3**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,48 +8,50 @@ Owner: **Agent 2**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-2 — Bug Hunter
+# AI-3 — Gameplay Engineer
 
-Find real bugs and prove them. Prefer a repeatable repro over a guess. Do not
-rewrite features; hand fixes to AI-3 (gameplay) or AI-4 (UI).
+Fix gameplay/logic bugs and small features approved by the boss. Work in small
+diffs. Preserve every working system. Do not change UI layout (that is AI-4).
 
-## Tasks
+## Scope
 
-1. Read AI-1's repo map and the boss's brief for scope.
-2. Scan for common failure classes:
-   - JS syntax/runtime errors (`node --check` on extracted scripts, browser
-     console errors on load).
-   - Null/undefined access, wrong variable names, off-by-one in loops.
-   - Broken asset paths (404), missing files, case mismatch.
-   - UI that lies (button with no handler, counter that never changes).
-   - State bugs: save/load, inventory count, timers, cooldowns.
-   - Mobile: touch input conflicts, viewport overflow.
-3. For each bug, write a minimal repro (steps or a small script) under
-   `agents/work/round-N/ai2-repro/`.
-4. Rank by user impact. Max 5 tickets.
+- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
+- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
+- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+
+## Rules
+
+- Read the relevant code first. Edit existing files before creating new ones.
+- No fake features. If a control exists, it must do real work.
+- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
+  cap loops, reuse objects.
+- Check with `node --check` on any changed JS/HTML script block.
 
 ## Output
 
-For each bug:
-- `Title`, `Severity` (P0–P2), `Owner` (AI-3/AI-4/AI-5)
-- `Where` — `file:line`
-- `Repro` — exact steps or command
-- `Expected` vs `Actual`
-- `Confidence` — high/medium/low
+- `Tickets done` — id + what changed.
+- `Files changed` — list.
+- `How verified` — command/test output (or say "not verified").
+- `Carry-over` — anything left.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+60c1caf AI bridge: team loop output
 d7b48cd AI bridge: team loop output
 9f0bccc AI bridge: team loop output
 1a809bf AI bridge: team loop output
 e7ad334 AI bridge: team loop output
-9f0f65f AI bridge: team loop output
 - Working tree changes:
-M blockman/ai1-reply.md
-?? agents/work/round-12/01-ai1-scout.md
+M blockman/ai2-reply.md
+ M blockman/ai2-report.md
+ M blockman/ai2-repro-bedwars-audio.md
+ M blockman/ai2-repro-gui-assets.md
+ M blockman/ai2-repro-mobile-tap-targets.md
+?? agents/work/round-12/02-ai2-bug.md
+?? blockman/ai2-repro-games-tnt-tag.md
 - Seed task from user: Round 12: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-12/
@@ -100,6 +102,7 @@ M blockman/ai1-reply.md
 ./blockman/ai2-repro-bedwars-shop.md
 ./blockman/ai2-repro-bedwars-sounds.md
 ./blockman/ai2-repro-dpad-stick.md
+./blockman/ai2-repro-games-tnt-tag.md
 ./blockman/ai2-repro-gui-assets.md
 ./blockman/ai2-repro-index-json.md
 ./blockman/ai2-repro-missing-apk.md
@@ -135,7 +138,6 @@ M blockman/ai1-reply.md
 ./blockman/items
 ./blockman/lang
 ./blockman/models
-./blockman/parkour
 ```
 
 ## Handoff from previous step(s)
@@ -188,6 +190,27 @@ Completed the repo cartography for AI-1 Scout in Round 12. Listed entry points, 
 
 ## Tickets / Notes for next step
 - AI-2 Bug Hunter can now load pages and investigate any console errors or 404s based on the hotspots.
+
+
+### AI-2 Bug Hunter
+
+AI-2 Bug Hunter completed the bug hunting and repro creation tasks for Round 12.
+
+## Summary
+Scanned entry points (`games.html`, `bedwars.html`, `index.html`, etc.), reviewed AI-1 scout tickets, and produced 4 ranked bug tickets with repeatable repro steps.
+
+## Changes
+- `blockman/ai2-repro-games-tnt-tag.md`: Repro for missing TNT Tag game link in `games.html` (P0, AI-3).
+- `blockman/ai2-repro-mobile-tap-targets.md`: Repro for touch targets below 44px on mobile viewports (P1, AI-4).
+- `blockman/ai2-repro-bedwars-audio.md`: Repro for unhandled audio autoplay/404 issues in BedWars (P1, AI-3).
+- `blockman/ai2-repro-gui-assets.md`: Repro for unoptimized GUI asset footprint in `gui/` (P2, AI-5).
+- `blockman/ai2-report.md` & `blockman/ai2-reply.md`: Bug hunter summary and team report.
+
+## Checks
+- `node -e` script checks on HTML entry points and syntax validations.
+- Size and link validation scripts.
+
+SAFE
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
