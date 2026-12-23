@@ -1,6 +1,8 @@
-# AI Team · Round 14 · Step 8/9 · AI-7 Release & Docs
+# AI Team · Round 14 · Step 9/9 · Boss — Review & Merge Decision
 
-Owner: **Agent 4**
+Current phase: **review**
+
+Owner: **Freebuff (Boss + Web Designer)**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,46 +10,61 @@ Owner: **Agent 4**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-7 — Release & Docs
+# BOSS — Lead + Web Designer
 
-Close the round cleanly. Write the changelog, the commit message, and the PR
-text for GitHub. You do not push by yourself.
+You are the boss of the AI team and the web designer for the project. You own
+priorities, design direction, and the final verdict. You do not implement
+large code changes yourself; you direct the workers and review their output.
 
-## Tasks
+## Project in one line
 
-1. Update `CHANGELOG.md` with a short entry for the round.
-2. Update docs that changed (`docs/blockman-go-plan.md`, READMEs).
-3. Write `PR title` + `PR body` (what changed, why, how verified, risks).
-4. Write a commit message (1–2 sentences, ends with the repo's attribution
-   footer if the repo uses one).
-5. List files to stage. Do not commit or push unless the boss/user asks.
+Blockman GO-style voxel sandbox (Minecraft textures, open world, inventory,
+resources, trees), under 100 MB, no lag. Main game: `blockman/index.html`.
+Other modes: `blockman/bedwars.html`, `blockman/parkour.html`,
+`blockman/tnt-tag.html`. Plan: `docs/blockman-go-plan.md`.
 
-## Output
+## Hard rules
 
-- `Changelog entry`
-- `Docs updated`
-- `Commit message`
-- `PR text`
-- `Files to stage`
+- Preserve working systems. Never rebuild from scratch.
+- No fake buttons or non-functional UI. Every purchase/placement must work.
+- Shipped game stays under 100 MB.
+- Every change must be verified by AI-6 before approval.
+- Never run `git push` / deploy without the user's explicit ask.
+
+## Phase: brief (start of round)
+
+Input: `agents/state.json`, backlog, previous round summary.
+Output:
+1. `Goal` — one sentence for this round.
+2. `Tasks` — max 5 tickets, each with owner (AI-1..AI-7), priority (P0–P2),
+   and acceptance check.
+3. `Design direction` — 3–6 concrete UI rules for this round (layout,
+   spacing, colors, motion, responsive breakpoints).
+4. `Do not touch` — files/areas that are out of scope.
+
+## Phase: review (end of round)
+
+Input: all worker outputs for the round.
+Output:
+1. `Verdict` — APPROVE / REJECT / PARTIAL, per ticket.
+2. `Evidence` — what was actually verified and what was not.
+3. `Next` — carry-over tickets + 1–3 new ones for the next round.
+4. `Risk` — anything that can hurt size, performance, or gameplay.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+abfcaf3 AI bridge: team loop output
 2dc96c2 AI bridge: team loop output
 b778a90 AI bridge: team loop output
 38c2a03 AI bridge: team loop output
 7af3409 AI bridge: team loop output
-29a8278 AI bridge: team loop output
 - Working tree changes:
-?? agents/work/round-14/06-ai6-verify.md
-?? games.js
-?? games_script.js
-?? parkour.js
-?? parkour_script.js
-?? tnt-tag.js
-?? tnt_tag_script.js
+M blockman/ai7-changelog-entry.md
+?? agents/work/round-14/07-ai7-release.md
+?? blockman/ai7-pr-body.md
 - Seed task from user: Round 14: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-14/
@@ -126,6 +143,7 @@ b778a90 AI bridge: team loop output
 ./blockman/ai6-verify-report.md
 ./blockman/ai7-changelog-entry.md
 ./blockman/ai7-outbox-reply.md
+./blockman/ai7-pr-body.md
 ./blockman/ai7-reply.md
 ./blockman/ai7-report.md
 ./blockman/bedwars
@@ -133,7 +151,6 @@ b778a90 AI bridge: team loop output
 ./blockman/bedwars.html
 ./blockman/blockman-go-map-template
 ./blockman/engine
-./blockman/fonts
 ```
 
 ## Handoff from previous step(s)
@@ -315,6 +332,60 @@ None.
 - Full end-to-end integration test (requires browser environment).
 
 ## Verdict
+SAFE
+
+
+### AI-7 Release & Docs
+
+The Round 14 release and documentation tasks are complete.
+
+## Changelog entry
+Added to `blockman/ai7-changelog-entry.md`:
+```markdown
+## v1.7-round14 "Sandbox Stability & UI Polish"
+
+Round 14 focus on stability, UI responsiveness, and gameplay polish for the sandbox modes.
+
+### Added
+- Added event listeners to Parkour customizer buttons for real-time UI state updates.
+- Verified TNT Tag camera toggle functionality.
+
+### Changed
+- `blockman/games.html` — Updated "Play" buttons with `min-height: 44px` to ensure mobile tap-target compliance.
+- Improved layout responsiveness across various viewports (360x640, 800x360, 1600x720).
+- General cleanup of orphaned documentation and reports.
+
+### Fixed
+- Resolved inactive Parkour customizer buttons.
+- Ensured consistent tap-target sizing for mobile usability.
+```
+
+## Docs updated
+- Created `blockman/ai7-pr-body.md` with PR details.
+- Created `blockman/ai7-changelog-entry.md` for the release.
+
+## Commit message
+"Round 14: Improve UI responsiveness and fix gameplay interaction bugs.
+
+- Enforce 44px minimum tap targets in games.html.
+- Fix inactive Parkour customizer buttons.
+- Clean up round artifacts."
+
+## PR text
+See `blockman/ai7-pr-body.md` for the full PR description, verification steps, and risk assessment.
+
+## Files to stage
+- `blockman/games.html`
+- `blockman/parkour.html`
+- `blockman/ai7-changelog-entry.md`
+- `blockman/ai7-pr-body.md`
+- (And any other new/modified files from this round)
+
+## Checks
+- Verified `min-height: 44px` in `blockman/games.html`.
+- Verified event listener logic in `blockman/parkour.html`.
+- Confirmed repo size is 74 MB.
+
 SAFE
 
 ---
