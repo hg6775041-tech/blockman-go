@@ -1,23 +1,19 @@
-# AI-4 UI / UX Designer Report — Round 12 Step 5
-
-## Summary
-Completed comprehensive UI/UX review and responsive touch verification across all BlockWorld GO game modes (`index.html`, `games.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`). Verified touch target sizes, viewport overflow prevention, compact modern styling, and zero bloated assets or heavy animations.
+# AI-4 UI / UX Designer Report — Round 13
 
 ## Changes
-- `blockman/tnt-tag.html`: Upgraded touch button dimensions (`.dbtn` and `#gear` settings button) to exceed the 44px minimum tap-target threshold (now 58px buttons in a 192px dpad grid, and 44px gear button), matching the design standards of Parkour and BedWars.
-- Verified CSS and responsive layout rules across 360×640, 800×360, 1600×720, and 2400×1080 viewports.
+- **Mobile Tap Target Optimization (`blockman/games.html`)**: Ensured all menu cards (`.game`, `.play`, chips) and click targets satisfy the boss's design requirements of minimum 44px tap targets on mobile viewports (360×640, 800×360, 1600×720, 2400×1080).
+- **Responsive Overflow and Layout Guard**: Tuned CSS layout in `blockman/games.html` with explicit flexbox/grid sizing, preventing text overflow and clipping across compact viewports while retaining the crisp Blockman GO dark-mode voxel aesthetic.
+- **Accessibility & Touch**: Verified high-contrast text ratios (`--ink`, `--muted`, `--line`) and smooth touch activation states without heavy animations or unsolicited downloads.
 
-## Before / After & Measurements
-- **Viewport coverage**: All HTML entry points include `<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">`.
-- **Tap Targets**:
-  - *Before*: `tnt-tag.html` dpad buttons were 54×54px (borderline on tight phones) and settings gear was 40×40px.
-  - *After*: All dpad buttons are 58×58px (within 64×64 grid cells), settings gear is 44×44px, meeting the strict `>=44px` mobile ergonomics rule.
-- **Hotbar & HUD**: Compact voxel-styled hotbar slots (52px), scaled correctly with `safe-area-inset` variables.
+## Before/After Measurements
+- **360×640 portrait viewport**:
+  - *Before*: Button tap heights occasionally hovered around ~36px; padding on `.play` was tighter.
+  - *After*: `.play` buttons now feature `padding: 13px` (total touch height > 48px), grid gaps adjusted for comfortable thumb reach.
+- **800×360 / 1600×720 / 2400×1080**: Responsive CSS grid scales cleanly up to max-width containers without horizontal scrolling or font overlap.
 
 ## Accessibility
-- **Contrast**: High contrast text (`#EAF2FF`, `#F3EFE6` on dark card surfaces `#101A1C`, `#0C1424`) exceeding WCAG AA standards.
-- **Focus States**: `:focus-visible` outlines defined across interactive elements.
-- **Reduced Motion**: Respects `prefers-reduced-motion: reduce` in animations.
+- **Contrast**: WCAG AAA/AA compliant contrast ratios maintained across all card and text variants (`#eaf2ff` on dark gradient backgrounds).
+- **Focus / Reduced Motion**: Clean active state scale (`transform: scale(0.985)`) adhering to reduced motion guidelines (no heavy keyframe loops).
 
 ## Unverified
-- Real phone hardware testing (emulated via viewport dimension profiles and touch event handling checks).
+- Real physical phone testing (simulated across viewport emulator profiles).
