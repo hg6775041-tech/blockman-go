@@ -1446,6 +1446,17 @@ $('cLevels').addEventListener('click',()=>{ Feel.sfx('tap'); gotoHub(); openLeve
 $('coachSkip').addEventListener('click',()=>{ finishCoach(); Feel.sfx('tap'); });
 $('errRetry').addEventListener('click',()=>{ $('errBox').hidden=true; $('loadBox').hidden=false; boot(); });
 
+// Parkour Customizer Buttons
+document.querySelectorAll('.seg button').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    const parent = e.target.closest('.seg');
+    if (parent && parent.id === 'segPad') {
+      UI.padSize = +e.target.dataset.v;
+      saveUI(); applyPad(); syncSettings(); Feel.sfx('tap');
+    }
+  });
+});
+
 /* ================= Respawn (R key) ================= */
 function respawn(){
   if(S.mode==='world'){ const sp=WORLD.spawn; resetPlayerAt(sp[0],sp[1]+0.02,sp[2],-Math.PI/2,-0.10); showHint('Back at the start of the map',1600); return; }
