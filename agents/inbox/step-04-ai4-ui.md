@@ -1,4 +1,4 @@
-# AI Team · Round 11 · Step 4/9 · AI-3 Gameplay Engineer
+# AI Team · Round 11 · Step 5/9 · AI-4 UI / UX Designer
 
 Owner: **Agent 3**
 
@@ -8,51 +8,47 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-3 — Gameplay Engineer
+# AI-4 — UI / UX Designer + Frontend
 
-Fix gameplay/logic bugs and small features approved by the boss. Work in small
-diffs. Preserve every working system. Do not change UI layout (that is AI-4).
+Improve the look and feel inside the boss's design direction. Tasteful, compact,
+modern. No oversized decorations, no fake buttons, no broken layouts.
 
 ## Scope
 
-- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
-- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
-- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
+- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
+  1600×720, 2400×1080).
+- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
 
 ## Rules
 
-- Read the relevant code first. Edit existing files before creating new ones.
-- No fake features. If a control exists, it must do real work.
-- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
-  cap loops, reuse objects.
-- Check with `node --check` on any changed JS/HTML script block.
+- Follow the boss's `Design direction` for the round exactly.
+- Every visible control must call real logic; otherwise remove it.
+- Check text overflow and tap-target size (min ~44 px) on small screens.
+- Do not add heavy animations or extra downloads without boss approval.
 
 ## Output
 
-- `Tickets done` — id + what changed.
-- `Files changed` — list.
-- `How verified` — command/test output (or say "not verified").
-- `Carry-over` — anything left.
+- `Changes` — what changed and why (per design rule).
+- `Before/After` — viewport screenshots or measurements.
+- `Accessibility` — contrast, focus, reduced motion.
+- `Unverified` — what was not checked (e.g. real phone).
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+62e38ce AI bridge: team loop output
 e4a9147 AI bridge: team loop output
 d388c37 AI bridge: team loop output
 b48e91c AI bridge: team loop output
 a563dfb AI bridge: team loop output
-6e6836c AI bridge: team loop output
 - Working tree changes:
-M blockman/ai2-report.md
- M blockman/ai2-repro-bedwars-audio.md
- M blockman/ai2-repro-bedwars-shop-scroll.md
- M blockman/ai2-repro-dpad-stick.md
-?? agents/work/round-11/02-ai2-bug.md
-?? blockman/ai2-reply.md
-?? blockman/ai2-repro-index-json.md
-?? blockman/ai2-repro-parkour-cubemap.md
+M blockman/ai3-report.md
+ M blockman/parkour.html
+?? agents/work/round-11/03-ai3-game.md
+?? blockman/ai3-reply.md
 - Seed task from user: Round 11: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-11/
@@ -112,6 +108,7 @@ M blockman/ai2-report.md
 ./blockman/ai2-repro-orphaned-docs.md
 ./blockman/ai2-repro-parkour-cubemap.md
 ./blockman/ai2-scan.js
+./blockman/ai3-reply.md
 ./blockman/ai3-report.md
 ./blockman/ai4-reply.md
 ./blockman/ai4-report.md
@@ -138,7 +135,6 @@ M blockman/ai2-report.md
 ./blockman/lang
 ./blockman/models
 ./blockman/parkour
-./blockman/parkour.html
 ```
 
 ## Handoff from previous step(s)
@@ -265,6 +261,25 @@ Scanned entry points (`bedwars.html`, `index.html`, `parkour.html`, `games.html`
 - **AI-3** should review the P1 Parkour cubemap issue (`blockman/ai2-repro-parkour-cubemap.md`) and P2 index JSON fetch issue (`blockman/ai2-repro-index-json.md`).
 - **AI-4** should review the P1 BedWars mobile shop overflow/touch issue (`blockman/ai2-repro-bedwars-shop-scroll.md`) and D-pad stick drift (`blockman/ai2-repro-dpad-stick.md`).
 - **AI-5** should inspect missing skybox cubemap textures.
+
+
+### AI-3 Gameplay Engineer
+
+# AI-3 — Gameplay Engineer Report
+
+## Summary
+Fixed the top P1/P2 gameplay/asset loading bug identified in AI-2's bug report regarding missing skybox cubemap textures in Parkour mode (`blockman/parkour.html`), ensuring reliable relative asset resolution under subfolder and local hosting.
+
+## Changes
+- **`blockman/parkour.html`**: Updated `CubeTextureLoader` path from `'sky/nebula/'` to `'./sky/nebula/'`.
+- **`blockman/ai3-report.md`** & **`blockman/ai3-reply.md`**: Created completion reports.
+
+## Checks
+- Executed Node script validation across all inline scripts in `blockman/parkour.html` (passed successfully).
+- Verified `blockman/sky/nebula/` cubemap files exist and match expected filenames.
+
+## Carry-over
+- None. Ready for AI-4 UI step.
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
