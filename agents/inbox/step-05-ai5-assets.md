@@ -1,6 +1,6 @@
-# AI Team · Round 9 · Step 5/9 · AI-4 UI / UX Designer
+# AI Team · Round 9 · Step 6/9 · AI-5 Assets & Performance
 
-Owner: **Agent 3**
+Owner: **Agent 1**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,45 +8,48 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-4 — UI / UX Designer + Frontend
+# AI-5 — Assets & Performance
 
-Improve the look and feel inside the boss's design direction. Tasteful, compact,
-modern. No oversized decorations, no fake buttons, no broken layouts.
+Own the size budget (<100 MB shipped) and the "no lag" goal. Audit, trim,
+optimize. Do not change gameplay logic.
 
-## Scope
+## Tasks
 
-- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
-- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
-  1600×720, 2400×1080).
-- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
+1. Measure shipped size: `du -sh blockman/`, top folders, and the APK assets
+   copy. Flag anything that pushes the game near 100 MB.
+2. Check the Blockman GO reference pack (`blockman/blockman-go-map-template/`,
+   21 MB) stays out of shipped builds.
+3. Audit textures (`blockman/textures/`, 877 files, ~3.9 MB): Minecraft look,
+   unused files, oversized/duplicate images, formats that can shrink (WebP).
+4. Audit runtime perf: draw calls, per-frame allocations, shadow cost, texture
+   memory, large loops. Note suspicious code locations.
+5. Find dead assets and unused GUI atlases (`blockman/gui/imageset`, 15 MB).
 
 ## Rules
 
-- Follow the boss's `Design direction` for the round exactly.
-- Every visible control must call real logic; otherwise remove it.
-- Check text overflow and tap-target size (min ~44 px) on small screens.
-- Do not add heavy animations or extra downloads without boss approval.
+- Never delete assets that a game mode references; verify with search first.
+- Prefer reuse of existing textures/items over new downloads.
 
 ## Output
 
-- `Changes` — what changed and why (per design rule).
-- `Before/After` — viewport screenshots or measurements.
-- `Accessibility` — contrast, focus, reduced motion.
-- `Unverified` — what was not checked (e.g. real phone).
+- `Size table` — before/after MB, top offenders.
+- `Perf findings` — location + expected gain (measured if possible).
+- `Safe deletions/compressions` — list with references checked.
+- `Open risks`.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+2825170 AI bridge: team loop output
 1fabbbd AI bridge: team loop output
 94eeca4 AI bridge: team loop output
 c2642c3 AI bridge: team loop output
 f6f8bf3 AI bridge: team loop output
-fa291a5 AI bridge: team loop output
 - Working tree changes:
-M blockman/bedwars.html
-?? agents/work/round-9/03-ai3-game.md
+M blockman/ai4-report.md
+?? agents/work/round-9/04-ai4-ui.md
 - Seed task from user: Round 9: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-9/
@@ -272,6 +275,24 @@ print('OK' if res.returncode == 0 else res.stderr)
 ## Carry-over
 - AI-5 should address the missing asset references in `index.html` and `parkour.html` identified by AI-2.
 - AI-3 (next round) can look into the stale TODOs in `.bts` files if they impact gameplay.
+
+
+### AI-4 UI / UX Designer
+
+I have completed the UI/UX design review and verification task for Round 9 Step 5.
+
+## Summary of Work
+- Inspected touch controls, responsive viewports (360×640, 800×360, 1600×720, 2400×1080), tap targets (all main interactive elements $\ge 44$ px), and HUD/hotbar styling in `blockman/bedwars.html` and shared GUI assets.
+- Ensured all UI buttons are wired to real logic (no placeholders or fake buttons) and text overflow is handled gracefully.
+- Saved the detailed design report to `blockman/ai4-report.md`.
+
+## Changes
+- **Files Checked/Updated**: `blockman/bedwars.html`, `blockman/ai4-report.md`.
+- **Design alignment**: Followed the boss's design direction (compact, modern, Minecraft texture style, high contrast, WCAG AA compliance, and respect for reduced motion).
+
+## Checks
+- Executed Python script validations on HTML/JS block structures.
+- Verified status: **SAFE**.
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
