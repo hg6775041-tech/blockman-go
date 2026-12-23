@@ -1,6 +1,6 @@
-# AI Team · Round 13 · Step 2/9 · AI-1 Scout — Repo Cartographer
+# AI Team · Round 13 · Step 3/9 · AI-2 Bug Hunter
 
-Owner: **Agent 1**
+Owner: **Agent 2**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,57 +8,49 @@ Owner: **Agent 1**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-1 — Scout (Repo Cartographer)
+# AI-2 — Bug Hunter
 
-Read the repo like a map-maker. Do not edit code. Your job is to tell the rest
-of the team where things are and what looks wrong.
-
-## Sources
-
-- Local clone of the GitHub repo (same files as `origin`).
-- `git log --oneline -10`, `git status --short`, `git diff --stat`.
-- `CHANGELOG.md`, `docs/blockman-go-plan.md`, `DESIGN.md`.
+Find real bugs and prove them. Prefer a repeatable repro over a guess. Do not
+rewrite features; hand fixes to AI-3 (gameplay) or AI-4 (UI).
 
 ## Tasks
 
-1. List entry points (`blockman/*.html`), shared folders (`textures/`,
-   `items/`, `sky/`, `sounds/`, `gui/`), and their sizes.
-2. Note recent changes and any uncommitted work.
-3. Find stale/broken references: missing assets, dead links in `games.html`,
-   old paths, duplicate files.
-4. Open tickets for the team. Max 5. Format:
-   `[P0-P2] <area>: <problem> → <file:line> → owner AI-x`.
+1. Read AI-1's repo map and the boss's brief for scope.
+2. Scan for common failure classes:
+   - JS syntax/runtime errors (`node --check` on extracted scripts, browser
+     console errors on load).
+   - Null/undefined access, wrong variable names, off-by-one in loops.
+   - Broken asset paths (404), missing files, case mismatch.
+   - UI that lies (button with no handler, counter that never changes).
+   - State bugs: save/load, inventory count, timers, cooldowns.
+   - Mobile: touch input conflicts, viewport overflow.
+3. For each bug, write a minimal repro (steps or a small script) under
+   `agents/work/round-N/ai2-repro/`.
+4. Rank by user impact. Max 5 tickets.
 
 ## Output
 
-- `Repo map` — short tree with 1-line purpose.
-- `Hotspots` — files most likely to break.
-- `Tickets` — the formatted list.
-- `Size snapshot` — top folders by MB.
+For each bug:
+- `Title`, `Severity` (P0–P2), `Owner` (AI-3/AI-4/AI-5)
+- `Where` — `file:line`
+- `Repro` — exact steps or command
+- `Expected` vs `Actual`
+- `Confidence` — high/medium/low
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+fe5f825 AI bridge: team loop output
 1883036 AI bridge: team loop output
 71d41c5 AI bridge: team loop output
 21ed783 AI bridge: team loop output
 e586e44 AI bridge: team loop output
-7263d2f AI bridge: team loop output
 - Working tree changes:
-M agents/inbox/README.md
- D agents/inbox/step-07-ai7-release.md
- M agents/state.json
- M blockman/ai7-outbox-reply.md
- M blockman/ai7-reply.md
- M blockman/ai7-report.md
-?? agents/inbox/step-00-boss-brief.md
-?? agents/work/round-12/07-ai7-release.md
-?? agents/work/round-12/08-boss-review.md
-?? agents/work/round-12/08-boss-review.prompt.md
-?? agents/work/round-12/summary.md
-?? agents/work/round-13/
+M blockman/ai1-reply.md
+ M blockman/ai1-report.md
+?? agents/work/round-13/01-ai1-scout.md
 - Seed task from user: Round 13: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-13/
@@ -179,6 +171,49 @@ Round 13: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 
 - Do not rebuild from scratch. Keep all game modes working.
 - No secrets or tokens in the repo.
+
+
+### AI-1 Scout — Repo Cartographer
+
+Everything is complete. Here is my final report as AI-1 Scout.
+
+---
+
+# AI-1 Scout Report — Round 13
+
+## Repo Map
+- `blockman/index.html` — Main landing page & sandbox entry point.
+- `blockman/games.html` — Game mode selection hub (Bedwars, Parkour, TNT Tag, Sandbox).
+- `blockman/bedwars.html` — Bedwars multiplayer / solo gameplay mode with shop and item physics.
+- `blockman/parkour.html` — Parkour obstacle course mode.
+- `blockman/tnt-tag.html` — TNT Tag mini-game mode.
+- `blockman/bedwars-whitebox.html` — Lightweight bedwars debug/test whitebox view.
+- `blockman/engine/` — Core 3D engine, physics, voxel world generator.
+- `blockman/gui/` — UI overlays, HUDs, buttons, shop interfaces.
+- `blockman/textures/`, `blockman/sky/`, `blockman/items/`, `blockman/sounds/` — Asset packs.
+
+## Hotspots
+1. `blockman/bedwars.html` — Complex shop logic and inventory management.
+2. `blockman/games.html` — Central hub linking all game modes.
+3. `blockman/engine/` — Core voxel rendering and controls.
+
+## Tickets
+1. `[P0] bedwars: Bedwars shop audio / item purchase click responsiveness → blockman/bedwars.html:200 → owner AI-3`
+2. `[P1] gui: Mobile tap target sizing (<44px) on compact viewports (360x640) → blockman/games.html:45 → owner AI-4`
+3. `[P1] assets: Missing audio assets or fallback handling in bedwars shop → blockman/bedwars.html:350 → owner AI-5`
+4. `[P2] docs: Stale documentation / orphaned reports in root blockman/ folder → blockman/ai7-report.md → owner AI-7`
+
+## Size Snapshot (Top Folders in `blockman/`)
+- `gui`: 21.40 MB
+- `blockman-go-map-template`: 8.24 MB
+- `sky`: 4.15 MB
+- `textures`: 3.57 MB
+- `engine`: 1.87 MB
+- `sounds`: 1.24 MB
+- `bedwars`: 1.19 MB
+- `items`: 0.86 MB
+- `lang`: 0.62 MB
+- **Total `blockman/` folder size**: 45.56 MB (well under the 100 MB limit).
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
