@@ -223,7 +223,7 @@
   .ctrl-wrap{position:absolute;pointer-events:auto;z-index:22;opacity:var(--pad-op);background:rgba(16,26,28,.58);border:2px solid rgba(243,239,230,.55);border-radius:var(--r-md);transition:opacity var(--dur-fast) var(--ease-out)}
   #dpadWrap{left:calc(12px + var(--sal));bottom:calc(12px + var(--sab));width:calc(var(--pad-cell)*3 + 8px);height:calc(var(--pad-cell)*3 + 8px);padding:4px}
   #dpad{width:100%;height:100%;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);touch-action:none}
-  .dbtn{width:100%;height:100%;min-width:0;min-height:0;border:none;border-radius:0;background:transparent url(gui/controls/up.png) center/contain no-repeat;font-size:0;color:transparent;padding:0;cursor:pointer}
+  .dbtn{width:100%;height:100%;min-width:44px;min-height:44px;border:none;border-radius:0;background:transparent url(gui/controls/up.png) center/contain no-repeat;font-size:0;color:transparent;padding:0;cursor:pointer}
   .dbtn.up{grid-area:1/2;background-image:url(gui/controls/up.png)}
   .dbtn.left{grid-area:2/1;background-image:url(gui/controls/left.png)}
   .dbtn.right{grid-area:2/3;background-image:url(gui/controls/right.png)}
@@ -235,7 +235,7 @@
   .dbtn.on{filter:brightness(1.12)}
   .dbtn.mid{visibility:hidden}
   #jumpWrap{right:calc(14px + var(--sar));bottom:calc(14px + var(--sab));width:var(--jump-size);height:var(--jump-size);padding:4px}
-  #jumpBtn{display:block;width:100%;height:100%;min-width:0;min-height:0;border-radius:0;border:none;background:transparent url(gui/controls/jump.png) center/contain no-repeat;color:transparent;font-size:0;touch-action:none;cursor:pointer;padding:0}
+  #jumpBtn{display:block;width:100%;height:100%;min-width:44px;min-height:44px;border-radius:0;border:none;background:transparent url(gui/controls/jump.png) center/contain no-repeat;color:transparent;font-size:0;touch-action:none;cursor:pointer;padding:0}
   #jumpBtn.on{background-image:url(gui/controls/jump_pressed.png);filter:brightness(1.12)}
   #hud.pad-right #dpadWrap{left:auto;right:calc(12px + var(--sar))}
   #hud.pad-right #jumpWrap{right:auto;left:calc(14px + var(--sal))}

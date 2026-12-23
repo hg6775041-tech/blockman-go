@@ -111,7 +111,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#87ceeb;font-family:
     <div id="dpad" style="position:relative;width:150px;height:150px">
       <button class="dpad" data-key="KeyW" aria-label="Move forward" style="position:absolute;top:0;left:50px;width:50px;height:50px;border:none;border-radius:0;background:transparent url(gui/controls/up.png) center/contain no-repeat;color:transparent;font-size:0;cursor:pointer;touch-action:none;padding:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))"></button>
       <button class="dpad" data-key="KeyA" aria-label="Move left" style="position:absolute;top:50px;left:0;width:50px;height:50px;border:none;border-radius:0;background:transparent url(gui/controls/left.png) center/contain no-repeat;color:transparent;font-size:0;cursor:pointer;touch-action:none;padding:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))"></button>
-      <button id="crouchBtn" style="position:absolute;top:53px;left:53px;width:46px;height:46px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.4);color:#fff;font-size:16px;cursor:pointer;touch-action:none;opacity:.9" aria-label="Crouch">⬇</button>
+      <button id="crouchBtn" style="position:absolute;top:53px;left:53px;width:46px;height:46px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.4);color:#fff;font-size:16px;cursor:pointer;touch-action:none;opacity:.9;min-width:44px;min-height:44px" aria-label="Crouch">⬇</button>
       <button class="dpad" data-key="KeyD" aria-label="Move right" style="position:absolute;top:50px;left:100px;width:50px;height:50px;border:none;border-radius:0;background:transparent url(gui/controls/right.png) center/contain no-repeat;color:transparent;font-size:0;cursor:pointer;touch-action:none;padding:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))"></button>
       <button class="dpad" data-key="KeyS" aria-label="Move back" style="position:absolute;top:100px;left:50px;width:50px;height:50px;border:none;border-radius:0;background:transparent url(gui/controls/down.png) center/contain no-repeat;color:transparent;font-size:0;cursor:pointer;touch-action:none;padding:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))"></button>
     </div>
@@ -124,11 +124,11 @@ html,body{width:100%;height:100%;overflow:hidden;background:#87ceeb;font-family:
   <!-- Jump + secondary actions (bottom-right) -->
   <div id="actionControls" style="position:fixed;bottom:24px;right:32px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:auto;z-index:20;touch-action:none">
     <div style="display:flex;gap:16px">
-      <button id="mineBtn" style="width:44px;height:44px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.4);color:#fff;font-size:12px;font-weight:700;cursor:pointer;touch-action:none;opacity:.9">Mine</button>
-      <button id="placeBtn" style="width:44px;height:44px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.4);color:#fff;font-size:12px;font-weight:700;cursor:pointer;touch-action:none;opacity:.9">Place</button>
-      <button id="viewBtn" style="width:44px;height:44px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.4);color:#fff;font-size:12px;font-weight:700;cursor:pointer;touch-action:none;opacity:.9">View</button>
+      <button id="mineBtn" style="width:44px;height:44px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.4);color:#fff;font-size:12px;font-weight:700;cursor:pointer;touch-action:none;opacity:.9;min-width:44px;min-height:44px">Mine</button>
+      <button id="placeBtn" style="width:44px;height:44px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.4);color:#fff;font-size:12px;font-weight:700;cursor:pointer;touch-action:none;opacity:.9;min-width:44px;min-height:44px">Place</button>
+      <button id="viewBtn" style="width:44px;height:44px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.4);color:#fff;font-size:12px;font-weight:700;cursor:pointer;touch-action:none;opacity:.9;min-width:44px;min-height:44px">View</button>
     </div>
-    <button id="jumpBtn" data-key="Space" aria-label="Jump" style="width:80px;height:80px;border:none;border-radius:0;background:transparent url(gui/controls/jump.png) center/contain no-repeat;color:transparent;font-size:0;cursor:pointer;touch-action:none;padding:0;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45));display:block"></button>
+    <button id="jumpBtn" data-key="Space" aria-label="Jump" style="width:80px;height:80px;border:none;border-radius:0;background:transparent url(gui/controls/jump.png) center/contain no-repeat;color:transparent;font-size:0;cursor:pointer;touch-action:none;padding:0;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45));display:block;min-width:44px;min-height:44px"></button>
   </div>
 </div>
 <!-- Emotes overlay -->
