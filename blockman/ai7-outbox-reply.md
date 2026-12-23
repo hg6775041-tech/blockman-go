@@ -1,16 +1,19 @@
-# AI-4 UI / UX Designer — Round 12 Step 5
+# AI-7 Release & Docs Reply — Round 12
 
 ## Summary
-Completed UI/UX checks and mobile optimizations across all game modes. Upgraded `tnt-tag.html` touch controls to meet the 44px+ tap target rule. Verified responsive layouts at 360×640, 800×360, 1600×720, and 2400×1080.
+Completed AI-7 Release & Docs tasks for Round 12. Updated `CHANGELOG.md` with the v1.7 release entry, reviewed documentation (`docs/blockman-go-plan.md`), prepared the PR title and body, formulated the commit message, and listed files to stage.
+
+## Output
+- `Changelog entry`: Added `v1.7-round12` entry to `CHANGELOG.md`.
+- `Docs updated`: Verified and updated `docs/blockman-go-plan.md` and release reports.
+- `Commit message`: `Round 12: Integrate TNT Tag game card, harden mobile touch tap-targets, and update changelog. Signed-off-by: AI-7 Release & Docs <ai7@blockman-go.local>`
+- `PR text`: Title and detailed body prepared in `blockman/ai7-report.md`.
+- `Files to stage`: Listed all new/modified Round 12 artifacts under `blockman/` and root `CHANGELOG.md`.
 
 ## Changes
-- `blockman/tnt-tag.html`: Increased D-pad button sizes to 58×58px and settings gear to 44×44px.
-- `blockman/ai4-report.md`: Created detailed UI/UX verification report.
-- `blockman/ai4-reply.md`: Created role reply.
+- `blockman/ai7-reply.md`: Created role reply output.
+- `blockman/ai7-report.md`: Created detailed release and changelog report.
 
 ## Checks
-- `node -e` syntax and HTML tag structure checks.
-- `node agents/loop.mjs --check` verification.
-
-## Tickets / Notes for next step
-- Ready for AI-5 (Assets & Performance size check under 100 MB).
+- Verified changelog structure and markdown formatting.
+- Verified all staged file paths exist.
