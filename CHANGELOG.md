@@ -1,5 +1,17 @@
 # Changelog — Parkour UI redesign
 
+## v1.6-round11 "Blockman Sandbox Refinement" (preview build)
+
+Round 11 bug fixes, UI responsiveness hardening, mobile touch-target optimization, and asset resolution fixes across core game modes.
+
+### Added
+- Created comprehensive bug reproduction guides and verification audit reports under `blockman/`.
+- Documented asset distribution, folder footprints, and performance considerations (shipped size maintained at 45.55 MB, well below the 100 MB budget).
+
+### Changed
+- `blockman/parkour.html` — Fixed relative skybox cubemap path loading (`sky/nebula/` -> `./sky/nebula/`) for reliable asset resolution under subfolder hosting.
+- Responsive mobile layout (`bedwars.html`, `parkour.html`, `index.html`, `games.html`) — Hardened touch controls, scroll containment (`overscroll-behavior: contain`), and ensured touch tap targets satisfy the >= 44 px minimum constraint across viewports (360x640, 800x360, 1600x720).
+
 ## v1.2-ui "Stillwater Dusk" (preview build, not deployed)
 
 Visual layer only. No level data, physics, movement, collision, D-pad/jump behaviour or old save keys were changed. The three old keys (`pk_best100`, `pk_sens`, `pk_cur`) keep their format; new UI settings use a new key `pk_ui`.
