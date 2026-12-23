@@ -1,3 +1,5 @@
-# AI-2 Bug Hunter Reply — Round 13
+# AI-2 Bug Hunter Reply — Round 14
 
-Completed bug scanning and generated 4 reproducible bug tickets with detailed repro steps under `blockman/agents/work/round-13/ai2-repro/`. Assigned P0-P2 bugs to AI-3, AI-4, AI-5, and AI-7.
+Completed bug hunting and repro generation. Created tickets for inactive parkour and TNT Tag buttons as well as mobile tap target improvements. Repro files generated under `blockman/`.
+
+Ready for AI-3 (Gameplay fix).
