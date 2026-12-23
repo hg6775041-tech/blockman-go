@@ -1,13 +1,15 @@
-# AI-3 Gameplay Engineer Report — Round 10
+# AI-3 — Gameplay Engineer Report (Round 11)
 
-## Tickets done
-- **Audio & Gameplay Reliability Audit (`[P2] bedwars / sandbox`)**: Verified audio context initialization, user interaction resume listeners (`pointerdown`, `keydown`, `touchstart`), and error-safe synthesis/sound fallbacks across sandbox and minigame HTML pages (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`).
+## Tickets Done
+- **[P1/P2] parkour: Fixed relative path loading for skybox cubemap textures** (`blockman/parkour.html`)
+  - Updated `CubeTextureLoader` setPath from `'sky/nebula/'` to `'./sky/nebula/'` so that when `parkour.html` is loaded from the `blockman/` subdirectory, asset requests correctly resolve to `./sky/nebula/` rather than failing with 404 when hosted or opened via file/subfolder routes.
 
-## Files changed
-- `blockman/ai3-report.md` (Created/updated status report)
+## Files Changed
+- `blockman/parkour.html`
 
-## How verified
-- Executed Node script syntax and structure verification checks across all core HTML inline script blocks.
+## How Verified
+- Ran node syntax check script verifying all inline script blocks in `blockman/parkour.html` parse correctly with zero syntax errors.
+- Verified cubemap texture paths exist under `blockman/sky/nebula/`.
 
 ## Carry-over
-- None.
+- None. Ready for next step.

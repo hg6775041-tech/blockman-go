@@ -606,7 +606,7 @@ function makeBlankCube(){
 let nebulaReady=false;
 const blankCube=makeBlankCube();
 const skyU={uTop:{value:new THREE.Color('#5C93B8')},uBottom:{value:new THREE.Color('#F0D5A8')},uSunCol:{value:new THREE.Color('#FFF1D0')},uSunDir:{value:SUN_DIR.clone()},uTime:{value:0},uClouds:{value:1},uNebula:{value:blankCube},uNebulaMix:{value:0},uSunProc:{value:1}};
-const nebulaCube=new THREE.CubeTextureLoader().setPath('sky/nebula/').load(
+const nebulaCube=new THREE.CubeTextureLoader().setPath('./sky/nebula/').load(
   ['cubemap_1.png','cubemap_3.png','cubemap_4.png','cubemap_5.png','cubemap_0.png','cubemap_2.png'],
   ()=>{ nebulaReady=true; skyU.uNebula.value=nebulaCube; applySkyPack(); },
   undefined,
