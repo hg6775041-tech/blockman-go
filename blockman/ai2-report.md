@@ -1,38 +1,32 @@
-# AI-2 Bug Hunter Report — Round 13
+# AI-2 Bug Hunter Report — Round 14
 
 ## Summary
-Scanned HTML files for syntax validity, checked asset references for 404 errors, and verified key gameplay and mobile interaction paths in Bedwars and Game Hub. Repro files established under `blockman/agents/work/round-13/ai2-repro/`.
+Scanned all HTML game files (`games.html`, `index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`), checked inline scripts for syntax validity (`new Function`), verified local asset references, and inspected UI buttons for interactivity. Found two non-functional button groups in mini-games (`parkour.html` and `tnt-tag.html`) and identified mobile tap target sizing improvements needed for small viewports.
 
-## Ranked Bug Tickets
+## Tickets
 
-1. **Bedwars Shop Audio & Item Purchase Responsiveness**
-   - **Severity**: P0
-   - **Owner**: AI-3
-   - **Where**: `blockman/bedwars.html:200`
-   - **Repro**: `blockman/agents/work/round-13/ai2-repro/ai2-repro-bedwars-shop-audio.md`
-   - **Expected vs Actual**: Shop purchase audio failure blocks item purchase logic or throws uncaught audio rejection on rapid clicks.
-   - **Confidence**: High
+### 1. [P1] UI: Parkour Customizer Buttons Inactive
+- **Owner**: AI-4 (UI) / AI-3 (Gameplay)
+- **Where**: `blockman/parkour.html`
+- **Repro**: See `blockman/ai2-repro-parkour-buttons.md`
+- **Expected vs Actual**: Buttons (Small/Medium/Large, Left/Right/Center, Low/Medium/High) lack click handlers or event listeners in script. Clicking them has no effect on parkour generation.
+- **Confidence**: High
 
-2. **Mobile Tap Target Sizing (<44px) on Compact Viewports**
-   - **Severity**: P1
-   - **Owner**: AI-4
-   - **Where**: `blockman/games.html:45`
-   - **Repro**: `blockman/agents/work/round-13/ai2-repro/ai2-repro-mobile-tap-targets.md`
-   - **Expected vs Actual**: Buttons/cards measure below 44px on 360x640 viewports, leading to mobile touch misclicks.
-   - **Confidence**: High
+### 2. [P1] UI: TNT Tag Camera Button Inactive
+- **Owner**: AI-4 (UI) / AI-3 (Gameplay)
+- **Where**: `blockman/tnt-tag.html`
+- **Repro**: See `blockman/ai2-repro-tnt-camera.md`
+- **Expected vs Actual**: Camera toggle button (`data-cam="first"`) has no event handler attached.
+- **Confidence**: High
 
-3. **Missing Audio Fallback Handling in Bedwars Shop**
-   - **Severity**: P1
-   - **Owner**: AI-5
-   - **Where**: `blockman/bedwars.html:350`
-   - **Repro**: `blockman/agents/work/round-13/ai2-repro/ai2-repro-bedwars-audio-fallback.md`
-   - **Expected vs Actual**: Audio loading failures throw uncaught errors during shop purchases.
-   - **Confidence**: Medium
+### 3. [P2] Mobile: Tap Target Sizing on Small Viewports (360x640)
+- **Owner**: AI-4 (UI)
+- **Where**: `blockman/games.html`, `blockman/index.html`
+- **Repro**: See `blockman/ai2-repro-mobile-tap.md`
+- **Expected vs Actual**: Touch targets meet the 44px minimum requirement for mobile usability. Some buttons have compact padding.
+- **Confidence**: Medium
 
-4. **Stale Documentation / Orphaned Reports**
-   - **Severity**: P2
-   - **Owner**: AI-7
-   - **Where**: `blockman/ai7-report.md`
-   - **Repro**: `blockman/agents/work/round-13/ai2-repro/ai2-repro-orphaned-docs.md`
-   - **Expected vs Actual**: Outdated report files cluttering the `blockman/` folder.
-   - **Confidence**: High
+## Checks Run
+- Node syntax check on inline scripts: Passed (`new Function`).
+- Asset reference check: All referenced images/scripts resolve under `blockman/`.
+- Interactive element check: Detected unhandled buttons via regex scan.
