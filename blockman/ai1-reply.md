@@ -1,39 +1,39 @@
-# AI-1 — Scout (Repo Cartographer) Report
+# AI-1 Scout Report — Round 12
 
 ## Repo map
-- `blockman/index.html` — Main sandbox lobby / editor / block world game entry point.
-- `blockman/bedwars.html` — BedWars multiplayer / singleplayer combat game mode.
-- `blockman/parkour.html` — Parkour obstacle course level mode.
-- `blockman/tnt-tag.html` — TNT Tag mini-game mode.
-- `blockman/games.html` — Game selector / hub menu linking to main modes.
-- `blockman/bedwars-whitebox.html` — Minimal whitebox test fixture for BedWars mechanics.
-- `blockman/engine/` — Core game engine modules, physics, rendering helpers, and sound synthesis.
-- `blockman/gui/` — UI textures, icons, HUD elements, and button assets.
-- `blockman/textures/` — Block and world textures (Minecraft voxel style).
-- `blockman/items/` — Item icons and sprites.
-- `blockman/sky/` — Skybox textures and gradient backgrounds.
-- `blockman/sounds/` — SFX and audio files.
-- `blockman/models/` — 3D model assets (JSON/GLTF).
+
+- `./blockman/index.html` — Main sandbox game mode / lobby / editor entry point.
+- `./blockman/games.html` — Game browser hub linking to game modes (BedWars, Parkour, Sandbox).
+- `./blockman/bedwars.html` — BedWars multiplayer / bot arena mode.
+- `./blockman/bedwars-whitebox.html` — BedWars prototype layout.
+- `./blockman/parkour.html` — Parkour obstacle course mode.
+- `./blockman/tnt-tag.html` — TNT Tag mini-game mode.
+- `./blockman/engine/` — Core game engine, rendering, controls, and networking scripts.
+- `./blockman/gui/` — GUI components, HUD overlays, modals, and touch controls.
+- `./blockman/textures/`, `./textures/` — Block and item textures (Minecraft style).
+- `./blockman/items/`, `./blockman/hotbar/` — Item definitions and hotbar UI icons.
+- `./blockman/sky/` — Skybox textures and cubemap assets.
+- `./blockman/sounds/` — Audio effects and ambient sounds.
+- `./blockman/models/` — 3D models and JSON model templates.
+- `./agents/` — AI team workflow runner, state, and role definitions.
 
 ## Hotspots
-1. `blockman/bedwars.html` — Large monolithic file handling shop state, touch controls, audio synthesis, and match loops; prone to state desync or audio context policy errors on mobile.
-2. `blockman/index.html` — Massive entry point (194KB) combining voxel editing, inventory, physics, and UI logic.
-3. `blockman/gui/` — Largest folder footprint (21.40 MB); potential uncompressed PNG assets or redundant UI sprites.
 
-## Tickets
-1. `[P1] gui: Large asset directory footprint (21.40 MB out of 45.55 MB total) → blockman/gui/ → owner AI-5`
-2. `[P1] bedwars: Potential audio context autoplay block / missing sound handling on mobile tap → blockman/bedwars.html → owner AI-2`
-3. `[P2] index: High complexity / monolithic script structure in main lobby → blockman/index.html → owner AI-3`
-4. `[P2] mobile: Ensure touch controls and button tap targets satisfy 44px min in all game modes → blockman/parkour.html → owner AI-4`
+1. `blockman/games.html` — Limited links and hardcoded static paths that may drift from active game entry points.
+2. `blockman/gui/` — Large folder (21.40 MB) containing complex GUI assets and layout scripts prone to mobile scaling issues.
+3. `blockman/engine/` — Core game logic where cross-mode crashes or asset loading 404s frequently occur.
+4. `blockman/bedwars.html` — Complex multiplayer/bot loop with potential audio or shop scrolling regressions.
 
-## Size snapshot (Top folders in blockman/)
+## Size snapshot
+
+Top folders in `blockman/`:
 - `gui`: 21.40 MB
 - `blockman-go-map-template`: 8.24 MB
 - `sky`: 4.15 MB
 - `textures`: 3.57 MB
 - `engine`: 1.87 MB
-- `sounds`: 1.24 MB
 - `bedwars`: 1.19 MB
+- `sounds`: 1.24 MB
 - `items`: 0.86 MB
 - `lang`: 0.62 MB
 - `settings`: 0.29 MB
@@ -43,4 +43,11 @@
 - `recipes`: 0.13 MB
 - `hotbar`: 0.09 MB
 - `fonts`: 0.06 MB
-- **Total blockman size**: 45.55 MB (well under the 100 MB limit).
+- **Total blockman folder size**: 45.55 MB (well under the 100 MB limit).
+
+## Tickets
+
+1. `[P0] games: missing links for tnt-tag.html and index.html in games.html navigation hub → blockman/games.html:15 → owner AI-3`
+2. `[P1] gui: mobile tap target sizing below 44px on small viewports (360x640) → blockman/gui/ → owner AI-4`
+3. `[P1] engine: potential unhandled asset load errors or audio warnings in bedwars bot mode → blockman/bedwars.html → owner AI-2`
+4. `[P2] assets: unused or oversized texture assets in gui/ folder contributing to 21MB footprint → blockman/gui/ → owner AI-5`
