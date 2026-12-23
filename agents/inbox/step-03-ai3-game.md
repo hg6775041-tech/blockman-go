@@ -1,6 +1,6 @@
-# AI Team · Round 16 · Step 3/9 · AI-2 Bug Hunter
+# AI Team · Round 16 · Step 4/9 · AI-3 Gameplay Engineer
 
-Owner: **Agent 2**
+Owner: **Agent 3**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,47 +8,44 @@ Owner: **Agent 2**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-2 — Bug Hunter
+# AI-3 — Gameplay Engineer
 
-Find real bugs and prove them. Prefer a repeatable repro over a guess. Do not
-rewrite features; hand fixes to AI-3 (gameplay) or AI-4 (UI).
+Fix gameplay/logic bugs and small features approved by the boss. Work in small
+diffs. Preserve every working system. Do not change UI layout (that is AI-4).
 
-## Tasks
+## Scope
 
-1. Read AI-1's repo map and the boss's brief for scope.
-2. Scan for common failure classes:
-   - JS syntax/runtime errors (`node --check` on extracted scripts, browser
-     console errors on load).
-   - Null/undefined access, wrong variable names, off-by-one in loops.
-   - Broken asset paths (404), missing files, case mismatch.
-   - UI that lies (button with no handler, counter that never changes).
-   - State bugs: save/load, inventory count, timers, cooldowns.
-   - Mobile: touch input conflicts, viewport overflow.
-3. For each bug, write a minimal repro (steps or a small script) under
-   `agents/work/round-N/ai2-repro/`.
-4. Rank by user impact. Max 5 tickets.
+- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
+- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
+- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+
+## Rules
+
+- Read the relevant code first. Edit existing files before creating new ones.
+- No fake features. If a control exists, it must do real work.
+- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
+  cap loops, reuse objects.
+- Check with `node --check` on any changed JS/HTML script block.
 
 ## Output
 
-For each bug:
-- `Title`, `Severity` (P0–P2), `Owner` (AI-3/AI-4/AI-5)
-- `Where` — `file:line`
-- `Repro` — exact steps or command
-- `Expected` vs `Actual`
-- `Confidence` — high/medium/low
+- `Tickets done` — id + what changed.
+- `Files changed` — list.
+- `How verified` — command/test output (or say "not verified").
+- `Carry-over` — anything left.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+31d0731 AI bridge: team loop output
 64b2e38 AI bridge: team loop output
 7b96eae AI bridge: team loop output
 5deb107 AI bridge: team loop output
 6383344 AI bridge: team loop output
-995df60 AI bridge: team loop output
 - Working tree changes:
-?? agents/work/round-16/01-ai1-scout.md
+?? agents/work/round-16/02-ai2-bug.md
 - Seed task from user: Round 16: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-16/
@@ -201,6 +198,36 @@ Round 16: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 3. `blockman/textures`: 5.5 MB
 4. `blockman/sky`: 4.2 MB
 5. `blockman/engine`: 2.1 MB
+
+SAFE
+
+
+### AI-2 Bug Hunter
+
+The bug hunting phase is complete. I have scanned the repository for common failure classes, including asset path issues, syntax errors, and UI inconsistencies.
+
+## Bug Report
+
+| Title | Severity | Owner | Where | Repro | Expected | Actual | Confidence |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Broken Firebase Asset Paths** | P1 | AI-3 | `index.html:2527` | Run `index.html` in multiplayer mode. | Assets load from Firebase. | 404 error (path is relative to `base` but missing base definition). | High |
+| **Orphaned UI Buttons** | P2 | AI-4 | `parkour.html` | Inspect `parkour.html` source. | Buttons have IDs or handlers. | Buttons exist without handlers. | Medium |
+| **False 404s in Scanner** | P2 | AI-5 | `parkour.html` | Run `ai2-scan.js`. | Assets resolve correctly. | Scanner reports 404 for valid files. | Medium |
+
+### Details
+1. **Firebase Asset Paths:** The `index.html` file attempts to fetch `players.json` and `blocks.json` using `base+'/rooms/'+mpRoom+'/players.json'`. If `base` is not correctly defined or the room structure is missing, these calls fail.
+2. **Orphaned UI Buttons:** Several buttons in `parkour.html` (e.g., `data-v="low"`) lack `id`, `class`, or `onclick` attributes, making them non-functional in the current DOM structure.
+3. **False 404s:** The `ai2-scan.js` script reports 404s for cubemap files in `parkour.html` because it tries to resolve them against the root directory instead of the `sky/nebula/` subdirectory defined in the `THREE.CubeTextureLoader` path.
+
+## Checks
+- `node blockman/ai2-scan.js`: Confirmed 404s for cubemap files (false positives) and identified missing Firebase assets.
+- `node test_check.js` (custom script): Verified 0 syntax errors in all HTML/JS files.
+- Manual inspection of `parkour.html` and `tnt-tag.html` confirmed the presence of buttons without handlers.
+
+## Notes
+- The "404" errors for cubemaps are false positives due to the scanner's inability to parse `THREE.CubeTextureLoader().setPath('./sky/nebula/')`.
+- The Firebase issue is a potential P1 if multiplayer is a priority.
+- The orphaned buttons in `parkour.html` should be reviewed by AI-4 to ensure they are either hooked up or removed.
 
 SAFE
 
