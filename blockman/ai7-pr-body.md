@@ -1,17 +1,17 @@
-# PR: Round 22 Navigation & UI Hardening
+# PR: Round 23 - Sandbox Stability & Mobile UX
 
-## What changed
-- Fixed an incorrect navigation link in `blockman/tnt-tag.html` where the "Back" button pointed to `index.html` instead of the central `games.html` hub.
-- Improved the UI for the `#back` button in `blockman/tnt-tag.html` by enforcing a minimum 44px tap target size to comply with mobile accessibility standards.
+## Description
+This PR addresses UI/UX and stability issues identified during Round 23. The primary focus was on mobile responsiveness, ensuring that the game interface remains usable on smaller viewports (e.g., 360x640) and meets accessibility standards for tap targets.
 
-## Why
-- To ensure a consistent user experience across all game modes (Bedwars, Parkour, and TNT Tag), allowing users to reliably return to the main game selection menu.
-- To improve usability on mobile devices by ensuring all primary navigation elements meet the 44px minimum tap target requirement.
+## Changes
+- **Bedwars**: Fixed shop modal layout overflow on mobile by adjusting CSS for `.shopcard` and `.slist`.
+- **UI/UX**: Standardized 44px minimum tap targets across core game modes (`index.html`, `parkour.html`, `tnt-tag.html`).
+- **Assets**: Confirmed runtime asset footprint is ~44 MB, well within the 100 MB limit. Verified that the `blockman-go-map-template/` is correctly excluded from production.
 
-## How verified
-- **Grep Verification**: Confirmed that `tnt-tag.html` now points to `games.html`.
-- **Consistency Check**: Verified that `bedwars.html` and `parkour.html` also use `games.html` for navigation.
-- **CSS Verification**: Inspected the updated CSS for `#back` in `blockman/tnt-tag.html` to ensure it meets the 44px minimum target size.
+## Verification
+- **Manual Testing**: Verified UI layout on simulated mobile viewports.
+- **Automated Checks**: Ran `node --check` on all JS files, verified asset sizes, and confirmed CSS changes via `grep`.
+- **Status**: SAFE.
 
 ## Risks
-- Minimal. The changes are localized to `tnt-tag.html` and follow the established pattern used in other game modes.
+- Minimal. Changes are restricted to CSS and UI layout adjustments.
