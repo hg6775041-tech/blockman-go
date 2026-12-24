@@ -1,22 +1,6 @@
-# AI-7 — Release & Docs Report
+# Round 23 - Sandbox Stability & Mobile UX
 
-## Changelog entry
-Added to `blockman/ai7-changelog-entry.md`.
-
-## Docs updated
-- `blockman/ai7-changelog-entry.md` (New)
-- `blockman/ai7-pr-body.md` (New)
-- `blockman/ai7-reply.md` (Commit message)
-
-## PR text
-- Title: Round 21 Sandbox Stability & UI Hardening
-- Body: See `blockman/ai7-pr-body.md`
-
-## Commit message
-See `blockman/ai7-reply.md`
-
-## Files to stage
-- `blockman/index.html`
-- `blockman/ai7-changelog-entry.md`
-- `blockman/ai7-pr-body.md`
-- `blockman/ai7-reply.md`
+- [x] UI/UX: Mobile responsiveness (360x640) and 44px tap targets.
+- [x] Bedwars: Shop layout overflow fix.
+- [x] Assets: Runtime size verification (44 MB).
+- [x] Docs: Updated CHANGELOG and PR templates.
