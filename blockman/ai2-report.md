@@ -1,41 +1,48 @@
-# AI-2 Bug Hunter Report — Round 19
+# AI-2 Bug Hunter Report — Round 21
 
-## Summary
-Scanned entry points and game modes (`bedwars.html`, `parkour.html`, `tnt-tag.html`, `games.html`, `index.html`). Created 5 actionable bug tickets with minimal repro notes under `blockman/ai2-repro/`. All script syntax validated successfully.
+Scanned core HTML files (`index.html`, `games.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`) for JS syntax errors, broken asset references (404s), UI layout issues, and state bugs.
 
-## Tickets Ranked by User Impact
+## Tickets
 
-1. `[P1] gameplay/ui: BedWars shop item purchase feedback and scrolling on mobile viewports`
-   - **Where**: `blockman/bedwars.html`
-   - **Repro**: `blockman/ai2-repro/bedwars-shop-mobile.md`
-   - **Expected**: Smooth scrolling shop with >44px touch targets and clear purchase feedback.
-   - **Confidence**: High
-   - **Owner**: AI-3 / AI-4
+### 1. [P0] Missing JSON Files Causing Fetch Failures in Main Index
+- **Owner:** AI-3
+- **Where:** `blockman/index.html` (around lines where `fetch('/players.json')` and `fetch('/blocks.json')` are called with absolute root paths).
+- **Repro:**
+  ```bash
+  node -e '
+  const fs = require("fs");
+  const html = fs.readFileSync("blockman/index.html", "utf8");
+  console.log("players.json absolute fetch:", html.includes("/players.json"));
+  console.log("blocks.json absolute fetch:", html.includes("/blocks.json"));
+  '
+  ```
+- **Expected:** Fetch paths should be relative (`./players.json`, `./blocks.json`) so they load correctly whether served from root or subfolder/file protocol.
+- **Actual:** Absolute paths (`/players.json`, `/blocks.json`) result in 404 Not Found when served from subdirectory or file:// context.
+- **Confidence:** High
 
-2. `[P1] ui: Parkour mobile touch control padding and tap targets on 360x640 screens`
-   - **Where**: `blockman/parkour.html`
-   - **Repro**: `blockman/ai2-repro/parkour-mobile-padding.md`
-   - **Expected**: All buttons at least 44x44px with comfortable spacing.
-   - **Confidence**: High
-   - **Owner**: AI-4
+### 2. [P1] Broken Cubemap Asset Paths in Parkour Mode
+- **Owner:** AI-3 / AI-5
+- **Where:** `blockman/parkour.html`
+- **Repro:**
+  ```bash
+  node -e '
+  const fs = require("fs");
+  const path = require("path");
+  const html = fs.readFileSync("blockman/parkour.html", "utf8");
+  ["cubemap_0.png","cubemap_1.png","cubemap_2.png","cubemap_3.png","cubemap_4.png","cubemap_5.png"].forEach(f => {
+    const exists = fs.existsSync(path.join("blockman", f));
+    console.log(f, exists);
+  });
+  '
+  ```
+- **Expected:** Cubemap images should exist under `blockman/` or correctly referenced from `sky/` directory.
+- **Actual:** `parkour.html` references `cubemap_0.png` through `cubemap_5.png` directly in `blockman/`, but they are missing or located elsewhere (e.g. `sky/`).
+- **Confidence:** High
 
-3. `[P2] ui: Games Hub card layout and button targets on narrow screens`
-   - **Where**: `blockman/games.html`
-   - **Repro**: `blockman/ai2-repro/games-hub-mobile.md`
-   - **Expected**: Responsive cards with clear tap areas.
-   - **Confidence**: Medium
-   - **Owner**: AI-4
-
-4. `[P2] gameplay: TNT Tag touch interaction and camera gesture handling`
-   - **Where**: `blockman/tnt-tag.html`
-   - **Repro**: `blockman/ai2-repro/tnt-tag-touch.md`
-   - **Expected**: Smooth touch look and tag action response without viewport scroll conflicts.
-   - **Confidence**: Medium
-   - **Owner**: AI-3
-
-5. `[P2] assets: Asset path and case-sensitivity audit across game modes`
-   - **Where**: `blockman/`
-   - **Repro**: `blockman/ai2-repro/asset-paths.md`
-   - **Expected**: Zero 404 resource errors on load.
-   - **Confidence**: High
-   - **Owner**: AI-5
+### 3. [P2] Mobile Tap Target and Viewport Overflow on Small Screens (360x640)
+- **Owner:** AI-4
+- **Where:** `blockman/index.html`, `blockman/games.html`, `blockman/bedwars.html`
+- **Repro:** Load game modes in a 360x640 portrait mobile emulation view and check toolbar buttons and shop panel dimensions.
+- **Expected:** All interactive buttons have minimum 44px tap targets and modal dialogs fit within 360px width without horizontal overflow.
+- **Actual:** Some toolbar buttons and shop items have compact padding below 44px, and certain header elements can overflow on narrow devices.
+- **Confidence:** Medium
