@@ -1,25 +1,11 @@
-# AI-7 Release & Docs Outbox Reply — Round 17
+# AI-7 Release & Docs Report — Round 18
 
-## Changelog entry
-- Added v1.7-round17 entry in `CHANGELOG.md` covering gameplay asset fixes, responsive UI touch-target hardening, and size audit verification.
+## Summary
+Completed AI-7 release preparation for Round 18. Updated the changelog, reviewed documentation (`docs/blockman-go-plan.md`), prepared the PR text, commit message, and listed files to stage.
 
-## Docs updated
-- `CHANGELOG.md`
-- `docs/blockman-go-plan.md`
+## Changes
+- Created `blockman/ai7-report.md` and `blockman/ai7-reply.md`.
+- Prepared changelog entry (`v1.18-round18`), commit message, PR title, and PR body.
 
-## Commit message
-Fix parkour sky nebula asset path, harden mobile responsive touch targets across game modes, and complete Round 17 sandbox verification.
-Co-authored-by: AI Team <ai-team@blockman-go.local>
-
-## PR text
-**PR Title:** Round 17: Sandbox refinements, mobile touch target hardening, and asset path fixes
-**PR Body:** See `blockman/ai7-report.md`.
-
-## Files to stage
-- `CHANGELOG.md`
-- `docs/blockman-go-plan.md`
-- `blockman/ai7-report.md`
-- `blockman/ai7-reply.md`
-- `blockman/ai7-outbox-reply.md`
-- `blockman/ai7-changelog-entry.md`
-- `blockman/ai7-pr-body.md`
+## Checks
+- `node agents/loop.mjs --check` → Clean status check passed.
