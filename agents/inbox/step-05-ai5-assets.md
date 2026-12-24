@@ -1,6 +1,6 @@
-# AI Team · Round 19 · Step 5/9 · AI-4 UI / UX Designer
+# AI Team · Round 19 · Step 6/9 · AI-5 Assets & Performance
 
-Owner: **Agent 3**
+Owner: **Agent 1**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,46 +8,50 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-4 — UI / UX Designer + Frontend
+# AI-5 — Assets & Performance
 
-Improve the look and feel inside the boss's design direction. Tasteful, compact,
-modern. No oversized decorations, no fake buttons, no broken layouts.
+Own the size budget (<100 MB shipped) and the "no lag" goal. Audit, trim,
+optimize. Do not change gameplay logic.
 
-## Scope
+## Tasks
 
-- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
-- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
-  1600×720, 2400×1080).
-- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
+1. Measure shipped size: `du -sh blockman/`, top folders, and the APK assets
+   copy. Flag anything that pushes the game near 100 MB.
+2. Check the Blockman GO reference pack (`blockman/blockman-go-map-template/`,
+   21 MB) stays out of shipped builds.
+3. Audit textures (`blockman/textures/`, 877 files, ~3.9 MB): Minecraft look,
+   unused files, oversized/duplicate images, formats that can shrink (WebP).
+4. Audit runtime perf: draw calls, per-frame allocations, shadow cost, texture
+   memory, large loops. Note suspicious code locations.
+5. Find dead assets and unused GUI atlases (`blockman/gui/imageset`, 15 MB).
 
 ## Rules
 
-- Follow the boss's `Design direction` for the round exactly.
-- Every visible control must call real logic; otherwise remove it.
-- Check text overflow and tap-target size (min ~44 px) on small screens.
-- Do not add heavy animations or extra downloads without boss approval.
+- Never delete assets that a game mode references; verify with search first.
+- Prefer reuse of existing textures/items over new downloads.
 
 ## Output
 
-- `Changes` — what changed and why (per design rule).
-- `Before/After` — viewport screenshots or measurements.
-- `Accessibility` — contrast, focus, reduced motion.
-- `Unverified` — what was not checked (e.g. real phone).
+- `Size table` — before/after MB, top offenders.
+- `Perf findings` — location + expected gain (measured if possible).
+- `Safe deletions/compressions` — list with references checked.
+- `Open risks`.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+9d29086 AI bridge: team loop output
 7aa937f AI bridge: team loop output
 c60bbf0 AI bridge: team loop output
 c7c61c3 AI bridge: team loop output
 50d0270 AI bridge: team loop output
-5c009df AI bridge: team loop output
 - Working tree changes:
-M blockman/ai3-outbox-reply.md
- M blockman/ai3-report.md
-?? agents/work/round-19/03-ai3-game.md
+M blockman/ai4-outbox-reply.md
+ M blockman/ai4-reply.md
+ M blockman/ai4-report.md
+?? agents/work/round-19/04-ai4-ui.md
 - Seed task from user: Round 19: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-19/
@@ -264,6 +268,23 @@ Completed gameplay engineering check and verification for Round 19. Inspected `b
 
 ## Carry-over
 - Gameplay mechanics and touch input flows are stable across sandbox, bedwars, parkour, and tnt-tag. Ready for AI-4 UI & Layout step.
+
+
+### AI-4 UI / UX Designer
+
+## Summary
+Completed the UI/UX design and layout verification for Round 19 (AI-4 UI / UX Designer). Inspected `blockman/games.html`, `blockman/bedwars.html`, `blockman/index.html`, `blockman/parkour.html`, and `blockman/tnt-tag.html` across requested viewports (360×640 portrait, 640×360 landscape, 800×360, 1600×720, 2400×1080). Verified touch target sizes (minimum ~44px), shop modal scroll containers, responsive grid layouts, and active button wiring.
+
+## Changes
+- Updated `blockman/ai4-report.md` and created `blockman/ai4-reply.md` / `blockman/ai4-outbox-reply.md`.
+- Verified mobile orientation notice and responsive breakpoints (`@media (max-width: 640px)`).
+
+## Checks
+- `python3 -c '...'` script syntax and structure checks across all HTML game modes.
+- `node agents/loop.mjs --check` confirmed workflow status.
+
+## Unverified
+- Real physical mobile hardware form factors (verified via viewport configuration and layout sizing rules).
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
