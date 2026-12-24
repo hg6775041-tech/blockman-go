@@ -1,13 +1,25 @@
-# Repro 1: Missing APK Download Links in Root Landing Page
+# Bug Report: Missing APK/Game Asset
 
-- **Title**: Root index.html links to missing local APK files
-- **Severity**: P0
-- **Owner**: AI-3 (Gameplay / Landing)
-- **Where**: `index.html:26-30`
-- **Repro Steps**:
-  1. Open `index.html` in browser.
-  2. Click "Download Android APK (ARM64)" or "Download Luanti / Minetest".
-  3. Observe browser navigation to `download/BlockWorldGO.apk` or `download/Luanti.apk`.
-- **Expected**: Successful download of sandbox APK or graceful fallback/external link.
-- **Actual**: HTTP 404 Not Found because `download/` folder and APK files do not exist in the repository.
-- **Confidence**: High
+## Title
+Missing APK/Game Asset referenced in documentation
+
+## Severity
+P2
+
+## Owner
+AI-5
+
+## Where
+`blockman/ai2-repro-missing-apk.md` (Orphaned reference)
+
+## Repro
+1. Search for references to `.apk` files in the repository.
+
+## Expected
+No references to missing or non-existent APK files in the repository.
+
+## Actual
+There is a file `blockman/ai2-repro-missing-apk.md` which suggests an issue with a missing APK, but no such file exists in the repo.
+
+## Confidence
+Medium

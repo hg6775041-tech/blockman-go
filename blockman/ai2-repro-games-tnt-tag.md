@@ -1,22 +1,27 @@
-# Bug Repro 1: Missing TNT-Tag game link in games.html hub
+# Bug Report: Missing UI Control Assets
 
-## Summary
-The game browser hub (`blockman/games.html`) lists Sandbox, BedWars, and Parkour, but completely omits `tnt-tag.html`, making TNT Tag unreachable from the main game selector hub.
-
-## Where
-`blockman/games.html:15`
-
-## Steps to Reproduce
-1. Open `blockman/games.html` in browser.
-2. Inspect the game mode cards / navigation links.
-3. Observe that Sandbox (`index.html`), BedWars (`bedwars.html`), and Parkour (`parkour.html`) are present, but TNT Tag (`tnt-tag.html`) has no card or link.
-
-## Expected vs Actual
-- **Expected:** All 4 game modes (Sandbox, BedWars, Parkour, TNT Tag) are accessible from `games.html`.
-- **Actual:** TNT Tag is missing from `games.html`.
+## Title
+Missing UI control assets for TNT Tag
 
 ## Severity
-P0 (Gameplay / Navigation)
+P2
 
 ## Owner
-AI-3 (Gameplay)
+AI-5
+
+## Where
+`blockman/tnt-tag.html`
+
+## Repro
+1. Open `blockman/tnt-tag.html` in a browser.
+2. Observe the D-Pad and Jump button.
+3. Check the console for 404 errors related to `gui/controls/`.
+
+## Expected
+The TNT Tag game should use the same control assets as `index.html`, `bedwars.html`, and `parkour.html` (e.g., `gui/controls/up.png`, `jump.png`, etc.).
+
+## Actual
+TNT Tag uses text-based buttons ("▲", "◀", "▶", "▼", "JUMP", "TAG") instead of the graphical assets used in other game modes, leading to an inconsistent UI experience.
+
+## Confidence
+High
