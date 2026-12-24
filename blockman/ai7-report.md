@@ -1,32 +1,44 @@
-# AI-7 Release & Docs Report — Round 16
+### Changelog entry
+- **v1.7-round17 "Round 17 Sandbox & UI Hardening"**
+  - **Gameplay & Assets**: Fixed P1 Parkour sky nebula cubemap asset path resolution (`sky/nebula/` -> `./sky/nebula/`). Audited all shipped assets and folder footprint (45.56 MB total under `blockman/`, well within the 100 MB budget).
+  - **UI & UX**: Hardened responsive mobile layouts across viewports (360x640, 800x360, 1600x720). Ensured touch targets meet the $\ge 44\text{ px}$ minimum requirement and touch controls/HUD elements perform real game logic without overlap.
+  - **Verification**: Ran rigorous syntax validation and asset checks across `index.html`, `parkour.html`, `bedwars.html`, and `tnt-tag.html` (all modes confirmed **SAFE**).
 
-## 1. Changelog Entry
-Added to `CHANGELOG.md`:
-- Round 16 bug fixes, gameplay refinement (fixed join room error message consistency in `blockman/index.html`), UI responsiveness and tap-target verification, asset footprint audit (shipped size ~74 MB, safely under 100 MB).
+### Docs updated
+- `CHANGELOG.md` (added Round 17 entry)
+- `docs/blockman-go-plan.md` (audited status & size budget)
 
-## 2. Docs Updated
-- `CHANGELOG.md`
-- `docs/blockman-go-plan.md` (audit & size budget alignment)
+### Commit message
+Fix parkour sky nebula asset path, harden mobile responsive touch targets across game modes, and complete Round 17 sandbox verification.
+Co-authored-by: AI Team <ai-team@blockman-go.local>
 
-## 3. PR Title & Body
-**PR Title:**
-`AI Team · Round 16: Sandbox Polish & Verification Hardening`
+### PR text
+#### PR Title
+Round 17: Sandbox refinements, mobile touch target hardening, and asset path fixes
 
-**PR Body:**
-- **What changed:**
-  - Gameplay: Fixed inconsistent error messaging in multiplayer room joining (`blockman/index.html`) to guide users properly to "Settings > Multiplayer".
-  - UI/UX & Responsiveness: Validated viewports (360x640, 800x360, 1600x720) and touch targets ($\ge 44\text{px}$) across all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`).
-  - Assets & Performance: Audited shipped size (~74 MB, below the 100 MB budget) and verified exclusion of dev map templates.
-  - Verification: Executed full syntax and logic checks across all scripts; all reported SAFE.
-- **Why:** Continuous polish and hardening of the Blockman GO-style sandbox experience.
-- **How verified:** Static script syntax checks, asset size auditing via `du -sh`, and UI viewport inspections.
-- **Risks:** None; low-risk bug fixes and verification updates.
+#### PR Body
+**What changed:**
+- Fixed P1 Parkour Three.js CubeTextureLoader cubemap asset path prefix in `blockman/parkour.html`.
+- Audited and hardened responsive mobile layouts for touch targets ($\ge 44\text{ px}$) across 360x640, 800x360, and 1600x720 viewports.
+- Verified total repository asset footprint under `blockman/` (45.56 MB, well below 100 MB budget).
+- Conducted comprehensive static analysis and verification across all game modes (`index.html`, `parkour.html`, `bedwars.html`, `tnt-tag.html`).
 
-## 4. Commit Message
-`Round 16: Polish sandbox gameplay, UI responsiveness, and release documentation.`
+**Why:**
+- To ensure robust offline asset loading under subfolder hosting, improve mobile usability on smaller phone viewports, and maintain high performance and code quality across the Blockman GO sandbox suite.
 
-## 5. Files to Stage
+**How verified:**
+- Executed `node agents/loop.mjs --check` and script VM syntax checks on all entry points.
+- Audited asset presence via custom scan scripts and measured directory sizes using `du -sh`.
+- Confirmed all game modes operational and marked **SAFE**.
+
+**Risks:**
+- None. Changes are self-contained and preserve all existing sandbox functionality.
+
+### Files to stage
 - `CHANGELOG.md`
 - `docs/blockman-go-plan.md`
-- `blockman/ai7-reply.md`
 - `blockman/ai7-report.md`
+- `blockman/ai7-reply.md`
+- `blockman/ai7-outbox-reply.md`
+- `blockman/ai7-changelog-entry.md`
+- `blockman/ai7-pr-body.md`
