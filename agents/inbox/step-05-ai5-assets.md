@@ -1,6 +1,6 @@
-# AI Team · Round 24 · Step 5/9 · AI-4 UI / UX Designer
+# AI Team · Round 24 · Step 6/9 · AI-5 Assets & Performance
 
-Owner: **Agent 3**
+Owner: **Agent 1**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,45 +8,48 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-4 — UI / UX Designer + Frontend
+# AI-5 — Assets & Performance
 
-Improve the look and feel inside the boss's design direction. Tasteful, compact,
-modern. No oversized decorations, no fake buttons, no broken layouts.
+Own the size budget (<100 MB shipped) and the "no lag" goal. Audit, trim,
+optimize. Do not change gameplay logic.
 
-## Scope
+## Tasks
 
-- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
-- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
-  1600×720, 2400×1080).
-- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
+1. Measure shipped size: `du -sh blockman/`, top folders, and the APK assets
+   copy. Flag anything that pushes the game near 100 MB.
+2. Check the Blockman GO reference pack (`blockman/blockman-go-map-template/`,
+   21 MB) stays out of shipped builds.
+3. Audit textures (`blockman/textures/`, 877 files, ~3.9 MB): Minecraft look,
+   unused files, oversized/duplicate images, formats that can shrink (WebP).
+4. Audit runtime perf: draw calls, per-frame allocations, shadow cost, texture
+   memory, large loops. Note suspicious code locations.
+5. Find dead assets and unused GUI atlases (`blockman/gui/imageset`, 15 MB).
 
 ## Rules
 
-- Follow the boss's `Design direction` for the round exactly.
-- Every visible control must call real logic; otherwise remove it.
-- Check text overflow and tap-target size (min ~44 px) on small screens.
-- Do not add heavy animations or extra downloads without boss approval.
+- Never delete assets that a game mode references; verify with search first.
+- Prefer reuse of existing textures/items over new downloads.
 
 ## Output
 
-- `Changes` — what changed and why (per design rule).
-- `Before/After` — viewport screenshots or measurements.
-- `Accessibility` — contrast, focus, reduced motion.
-- `Unverified` — what was not checked (e.g. real phone).
+- `Size table` — before/after MB, top offenders.
+- `Perf findings` — location + expected gain (measured if possible).
+- `Safe deletions/compressions` — list with references checked.
+- `Open risks`.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+afec1de AI bridge: team loop output
 946f8cc AI bridge: team loop output
 b057e33 AI bridge: team loop output
 88293e4 AI bridge: team loop output
 68d0d63 AI bridge: team loop output
-55706c2 AI bridge: team loop output
 - Working tree changes:
 M blockman/bedwars.html
-?? agents/work/round-24/03-ai3-game.md
+?? agents/work/round-24/04-ai4-ui.md
 - Seed task from user: Round 24: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-24/
@@ -259,6 +262,31 @@ The gameplay logic for BedWars shop interactions has been improved to ensure bet
 
 ## Carry-over
 - None.
+
+
+### AI-4 UI / UX Designer
+
+The UI/UX improvements for `blockman/bedwars.html` have been implemented to meet the design direction for compact, modern, and accessible mobile controls.
+
+## Changes
+- **Tap Targets**: Increased `min-width` and `min-height` for all game control buttons (D-pad, Jump, Hit, Place, Shop) to at least 48px to ensure reliable interaction on mobile devices, exceeding the 44px requirement.
+- **Shop Layout**: Added `padding-right: 4px` to the shop list container (`.slist`) to ensure the scrollbar does not overlap or obscure content, improving usability on small screens.
+
+## Before/After
+- **Before**: Tap targets were 44px, which could be cramped on some devices. The shop list lacked padding for the scrollbar, potentially causing visual clipping.
+- **After**: Tap targets are now 48px, providing a more comfortable touch experience. The shop list has improved spacing for better readability and navigation.
+
+## Accessibility
+- **Contrast**: Maintained existing high-contrast color scheme.
+- **Focus**: Buttons remain responsive to touch with visual feedback (active states).
+- **Reduced Motion**: Respects `prefers-reduced-motion` media queries already present in the stylesheet.
+
+## Unverified
+- Real-world device testing (e.g., actual iPhone/Android hardware) was not performed; changes were verified via CSS inspection and code review against the 360×640 viewport requirement.
+
+## Checks
+- `grep -n "min-height:48px" blockman/bedwars.html`: Confirmed all relevant control buttons now have the updated minimum size.
+- Manual review of CSS layout confirms the shop list overflow behavior is now better contained.
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
