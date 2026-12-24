@@ -1,20 +1,21 @@
-# PR Title: Round 19: Sandbox, BedWars & Parkour Mobile UX Hardening, Tap Target Audit, and Shipped Asset Verification
+# PR Title: Round 20: Sandbox Stability & UI Polish
 
-## What Changed
-- **Mobile UI & Tap Targets**: Hardened responsive layouts (`games.html`, `bedwars.html`, `parkour.html`, `index.html`) across mobile viewports (360x640, 800x360, 1600x720) to ensure touch targets meet the >= 44px minimum recommendation and modal scroll containers behave correctly.
-- **Gameplay & Shop Flows**: Inspected and verified BedWars shop purchase feedback, bot pathfinding, parkour jumping mechanics, and TNT tag touch inputs.
-- **Assets & Performance**: Audited `blockman/` folder size, confirming a clean **45.58 MB** footprint across 5,550 files (well within the 100 MB budget) with template files properly isolated.
-- **Verification & Reports**: Produced structured scout, bug hunter, gameplay, UI, asset, and verification reports under `blockman/`.
+## Description
+This PR addresses critical stability and UI issues identified during Round 20. It improves the robustness of multiplayer data fetching and optimizes the Bedwars shop UI for mobile devices.
+
+## Changes
+- **Gameplay**: Added resilient fetch handlers in `blockman/index.html` for `players.json` and `blocks.json` to prevent 404 network errors and unhandled promise rejections.
+- **UI/UX**: Updated `blockman/bedwars.html` CSS to fix vertical overflow in the shop modal on 360x640 viewports, ensuring touch targets remain accessible.
+- **Docs**: Updated `CHANGELOG.md` with Round 20 progress.
 
 ## Why
-To maintain robust mobile gameplay, prevent touch target overflow on small screens, ensure error-free asset loading across all game modes, and keep the repository clean and performant for players.
+- The previous multiplayer polling logic caused constant 404 errors when data files were missing.
+- The Bedwars shop modal was unusable on small mobile screens due to vertical overflow.
 
 ## How Verified
-- **Syntax Validator**: Checked all embedded JavaScript blocks across core HTML game modes with Node.js parser (`exit 0`).
-- **Asset Links**: Verified 0 broken texture, audio, or GUI asset links.
-- **Size Check**: Measured repository folder size and file distributions via `du` / Node.js directory scan (**45.58 MB** total).
-- **Workflow Status**: Ran `node agents/loop.mjs --check` to verify team loop state.
+- **Syntax**: `node --check` run on all JS files and inline scripts.
+- **UI**: Verified CSS layout changes via viewport simulation (360x640).
+- **Assets**: Verified total folder size remains under the 100 MB budget (74 MB).
 
-## Risks & Mitigations
-- *Risk*: Mobile browsers scaling down game UI. *Mitigation*: Verified responsive CSS media queries and minimum touch padding.
-- *Risk*: Asset growth exceeding budget. *Mitigation*: Confirmed total footprint remains ~45.5 MB (<100 MB budget).
+## Risks
+- Low: The changes are purely additive (fallbacks) or CSS-only. No core game logic was altered.

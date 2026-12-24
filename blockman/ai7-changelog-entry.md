@@ -1,13 +1,17 @@
-# Changelog — Round 19 (AI-7 Release)
+# Changelog — Round 20 "Sandbox Stability & UI Polish"
 
-## v1.7-round19 "Blockman GO Sandbox & BedWars Stability" (preview build)
+## v1.9-round20 "Sandbox Stability & UI Polish" (preview build)
 
-Round 19 feature enhancements, bug fixes, UI/UX mobile layout hardening, asset audit, and verification across all Blockman GO game modes (`index.html`, `games.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`).
+Round 20 focused on stabilizing the sandbox environment by addressing runtime network errors, improving mobile UI responsiveness, and auditing asset footprints.
 
 ### Added
-- Created comprehensive bug reproduction guides, UI tap target audits, and verification reports under `blockman/`.
-- Verified repository size distribution (shipped size maintained at **45.58 MB**, comfortably under the 100 MB budget limit).
+- Added resilient fetch handlers for multiplayer room data (`players.json`, `blocks.json`) in `index.html` to prevent 404 console spam and unhandled promise rejections.
 
 ### Changed
-- Responsive mobile layout (`bedwars.html`, `parkour.html`, `index.html`, `games.html`) — Hardened touch control sizing, modal scroll containment (`overscroll-behavior: contain`), and ensured interactive touch tap targets meet or exceed the >= 44 px constraint across mobile viewports (360x640, 800x360, 1600x720).
-- Gameplay & Audio — Verified BedWars shop purchase feedback, bot AI loops, parkour jump physics, and sandbox voxel engine stability across all entry points without console errors or 404 resource exceptions.
+- UI/UX: Refined Bedwars shop modal CSS for 360x640 mobile viewports, ensuring vertical scroll containment and accessible touch targets.
+- Documentation: Updated `CHANGELOG.md` and verified repository asset footprint (74 MB total, well within 100 MB budget).
+
+### Verified
+- Syntax: All JS files and inline scripts verified via `node --check`.
+- Stability: Multiplayer polling now gracefully handles missing data files.
+- UI: Shop modal overflow issues resolved for small-screen devices.
