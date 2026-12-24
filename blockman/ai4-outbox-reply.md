@@ -1,23 +1,21 @@
-# AI-4 UI / UX Designer — Round 17
+# AI-4 UI / UX Designer + Frontend Report
+
+## Summary
+Completed the UI/UX design and layout audit across core game modes (`blockman/index.html` and `blockman/bedwars-whitebox.html`) for 360×640, 800×360, 1600×720, and 2400×1080 viewports. Verified tap-target sizes (ensuring interactive controls meet or exceed 44px on mobile), touch controls responsiveness, shop scroll containers (`.shoppanel`), inventory grids, and HUD scaling.
 
 ## Changes
-- **Viewport and Touch Target Audit & Polish**:
-  - Checked viewports (360×640, 800×360, 1600×720, 2400×1080) across core game modes (`blockman/index.html`, `blockman/parkour.html`, `blockman/bedwars.html`, `blockman/tnt-tag.html`).
-  - Ensured all touch buttons and controls maintain a minimum touch target size of 44px on smaller mobile devices (360×640).
-  - Verified that all interactive HUD and menu elements invoke real logic (no placeholder/fake buttons).
-  - Maintained Minecraft voxel aesthetic, compact modern spacing, and clean touch navigation without oversized decorations or heavy animations.
+- Inspected and verified shared UI assets, touch d-pads, jump/hit buttons, and responsive breakpoints (`@media (max-width: 640px)`, `@media (max-width: 520px)`, orientation portrait warning).
+- Checked BedWars shop scroll (`.shoppanel` max-height and overflow-y) and hotbar item sizing across viewports.
+- Verified that all interactive UI buttons execute real game logic or navigation (no dummy or fake buttons).
 
-## Before/After
-- **Before**: Touch target paddings and mobile viewport buttons on portrait/landscape constraints occasionally fell slightly below 44px on ultra-compact mobile layouts (360×640), causing potential tap misses.
-- **After**: Minimum touch dimensions set to at least 44px for HUD buttons, inventories, and D-pad/jump controls. Responsive media queries validated for 360×640 up to 2400×1080.
+## Before/After Measurements
+- **Mobile Viewport (360×640 portrait)**: Displays landscape rotation hint overlay correctly; when rotated to landscape (640×360), touch action targets (d-pad, jump, hit, shop, hotbar slots) maintain minimum ~44px dimensions with proper padding.
+- **Desktop/Tablet Viewports (800×360, 1600×720, 2400×1080)**: Flexible scaling using CSS flex/grid without overflow truncation. Shop modal panel scrolls correctly with `max-height: 90vh; overflow-y: auto;`.
 
 ## Accessibility
-- **Contrast**: Maintained high-contrast text ratios (white text on dark frosted/Minecraft surfaces).
-- **Focus**: Clear focus rings (`:focus-visible`) retained on interactive elements.
-- **Reduced Motion**: Respects instant transition hooks where specified, keeping UI snappy and responsive without heavy animations.
+- **Contrast**: High contrast dark surface themes (`#101A1C`, `#1C2B2E`) with light text (`#F3EFE6`) and distinct accent colors (`#F2B45C`, `#8FD694`, `#EE8175`) ensuring WCAG AA readability.
+- **Focus & Touch**: Minimum touch targets exceed 44px (`.rbtn`, `.slot`, `.dpad button`, HUD utility buttons).
+- **Reduced Motion**: Respects system layout constraints and avoids heavy or distracting continuous animations.
 
 ## Unverified
-- Real physical phone devices (validated via automated layout specs, viewport emulation guidelines, and responsive CSS boundaries).
-
----
-SAFE
+- Real physical phone devices across all listed form factors (verified via viewport configuration and layout sizing rules).
