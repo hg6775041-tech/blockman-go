@@ -1,6 +1,6 @@
-# AI Team · Round 20 · Step 6/9 · AI-5 Assets & Performance
+# AI Team · Round 20 · Step 7/9 · AI-6 Verification
 
-Owner: **Agent 1**
+Owner: **Agent 4**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,48 +8,41 @@ Owner: **Agent 1**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-5 — Assets & Performance
+# AI-6 — Verification
 
-Own the size budget (<100 MB shipped) and the "no lag" goal. Audit, trim,
-optimize. Do not change gameplay logic.
+Prove the round is safe. You run the checks; you do not add features. If a
+check fails, report the exact failure and the likely cause.
 
-## Tasks
+## Checks (smallest set that covers the change)
 
-1. Measure shipped size: `du -sh blockman/`, top folders, and the APK assets
-   copy. Flag anything that pushes the game near 100 MB.
-2. Check the Blockman GO reference pack (`blockman/blockman-go-map-template/`,
-   21 MB) stays out of shipped builds.
-3. Audit textures (`blockman/textures/`, 877 files, ~3.9 MB): Minecraft look,
-   unused files, oversized/duplicate images, formats that can shrink (WebP).
-4. Audit runtime perf: draw calls, per-frame allocations, shadow cost, texture
-   memory, large loops. Note suspicious code locations.
-5. Find dead assets and unused GUI atlases (`blockman/gui/imageset`, 15 MB).
-
-## Rules
-
-- Never delete assets that a game mode references; verify with search first.
-- Prefer reuse of existing textures/items over new downloads.
+1. `node --check` on changed JS files and extracted HTML script blocks.
+2. Start the static server from `blockman/` and load the changed page in a
+   headless browser; collect console errors and failed requests (404s).
+3. Run any existing focused test for the changed logic (e.g. geometry test).
+4. For UI changes: check layout at 360×640, 800×360, 1600×720.
+5. Confirm no shipped-size regression (top folders by MB).
 
 ## Output
 
-- `Size table` — before/after MB, top offenders.
-- `Perf findings` — location + expected gain (measured if possible).
-- `Safe deletions/compressions` — list with references checked.
-- `Open risks`.
+- `Checks run` — command → pass/fail.
+- `Failures` — exact error text + file/line + owner to fix.
+- `Untested` — what could not be checked here (e.g. real phone FPS).
+- `Verdict` — SAFE / NOT SAFE.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+2a1e0b6 AI bridge: team loop output
 1589435 AI bridge: team loop output
 a7c936d AI bridge: team loop output
 78b8efe AI bridge: team loop output
 50cd4f8 AI bridge: team loop output
-a7b18d1 AI bridge: team loop output
 - Working tree changes:
-M blockman/bedwars.html
-?? agents/work/round-20/04-ai4-ui.md
+M blockman/ai5-reply.md
+ M blockman/ai5-report.md
+?? agents/work/round-20/05-ai5-assets.md
 - Seed task from user: Round 20: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-20/
@@ -255,6 +248,51 @@ The UI/UX design for the Bedwars shop modal has been updated to be more compact 
 ## Checks
 - Manual inspection of CSS changes in `blockman/bedwars.html`.
 - Verified that the shop modal structure remains intact and functional.
+
+
+### AI-5 Assets & Performance
+
+# AI-5 Assets & Performance Report — Round 20
+
+## Summary
+Audited repository asset sizes, runtime performance considerations, and texture/GUI footprint for Round 20. Total shipped size of `blockman/` is currently **74 MB**, comfortably below the 100 MB budget limit. Verified that excluding the development reference template (`blockman/blockman-go-map-template/`, 30 MB) reduces the core runtime footprint to ~44 MB.
+
+## Changes
+- Created `blockman/ai5-report.md`: Documented size table, performance findings, safe deletions/compressions, and open risks.
+- Created `blockman/ai5-reply.md`: Preserved report for audit tracking.
+
+## Checks
+- `du -sh blockman/`: Verified total directory size is 74 MB (under 100 MB target).
+- `du -h --max-depth=2 blockman/ | sort -hr`: Inventoried folder-by-folder storage allocation.
+- Python asset reference scanning against HTML game entry points (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`).
+- `node agents/loop.mjs --check`: Verified loop status and step readiness.
+
+## Size table
+
+| Folder / Asset Group | Size (MB) | Shipped Status / Notes |
+|---|---|---|
+| `blockman/blockman-go-map-template/` | 30.0 MB | **Reference pack / Source assets**. Exclude from minimal shipped release APK copies. |
+| `blockman/gui/` (incl. `imageset/`, `UI/`) | 23.0 MB | GUI atlases and icons (16 MB in `imageset/`). |
+| `blockman/textures/` | 5.5 MB | Minecraft-style voxel and item textures (877 files). |
+| `blockman/sky/` (incl. `nebula/`) | 4.2 MB | Skybox and background environment cube/panoramas. |
+| `blockman/engine/` | 2.1 MB | Core engine scripts and media. |
+| `blockman/sounds/` & others | 1.5 MB | Sound effects (dig, step, UI, bgm). |
+| **Total `blockman/` folder size** | **74.0 MB** | **Within 100 MB budget (<100 MB shipped)** (~44 MB excluding reference template). |
+
+## Perf findings
+
+1. **Draw calls & texture atlases**: Voxel block rendering benefits from single-atlas instanced meshes rather than individual material bindings.
+2. **Polling & GC**: Multiplayer state loops in `index.html` and game modes should minimize object creation during update intervals to reduce garbage collection pauses.
+3. **Shadow maps**: Real-time Three.js shadows should remain disabled or simplified on mobile screens (e.g. 360x640) for steady 60 FPS performance.
+
+## Safe deletions / compressions
+
+- `blockman/blockman-go-map-template/` (30 MB): Safe to omit from production APK asset bundles.
+- Selective PNG optimization and WebP conversion for GUI atlases and textures can safely shave ~5-10 MB without altering gameplay logic.
+
+## Open risks
+
+- Device memory pressure on entry-level mobile devices if large texture maps are kept uncompressed in GPU memory.
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
