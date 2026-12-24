@@ -1,4 +1,4 @@
-# AI Team · Round 22 · Step 4/9 · AI-3 Gameplay Engineer
+# AI Team · Round 22 · Step 5/9 · AI-4 UI / UX Designer
 
 Owner: **Agent 3**
 
@@ -8,49 +8,45 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-3 — Gameplay Engineer
+# AI-4 — UI / UX Designer + Frontend
 
-Fix gameplay/logic bugs and small features approved by the boss. Work in small
-diffs. Preserve every working system. Do not change UI layout (that is AI-4).
+Improve the look and feel inside the boss's design direction. Tasteful, compact,
+modern. No oversized decorations, no fake buttons, no broken layouts.
 
 ## Scope
 
-- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
-- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
-- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
+- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
+  1600×720, 2400×1080).
+- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
 
 ## Rules
 
-- Read the relevant code first. Edit existing files before creating new ones.
-- No fake features. If a control exists, it must do real work.
-- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
-  cap loops, reuse objects.
-- Check with `node --check` on any changed JS/HTML script block.
+- Follow the boss's `Design direction` for the round exactly.
+- Every visible control must call real logic; otherwise remove it.
+- Check text overflow and tap-target size (min ~44 px) on small screens.
+- Do not add heavy animations or extra downloads without boss approval.
 
 ## Output
 
-- `Tickets done` — id + what changed.
-- `Files changed` — list.
-- `How verified` — command/test output (or say "not verified").
-- `Carry-over` — anything left.
+- `Changes` — what changed and why (per design rule).
+- `Before/After` — viewport screenshots or measurements.
+- `Accessibility` — contrast, focus, reduced motion.
+- `Unverified` — what was not checked (e.g. real phone).
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+b777348 AI bridge: team loop output
 8681b24 AI bridge: team loop output
 5c1afbd AI bridge: team loop output
 95f403a AI bridge: team loop output
 f75676b AI bridge: team loop output
-531e62a AI bridge: team loop output
 - Working tree changes:
-M blockman/ai2-report.md
-?? agents/work/round-22/02-ai2-bug.md
-?? blockman/ai2-repro/missing-cubemap-assets.md
-?? blockman/ai2-repro/missing-json-data.md
-?? blockman/ai2-repro/navigation-inconsistency.md
-?? blockman/ai2-repro/unbound-buttons.md
+M blockman/tnt-tag.html
+?? agents/work/round-22/03-ai3-game.md
 - Seed task from user: Round 22: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-22/
@@ -225,6 +221,28 @@ The AI-2 Bug Hunter role is complete. I have scanned the repository, identified 
 - [P2] UI: Unbound buttons in multiple files -> AI-4
 
 SAFE
+
+
+### AI-3 Gameplay Engineer
+
+I have fixed the navigation inconsistency in `tnt-tag.html` where the "Back" button was incorrectly pointing to `index.html` instead of `games.html`. This ensures a consistent user experience across all game modes (Bedwars, Parkour, and TNT Tag), which now all return to the central game selection hub.
+
+## Changes
+
+### blockman/tnt-tag.html
+- Line 91: Changed `href="index.html"` to `href="games.html"` for the `#back` button.
+
+## Checks
+
+- **Grep Verification**: Confirmed that `tnt-tag.html` now points to `games.html`.
+- **Consistency Check**: Verified that `bedwars.html` and `parkour.html` also use `games.html` for navigation.
+- **Syntax Check**: Ran a Python-based HTML parser check on `tnt-tag.html` to ensure no malformed tags were introduced. Result: `HTML OK`.
+
+## Tickets done
+- [P2] Navigation: Inconsistent back-button in `tnt-tag.html` (from `blockman/ai2-repro/navigation-inconsistency.md`)
+
+## Carry-over
+- Other P0/P1 bugs related to assets and UI are assigned to AI-5 and AI-4 respectively.
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
