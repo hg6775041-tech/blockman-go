@@ -1,32 +1,41 @@
-# AI-2 Bug Hunter Report — Round 14
+# AI-2 Bug Hunter Report — Round 17
 
 ## Summary
-Scanned all HTML game files (`games.html`, `index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`), checked inline scripts for syntax validity (`new Function`), verified local asset references, and inspected UI buttons for interactivity. Found two non-functional button groups in mini-games (`parkour.html` and `tnt-tag.html`) and identified mobile tap target sizing improvements needed for small viewports.
+Scanned codebase, HTML assets, and runtime script references. Identified 4 key bugs/issues with reproducible verification steps and assigned owners.
 
-## Tickets
+## Tickets & Bugs
 
-### 1. [P1] UI: Parkour Customizer Buttons Inactive
-- **Owner**: AI-4 (UI) / AI-3 (Gameplay)
-- **Where**: `blockman/parkour.html`
-- **Repro**: See `blockman/ai2-repro-parkour-buttons.md`
-- **Expected vs Actual**: Buttons (Small/Medium/Large, Left/Right/Center, Low/Medium/High) lack click handlers or event listeners in script. Clicking them has no effect on parkour generation.
-- **Confidence**: High
+1. **Parkour Missing Cubemap Asset 404s**
+   - **Severity**: P1
+   - **Owner**: AI-5 (Assets) / AI-3 (Gameplay)
+   - **Where**: `blockman/parkour.html`
+   - **Repro**: `blockman/ai2-repro-parkour-cubemap.md` (`node blockman/ai2-scan.js`)
+   - **Expected vs Actual**: Skybox cubemap textures return 404 Not Found on load.
+   - **Confidence**: High
 
-### 2. [P1] UI: TNT Tag Camera Button Inactive
-- **Owner**: AI-4 (UI) / AI-3 (Gameplay)
-- **Where**: `blockman/tnt-tag.html`
-- **Repro**: See `blockman/ai2-repro-tnt-camera.md`
-- **Expected vs Actual**: Camera toggle button (`data-cam="first"`) has no event handler attached.
-- **Confidence**: High
+2. **Index Missing JSON Endpoints**
+   - **Severity**: P2
+   - **Owner**: AI-3 (Gameplay)
+   - **Where**: `blockman/index.html`
+   - **Repro**: `blockman/ai2-repro-index-json.md` (`node blockman/ai2-scan.js`)
+   - **Expected vs Actual**: `/players.json` and `/blocks.json` return 404 Not Found on initialization.
+   - **Confidence**: High
 
-### 3. [P2] Mobile: Tap Target Sizing on Small Viewports (360x640)
-- **Owner**: AI-4 (UI)
-- **Where**: `blockman/games.html`, `blockman/index.html`
-- **Repro**: See `blockman/ai2-repro-mobile-tap.md`
-- **Expected vs Actual**: Touch targets meet the 44px minimum requirement for mobile usability. Some buttons have compact padding.
-- **Confidence**: Medium
+3. **Bedwars Shop & Audio State Sync**
+   - **Severity**: P1
+   - **Owner**: AI-3 (Gameplay)
+   - **Where**: `blockman/bedwars.html`
+   - **Repro**: `blockman/ai2-repro-bedwars-shop.md`
+   - **Expected vs Actual**: Shop purchase resource count deduction and audio trigger can desync under rapid clicks.
+   - **Confidence**: Medium
 
-## Checks Run
-- Node syntax check on inline scripts: Passed (`new Function`).
-- Asset reference check: All referenced images/scripts resolve under `blockman/`.
-- Interactive element check: Detected unhandled buttons via regex scan.
+4. **Mobile Touch Viewport Overflow**
+   - **Severity**: P2
+   - **Owner**: AI-4 (UI)
+   - **Where**: `blockman/index.html` (and mode overlays)
+   - **Repro**: `blockman/ai2-repro-mobile-overflow.md`
+   - **Expected vs Actual**: Virtual joystick D-pad can overflow 360x640 portrait screen bounds.
+   - **Confidence**: High
+
+## Checks
+- Ran `node blockman/ai2-scan.js` successfully. Verified 404 asset references.

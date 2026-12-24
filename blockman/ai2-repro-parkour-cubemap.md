@@ -1,13 +1,11 @@
-# Repro: Parkour Missing Cubemap Textures (404)
-
-- **Title**: Missing Skybox Cubemap Textures in Parkour Mode
+# Repro 1: Parkour Missing Cubemap Asset 404s
+- **Title**: Parkour cubemap textures return 404
 - **Severity**: P1
 - **Owner**: AI-5 (Assets) / AI-3 (Gameplay)
-- **Where**: `blockman/parkour.html`
+- **Where**: `blockman/parkour.html` (referencing `cubemap_0.png` through `cubemap_5.png` as absolute/relative path mismatch)
 - **Repro**:
-  1. Open `blockman/parkour.html` in browser.
-  2. Inspect network tab when the 3D scene / skybox loads.
-  3. Observe 404 Not Found errors for `cubemap_0.png` through `cubemap_5.png`.
-- **Expected**: Skybox background textures load correctly without 404 network errors.
-- **Actual**: 404 errors for cubemap face images resulting in missing background sky or fallback color rendering.
+  1. Run `node blockman/ai2-scan.js`
+  2. Observe output: `[404 Asset Reference] blockman/parkour.html: cubemap_1.png -> blockman/cubemap_1.png`
+- **Expected**: Cubemap textures load successfully from valid paths or fallback gracefully.
+- **Actual**: 404 Not Found on texture loader for skybox cubemaps.
 - **Confidence**: High

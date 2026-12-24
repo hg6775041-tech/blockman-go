@@ -1,13 +1,12 @@
-# Repro 2: BedWars Shop & Upgrade Touch Tap Target Overflow on Mobile
-
-- **Title**: BedWars shop modal buttons and item grid undersized for mobile touch (under 44px)
+# Repro 3: Bedwars Audio & Shop State Desync
+- **Title**: Bedwars Shop audio trigger & item purchase event mismatch
 - **Severity**: P1
-- **Owner**: AI-4 (UI / Mobile)
-- **Where**: `blockman/bedwars.html` (shop UI rendering)
-- **Repro Steps**:
-  1. Open `blockman/bedwars.html` in viewport 360x640 (Chrome DevTools mobile emulation).
-  2. Click the Shop button.
-  3. Attempt to tap item purchase buttons or team upgrade buttons.
-- **Expected**: Tap targets are at least 44x44px with clear spacing to avoid misclicks.
-- **Actual**: Shop buttons and item slots are tightly packed (<32px height), leading to frequent missed taps and overlap on small screens.
-- **Confidence**: High
+- **Owner**: AI-3 (Gameplay)
+- **Where**: `blockman/bedwars.html`
+- **Repro**:
+  1. Open `blockman/bedwars.html` in browser.
+  2. Click shop items rapidly or purchase items when resource count is exactly equal to item cost.
+  3. Observe resource count occasionally updating after UI redraw or missing audio feedback.
+- **Expected**: Instant resource deduction, audio cue confirmation, and reliable inventory sync.
+- **Actual**: Intermittent state desync between shop purchase handler and local player resource state.
+- **Confidence**: Medium
