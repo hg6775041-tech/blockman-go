@@ -1,32 +1,39 @@
-# AI-1 Scout Report — Round 17
+# AI-1 Scout Report — Round 18
 
 ## Repo Map
-- `blockman/games.html` (8 KB) — Central offline game menu (Parkour, BedWars, Sandbox Voxel World, TNT Tag).
-- `blockman/index.html` (192 KB) — Main Blockman GO sandbox gameplay entry point.
-- `blockman/parkour.html` (104 KB) — 100-level Parkour mode with custom sky, feel, and HUD.
-- `blockman/bedwars.html` (116 KB) — BedWars 4v4 mode with Elves War map, shops, generators, and bots.
-- `blockman/tnt-tag.html` (32 KB) — Fast-paced TNT Tag minigame arena.
-- `blockman/bedwars-whitebox.html` (24 KB) — Whitebox test bed for BedWars mechanics.
-- `blockman/engine/` (2.1 MB) — Core engine helpers and renderer logic.
-- `blockman/textures/` (5.5 MB) & `blockman/textures-bg/` (520 KB) — Voxel textures and background images.
-- `blockman/items/` (1.5 MB) & `blockman/hotbar/` (112 KB) — Item icons and hotbar assets.
-- `blockman/sky/` (4.2 MB) — Cubemap skyboxes including Nebula Sky pack.
-- `blockman/sounds/` (1.5 MB) — WebAudio / sound effects.
-- `blockman/gui/` (23 MB) — GUI elements, touch controls, and icons.
-- `blockman/recipes/` (1.8 MB), `blockman/settings/` (352 KB), `blockman/lang/` (656 KB), `blockman/models/` (144 KB), `blockman/fonts/` (76 KB).
-- `blockman/blockman-go-map-template/` (30 MB) — Large map template assets.
+- `blockman/index.html` — Main landing / Game launcher hub (Blockman GO style portal).
+- `blockman/games.html` — Game selector / catalog page.
+- `blockman/bedwars.html` — BedWars mini-game mode with shops, teams, generator, and combat.
+- `blockman/bedwars-whitebox.html` — BedWars whitebox / test environment.
+- `blockman/parkour.html` — Parkour obstacle course mini-game mode.
+- `blockman/tnt-tag.html` — TNT Tag mini-game mode.
+- `blockman/gui/` — GUI sprites, icons, mobile joystick and HUD elements.
+- `blockman/textures/` & `blockman/textures-bg/` — Minecraft-style block and environment textures.
+- `blockman/sounds/` — Audio effects and background music.
+- `blockman/sky/` — Cubemap and skybox assets.
+- `blockman/items/` & `blockman/hotbar/` — Item icons and hotbar assets.
+- `blockman/models/` — 3D models and assets.
+- `blockman/engine/` — Engine libraries and utilities.
+- `blockman/blockman-go-map-template/` — Map templates and world data.
 
 ## Hotspots
-- `blockman/index.html` — Complex sandbox state and touch overlay integration; prone to UI overlap on small mobile screens.
-- `blockman/bedwars.html` — Bot navigation loop and collision detection logic in a single file; complex state management.
-- `blockman/parkour.html` — Touch HUD button scaling and responsive layout adjustments across 360x640 / 800x360.
+1. `blockman/bedwars.html` — Complex game loop, UI management, shop state, audio/sound integration, and mobile touch controls.
+2. `blockman/index.html` — Central hub handling navigation, modal states, and user profile/settings.
+3. `blockman/parkour.html` — Physics, checkpoint, and timer loops on mobile and desktop viewports.
 
 ## Tickets
-1. `[P1] bedwars: Bot pathfinding occasionally stutters on obstacles -> blockman/bedwars.html:420 -> owner AI-3`
-2. `[P1] ui: Mobile viewport touch target padding on smaller 360x640 devices -> blockman/index.html:120 -> owner AI-4`
-3. `[P2] assets: Unused legacy template cache entries -> blockman/blockman-go-map-template/ -> owner AI-5`
-4. `[P2] tnt-tag: Camera collision clipping in tight indoor corners -> blockman/tnt-tag.html:210 -> owner AI-3`
+1. [P0] `bedwars`: Mobile shop scroll overflow and touch target sizing on compact screens (360x640) → `blockman/bedwars.html` → owner AI-4 UI
+2. [P1] `bedwars`: Audio playback error handling / missing sound effect graceful fallbacks → `blockman/bedwars.html` → owner AI-3 Gameplay
+3. [P1] `parkour`: Checkpoint collision / timer HUD responsiveness on mobile viewport → `blockman/parkour.html` → owner AI-4 UI
+4. [P2] `index`: Verify all launcher portal links and modal buttons have proper ARIA attributes and tap targets → `blockman/index.html` → owner AI-4 UI
+5. [P2] `assets`: Audit and cleanup unused test reports and temp files under `blockman/` → `blockman/` → owner AI-5 Assets/Perf
 
-## Size Snapshot
-- Total repository size under `blockman/`: **45.56 MB** (across 5,541 files), well under the 100 MB limit.
-- Top folders: `blockman-go-map-template/` (30 MB), `gui/` (23 MB), `sky/` (4.2 MB), `textures/` (5.5 MB), `engine/` (2.1 MB).
+## Size Snapshot (Top Folders)
+- `blockman/gui`: ~21.59 MB
+- `blockman/blockman-go-map-template`: ~8.24 MB
+- `blockman/sky`: ~4.15 MB
+- `blockman/textures`: ~3.57 MB
+- `blockman/engine`: ~1.87 MB
+- `blockman/sounds`: ~1.24 MB
+- `blockman/bedwars`: ~1.19 MB
+- `blockman/items`: ~0.86 MB
