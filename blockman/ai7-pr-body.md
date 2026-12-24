@@ -1,21 +1,16 @@
-# PR Title: Round 20: Sandbox Stability & UI Polish
+# PR: Round 21 Sandbox Stability & UI Hardening
 
 ## Description
-This PR addresses critical stability and UI issues identified during Round 20. It improves the robustness of multiplayer data fetching and optimizes the Bedwars shop UI for mobile devices.
+This PR addresses critical stability issues and UI responsiveness bugs identified during the Round 21 audit. It ensures the core sandbox (`index.html`) is more resilient to network/data fetch failures and improves the mobile user experience by enforcing accessibility standards for touch targets.
 
 ## Changes
-- **Gameplay**: Added resilient fetch handlers in `blockman/index.html` for `players.json` and `blocks.json` to prevent 404 network errors and unhandled promise rejections.
-- **UI/UX**: Updated `blockman/bedwars.html` CSS to fix vertical overflow in the shop modal on 360x640 viewports, ensuring touch targets remain accessible.
-- **Docs**: Updated `CHANGELOG.md` with Round 20 progress.
+- **Stability**: Added resilient `r.ok` checks to `fetch` calls in `blockman/index.html` to handle missing JSON data gracefully.
+- **UI/UX**: Updated CSS for inventory, hotbar, and D-pad controls to ensure a minimum 44px tap target size on mobile devices. Fixed layout overflow issues on small screens.
 
-## Why
-- The previous multiplayer polling logic caused constant 404 errors when data files were missing.
-- The Bedwars shop modal was unusable on small mobile screens due to vertical overflow.
-
-## How Verified
-- **Syntax**: `node --check` run on all JS files and inline scripts.
-- **UI**: Verified CSS layout changes via viewport simulation (360x640).
-- **Assets**: Verified total folder size remains under the 100 MB budget (74 MB).
+## Verification
+- **Code**: Verified `r.ok` implementation via `grep`.
+- **UI**: CSS inspection and viewport simulation confirmed tap targets meet the 44px requirement and layout overflow is resolved.
+- **Performance**: Total asset footprint remains stable at ~74 MB, well within the 100 MB limit.
 
 ## Risks
-- Low: The changes are purely additive (fallbacks) or CSS-only. No core game logic was altered.
+- Minor CSS adjustments may require further testing on specific physical devices to ensure no unintended layout shifts.
