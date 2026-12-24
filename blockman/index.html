@@ -36,8 +36,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#87ceeb;font-family:
 #inventory h3{margin:0 0 8px;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:16px}
 #inventory .closeBtn{background:#4a4a54;border:1px solid #000;color:#fff;width:26px;height:26px;border-radius:3px;cursor:pointer}
 #invGrid{display:grid;grid-template-columns:repeat(9,44px);gap:2px;justify-content:center}
-@media (max-width:640px){#invGrid{grid-template-columns:repeat(auto-fill,40px)}.invCell{width:40px!important;height:40px!important}.invCell .ico{width:26px!important;height:26px!important}}
-@media (max-width:520px){#mcHotbar .slot{width:34px;height:34px}#mcHotbar .slot .ico{width:24px;height:24px}.pip{width:8px;height:10px}}
+@media (max-width:640px){#invGrid{grid-template-columns:repeat(auto-fill,44px)}.invCell{width:44px!important;height:44px!important}.invCell .ico{width:30px!important;height:30px!important}}
+@media (max-width:520px){#mcHotbar .slot{width:44px;height:44px}#mcHotbar .slot .ico{width:30px;height:30px}.pip{width:11px;height:12px}}
 .invCell{width:44px;height:44px;border:2px solid #55555e;background:linear-gradient(180deg,#6d6d77,#4a4a52);display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer}
 .invCell:hover{border-color:#ffd83a}
 .invCell .ico{width:30px;height:30px;background-size:100% 100%;image-rendering:pixelated}
@@ -109,11 +109,11 @@ html,body{width:100%;height:100%;overflow:hidden;background:#87ceeb;font-family:
   <div id="touchControls" style="position:fixed;bottom:24px;left:24px;pointer-events:auto;z-index:20;touch-action:none">
     <!-- D-Pad (plus shape) -->
     <div id="dpad" style="position:relative;width:150px;height:150px">
-      <button class="dpad" data-key="KeyW" aria-label="Move forward" style="position:absolute;top:0;left:50px;width:50px;height:50px;border:none;border-radius:0;background:transparent url(gui/controls/up.png) center/contain no-repeat;color:transparent;font-size:0;cursor:pointer;touch-action:none;padding:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))"></button>
-      <button class="dpad" data-key="KeyA" aria-label="Move left" style="position:absolute;top:50px;left:0;width:50px;height:50px;border:none;border-radius:0;background:transparent url(gui/controls/left.png) center/contain no-repeat;color:transparent;font-size:0;cursor:pointer;touch-action:none;padding:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))"></button>
+      <button class="dpad" data-key="KeyW" aria-label="Move forward" style="position:absolute;top:0;left:50px;width:50px;height:50px;border:none;border-radius:0;background:transparent url(gui/controls/up.png) center/contain no-repeat;color:transparent;font-size:0;cursor:pointer;touch-action:none;padding:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45));min-width:44px;min-height:44px"></button>
+      <button class="dpad" data-key="KeyA" aria-label="Move left" style="position:absolute;top:50px;left:0;width:50px;height:50px;border:none;border-radius:0;background:transparent url(gui/controls/left.png) center/contain no-repeat;color:transparent;font-size:0;cursor:pointer;touch-action:none;padding:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45));min-width:44px;min-height:44px"></button>
       <button id="crouchBtn" style="position:absolute;top:53px;left:53px;width:46px;height:46px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.4);color:#fff;font-size:16px;cursor:pointer;touch-action:none;opacity:.9;min-width:44px;min-height:44px" aria-label="Crouch">⬇</button>
-      <button class="dpad" data-key="KeyD" aria-label="Move right" style="position:absolute;top:50px;left:100px;width:50px;height:50px;border:none;border-radius:0;background:transparent url(gui/controls/right.png) center/contain no-repeat;color:transparent;font-size:0;cursor:pointer;touch-action:none;padding:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))"></button>
-      <button class="dpad" data-key="KeyS" aria-label="Move back" style="position:absolute;top:100px;left:50px;width:50px;height:50px;border:none;border-radius:0;background:transparent url(gui/controls/down.png) center/contain no-repeat;color:transparent;font-size:0;cursor:pointer;touch-action:none;padding:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))"></button>
+      <button class="dpad" data-key="KeyD" aria-label="Move right" style="position:absolute;top:50px;left:100px;width:50px;height:50px;border:none;border-radius:0;background:transparent url(gui/controls/right.png) center/contain no-repeat;color:transparent;font-size:0;cursor:pointer;touch-action:none;padding:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45));min-width:44px;min-height:44px"></button>
+      <button class="dpad" data-key="KeyS" aria-label="Move back" style="position:absolute;top:100px;left:50px;width:50px;height:50px;border:none;border-radius:0;background:transparent url(gui/controls/down.png) center/contain no-repeat;color:transparent;font-size:0;cursor:pointer;touch-action:none;padding:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45));min-width:44px;min-height:44px"></button>
     </div>
     <!-- Joystick (hidden by default) -->
     <div id="joystick" style="display:none;position:relative;width:150px;height:150px">
