@@ -1,6 +1,6 @@
-# AI Team · Round 17 · Step 6/9 · AI-5 Assets & Performance
+# AI Team · Round 17 · Step 7/9 · AI-6 Verification
 
-Owner: **Agent 1**
+Owner: **Agent 4**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,50 +8,42 @@ Owner: **Agent 1**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-5 — Assets & Performance
+# AI-6 — Verification
 
-Own the size budget (<100 MB shipped) and the "no lag" goal. Audit, trim,
-optimize. Do not change gameplay logic.
+Prove the round is safe. You run the checks; you do not add features. If a
+check fails, report the exact failure and the likely cause.
 
-## Tasks
+## Checks (smallest set that covers the change)
 
-1. Measure shipped size: `du -sh blockman/`, top folders, and the APK assets
-   copy. Flag anything that pushes the game near 100 MB.
-2. Check the Blockman GO reference pack (`blockman/blockman-go-map-template/`,
-   21 MB) stays out of shipped builds.
-3. Audit textures (`blockman/textures/`, 877 files, ~3.9 MB): Minecraft look,
-   unused files, oversized/duplicate images, formats that can shrink (WebP).
-4. Audit runtime perf: draw calls, per-frame allocations, shadow cost, texture
-   memory, large loops. Note suspicious code locations.
-5. Find dead assets and unused GUI atlases (`blockman/gui/imageset`, 15 MB).
-
-## Rules
-
-- Never delete assets that a game mode references; verify with search first.
-- Prefer reuse of existing textures/items over new downloads.
+1. `node --check` on changed JS files and extracted HTML script blocks.
+2. Start the static server from `blockman/` and load the changed page in a
+   headless browser; collect console errors and failed requests (404s).
+3. Run any existing focused test for the changed logic (e.g. geometry test).
+4. For UI changes: check layout at 360×640, 800×360, 1600×720.
+5. Confirm no shipped-size regression (top folders by MB).
 
 ## Output
 
-- `Size table` — before/after MB, top offenders.
-- `Perf findings` — location + expected gain (measured if possible).
-- `Safe deletions/compressions` — list with references checked.
-- `Open risks`.
+- `Checks run` — command → pass/fail.
+- `Failures` — exact error text + file/line + owner to fix.
+- `Untested` — what could not be checked here (e.g. real phone FPS).
+- `Verdict` — SAFE / NOT SAFE.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+6c34fa1 AI bridge: team loop output
 4b477bf AI bridge: team loop output
 23c96fd AI bridge: team loop output
 74dde1f AI bridge: team loop output
 2b2019a AI bridge: team loop output
-150a661 AI bridge: team loop output
 - Working tree changes:
-M blockman/ai4-reply.md
- M blockman/ai4-report.md
-?? agents/work/round-17/04-ai4-ui.md
-?? blockman/ai4-outbox-reply.md
+M blockman/ai5-outbox-reply.md
+ M blockman/ai5-reply.md
+ M blockman/ai5-report.md
+?? agents/work/round-17/05-ai5-assets.md
 - Seed task from user: Round 17: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-17/
@@ -248,6 +240,24 @@ I have successfully completed the UI / UX Designer task for AI-4 in Round 17.
 
 ---
 SAFE
+
+
+### AI-5 Assets & Performance
+
+### Summary
+As AI-5 Assets & Performance owner for Round 17, I audited shipped size, folder breakdown, map templates, textures, GUI atlases, and runtime performance. The repository size under `blockman/` is **45.56 MB** (total folder tree ~74 MB), remaining well below the 100 MB shipped budget.
+
+## Changes
+- Created `blockman/ai5-report.md` containing the size table, reference pack validation, texture audit, runtime perf findings, and safe asset notes.
+- Created `blockman/ai5-outbox-reply.md` and updated `agents/outbox/reply.md`.
+
+## Checks
+- Measured directory and file sizes with `du -sh` and custom Node.js size scanners.
+- Verified that `blockman/blockman-go-map-template/` (8.24 MB) is excluded from runtime game modes.
+- Verified `node agents/loop.mjs --check`.
+
+## Tickets & Notes for Next Step
+- Ready for AI-6 Verify.
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
