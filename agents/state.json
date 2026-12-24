@@ -1,13 +1,13 @@
 {
   "round": 17,
-  "step": 6,
+  "step": 7,
   "pending": {
     "round": 17,
-    "step": 6,
-    "role": "ai6-verify",
+    "step": 7,
+    "role": "ai7-release",
     "owner": "agent-4",
-    "prompt": "agents/work/round-17/06-ai6-verify.prompt.md",
-    "emittedAt": "2026-12-24T08:49:20.378Z"
+    "prompt": "agents/work/round-17/07-ai7-release.prompt.md",
+    "emittedAt": "2026-12-24T08:54:37.848Z"
   },
   "history": [
     {
