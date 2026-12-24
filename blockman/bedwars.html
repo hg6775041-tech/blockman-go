@@ -1626,6 +1626,7 @@ function buyItem(id){
   it.buy(); Feel.sfx('checkpoint');
   setShopMsg('Bought '+it.name+'!','ok');
   updateHud(); renderShop();
+  Feel.unlock();
   return true;
 }
 function openShop(){ if(!S.running||S.over) return; if(!S.shopCat) S.shopCat='blocks'; S.shopOpen=true; setShopMsg('',''); renderShop(); $('shop').hidden=false; hitHeld=false; player.atk=null; Feel.unlock(); }
@@ -1713,6 +1714,8 @@ addEventListener('keydown',e=>{
   if(e.code==='Escape'){ if(!$('shop').hidden) closeShop(); else if(!$('menu').hidden) closeMenu(); else if(S.running&&!S.over) openMenu(); }
   if(/^Digit[1-9]$/.test(e.code) && live && !S.shopOpen){ hbSelect(+e.code.slice(5)-1); }
 });
+// Fix: ensure shop buttons are accessible
+document.querySelectorAll('.buy').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); buyItem(b.dataset.id); }));
 addEventListener('keyup',e=>{ keyDown[e.code]=false; });
 addEventListener('blur',()=>{ for(const k in keyDown) keyDown[k]=false; dpad.clear(); hitHeld=false; dragId=null; });
 
@@ -1786,10 +1789,10 @@ cvs.addEventListener('contextmenu',e=>e.preventDefault());
 $('startBtn').addEventListener('click',()=>{ Feel.unlock(); Feel.sfx('tap'); $('start').hidden=true; $('hud').hidden=false; S.running=true; S.paused=false; S.over=false; updateHud(); showToast('Protect your bed. Break Red, Green and Yellow beds!',3200); });
 $('shopBtn').addEventListener('click',()=>{ Feel.sfx('tap'); openShop(); });
 $('prompt').addEventListener('click',()=>{ Feel.sfx('tap'); openShop(); });
-$('shopClose').addEventListener('click',()=>{ Feel.sfx('tap'); closeShop(); });
-$('shopTabs').addEventListener('click',e=>{ const b=e.target.closest('.stab'); if(!b) return; S.shopCat=b.dataset.cat; setShopMsg('',''); Feel.sfx('tap'); renderShop(); });
-$('shopList').addEventListener('click',e=>{ const b=e.target.closest('.buy'); if(!b||b.disabled) return; buyItem(b.dataset.id); });
-$('menuBtn').addEventListener('click',()=>{ Feel.sfx('tap'); openMenu(); });
+$('shopClose').addEventListener('click',e=>{ e.stopPropagation(); Feel.sfx('tap'); closeShop(); });
+$('shopTabs').addEventListener('click',e=>{ e.stopPropagation(); const b=e.target.closest('.stab'); if(!b) return; S.shopCat=b.dataset.cat; setShopMsg('',''); Feel.sfx('tap'); renderShop(); });
+$('shopList').addEventListener('click',e=>{ e.stopPropagation(); const b=e.target.closest('.buy'); if(!b||b.disabled) return; buyItem(b.dataset.id); });
+$('menuBtn').addEventListener('click',e=>{ e.stopPropagation(); Feel.sfx('tap'); openMenu(); });
 $('menuResume').addEventListener('click',()=>{ Feel.sfx('tap'); closeMenu(); });
 $('menuRestart').addEventListener('click',()=>{ location.reload(); });
 $('menuExit').addEventListener('click',()=>{ if(location.protocol==='file:'){ location.reload(); return; } location.href='games.html'; });
