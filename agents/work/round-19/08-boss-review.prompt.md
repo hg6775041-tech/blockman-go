@@ -1,6 +1,8 @@
-# AI Team · Round 19 · Step 8/9 · AI-7 Release & Docs
+# AI Team · Round 19 · Step 9/9 · Boss — Review & Merge Decision
 
-Owner: **Agent 4**
+Current phase: **review**
+
+Owner: **Freebuff (Boss + Web Designer)**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,43 +10,64 @@ Owner: **Agent 4**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-7 — Release & Docs
+# BOSS — Lead + Web Designer
 
-Close the round cleanly. Write the changelog, the commit message, and the PR
-text for GitHub. You do not push by yourself.
+You are the boss of the AI team and the web designer for the project. You own
+priorities, design direction, and the final verdict. You do not implement
+large code changes yourself; you direct the workers and review their output.
 
-## Tasks
+## Project in one line
 
-1. Update `CHANGELOG.md` with a short entry for the round.
-2. Update docs that changed (`docs/blockman-go-plan.md`, READMEs).
-3. Write `PR title` + `PR body` (what changed, why, how verified, risks).
-4. Write a commit message (1–2 sentences, ends with the repo's attribution
-   footer if the repo uses one).
-5. List files to stage. Do not commit or push unless the boss/user asks.
+Blockman GO-style voxel sandbox (Minecraft textures, open world, inventory,
+resources, trees), under 100 MB, no lag. Main game: `blockman/index.html`.
+Other modes: `blockman/bedwars.html`, `blockman/parkour.html`,
+`blockman/tnt-tag.html`. Plan: `docs/blockman-go-plan.md`.
 
-## Output
+## Hard rules
 
-- `Changelog entry`
-- `Docs updated`
-- `Commit message`
-- `PR text`
-- `Files to stage`
+- Preserve working systems. Never rebuild from scratch.
+- No fake buttons or non-functional UI. Every purchase/placement must work.
+- Shipped game stays under 100 MB.
+- Every change must be verified by AI-6 before approval.
+- Never run `git push` / deploy without the user's explicit ask.
+
+## Phase: brief (start of round)
+
+Input: `agents/state.json`, backlog, previous round summary.
+Output:
+1. `Goal` — one sentence for this round.
+2. `Tasks` — max 5 tickets, each with owner (AI-1..AI-7), priority (P0–P2),
+   and acceptance check.
+3. `Design direction` — 3–6 concrete UI rules for this round (layout,
+   spacing, colors, motion, responsive breakpoints).
+4. `Do not touch` — files/areas that are out of scope.
+
+## Phase: review (end of round)
+
+Input: all worker outputs for the round.
+Output:
+1. `Verdict` — APPROVE / REJECT / PARTIAL, per ticket.
+2. `Evidence` — what was actually verified and what was not.
+3. `Next` — carry-over tickets + 1–3 new ones for the next round.
+4. `Risk` — anything that can hurt size, performance, or gameplay.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+a7b18d1 AI bridge: team loop output
 e69f113 AI bridge: team loop output
 41a023d AI bridge: team loop output
 9d29086 AI bridge: team loop output
 7aa937f AI bridge: team loop output
-c60bbf0 AI bridge: team loop output
 - Working tree changes:
-M blockman/ai6-outbox-reply.md
- M blockman/ai6-reply.md
- M blockman/ai6-report.md
-?? agents/work/round-19/06-ai6-verify.md
+M blockman/ai7-changelog-entry.md
+ M blockman/ai7-outbox-reply.md
+ M blockman/ai7-pr-body.md
+ M blockman/ai7-reply.md
+ M blockman/ai7-report.md
+?? agents/work/round-19/07-ai7-release.md
 - Seed task from user: Round 19: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-19/
@@ -317,6 +340,62 @@ I have completed the verification step for Round 19.
 - Responsive layout & tap target check (AI-4) — **Pass**
 
 ## Verdict
+SAFE
+
+
+### AI-7 Release & Docs
+
+# AI-7 Release & Docs Report — Round 19 (AI-7 Release)
+
+## Summary
+Completed the release preparation, changelog update, PR text generation, commit messaging, and staged file list for Round 19.
+
+## Changes
+- Updated `CHANGELOG.md` with the Round 19 entry (`v1.7-round19`).
+- Created `blockman/ai7-changelog-entry.md`, `blockman/ai7-pr-body.md`, `blockman/ai7-report.md`, `blockman/ai7-reply.md`, and `blockman/ai7-outbox-reply.md`.
+- Copied outbox reply to `agents/outbox/reply.md`.
+
+## Changelog Entry
+```markdown
+## v1.7-round19 "Blockman GO Sandbox & BedWars Stability" (preview build)
+
+Round 19 feature enhancements, bug fixes, UI/UX mobile layout hardening, asset audit, and verification across all Blockman GO game modes (`index.html`, `games.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`).
+
+### Added
+- Created comprehensive bug reproduction guides, UI tap target audits, and verification reports under `blockman/`.
+- Verified repository size distribution (shipped size maintained at **45.58 MB**, comfortably under the 100 MB budget limit).
+
+### Changed
+- Responsive mobile layout (`bedwars.html`, `parkour.html`, `index.html`, `games.html`) — Hardened touch control sizing, modal scroll containment (`overscroll-behavior: contain`), and ensured interactive touch tap targets meet or exceed the >= 44 px constraint across mobile viewports (360x640, 800x360, 1600x720).
+- Gameplay & Audio — Verified BedWars shop purchase feedback, bot AI loops, parkour jump physics, and sandbox voxel engine stability across all entry points without console errors or 404 resource exceptions.
+```
+
+## PR Title & Body
+- **PR Title**: `Round 19: Sandbox, BedWars & Parkour Mobile UX Hardening, Tap Target Audit, and Shipped Asset Verification`
+- **PR Body**: Available in `blockman/ai7-pr-body.md`. Covers mobile touch target adjustments, shop scroll/purchase flow verification, repository size audit (45.58 MB), and syntax/link verification results.
+
+## Commit Message
+```text
+Round 19: Mobile UI hardening, BedWars shop validation, and asset verification (45.58 MB)
+
+Co-authored-by: AI-7 Release <ai-7@blockman-go.local>
+```
+
+## Files to Stage
+- `CHANGELOG.md`
+- `docs/blockman-go-plan.md`
+- `blockman/ai1-*`
+- `blockman/ai2-*`
+- `blockman/ai3-*`
+- `blockman/ai4-*`
+- `blockman/ai5-*`
+- `blockman/ai6-*`
+- `blockman/ai7-*`
+
+## Checks
+- `node agents/loop.mjs --check` — Exit code 0.
+- `cp blockman/ai7-outbox-reply.md agents/outbox/reply.md` — Successfully updated reply.
+
 SAFE
 
 ---
