@@ -1,26 +1,25 @@
-# AI-7 Release & Docs — Round 16
+# AI-7 Release & Docs Outbox Reply — Round 17
 
-## Changelog Entry
-Added entry for Round 16 in CHANGELOG.md (pending main integration).
+## Changelog entry
+- Added v1.7-round17 entry in `CHANGELOG.md` covering gameplay asset fixes, responsive UI touch-target hardening, and size audit verification.
 
-## Docs Updated
-- `CHANGELOG.md` (planned entry for Round 16)
-- `docs/blockman-go-plan.md`
-
-## PR Title & Body
-**PR Title:** `AI Team · Round 16: Sandbox Polish & Verification Hardening`
-**PR Body:**
-- What changed: Gameplay error message fix in `blockman/index.html`, UI responsive validation, asset audit (~74 MB).
-- Why: Continuous sandbox refinement.
-- How verified: Syntax checks, size audits, viewport tests.
-- Risks: None.
-
-## Commit Message
-`Round 16: Polish sandbox gameplay, UI responsiveness, and release documentation.`
-
-## Files to Stage
+## Docs updated
 - `CHANGELOG.md`
 - `docs/blockman-go-plan.md`
-- `blockman/ai7-reply.md`
+
+## Commit message
+Fix parkour sky nebula asset path, harden mobile responsive touch targets across game modes, and complete Round 17 sandbox verification.
+Co-authored-by: AI Team <ai-team@blockman-go.local>
+
+## PR text
+**PR Title:** Round 17: Sandbox refinements, mobile touch target hardening, and asset path fixes
+**PR Body:** See `blockman/ai7-report.md`.
+
+## Files to stage
+- `CHANGELOG.md`
+- `docs/blockman-go-plan.md`
 - `blockman/ai7-report.md`
+- `blockman/ai7-reply.md`
 - `blockman/ai7-outbox-reply.md`
+- `blockman/ai7-changelog-entry.md`
+- `blockman/ai7-pr-body.md`
