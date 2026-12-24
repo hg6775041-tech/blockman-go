@@ -1,16 +1,17 @@
-# PR: Round 21 Sandbox Stability & UI Hardening
+# PR: Round 22 Navigation & UI Hardening
 
-## Description
-This PR addresses critical stability issues and UI responsiveness bugs identified during the Round 21 audit. It ensures the core sandbox (`index.html`) is more resilient to network/data fetch failures and improves the mobile user experience by enforcing accessibility standards for touch targets.
+## What changed
+- Fixed an incorrect navigation link in `blockman/tnt-tag.html` where the "Back" button pointed to `index.html` instead of the central `games.html` hub.
+- Improved the UI for the `#back` button in `blockman/tnt-tag.html` by enforcing a minimum 44px tap target size to comply with mobile accessibility standards.
 
-## Changes
-- **Stability**: Added resilient `r.ok` checks to `fetch` calls in `blockman/index.html` to handle missing JSON data gracefully.
-- **UI/UX**: Updated CSS for inventory, hotbar, and D-pad controls to ensure a minimum 44px tap target size on mobile devices. Fixed layout overflow issues on small screens.
+## Why
+- To ensure a consistent user experience across all game modes (Bedwars, Parkour, and TNT Tag), allowing users to reliably return to the main game selection menu.
+- To improve usability on mobile devices by ensuring all primary navigation elements meet the 44px minimum tap target requirement.
 
-## Verification
-- **Code**: Verified `r.ok` implementation via `grep`.
-- **UI**: CSS inspection and viewport simulation confirmed tap targets meet the 44px requirement and layout overflow is resolved.
-- **Performance**: Total asset footprint remains stable at ~74 MB, well within the 100 MB limit.
+## How verified
+- **Grep Verification**: Confirmed that `tnt-tag.html` now points to `games.html`.
+- **Consistency Check**: Verified that `bedwars.html` and `parkour.html` also use `games.html` for navigation.
+- **CSS Verification**: Inspected the updated CSS for `#back` in `blockman/tnt-tag.html` to ensure it meets the 44px minimum target size.
 
 ## Risks
-- Minor CSS adjustments may require further testing on specific physical devices to ensure no unintended layout shifts.
+- Minimal. The changes are localized to `tnt-tag.html` and follow the established pattern used in other game modes.
