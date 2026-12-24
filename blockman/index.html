@@ -2500,7 +2500,7 @@ function createRoom(){
 function joinRoomPrompt(){ const code=document.getElementById('roomcode').value.trim().toUpperCase(); if(code) joinRoom(code); }
 function joinRoom(code){
   const base=fbBase(); if(!base){ alert('Set Firebase URL in Settings > Multiplayer'); return; }
-  fetch(base+'/rooms/'+code+'.json').then(r=>r.json()).then(d=>{
+  fetch(base+'/rooms/'+code+'.json').then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }).then(d=>{
     if(!d){ alert('Room not found'); return; }
     if(Number.isFinite(d.seed)){ worldSeed=d.seed|0; try{ localStorage.setItem('bw.seed', worldSeed); }catch(e){} }
     mpRoom=code;
@@ -2524,7 +2524,7 @@ function startMpSync(){
     const payload={x:p.x,y:p.y,z:p.z,yaw:controls.getObject().rotation.y,t:Date.now()};
     fetch(base+'/rooms/'+mpRoom+'/players/'+mpId+'.json', {method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)}).catch(()=>{});
     // poll players
-    fetch(base+'/rooms/'+mpRoom+'/players.json').then(r=>r.json()).then(d=>{
+    fetch(base+'/rooms/'+mpRoom+'/players.json').then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }).then(d=>{
       if(!d) return;
       Object.keys(d).forEach(pid=>{
         if(pid===mpId) return;
@@ -2541,7 +2541,7 @@ function startMpSync(){
       Object.keys(mpRemote).forEach(pid=>{ if(!d[pid]){ scene.remove(mpRemote[pid]); delete mpRemote[pid]; } });
     }).catch(()=>{});
     // poll block deltas
-    fetch(base+'/rooms/'+mpRoom+'/blocks.json').then(r=>r.json()).then(d=>{
+    fetch(base+'/rooms/'+mpRoom+'/blocks.json').then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }).then(d=>{
       if(!d) return;
       mpApplyingRemote=true;
       Object.keys(d).forEach(key=>{
