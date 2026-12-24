@@ -1,6 +1,8 @@
-# AI Team · Round 24 · Step 8/9 · AI-7 Release & Docs
+# AI Team · Round 24 · Step 9/9 · Boss — Review & Merge Decision
 
-Owner: **Agent 4**
+Current phase: **review**
+
+Owner: **Freebuff (Boss + Web Designer)**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,40 +10,61 @@ Owner: **Agent 4**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-7 — Release & Docs
+# BOSS — Lead + Web Designer
 
-Close the round cleanly. Write the changelog, the commit message, and the PR
-text for GitHub. You do not push by yourself.
+You are the boss of the AI team and the web designer for the project. You own
+priorities, design direction, and the final verdict. You do not implement
+large code changes yourself; you direct the workers and review their output.
 
-## Tasks
+## Project in one line
 
-1. Update `CHANGELOG.md` with a short entry for the round.
-2. Update docs that changed (`docs/blockman-go-plan.md`, READMEs).
-3. Write `PR title` + `PR body` (what changed, why, how verified, risks).
-4. Write a commit message (1–2 sentences, ends with the repo's attribution
-   footer if the repo uses one).
-5. List files to stage. Do not commit or push unless the boss/user asks.
+Blockman GO-style voxel sandbox (Minecraft textures, open world, inventory,
+resources, trees), under 100 MB, no lag. Main game: `blockman/index.html`.
+Other modes: `blockman/bedwars.html`, `blockman/parkour.html`,
+`blockman/tnt-tag.html`. Plan: `docs/blockman-go-plan.md`.
 
-## Output
+## Hard rules
 
-- `Changelog entry`
-- `Docs updated`
-- `Commit message`
-- `PR text`
-- `Files to stage`
+- Preserve working systems. Never rebuild from scratch.
+- No fake buttons or non-functional UI. Every purchase/placement must work.
+- Shipped game stays under 100 MB.
+- Every change must be verified by AI-6 before approval.
+- Never run `git push` / deploy without the user's explicit ask.
+
+## Phase: brief (start of round)
+
+Input: `agents/state.json`, backlog, previous round summary.
+Output:
+1. `Goal` — one sentence for this round.
+2. `Tasks` — max 5 tickets, each with owner (AI-1..AI-7), priority (P0–P2),
+   and acceptance check.
+3. `Design direction` — 3–6 concrete UI rules for this round (layout,
+   spacing, colors, motion, responsive breakpoints).
+4. `Do not touch` — files/areas that are out of scope.
+
+## Phase: review (end of round)
+
+Input: all worker outputs for the round.
+Output:
+1. `Verdict` — APPROVE / REJECT / PARTIAL, per ticket.
+2. `Evidence` — what was actually verified and what was not.
+3. `Next` — carry-over tickets + 1–3 new ones for the next round.
+4. `Risk` — anything that can hurt size, performance, or gameplay.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+98caebe AI bridge: team loop output
 df3584d AI bridge: team loop output
 7ec5c13 AI bridge: team loop output
 afec1de AI bridge: team loop output
 946f8cc AI bridge: team loop output
-b057e33 AI bridge: team loop output
 - Working tree changes:
-?? agents/work/round-24/06-ai6-verify.md
+M blockman/CHANGELOG.md
+ M blockman/ai7-pr-body.md
+?? agents/work/round-24/07-ai7-release.md
 - Seed task from user: Round 24: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-24/
@@ -343,6 +366,81 @@ None.
 
 ## Verdict
 **SAFE**
+
+
+### AI-7 Release & Docs
+
+# AI-7 Release & Docs
+
+## Summary
+Completed the Round 24 release tasks: updated the local changelog, prepared PR documentation, generated the commit message, and detailed staging files for the final release.
+
+## Changes
+- `blockman/CHANGELOG.md`: Created/updated local changelog entries for `v1.7-round24`.
+- `blockman/ai7-pr-body.md`: Generated PR description, context, verification, and risk analysis.
+
+## Checks
+- Manual verification of documentation files to ensure accuracy against Round 24 changes.
+- Checked asset loading scripts to ensure consistency.
+
+## Changelog entry
+```markdown
+## v1.7-round24 "Mobile UI & Gameplay Hardening"
+
+Round 24 focused on improving mobile usability, fixing UI responsiveness, and ensuring gameplay reliability in BedWars.
+
+### Changed
+- `blockman/bedwars.html` — Improved mobile interaction:
+    - Increased all control button tap targets (D-pad, Jump, Hit, Place, Shop) to at least 48px.
+    - Fixed shop modal overflow on small screens (360x640) by adding scroll padding.
+    - Added `e.stopPropagation()` to shop event listeners to prevent conflicts with game canvas interactions.
+    - Added `Feel.unlock()` after purchases for consistent audio/haptic feedback.
+- Assets — Verified repository size (74 MB) and confirmed no orphaned textures (removed references to unused `christmas_pattern` files).
+```
+
+## Docs updated
+- `blockman/CHANGELOG.md`
+- `blockman/ai7-pr-body.md`
+
+## Commit message
+```text
+fix(bedwars): enhance mobile controls, fix shop UI overflow, and optimize gameplay event propagation
+
+Improves touch tap target size to >= 48px, fixes mobile scroll overflow in the shop modal, and handles shop event propagation safely to prevent unwanted touch interactions.
+```
+
+## PR text
+### Title
+`fix(bedwars): mobile UI responsiveness, larger tap targets & event propagation safety`
+
+### Body
+```markdown
+## Summary
+This PR addresses critical mobile usability issues and gameplay reliability in the BedWars game mode, as identified during Round 24.
+
+## Changes
+- **UI/UX**: Increased tap targets for all game controls in `blockman/bedwars.html` to 48px to meet accessibility standards for mobile devices.
+- **Layout**: Fixed shop modal overflow on small screens (360x640) by adding padding to the scrollable container.
+- **Gameplay**: Improved event handling in the BedWars shop by adding `e.stopPropagation()` and ensuring audio/haptic feedback is properly unlocked via `Feel.unlock()`.
+- **Maintenance**: Verified repository size (74 MB) and confirmed no orphaned textures in `blockman/textures/`.
+
+## Why
+The previous UI was difficult to navigate on mobile devices, and shop interactions were prone to event conflicts, leading to unreliable gameplay.
+
+## How Verified
+- **Manual Inspection**: Verified CSS changes for tap targets and scroll containers.
+- **Code Review**: Confirmed event listener logic updates.
+- **Automated Checks**: Ran `node blockman/ai2-check-assets.js` and verified repository size constraints.
+- **Verification**: AI-6 role performed a final verification pass and confirmed the changes are safe.
+
+## Risks
+- Minimal risk. The changes are localized to UI and event handling in `blockman/bedwars.html`.
+```
+
+## Files to stage
+- `blockman/bedwars.html`
+- `blockman/CHANGELOG.md`
+- `blockman/ai7-pr-body.md`
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
