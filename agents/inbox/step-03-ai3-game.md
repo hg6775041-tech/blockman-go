@@ -1,6 +1,6 @@
-# AI Team · Round 19 · Step 3/9 · AI-2 Bug Hunter
+# AI Team · Round 19 · Step 4/9 · AI-3 Gameplay Engineer
 
-Owner: **Agent 2**
+Owner: **Agent 3**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,48 +8,46 @@ Owner: **Agent 2**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-2 — Bug Hunter
+# AI-3 — Gameplay Engineer
 
-Find real bugs and prove them. Prefer a repeatable repro over a guess. Do not
-rewrite features; hand fixes to AI-3 (gameplay) or AI-4 (UI).
+Fix gameplay/logic bugs and small features approved by the boss. Work in small
+diffs. Preserve every working system. Do not change UI layout (that is AI-4).
 
-## Tasks
+## Scope
 
-1. Read AI-1's repo map and the boss's brief for scope.
-2. Scan for common failure classes:
-   - JS syntax/runtime errors (`node --check` on extracted scripts, browser
-     console errors on load).
-   - Null/undefined access, wrong variable names, off-by-one in loops.
-   - Broken asset paths (404), missing files, case mismatch.
-   - UI that lies (button with no handler, counter that never changes).
-   - State bugs: save/load, inventory count, timers, cooldowns.
-   - Mobile: touch input conflicts, viewport overflow.
-3. For each bug, write a minimal repro (steps or a small script) under
-   `agents/work/round-N/ai2-repro/`.
-4. Rank by user impact. Max 5 tickets.
+- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
+- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
+- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+
+## Rules
+
+- Read the relevant code first. Edit existing files before creating new ones.
+- No fake features. If a control exists, it must do real work.
+- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
+  cap loops, reuse objects.
+- Check with `node --check` on any changed JS/HTML script block.
 
 ## Output
 
-For each bug:
-- `Title`, `Severity` (P0–P2), `Owner` (AI-3/AI-4/AI-5)
-- `Where` — `file:line`
-- `Repro` — exact steps or command
-- `Expected` vs `Actual`
-- `Confidence` — high/medium/low
+- `Tickets done` — id + what changed.
+- `Files changed` — list.
+- `How verified` — command/test output (or say "not verified").
+- `Carry-over` — anything left.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+c60bbf0 AI bridge: team loop output
 c7c61c3 AI bridge: team loop output
 50d0270 AI bridge: team loop output
 5c009df AI bridge: team loop output
 27b11f1 AI bridge: team loop output
-bb35597 AI bridge: team loop output
 - Working tree changes:
-?? agents/work/round-19/01-ai1-scout.md
-?? blockman/ai1-outbox-reply.md
+M blockman/ai2-report.md
+?? agents/work/round-19/02-ai2-bug.md
+?? blockman/ai2-repro/
 - Seed task from user: Round 19: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-19/
@@ -96,6 +94,7 @@ bb35597 AI bridge: team loop output
 ./blockman/ai2-outbox-reply.md
 ./blockman/ai2-reply.md
 ./blockman/ai2-report.md
+./blockman/ai2-repro
 ./blockman/ai2-repro-bedwars-asset.js
 ./blockman/ai2-repro-bedwars-audio-shop.md
 ./blockman/ai2-repro-bedwars-audio.md
@@ -135,7 +134,6 @@ bb35597 AI bridge: team loop output
 ./blockman/ai7-pr-body.md
 ./blockman/ai7-reply.md
 ./blockman/ai7-report.md
-./blockman/bedwars
 ```
 
 ## Handoff from previous step(s)
@@ -219,6 +217,34 @@ Completed cartography of the repository for Round 19. Listed entry points, share
 - `bedwars/`: 1.19 MB (6 files)
 - `items/`: 0.86 MB (249 files)
 - Total `blockman/` repo size: ~45.57 MB across 5,544 files.
+
+
+### AI-2 Bug Hunter
+
+# AI-2 Bug Hunter — Round 19 Step 3/9
+
+## Summary
+Scanned repository entry points and game modes (`bedwars.html`, `parkour.html`, `tnt-tag.html`, `games.html`, `index.html`) for syntax errors, missing assets, touch target issues, and UI overflow. Validated all embedded JavaScript blocks successfully. Created 5 detailed repro guides under `blockman/ai2-repro/` and ranked bugs by user impact.
+
+## Changes
+- Created `blockman/ai2-repro/bedwars-shop-mobile.md`
+- Created `blockman/ai2-repro/parkour-mobile-padding.md`
+- Created `blockman/ai2-repro/games-hub-mobile.md`
+- Created `blockman/ai2-repro/tnt-tag-touch.md`
+- Created `blockman/ai2-repro/asset-paths.md`
+- Created `blockman/ai2-report.md`
+- Updated `agents/outbox/reply.md`
+
+## Checks
+- `node -e '...'` script syntax validator checked all script blocks across HTML files successfully (exit code 0).
+- `node agents/loop.mjs --check` confirmed bridge and round status.
+
+## Tickets
+1. **[P1] BedWars Shop Mobile Scroll & Purchase Feedback** (`blockman/bedwars.html`, Owner: AI-3 / AI-4)
+2. **[P1] Parkour Mobile Touch Control Padding** (`blockman/parkour.html`, Owner: AI-4)
+3. **[P2] Games Hub Card Layout & Tap Targets** (`blockman/games.html`, Owner: AI-4)
+4. **[P2] TNT Tag Touch Camera & Gesture Handling** (`blockman/tnt-tag.html`, Owner: AI-3)
+5. **[P2] Asset Path & Case-Sensitivity Audit** (`blockman/`, Owner: AI-5)
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
