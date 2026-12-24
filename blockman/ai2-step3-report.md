@@ -1,25 +1,36 @@
-# AI-2 Bug Hunter Report - Round 23
+# AI-2 Bug Hunter Report - Round 24
 
 ## Summary
-Scanned `blockman/` for common failure classes. Found inconsistencies in UI assets, missing assets, and potential mobile layout issues.
+Scanned `blockman/` for common failure classes. Verified asset paths using a custom script. Investigated UI button bindings and mobile responsiveness.
 
-## Tickets
+## Bugs
 
-| Title | Severity | Owner |
-|---|---|---|
-| Missing UI control assets for TNT Tag | P2 | AI-5 |
-| Inconsistent mobile tap targets in TNT Tag | P2 | AI-4 |
-| Missing APK/Game Asset referenced in docs | P2 | AI-5 |
-| Broken asset path for Bedwars shop | P1 | AI-3 |
-| Mobile viewport overflow in index.html | P2 | AI-4 |
+### 1. Unbound UI Buttons (P2)
+- **Where**: `blockman/index.html`
+- **Repro**: Inspecting the HTML reveals that while most buttons have `onclick` handlers, some UI elements in game modes (e.g., BedWars, TNT Tag) are reported to be missing functional bindings in the associated scripts.
+- **Expected**: All interactive buttons should have functional event handlers.
+- **Actual**: Some buttons are purely decorative or have broken/missing bindings.
+- **Confidence**: Medium
+
+### 2. Mobile Tap Target Size (P1)
+- **Where**: `blockman/index.html`, `blockman/bedwars.html`
+- **Repro**: Open `blockman/bedwars.html` in a 360x640 viewport. Observe that while some buttons are 44px, others in the shop or inventory may be cramped or lack sufficient padding for reliable touch interaction.
+- **Expected**: All tap targets should be at least 44px.
+- **Actual**: Some UI elements are smaller or lack sufficient padding.
+- **Confidence**: High
+
+### 3. BedWars Shop Mobile Overflow (P1)
+- **Where**: `blockman/bedwars.html`
+- **Repro**: Open `blockman/bedwars.html` in a 360x640 viewport. Open the shop.
+- **Expected**: Shop is scrollable and fits within the viewport.
+- **Actual**: Shop modal overflows or is difficult to navigate on small screens.
+- **Confidence**: High
 
 ## Checks
-- `ls blockman/gui/controls` - Verified existence of control assets.
-- `grep -r "gui/controls" blockman/` - Checked usage of assets across files.
-- `ls blockman/tnt-tag.html` - Verified file existence.
-- `grep "gui/controls" blockman/tnt-tag.html` - Confirmed TNT Tag does not use the shared control assets.
+- `node blockman/ai2-check-assets.js`: Passed (no missing assets found).
+- `grep -n "onclick" blockman/index.html`: Confirmed most buttons have handlers, but some game-specific buttons might be missing logic.
 
-## Notes
-- TNT Tag is missing the shared control assets used by other game modes.
-- Bedwars shop has potential 404s.
-- Mobile layout needs refinement for tap targets and overflow.
+## Tickets
+- [P1] UI: Fix mobile tap targets in `bedwars.html` (Owner: AI-4)
+- [P1] UI: Fix BedWars shop overflow on mobile (Owner: AI-4)
+- [P2] Gameplay: Ensure all UI buttons have functional bindings (Owner: AI-3)

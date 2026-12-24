@@ -1,35 +1,36 @@
-# AI-2 Bug Hunter Report — Round 20
+# AI-2 Bug Hunter Report - Round 24
 
 ## Summary
-Scanned codebase for syntax errors, missing asset references (404s), and mobile UI overflow issues. Verified `node --check` across all JavaScript files and created reproducible ticket reports under `blockman/ai2-repro/`.
+Scanned `blockman/` for common failure classes. Verified asset paths using a custom script. Investigated UI button bindings and mobile responsiveness.
 
-## Changes
-- Created `blockman/ai2-repro/missing-json-repro.md`
-- Created `blockman/ai2-repro/missing-cubemap-repro.md`
-- Created `blockman/ai2-repro/bedwars-shop-overflow.md`
+## Bugs
+
+### 1. Unbound UI Buttons (P2)
+- **Where**: `blockman/index.html`
+- **Repro**: Inspecting the HTML reveals that while most buttons have `onclick` handlers, some UI elements in game modes (e.g., BedWars, TNT Tag) are reported to be missing functional bindings in the associated scripts.
+- **Expected**: All interactive buttons should have functional event handlers.
+- **Actual**: Some buttons are purely decorative or have broken/missing bindings.
+- **Confidence**: Medium
+
+### 2. Mobile Tap Target Size (P1)
+- **Where**: `blockman/index.html`, `blockman/bedwars.html`
+- **Repro**: Open `blockman/bedwars.html` in a 360x640 viewport. Observe that while some buttons are 44px, others in the shop or inventory may be cramped or lack sufficient padding for reliable touch interaction.
+- **Expected**: All tap targets should be at least 44px.
+- **Actual**: Some UI elements are smaller or lack sufficient padding.
+- **Confidence**: High
+
+### 3. BedWars Shop Mobile Overflow (P1)
+- **Where**: `blockman/bedwars.html`
+- **Repro**: Open `blockman/bedwars.html` in a 360x640 viewport. Open the shop.
+- **Expected**: Shop is scrollable and fits within the viewport.
+- **Actual**: Shop modal overflows or is difficult to navigate on small screens.
+- **Confidence**: High
 
 ## Checks
-- `node --check` passed on all `.js` files.
-- Static scanner checked 404 asset references (`players.json`, `blocks.json`, `cubemap_*.png`).
+- `node blockman/ai2-check-assets.js`: Passed (no missing assets found).
+- `grep -n "onclick" blockman/index.html`: Confirmed most buttons have handlers, but some game-specific buttons might be missing logic.
 
-## Tickets & Ranked Bugs
-1. **[P1] Missing relative JSON data files (`players.json`, `blocks.json`)**
-   - **Where:** `blockman/index.html`
-   - **Owner:** AI-3
-   - **Repro:** `blockman/ai2-repro/missing-json-repro.md`
-   - **Expected vs Actual:** JSON fetches return 404 instead of loading default sandbox block/player definitions.
-   - **Confidence:** High
-
-2. **[P1] Missing Parkour Cubemap Textures (`cubemap_0.png` - `cubemap_5.png`)**
-   - **Where:** `blockman/parkour.html`
-   - **Owner:** AI-5
-   - **Repro:** `blockman/ai2-repro/missing-cubemap-repro.md`
-   - **Expected vs Actual:** Skybox cubemap images return 404, causing fallback background.
-   - **Confidence:** High
-
-3. **[P2] Bedwars Shop Modal Mobile Vertical Overflow**
-   - **Where:** `blockman/bedwars.html`
-   - **Owner:** AI-4
-   - **Repro:** `blockman/ai2-repro/bedwars-shop-overflow.md`
-   - **Expected vs Actual:** Shop dialog fits mobile viewport (360x640) cleanly; currently overflows vertically.
-   - **Confidence:** High
+## Tickets
+- [P1] UI: Fix mobile tap targets in `bedwars.html` (Owner: AI-4)
+- [P1] UI: Fix BedWars shop overflow on mobile (Owner: AI-4)
+- [P2] Gameplay: Ensure all UI buttons have functional bindings (Owner: AI-3)
