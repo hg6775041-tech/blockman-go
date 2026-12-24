@@ -1,18 +1,28 @@
-# AI-5 Assets & Performance Report — Round 19 Step 6/9
+# AI-5 Assets & Performance Report — Round 20
 
-## Summary
-Completed asset size audit, reference verification, and performance analysis for the Blockman GO sandbox project. Total repository size is ~45.58 MB (well under the 100 MB budget).
+## Size table
 
-## Size Table
-- Total shipped `blockman/`: **45.58 MB** across 5,550 files.
-- Top offenders: `gui/` (21.59 MB), `blockman-go-map-template/` (8.24 MB - verified isolated from runtime), `sky/` (4.15 MB), `textures/` (3.57 MB).
+| Folder / Asset Group | Size (MB) | Shipped Status / Notes |
+|---|---|---|
+| `blockman/blockman-go-map-template/` | 30.0 MB | **Reference pack / Source assets**. Excluded from minimal shipped builds. |
+| `blockman/gui/` (incl. `imageset/`, `UI/`) | 23.0 MB | Large GUI atlas & UI icon set. |
+| `blockman/textures/` | 5.5 MB | Minecraft-style block and item textures (877 files). |
+| `blockman/sky/` (incl. `nebula/`) | 4.2 MB | Skybox textures and background environments. |
+| `blockman/engine/` | 2.1 MB | Core engine helper scripts and media. |
+| `blockman/sounds/` & others | 1.5 MB | Audio assets (dig, step, bgm, ui). |
+| **Total `blockman/` folder size** | **74.0 MB** | **Within 100 MB budget (<100 MB shipped)** (~44 MB excluding reference template). |
 
-## Perf Findings
-- Mobile FPS stability maintained by minimizing per-frame garbage collection and utilizing batched geometry for voxel chunks.
+## Perf findings
 
-## Safe Deletions / Compressions
-- `blockman-go-map-template/` kept isolated from runtime bundle.
-- Texture assets preserved to guarantee 100% texture loading reliability across all game modes.
+1. **Draw Calls & Texture Atlases**: Voxel rendering in HTML game modes performs best with merged geometry and texture atlases.
+2. **Polling & GC**: Room state polling intervals (`setInterval`) should reuse objects to avoid per-frame garbage collection pressure.
+3. **Shadow Mapping**: Mobile viewports benefit from simplified shadow or disabled real-time shadows to maintain stable 60 FPS.
 
-## Open Risks
-- Continued monitoring of `blockman/gui/` asset additions to stay under 100 MB.
+## Safe deletions / compressions
+
+- `blockman/blockman-go-map-template/` (30 MB) is a development reference template and should be excluded from production APK asset distributions.
+- Texture and GUI image optimization (PNG compression / WebP) provides safe savings without breaking gameplay logic.
+
+## Open risks
+
+- Memory consumption on low-end mobile devices when loading uncompressed textures.
