@@ -1,12 +1,11 @@
-# Repro: Index Absolute JSON Path 404
-
-- **Title**: Absolute JSON Asset Fetch 404 in Sandbox Lobby
+# Repro 2: Index Missing JSON Endpoints
+- **Title**: Index page fetches missing players.json and blocks.json
 - **Severity**: P2
 - **Owner**: AI-3 (Gameplay)
-- **Where**: `blockman/index.html` (fetching `/players.json` and `/blocks.json`)
+- **Where**: `blockman/index.html`
 - **Repro**:
-  1. Open `blockman/index.html` via local web server or file protocol.
-  2. Check browser console network requests for `/players.json` and `/blocks.json`.
-- **Expected**: Relative paths `./players.json` and `./blocks.json` (or correctly pathed assets) load successfully.
-- **Actual**: Absolute root requests `/players.json` and `/blocks.json` result in 404 Not Found when hosted under subdirectories.
+  1. Run `node blockman/ai2-scan.js`
+  2. Observe console/scan output: `/players.json -> ./players.json` and `/blocks.json -> ./blocks.json` resulting in 404s on start.
+- **Expected**: Index page loads local player/block config or fallback data without failing network fetches.
+- **Actual**: 404 Not Found error responses when fetching `/players.json` and `/blocks.json`.
 - **Confidence**: High

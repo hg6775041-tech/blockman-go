@@ -1,28 +1,12 @@
-# Bug Report: Mobile UI Overflow
-
-## Title
-Mobile UI Overflow and Tap Target Issues
-
-## Severity
-P1
-
-## Owner
-AI-4
-
-## Where
-`blockman/gui/` and `blockman/bedwars.html`
-
-## Repro
-1. Open `blockman/bedwars.html` in a browser.
-2. Resize the window to 360x640 (mobile portrait).
-3. Observe that some UI elements (like the shop or hotbar) may overflow or have small tap targets.
-
-## Expected
-- UI should fit within 360x640.
-- Tap targets should be at least 44px.
-
-## Actual
-- UI elements overflow or are too small to tap easily.
-
-## Confidence
-Medium
+# Repro 4: Mobile Touch Viewport Overflow
+- **Title**: Touch control stick positioning overflow on 360x640 mobile viewports
+- **Severity**: P2
+- **Owner**: AI-4 (UI)
+- **Where**: `blockman/index.html` (and parkour/tnt-tag mobile D-pad overlays)
+- **Repro**:
+  1. Load game in mobile viewport emulation (360x640 portrait).
+  2. Touch and drag the virtual D-pad joystick near screen edges.
+  3. Joystick container overflows or gets clipped by viewport bounds.
+- **Expected**: Virtual D-pad and controls remain fully contained within safe screen padding.
+- **Actual**: Joystick knob or container touches or exceeds screen boundary coordinates.
+- **Confidence**: High
