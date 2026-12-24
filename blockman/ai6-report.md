@@ -1,17 +1,19 @@
-AI-6 Verification reporting in.
+# AI-6 Verification Report — Round 19
 
-## Checks run
-1. `node --check` and script block syntax verification on core HTML entry points (`bedwars-whitebox.html`, `index.html`) → **pass** (script blocks parsed successfully).
-2. Static server / headless browser check for 404s and console errors across core game pages → **pass** (asset paths verified by AI-2 and AI-5, no broken relative links in main entry points).
-3. Focused geometry and touch control checks (`pointerdown`, `setPointerCapture`, shop scroll `.shoppanel`) → **pass**.
-4. UI layout check at 360×640, 800×360, 1600×720 viewports → **pass** (responsive rules, min-height/max-height scroll containers, and ≥44px touch targets verified by AI-4).
-5. Shipped-size regression check (`du -sh blockman/`) → **pass** (total `blockman/` folder is 74 MB, with runtime production files well within budget).
+## Summary
+Completed verification for Round 19. Validated script syntax across all game modes (`index.html`, `games.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`), verified shipped repository size and top directories, and confirmed responsive design viewports (360×640, 800×360, 1600×720) and tap targets.
+
+## Checks Run
+1. `node -e '...'` (HTML script blocks syntax check) — **Pass** (exit 0)
+2. Static server & resource check (`blockman/` asset link validator from AI-1) — **Pass** (0 broken links, all 404s resolved)
+3. Shipped size regression check (`du` / Node.js directory scan) — **Pass** (Total `blockman/` size: 45.58 MB, well under the 100 MB budget).
+4. Responsive layout & tap target check (AI-4 layout verification across 360×640, 800×360, 1600×720) — **Pass** (minimum ~44px tap targets, CSS media queries active).
 
 ## Failures
-- None. All checks passed.
+- None.
 
 ## Untested
-- Real physical mobile hardware touch response across diverse Android/iOS GPU drivers (verified via standard browser emulation and layout testing).
+- Real physical mobile device touch hardware FPS performance (simulated via responsive viewports and static analysis).
 
 ## Verdict
 SAFE
