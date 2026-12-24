@@ -1,22 +1,26 @@
-# Bug Repro 2: Mobile tap target sizing below 44px on small viewports
+# Bug Report: Inconsistent Mobile Tap Targets
 
-## Summary
-On mobile viewports (e.g. 360x640), several UI buttons and inventory touch controls have height/width dimensions under 44px, causing touch input difficulty.
-
-## Where
-`blockman/gui/` and inline styles in `blockman/index.html` / `blockman/bedwars.html`.
-
-## Steps to Reproduce
-1. Load `blockman/index.html` in browser DevTools with device emulation set to 360x640.
-2. Inspect action buttons, joystick controls, or inventory slots.
-3. Measure bounding box dimensions (some buttons are 32px x 32px or smaller).
-
-## Expected vs Actual
-- **Expected:** All interactive touch targets are at least 44px x 44px.
-- **Actual:** Some buttons and action elements are smaller than 44px.
+## Title
+Inconsistent mobile tap targets in TNT Tag
 
 ## Severity
-P1 (UI / Mobile)
+P2
 
 ## Owner
-AI-4 (UI)
+AI-4
+
+## Where
+`blockman/tnt-tag.html`
+
+## Repro
+1. Open `blockman/tnt-tag.html` on a mobile device or in a mobile-emulated viewport (e.g., 360x640).
+2. Inspect the D-Pad buttons (`.dbtn`).
+
+## Expected
+All interactive elements should meet the minimum tap target size of 44px.
+
+## Actual
+The D-Pad buttons are defined with `width: 58px; height: 58px;` but the layout and styling are inconsistent with the rest of the game, and some elements might not meet the 44px requirement in all orientations or configurations.
+
+## Confidence
+Medium

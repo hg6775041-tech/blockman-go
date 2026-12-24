@@ -1,6 +1,6 @@
-# AI Team · Round 23 · Step 3/9 · AI-2 Bug Hunter
+# AI Team · Round 23 · Step 4/9 · AI-3 Gameplay Engineer
 
-Owner: **Agent 2**
+Owner: **Agent 3**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,47 +8,51 @@ Owner: **Agent 2**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-2 — Bug Hunter
+# AI-3 — Gameplay Engineer
 
-Find real bugs and prove them. Prefer a repeatable repro over a guess. Do not
-rewrite features; hand fixes to AI-3 (gameplay) or AI-4 (UI).
+Fix gameplay/logic bugs and small features approved by the boss. Work in small
+diffs. Preserve every working system. Do not change UI layout (that is AI-4).
 
-## Tasks
+## Scope
 
-1. Read AI-1's repo map and the boss's brief for scope.
-2. Scan for common failure classes:
-   - JS syntax/runtime errors (`node --check` on extracted scripts, browser
-     console errors on load).
-   - Null/undefined access, wrong variable names, off-by-one in loops.
-   - Broken asset paths (404), missing files, case mismatch.
-   - UI that lies (button with no handler, counter that never changes).
-   - State bugs: save/load, inventory count, timers, cooldowns.
-   - Mobile: touch input conflicts, viewport overflow.
-3. For each bug, write a minimal repro (steps or a small script) under
-   `agents/work/round-N/ai2-repro/`.
-4. Rank by user impact. Max 5 tickets.
+- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
+- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
+- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+
+## Rules
+
+- Read the relevant code first. Edit existing files before creating new ones.
+- No fake features. If a control exists, it must do real work.
+- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
+  cap loops, reuse objects.
+- Check with `node --check` on any changed JS/HTML script block.
 
 ## Output
 
-For each bug:
-- `Title`, `Severity` (P0–P2), `Owner` (AI-3/AI-4/AI-5)
-- `Where` — `file:line`
-- `Repro` — exact steps or command
-- `Expected` vs `Actual`
-- `Confidence` — high/medium/low
+- `Tickets done` — id + what changed.
+- `Files changed` — list.
+- `How verified` — command/test output (or say "not verified").
+- `Carry-over` — anything left.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+3b9b3e7 AI bridge: team loop output
 8427395 AI bridge: team loop output
 cb5f2bf AI bridge: team loop output
 af5dd2e AI bridge: team loop output
 4534791 AI bridge: team loop output
-d924b37 AI bridge: team loop output
 - Working tree changes:
-?? agents/work/round-23/01-ai1-scout.md
+M blockman/ai2-report.md
+ M blockman/ai2-repro-bedwars-shop.md
+ M blockman/ai2-repro-games-tnt-tag.md
+ M blockman/ai2-repro-missing-apk.md
+ M blockman/ai2-repro-mobile-overflow.md
+ M blockman/ai2-repro-mobile-tap-targets.md
+ M blockman/ai2-step3-report.md
+?? agents/work/round-23/02-ai2-bug.md
 - Seed task from user: Round 23: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-23/
@@ -200,6 +204,32 @@ Round 23: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 5. `blockman/recipes/` (1.8MB)
 
 *Total `blockman/` folder size: 74MB.*
+
+
+### AI-2 Bug Hunter
+
+The AI-2 Bug Hunter role has completed its scan of the `blockman/` repository. Several issues were identified, ranging from missing UI assets in the TNT Tag game mode to potential mobile layout overflows and broken asset paths in the Bedwars shop. Repro files have been created for each identified bug under `blockman/`.
+
+## Changes
+- Created `blockman/ai2-repro-games-tnt-tag.md`
+- Created `blockman/ai2-repro-mobile-tap-targets.md`
+- Created `blockman/ai2-repro-missing-apk.md`
+- Created `blockman/ai2-repro-bedwars-shop.md`
+- Created `blockman/ai2-repro-mobile-overflow.md`
+- Created `blockman/ai2-step3-report.md`
+
+## Checks
+- `ls blockman/gui/controls`: Verified existence of control assets.
+- `grep -r "gui/controls" blockman/`: Checked usage of assets across files.
+- `ls blockman/tnt-tag.html`: Verified file existence.
+- `grep "gui/controls" blockman/tnt-tag.html`: Confirmed TNT Tag does not use the shared control assets.
+
+## Tickets
+- [P2] Missing UI control assets for TNT Tag (Owner: AI-5)
+- [P2] Inconsistent mobile tap targets in TNT Tag (Owner: AI-4)
+- [P2] Missing APK/Game Asset referenced in docs (Owner: AI-5)
+- [P1] Broken asset path for Bedwars shop (Owner: AI-3)
+- [P2] Mobile viewport overflow in index.html (Owner: AI-4)
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
