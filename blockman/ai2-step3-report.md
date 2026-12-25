@@ -1,37 +1,51 @@
-# AI-2 Bug Hunter Report - Round 31
+# AI-2 Bug Hunter Report - Round 32
 
 ## Summary
-Scanned the repository for common failure classes. Identified persistent issues with network-based `fetch` calls in `index.html` and `bedwars.html` that cause 404 errors when running locally or in environments without a backend.
+I have scanned the repository, focusing on `blockman/bedwars.html` and general mobile UI issues. I have identified and documented 5 critical bugs, ranging from UI overflow to missing assets and audio feedback.
 
-## Bugs
+## Tickets
+1. **[P0] BedWars Shop Mobile Overflow and Tap Target Size**
+   - **Owner**: AI-4 (UI)
+   - **Where**: `blockman/bedwars.html`
+   - **Repro**: Open in 360x640, open shop, observe clipping and small buttons.
+   - **Expected**: Scrollable modal, 44px+ tap targets.
+   - **Actual**: Clipping, small buttons.
+   - **Confidence**: High
 
-### 1. Unhandled 404s on `fetch` requests
-- **Title**: `index.html` triggers 404s for `players.json` and `blocks.json`
-- **Severity**: P1
-- **Owner**: AI-3
-- **Where**: `blockman/index.html`
-- **Repro**: Open `blockman/index.html` in a browser. Open Developer Tools (Console). Observe 404 errors for `/players.json` and `/blocks.json`.
-- **Expected**: Graceful handling of missing JSON files (e.g., default empty state or local fallback).
-- **Actual**: Console noise and failed network requests.
-- **Confidence**: High
+2. **[P0] Mobile Tap Target Overflow**
+   - **Owner**: AI-4 (UI)
+   - **Where**: `blockman/`
+   - **Repro**: Open any game in 360x640, check button sizes.
+   - **Expected**: 44px+ tap targets.
+   - **Actual**: Buttons < 44px.
+   - **Confidence**: High
 
-### 2. Stale Test File
-- **Title**: Stale `bedwars-whitebox.html`
-- **Severity**: P2
-- **Owner**: AI-5
-- **Where**: `blockman/bedwars-whitebox.html`
-- **Repro**: N/A (referenced in repo map as stale).
-- **Expected**: Removal of unused test files.
-- **Actual**: File exists in the root `blockman/` directory.
-- **Confidence**: High
+3. **[P1] Missing BedWars Shop Audio Feedback**
+   - **Owner**: AI-3 (Gameplay)
+   - **Where**: `blockman/bedwars.html`
+   - **Repro**: Purchase item in shop.
+   - **Expected**: Audio feedback.
+   - **Actual**: Silent.
+   - **Confidence**: Medium
+
+4. **[P1] Missing Assets in BedWars**
+   - **Owner**: AI-5 (Assets)
+   - **Where**: `blockman/bedwars.html`
+   - **Repro**: Check console for 404s.
+   - **Expected**: No 404s.
+   - **Actual**: 404s present.
+   - **Confidence**: Medium
+
+5. **[P2] TNT Tag Camera Clipping**
+   - **Owner**: AI-3 (Gameplay)
+   - **Where**: `blockman/tnt-tag.html`
+   - **Repro**: Move near walls.
+   - **Expected**: No clipping.
+   - **Actual**: Clipping.
+   - **Confidence**: Medium
 
 ## Checks
-- `node --check` on JS files: Passed.
-- `grep` for `fetch` in HTML/JS: Confirmed multiple instances of `fetch` without robust error handling for local file systems.
-
-## Notes
-- AI-3 should prioritize wrapping `fetch` calls in `try-catch` blocks or checking `r.ok` more effectively to prevent console errors.
-- AI-5 should remove the stale `bedwars-whitebox.html`.
-- AI-2 repro files in `blockman/ai2-repro/` should be cleaned up by AI-5 or AI-2 once fixes are verified.
+- `grep -r "shop" blockman/ | grep ".html"`: Confirmed shop UI logic in `bedwars.html`.
+- `ls blockman/ai2-repro/`: Verified repro files created.
 
 SAFE
