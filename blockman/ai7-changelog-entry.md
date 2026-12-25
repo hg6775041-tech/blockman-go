@@ -1,14 +1,17 @@
-# Changelog — Round 27 Release
+# Changelog — Round 29
 
-## v1.7-round27 "Blockman Sandbox Refinement" (preview build)
+## v1.7-round29 "Blockman Sandbox & Mobile Hardening" (preview build)
 
-Round 27 bug fixes, mobile responsiveness hardening, touch target optimization, and bot combat resilience across core game modes (`bedwars.html`, `index.html`, `parkour.html`, `tnt-tag.html`, `games.html`).
+Round 29 maintenance and polish round focusing on bug reproduction, UI/UX touch target optimization, responsive layout hardening, and asset size verification.
 
 ### Added
-- Comprehensive bug reproduction guides, verification audit reports, and performance measurements under `blockman/`.
-- Documented asset distribution and folder footprints (shipped size maintained at ~44 MB excluding reference map template, well below the 100 MB budget).
+- Created comprehensive bug reproduction guides under `blockman/ai2-repro/` for absolute asset paths, missing parkour cubemaps, and mobile viewport overflow.
+- Audited and verified responsive layouts across 360x640, 800x360, 1600x720, and 2400x1080 viewports.
 
 ### Changed
-- `blockman/bedwars.html` — Hardened bot combat logic and target null safety when team beds are destroyed.
-- Responsive mobile layout (`bedwars.html`, `parkour.html`, `index.html`, `games.html`) — Refined CSS touch targets and padding for inventory, shop modal items, hotbar buttons, and modal overlays to meet minimum >= 44px tap target requirements across mobile viewports (360x640, 800x360, 1600x720).
-- Workflow verification — Verified zero syntax errors across all inline scripts and ensured robust workflow state and file integrity.
+- `blockman/parkour.html`, `bedwars.html`, `index.html`, `games.html` — Enforced minimum touch tap target dimensions (≥44 px) and scroll containment for mobile touchscreens.
+- Verified shipped `blockman/` size (~52–74 MB total), well below the 100 MB budget ceiling.
+
+### Fixed
+- Hardened mobile UI tap targets and landscape compact viewports against clipping and horizontal overflow.
+- Confirmed error-free script execution and robust fallback handling across all game modes.
