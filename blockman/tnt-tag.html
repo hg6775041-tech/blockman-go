@@ -603,7 +603,7 @@ function updateCamera(dt){
   }
   // Wider chase distance on narrow screens so the player does not fill the view.
   const p=Math.max(-1.05,Math.min(0.55,pitch));
-  const back=camera.aspect<1?9.5:5.6;
+  const back=camera.aspect<1?12.5:5.6;
   const tx=player.pos.x+Math.sin(yaw)*back*Math.cos(p);
   const ty=player.pos.y+1.8+Math.sin(p)*back*-1;
   const tz=player.pos.z+Math.cos(yaw)*back*Math.cos(p);
