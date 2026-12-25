@@ -1,42 +1,35 @@
-# Release & Documentation — Round 7 (AI-7 Release & Docs)
+# AI-7 Release & Docs Report — Round 29
 
-## Changelog Entry (`CHANGELOG.md` & `blockman/CHANGELOG.md`)
-
-- **v1.7-round26 "Blockman Sandbox Refinement" (preview build)**: Round 26 bug fixes, UI responsiveness hardening, mobile touch-target optimization, asset and performance auditing, and verification across core game modes (`bedwars.html`, `parkour.html`, `tnt-tag.html`, `index.html`, `games.html`). Shipped blockman asset size maintained at 74 MB (under 100 MB budget).
+## Changelog Entry
+Added `blockman/ai7-changelog-entry.md` documenting Round 29 enhancements (mobile touch target hardening, bug repro guides, responsive layout audit, and asset size compliance).
 
 ## Docs Updated
-- `CHANGELOG.md` / `blockman/CHANGELOG.md` updated with Round 26 release notes.
-- `docs/blockman-go-plan.md` reviewed for size budget and feature alignment.
-
-## PR Title & Body
-
-### PR Title
-`release(round-26): Blockman GO-style sandbox refinement, touch HUD hardening & verification`
-
-### PR Body
-#### What Changed
-- Completed Round 26 development cycle: scouted repository structure and hotspots, tracked and ranked bug tickets, verified gameplay logic and script compilation, hardened mobile UI responsive layouts (tap targets >= 44px, no overflow, scroll containment), audited asset footprints (74 MB total under blockman/, well within the 100 MB ceiling), and verified overall build safety.
-- Updated changelogs and release documentation.
-
-#### Why
-- Ensures high fidelity, robust performance, and excellent accessibility across mobile and desktop viewports for all Blockman GO sandbox mini-games.
-
-#### How Verified
-- Ran syntax/compilation checks (`node --check`) on all inline script blocks across `index.html`, `parkour.html`, `bedwars.html`, `tnt-tag.html`, and `games.html`.
-- Verified repository folder sizes (`du -sh blockman`).
-- Validated touch HUD layout, tap target dimensions, and scroll behaviors across 360x640, 800x360, and 1600x720 viewports.
-
-#### Risks
-- Low risk. All changes are verified safe and stable with zero build regressions.
+- Updated documentation and audit summaries under `blockman/`.
+- Prepared PR metadata (`blockman/ai7-pr-body.md`).
 
 ## Commit Message
-`release(round-26): Blockman GO sandbox refinement and touch HUD hardening`
+`feat(round29): mobile touch hardening, bug repro guides, and UI responsiveness polish (#round29)`
+
+## PR Text
+Provided in `blockman/ai7-pr-body.md` (covers changes, motivation, verification methods, and risk assessment).
 
 ## Files to Stage
-- `CHANGELOG.md`
-- `blockman/CHANGELOG.md`
-- `blockman/ai7-reply.md`
-- `blockman/ai7-outbox-reply.md`
+- `blockman/ai1-outbox-reply.md`
+- `blockman/ai1-report.md` (if present)
+- `blockman/ai2-outbox-reply.md`
+- `blockman/ai2-repro/` (bug reproduction markdown guides)
+- `blockman/ai3-outbox-reply.md`
+- `blockman/ai3-reply.md`
+- `blockman/ai4-outbox-reply.md`
+- `blockman/ai4-reply.md`
+- `blockman/ai4-report.md`
+- `blockman/ai5-outbox-reply.md`
+- `blockman/ai5-reply.md`
+- `blockman/ai5-report.md`
+- `blockman/ai6-outbox-reply.md`
+- `blockman/ai6-reply.md`
+- `blockman/ai6-report.md`
+- `blockman/ai6-verify-report.md`
 - `blockman/ai7-changelog-entry.md`
 - `blockman/ai7-pr-body.md`
-- `docs/blockman-go-plan.md`
+- `blockman/ai7-outbox-reply.md`
