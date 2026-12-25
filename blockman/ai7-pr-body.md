@@ -1,19 +1,20 @@
-# PR: Round 30 - Mobile Accessibility & BedWars Stability
+# PR: Round 31 - Multiplayer Robustness & UI Refinement
 
 ## What changed
-- **BedWars**: Fixed shop runtime errors and improved audio initialization.
-- **UI/UX**: Increased mobile HUD tap targets to 48px to improve accessibility.
-- **Audit**: Verified repository size and game mode functionality.
+- **Multiplayer**: Added error handling to `fetch` calls in `blockman/index.html` to improve network reliability.
+- **UI/UX**: Standardized HUD and D-Pad tap targets to 44px minimum for mobile accessibility.
+- **Cleanup**: Removed stale `blockman/bedwars-whitebox.html`.
 
 ## Why
-- The BedWars shop was throwing errors when accessed, and audio was failing to play on some browsers.
-- Mobile HUD buttons were too small for comfortable interaction, failing accessibility standards.
+- To prevent game crashes due to unhandled network errors.
+- To ensure the game is fully playable and accessible on mobile devices.
+- To maintain a clean and efficient repository.
 
 ## How verified
-- Code review of `bedwars.html` and `index.html`.
-- Manual verification of button dimensions via `grep`.
-- Repository size check (`du -sh`).
-- Verified all game modes remain functional.
+- Code inspection of `fetch` error handling.
+- `grep` verification of tap target sizes.
+- Repository size audit (74 MB).
+- Functional verification of all game modes.
 
 ## Risks
-- Minimal. Changes are localized to UI styling and defensive coding in existing scripts.
+- Minimal. Changes are localized to error handling and CSS sizing.
