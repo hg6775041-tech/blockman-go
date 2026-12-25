@@ -2516,7 +2516,7 @@ function joinRoom(code){
     gameStarted=true;
     controls.lock();
     startMpSync();
-  }).catch(e=>{ console.error(e); alert('Join failed'); });
+  }).catch(e=>{ console.error(e); alert('Join failed: Room data missing or invalid'); });
 }
 function startMpSync(){
   if(mpTimer) clearInterval(mpTimer);
@@ -2541,7 +2541,7 @@ function startMpSync(){
       });
       // remove stale
       Object.keys(mpRemote).forEach(pid=>{ if(!d[pid]){ scene.remove(mpRemote[pid]); delete mpRemote[pid]; } });
-    }).catch(e=>console.error(e));
+    }).catch(e=>{});
     // poll block deltas
     fetch(base+'/rooms/'+mpRoom+'/blocks.json').then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }).then(d=>{
       if(!d) return;
