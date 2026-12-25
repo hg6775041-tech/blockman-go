@@ -1,26 +1,7 @@
-# AI-7 Release & Docs Outbox Reply — Round 25
+# AI-7 Outbox Reply — Round 26
 
-## Changelog entry
-- Added `v1.8-round25` entry in `blockman/CHANGELOG.md`.
-
-## Docs updated
-- `blockman/CHANGELOG.md`
-- `blockman/ai7-report.md`
-
-## Commit message
-```text
-Round 25: BedWars shop action delegation and touch target hardening
-```
-
-## PR text
-### PR Title
-`Round 25: BedWars shop hardening & mobile touch target verification`
-
-### PR Body
-BedWars shop interaction hardening, mobile touch target verification across 360x640, 800x360, 1600x720 viewports, and asset size compliance.
-
-## Files to stage
-- `blockman/CHANGELOG.md`
-- `blockman/ai7-report.md`
-- `blockman/ai7-outbox-reply.md`
-- `agents/outbox/reply.md`
+- **Changelog entry**: Updated `CHANGELOG.md` and `blockman/CHANGELOG.md` with v1.7-round26.
+- **Docs updated**: `CHANGELOG.md`, `blockman/CHANGELOG.md`, `docs/blockman-go-plan.md`.
+- **Commit message**: `release(round-26): Blockman GO sandbox refinement and touch HUD hardening`
+- **PR text**: Prepared PR title and detailed body covering changes, verification, and risks.
+- **Files to stage**: `CHANGELOG.md`, `blockman/CHANGELOG.md`, `docs/blockman-go-plan.md`, plus AI-7 reports.
