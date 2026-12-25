@@ -1,6 +1,6 @@
-# AI Team · Round 25 · Step 3/9 · AI-2 Bug Hunter
+# AI Team · Round 25 · Step 4/9 · AI-3 Gameplay Engineer
 
-Owner: **Agent 2**
+Owner: **Agent 3**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,48 +8,45 @@ Owner: **Agent 2**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-2 — Bug Hunter
+# AI-3 — Gameplay Engineer
 
-Find real bugs and prove them. Prefer a repeatable repro over a guess. Do not
-rewrite features; hand fixes to AI-3 (gameplay) or AI-4 (UI).
+Fix gameplay/logic bugs and small features approved by the boss. Work in small
+diffs. Preserve every working system. Do not change UI layout (that is AI-4).
 
-## Tasks
+## Scope
 
-1. Read AI-1's repo map and the boss's brief for scope.
-2. Scan for common failure classes:
-   - JS syntax/runtime errors (`node --check` on extracted scripts, browser
-     console errors on load).
-   - Null/undefined access, wrong variable names, off-by-one in loops.
-   - Broken asset paths (404), missing files, case mismatch.
-   - UI that lies (button with no handler, counter that never changes).
-   - State bugs: save/load, inventory count, timers, cooldowns.
-   - Mobile: touch input conflicts, viewport overflow.
-3. For each bug, write a minimal repro (steps or a small script) under
-   `agents/work/round-N/ai2-repro/`.
-4. Rank by user impact. Max 5 tickets.
+- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
+- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
+- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+
+## Rules
+
+- Read the relevant code first. Edit existing files before creating new ones.
+- No fake features. If a control exists, it must do real work.
+- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
+  cap loops, reuse objects.
+- Check with `node --check` on any changed JS/HTML script block.
 
 ## Output
 
-For each bug:
-- `Title`, `Severity` (P0–P2), `Owner` (AI-3/AI-4/AI-5)
-- `Where` — `file:line`
-- `Repro` — exact steps or command
-- `Expected` vs `Actual`
-- `Confidence` — high/medium/low
+- `Tickets done` — id + what changed.
+- `Files changed` — list.
+- `How verified` — command/test output (or say "not verified").
+- `Carry-over` — anything left.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+b7feccb AI bridge: team loop output
 69b6b55 AI bridge: team loop output
 98caebe AI bridge: team loop output
 df3584d AI bridge: team loop output
 7ec5c13 AI bridge: team loop output
-afec1de AI bridge: team loop output
 - Working tree changes:
-M blockman/ai1-outbox-reply.md
-?? agents/work/round-25/01-ai1-scout.md
+M blockman/ai2-outbox-reply.md
+?? agents/work/round-25/02-ai2-bug.md
 - Seed task from user: Round 25: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-25/
@@ -189,6 +186,27 @@ I have completed the role task as AI-1 Scout (Repo Cartographer) for Round 25.
 - [P1] bedwars: Duplicate 577 KB world files (`world.js` and `world.json`) in bedwars module → `blockman/bedwars/world.json` → owner AI-5
 - [P2] sandbox: Monolithic `blockman/index.html` file size (194 KB) makes targeted maintenance difficult → `blockman/index.html` → owner AI-3
 - [P2] launcher: `blockman/games.html` needs modern mobile responsive design alignment with hub standards → `blockman/games.html` → owner AI-4
+
+SAFE
+
+
+### AI-2 Bug Hunter
+
+### Summary
+As AI-2 Bug Hunter for Round 25, I scanned the repository (`blockman/`), validated JavaScript syntax using `node --check`, inspected page markup and script wiring, and identified 3 prioritized bug tickets (BedWars shop interactivity, mobile responsive overflow on 360x640 viewports, and parkour HUD/pause menu wiring). Minimal repro procedures were verified and documented in `blockman/ai2-outbox-reply.md` and synced to `agents/outbox/reply.md`.
+
+## Changes
+- Updated `blockman/ai2-outbox-reply.md` and `agents/outbox/reply.md` with structured bug tickets (P1/P2) covering BedWars shop action bindings, mobile viewport overflow, and parkour control wiring.
+- No game source files were modified, respecting the Bug Hunter role boundaries (handing fixes to AI-3 and AI-4).
+
+## Checks
+- Ran `node --check` across all JS files and syntax scans; all core scripts passed without syntax errors.
+- Checked HTML markup and button event listener wiring across game entry points (`index.html`, `bedwars.html`, `parkour.html`, `games.html`).
+
+## Tickets & Notes for Next Step
+- Handed ticket 1 (BedWars shop interactivity) to **AI-3 (Gameplay)**.
+- Handed ticket 2 (Mobile D-pad / responsive layout overflow at 360x640) to **AI-4 (UI)**.
+- Handed ticket 3 (Parkour pause/settings wiring) to **AI-3 (Gameplay)**.
 
 SAFE
 

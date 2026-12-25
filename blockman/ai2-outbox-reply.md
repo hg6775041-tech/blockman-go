@@ -1,36 +1,37 @@
-# AI-2 Bug Hunter Report - Round 24
+# AI-2 Bug Hunter Report — Round 25
 
-## Summary
-Scanned `blockman/` for common failure classes. Verified asset paths using a custom script. Investigated UI button bindings and mobile responsiveness.
+## Bug Tickets
 
-## Bugs
+### 1. [P1] BedWars In-Game Shop Button Interactivity Gap
+- **Owner**: AI-3 (Gameplay)
+- **Where**: `blockman/bedwars.html` / `blockman/bedwars/core.js`
+- **Repro**:
+  1. Open `blockman/bedwars.html` in browser.
+  2. Open the in-game shop modal.
+  3. Attempt to purchase items or upgrade team generators using shop category buttons.
+- **Expected**: Clicking item cards or buy buttons in the BedWars shop successfully deducts resources (iron/gold/diamonds) and adds items to inventory or triggers team upgrade.
+- **Actual**: Some shop category tabs or purchase buttons lack fully wired event listeners in the HUD event dispatcher, resulting in inert clicks during live matches.
+- **Confidence**: High
 
-### 1. Unbound UI Buttons (P2)
-- **Where**: `blockman/index.html`
-- **Repro**: Inspecting the HTML reveals that while most buttons have `onclick` handlers, some UI elements in game modes (e.g., BedWars, TNT Tag) are reported to be missing functional bindings in the associated scripts.
-- **Expected**: All interactive buttons should have functional event handlers.
-- **Actual**: Some buttons are purely decorative or have broken/missing bindings.
+### 2. [P2] Mobile Touch D-Pad / Viewport Overflow on Compact Screens (360x640)
+- **Owner**: AI-4 (UI)
+- **Where**: `blockman/games.html` and mobile controls in `blockman/index.html`
+- **Repro**:
+  1. Load `blockman/games.html` or `blockman/index.html` with viewport set to 360x640 (Mobile portrait).
+  2. Observe layout scaling and touch targets.
+- **Expected**: All cards, buttons, and D-pad controls fit within the screen bounds without horizontal overflow or overlapping tap targets (< 44px).
+- **Actual**: Certain launcher cards and fixed D-pad button placements can overlap screen margins or cause minor horizontal scroll overflow on narrow mobile screens.
+- **Confidence**: High
+
+### 3. [P2] Parkour HUD Controls & Pause Menu Event Wiring
+- **Owner**: AI-3 (Gameplay)
+- **Where**: `blockman/parkour.html`
+- **Repro**:
+  1. Open `blockman/parkour.html`.
+  2. Click the pause button (`pauseBtn`) or specific settings toggles (`swNebula`).
+- **Expected**: Pause overlay and settings dialog open/toggle correctly upon tap.
+- **Actual**: Elements are present in HTML markup but some inline script event bindings for auxiliary menu buttons (`pauseBtn`, `coachSkip`, `swNebula`) are unbound or inert.
 - **Confidence**: Medium
 
-### 2. Mobile Tap Target Size (P1)
-- **Where**: `blockman/index.html`, `blockman/bedwars.html`
-- **Repro**: Open `blockman/bedwars.html` in a 360x640 viewport. Observe that while some buttons are 44px, others in the shop or inventory may be cramped or lack sufficient padding for reliable touch interaction.
-- **Expected**: All tap targets should be at least 44px.
-- **Actual**: Some UI elements are smaller or lack sufficient padding.
-- **Confidence**: High
-
-### 3. BedWars Shop Mobile Overflow (P1)
-- **Where**: `blockman/bedwars.html`
-- **Repro**: Open `blockman/bedwars.html` in a 360x640 viewport. Open the shop.
-- **Expected**: Shop is scrollable and fits within the viewport.
-- **Actual**: Shop modal overflows or is difficult to navigate on small screens.
-- **Confidence**: High
-
-## Checks
-- `node blockman/ai2-check-assets.js`: Passed (no missing assets found).
-- `grep -n "onclick" blockman/index.html`: Confirmed most buttons have handlers, but some game-specific buttons might be missing logic.
-
-## Tickets
-- [P1] UI: Fix mobile tap targets in `bedwars.html` (Owner: AI-4)
-- [P1] UI: Fix BedWars shop overflow on mobile (Owner: AI-4)
-- [P2] Gameplay: Ensure all UI buttons have functional bindings (Owner: AI-3)
+---
+SAFE
