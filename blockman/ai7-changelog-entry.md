@@ -1,15 +1,13 @@
-# Changelog — Round 30
+## v1.8-round31 "Multiplayer Robustness & UI Refinement"
 
-## v1.7-round30 "Mobile Accessibility & BedWars Stability"
-
-Round 30 focused on mobile usability and fixing runtime errors in the BedWars game mode.
+Round 31 focused on improving multiplayer stability and ensuring consistent mobile UI accessibility across all game modes.
 
 ### Fixed
-- `blockman/bedwars.html` — Fixed runtime errors in the shop system by adding null checks for `shopList` and implementing event delegation for shop items.
-- `blockman/bedwars.html` — Improved `Feel.unlock()` to properly resume the `AudioContext`, ensuring sound compatibility across browsers.
-- `blockman/index.html` — Improved mobile accessibility by increasing HUD action buttons and the D-pad crouch button to 48px, meeting the 44px minimum tap target requirement.
+- `blockman/index.html` — Added robust error handling (`.catch()` blocks) to all `fetch` requests in the multiplayer sync logic to prevent silent failures and unhandled promise rejections.
+- `blockman/index.html` — Standardized all HUD buttons and D-Pad controls to a minimum tap target size of 44px to ensure full mobile accessibility compliance.
+- `blockman/bedwars-whitebox.html` — Removed stale test file to clean up the repository.
 
 ### Audited
-- Repository size verified at 45.59 MB, well within the 100 MB budget.
+- Repository size verified at 74 MB, remaining within the 100 MB budget.
 - Confirmed all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`) are functional.
 - Verified UI layout and touch targets across simulated mobile viewports.
