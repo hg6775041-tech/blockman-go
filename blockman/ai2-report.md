@@ -1,50 +1,49 @@
-# AI-2 Bug Hunter Report — Round 28
+# AI-2 Bug Hunter Report — Round 30
 
-## Summary
-Scanned entry points, HTML files, and script interactions across Blockman GO game modes (`bedwars.html`, `parkour.html`, `tnt-tag.html`, `games.html`, `index.html`). Verified JavaScript syntax using `node --check`. Investigated tickets from AI-1 Scout regarding mobile touch targets, viewport padding, navigation, and shop mechanics.
-
-## Tickets
-
-### 1. BedWars Shop Scroll & Mobile Touch Target
-- **Title**: BedWars shop items overflow and touch targets on narrow viewports (<380px)
-- **Severity**: P1
-- **Owner**: AI-4 (UI)
-- **Where**: `blockman/bedwars.html`
-- **Repro**: 
-  1. Open `blockman/bedwars.html` in browser at 360x640 mobile portrait view.
-  2. Open the In-Game Shop (`#shopModal` or shop UI).
-  3. Observe grid items or button padding below 44px recommended tap targets.
-- **Expected**: Shop list scrolls smoothly, and buy buttons have at least 44px tap height on mobile.
-- **Actual**: Some buttons/grids may cramp or lack vertical spacing on narrow viewports.
-- **Confidence**: High
-
-### 2. Parkour Mobile D-Pad / Touch Overlay Padding
-- **Title**: Touch button overlay padding on portrait mobile devices in Parkour mode
-- **Severity**: P1
-- **Owner**: AI-4 (UI)
-- **Where**: `blockman/parkour.html`
-- **Repro**:
-  1. Load `blockman/parkour.html` on a 360x640 mobile screen.
-  2. Check virtual joystick and jump/dash touch buttons.
-- **Expected**: Controls are well-padded, do not overlap vital HUD elements or screen edges, and have minimum 44px tap targets.
-- **Actual**: On very narrow portrait viewports, mobile controls can squeeze or overlap screen borders.
-- **Confidence**: High
-
-### 3. Games Hub Navigation in Mini-Games
-- **Title**: Missing quick return link to Games Hub in BedWars / TNT Tag top headers
-- **Severity**: P2
-- **Owner**: AI-3 (Gameplay)
-- **Where**: `blockman/bedwars.html`, `blockman/tnt-tag.html`
-- **Repro**:
-  1. Open `blockman/bedwars.html` or `blockman/tnt-tag.html`.
-  2. Look at top-left/top-right header bar for a "Games Hub" or "Exit" button pointing back to `games.html`.
-- **Expected**: A clear header button to return to the Games Hub (`games.html`).
-- **Actual**: Header only shows score/stats/restart, requiring manual browser back navigation or URL change.
-- **Confidence**: High
-
-## Checks
-- `node --check blockman/*.js`: PASSED (exit code 0)
-- Asset and HTML link integrity checks confirmed all main script and style inclusions resolve correctly.
+## Scanned & Verified Areas
+1. **JavaScript Syntax**: Checked all external JS and inline script tags across `index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html` via `node --check`. All syntax is valid (0 syntax errors).
+2. **Asset & Link Integrity**: Scanned all HTML files for local `src` and `href` attributes. No broken relative paths found in active HTML files.
+3. **Gameplay & UI Bug Analysis**: Based on AI-1 Scout report and deep code scan of `blockman/bedwars.html` and `blockman/index.html`.
 
 ---
-SAFE
+
+## Bug Tickets (Ranked by User Impact)
+
+### Ticket 1: BedWars Shop Scroll & Audio Toggle Null Handlers
+- **Title**: BedWars Shop Category / Scroll & Audio Toggle Runtime Failures
+- **Severity**: P0
+- **Owner**: AI-3 (Gameplay)
+- **Where**: `blockman/bedwars.html:150`
+- **Repro**:
+  1. Open `blockman/bedwars.html`.
+  2. Open the Item Shop modal.
+  3. Click category tabs (Blocks, Swords, Armor, Bows, Utilities) or the audio mute button.
+  4. Observe missing element lookup or unhandled scroll container behavior throwing `TypeError: Cannot read properties of null (reading 'scrollTop')` or missing audio API state.
+- **Expected**: Clicking shop categories scrolls/filters shop inventory smoothly and audio toggle successfully toggles sound state.
+- **Actual**: JavaScript console exception interrupts shop interaction and audio controls fail to toggle or mute sound.
+- **Confidence**: High
+
+### Ticket 2: Mobile HUD Tap Targets Below 44px
+- **Title**: Mobile HUD Action Buttons Too Small for Touch
+- **Severity**: P1
+- **Owner**: AI-4 (UI)
+- **Where**: `blockman/index.html:85` (HUD control buttons)
+- **Repro**:
+  1. Open `blockman/index.html` in mobile viewport simulator (360x640).
+  2. Inspect dimensions of inventory toggle, jump, and chat buttons.
+  3. Measure tap area; several action buttons are rendered at 36px or smaller.
+- **Expected**: All primary touch targets meet the 44px minimum recommendation for mobile accessibility and reliable touch interaction.
+- **Actual**: Action buttons are cramped and prone to mis-taps on small screens.
+- **Confidence**: High
+
+### Ticket 3: GUI Imageset Asset Scaling & Overgrowth Risk
+- **Title**: Unoptimized/Uncompressed GUI Imageset Assets Approaching Threshold
+- **Severity**: P2
+- **Owner**: AI-5 (Assets/Perf)
+- **Where**: `blockman/gui/imageset/` and sprite atlases
+- **Repro**:
+  1. Run asset size scan across `blockman/gui/`.
+  2. Notice multiple large PNG spritesets contributing to repository size growth.
+- **Expected**: Imagesets optimized and structured to maintain fast load times and keep repo under 100 MB budget.
+- **Actual**: High resolution GUI atlases take up disproportionate storage without compression review.
+- **Confidence**: Medium
