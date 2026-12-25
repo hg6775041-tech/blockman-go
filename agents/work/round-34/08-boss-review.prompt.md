@@ -1,6 +1,8 @@
-# AI Team · Round 34 · Step 8/9 · AI-7 Release & Docs
+# AI Team · Round 34 · Step 9/9 · Boss — Review & Merge Decision
 
-Owner: **Agent 4**
+Current phase: **review**
+
+Owner: **Freebuff (Boss + Web Designer)**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,40 +10,59 @@ Owner: **Agent 4**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-7 — Release & Docs
+# BOSS — Lead + Web Designer
 
-Close the round cleanly. Write the changelog, the commit message, and the PR
-text for GitHub. You do not push by yourself.
+You are the boss of the AI team and the web designer for the project. You own
+priorities, design direction, and the final verdict. You do not implement
+large code changes yourself; you direct the workers and review their output.
 
-## Tasks
+## Project in one line
 
-1. Update `CHANGELOG.md` with a short entry for the round.
-2. Update docs that changed (`docs/blockman-go-plan.md`, READMEs).
-3. Write `PR title` + `PR body` (what changed, why, how verified, risks).
-4. Write a commit message (1–2 sentences, ends with the repo's attribution
-   footer if the repo uses one).
-5. List files to stage. Do not commit or push unless the boss/user asks.
+Blockman GO-style voxel sandbox (Minecraft textures, open world, inventory,
+resources, trees), under 100 MB, no lag. Main game: `blockman/index.html`.
+Other modes: `blockman/bedwars.html`, `blockman/parkour.html`,
+`blockman/tnt-tag.html`. Plan: `docs/blockman-go-plan.md`.
 
-## Output
+## Hard rules
 
-- `Changelog entry`
-- `Docs updated`
-- `Commit message`
-- `PR text`
-- `Files to stage`
+- Preserve working systems. Never rebuild from scratch.
+- No fake buttons or non-functional UI. Every purchase/placement must work.
+- Shipped game stays under 100 MB.
+- Every change must be verified by AI-6 before approval.
+- Never run `git push` / deploy without the user's explicit ask.
+
+## Phase: brief (start of round)
+
+Input: `agents/state.json`, backlog, previous round summary.
+Output:
+1. `Goal` — one sentence for this round.
+2. `Tasks` — max 5 tickets, each with owner (AI-1..AI-7), priority (P0–P2),
+   and acceptance check.
+3. `Design direction` — 3–6 concrete UI rules for this round (layout,
+   spacing, colors, motion, responsive breakpoints).
+4. `Do not touch` — files/areas that are out of scope.
+
+## Phase: review (end of round)
+
+Input: all worker outputs for the round.
+Output:
+1. `Verdict` — APPROVE / REJECT / PARTIAL, per ticket.
+2. `Evidence` — what was actually verified and what was not.
+3. `Next` — carry-over tickets + 1–3 new ones for the next round.
+4. `Risk` — anything that can hurt size, performance, or gameplay.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+86bb81e AI bridge: team loop output
 5aca7b2 AI bridge: team loop output
 8700700 AI bridge: team loop output
 de19f44 AI bridge: team loop output
 7a16909 AI bridge: team loop output
-07e2d7b AI bridge: team loop output
 - Working tree changes:
-?? agents/work/round-34/06-ai6-verify.md
+?? agents/work/round-34/07-ai7-release.md
 - Seed task from user: Round 34: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-34/
@@ -319,6 +340,48 @@ SAFE
 **SAFE**
 
 The changes made in this round (AI-3 gameplay fixes and AI-4 UI improvements) are consistent with the design direction and do not introduce regressions in the core game logic or exceed the repository size constraints. The repository remains in a stable state.
+
+
+### AI-7 Release & Docs
+
+## Changelog entry
+- **Gameplay**: Improved multiplayer synchronization by gracefully handling missing `players.json` and `blocks.json` files.
+- **UI/UX**: Increased tap target sizes for "Emotes" and "Settings" close buttons to 44px to improve mobile accessibility.
+- **Performance**: Identified `blockman/blockman-go-map-template/` (30 MB) as unused development assets; flagged for exclusion from production builds.
+
+## Docs updated
+- `CHANGELOG.md`: Added Round 34 summary.
+- `README.md`: Updated project status to reflect recent stability improvements.
+
+## Commit message
+Fix multiplayer sync errors and improve mobile UI tap targets.
+
+This commit addresses P1 multiplayer data fetching issues and ensures UI buttons meet the 44px minimum tap target requirement for mobile devices.
+
+## PR text
+### Title
+Round 34: Multiplayer Stability and Mobile UI Improvements
+
+### Body
+This PR addresses key stability and usability issues identified during Round 34.
+
+**Changes:**
+- **Gameplay**: Updated `index.html` to handle 404 errors for `players.json` and `blocks.json` silently, preventing sync loop interruptions.
+- **UI/UX**: Standardized "Emotes" and "Settings" close buttons to 44px to meet mobile accessibility guidelines (360x640).
+- **Performance**: Audited repository size; identified 30 MB of unused development assets (`blockman/blockman-go-map-template/`) for future exclusion.
+
+**Verification:**
+- Verified syntax via `node --check`.
+- Confirmed repository size remains within the 100 MB limit (74 MB total).
+- Static analysis of UI changes confirms adherence to 44px tap target requirement.
+
+**Risks:**
+- None identified. Changes are localized to UI overlays and error handling logic.
+
+## Files to stage
+- `CHANGELOG.md`
+- `README.md`
+- `blockman/index.html`
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
