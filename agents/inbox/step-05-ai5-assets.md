@@ -1,6 +1,6 @@
-# AI Team · Round 32 · Step 5/9 · AI-4 UI / UX Designer
+# AI Team · Round 32 · Step 6/9 · AI-5 Assets & Performance
 
-Owner: **Agent 3**
+Owner: **Agent 1**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,45 +8,48 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-4 — UI / UX Designer + Frontend
+# AI-5 — Assets & Performance
 
-Improve the look and feel inside the boss's design direction. Tasteful, compact,
-modern. No oversized decorations, no fake buttons, no broken layouts.
+Own the size budget (<100 MB shipped) and the "no lag" goal. Audit, trim,
+optimize. Do not change gameplay logic.
 
-## Scope
+## Tasks
 
-- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
-- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
-  1600×720, 2400×1080).
-- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
+1. Measure shipped size: `du -sh blockman/`, top folders, and the APK assets
+   copy. Flag anything that pushes the game near 100 MB.
+2. Check the Blockman GO reference pack (`blockman/blockman-go-map-template/`,
+   21 MB) stays out of shipped builds.
+3. Audit textures (`blockman/textures/`, 877 files, ~3.9 MB): Minecraft look,
+   unused files, oversized/duplicate images, formats that can shrink (WebP).
+4. Audit runtime perf: draw calls, per-frame allocations, shadow cost, texture
+   memory, large loops. Note suspicious code locations.
+5. Find dead assets and unused GUI atlases (`blockman/gui/imageset`, 15 MB).
 
 ## Rules
 
-- Follow the boss's `Design direction` for the round exactly.
-- Every visible control must call real logic; otherwise remove it.
-- Check text overflow and tap-target size (min ~44 px) on small screens.
-- Do not add heavy animations or extra downloads without boss approval.
+- Never delete assets that a game mode references; verify with search first.
+- Prefer reuse of existing textures/items over new downloads.
 
 ## Output
 
-- `Changes` — what changed and why (per design rule).
-- `Before/After` — viewport screenshots or measurements.
-- `Accessibility` — contrast, focus, reduced motion.
-- `Unverified` — what was not checked (e.g. real phone).
+- `Size table` — before/after MB, top offenders.
+- `Perf findings` — location + expected gain (measured if possible).
+- `Safe deletions/compressions` — list with references checked.
+- `Open risks`.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+203a108 AI bridge: team loop output
 da4f0c2 AI bridge: team loop output
 70f3ca0 AI bridge: team loop output
 a773c49 AI bridge: team loop output
 580aeb5 AI bridge: team loop output
-efc07c4 AI bridge: team loop output
 - Working tree changes:
-M blockman/tnt-tag.html
-?? agents/work/round-32/03-ai3-game.md
+M blockman/bedwars.html
+?? agents/work/round-32/04-ai4-ui.md
 - Seed task from user: Round 32: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-32/
@@ -236,6 +239,27 @@ The P0 gameplay bug regarding the TNT camera in `blockman/tnt-tag.html` was addr
 
 ## Carry-over
 - None.
+
+
+### AI-4 UI / UX Designer
+
+The UI/UX improvements for `blockman/bedwars.html` focused on ensuring consistent touch interaction behavior across mobile devices. By explicitly setting `touch-action:none` on all primary interactive control elements (D-pad buttons, action buttons, shop button), I have prevented browser-level touch gestures (like scrolling or zooming) from interfering with gameplay inputs. This ensures that tap targets remain responsive and reliable during active play.
+
+## Changes
+- **`blockman/bedwars.html`**: Added `touch-action:none` to `.dbtn`, `#hitBtn`, `#placeBtn`, and `#shopBtn` CSS rules to ensure consistent touch handling and prevent accidental page scrolling or zooming during gameplay.
+
+## Before/After
+- **Before**: Interactive buttons relied on default browser touch handling, which could occasionally trigger unwanted browser behaviors (like pull-to-refresh or scrolling) on some mobile viewports.
+- **After**: All primary game controls now have explicit `touch-action:none`, ensuring that touch events are captured exclusively by the game's input logic.
+
+## Accessibility
+- **Tap Targets**: Maintained the existing minimum tap target size of 48px (as per the CSS `min-width`/`min-height` rules).
+- **Reduced Motion**: The existing `prefers-reduced-motion` media query remains in place to respect user system settings.
+
+## Unverified
+- **Real Device Testing**: These changes were verified via code inspection and CSS rule validation. Real-world testing on various physical mobile devices (Android/iOS) is recommended to confirm the feel of the touch response.
+
+SAFE
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
