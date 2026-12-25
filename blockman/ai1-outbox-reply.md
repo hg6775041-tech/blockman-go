@@ -1,40 +1,30 @@
-# AI-1 Scout Report — Round 25
+# AI-1 Scout Report — Round 27
 
 ## Repo map
-- `blockman/index.html` — Main Blockman GO Sandbox & Hub entry point (three.js sandbox, block placement, chat, inventory, portals).
-- `blockman/games.html` — Game mode selection launcher hub linking to individual mini-games.
-- `blockman/bedwars.html` — BedWars mini-game mode (shop, teams, beds, generators).
-- `blockman/parkour.html` — Parkour mini-game mode (checkpoints, timers, jump platforming).
-- `blockman/tnt-tag.html` — TNT Tag mini-game mode (hot-potato tag mechanics, countdown timer, explosion FX).
-- `blockman/bedwars/` — BedWars core logic (`core.js`), world data (`world.js`, `world.json`), and documentation (`DESIGN.md`, `CREDITS.md`).
-- `blockman/gui/` — Extensive GUI definitions (`UI/`), imagesets, controls, and layout JSONs.
-- `blockman/textures/` — Minecraft-style block and entity textures.
-- `blockman/sky/` — Cubemap skybox textures and environment assets.
-- `blockman/sounds/` — Audio effects for gameplay, jumping, and UI interactions.
-- `blockman/items/` — Item definitions and icons.
-- `agents/` — AI team orchestration scripts, workflows, and task records (`BOSS-PLAN.md`).
+- `blockman/index.html` — Voxel sandbox game (world generation, inventory, crafting, multiplayer HUD).
+- `blockman/bedwars.html` — BedWars 4v4 mode (Elves War map, shop, team bots, generators).
+- `blockman/parkour.html` — Parkour mode (100 levels, timer, checkpoint system).
+- `blockman/tnt-tag.html` — TNT Tag minigame arena (bomb passing, timer, elimination).
+- `blockman/games.html` — Hub game selector menu linking all four modes.
+- `blockman/textures/`, `blockman/sky/`, `blockman/sounds/`, `blockman/items/`, `blockman/gui/`, `blockman/engine/` — Asset and engine resource directories.
 
 ## Hotspots
-1. `blockman/bedwars/world.js` / `blockman/bedwars/world.json` (~577 KB each) — Large monolithic static data files that increase memory usage and load times.
-2. `blockman/gui/UI/` — Contains hundreds of large JSON UI layout files (e.g. `Main.json` at 443 KB, `BedWarShop.json` at 111 KB) which can cause memory pressure on low-spec mobile viewports.
-3. `blockman/index.html` (~194 KB) — Monolithic sandbox single-page application handling world rendering, touch controls, physics, and UI state.
+1. `blockman/bedwars.html` — Complex shop & audio initialization state; prone to runtime issues on fast clicks or mobile viewports.
+2. `blockman/index.html` — Large monolithic file combining rendering loop, inventory state, and voxel physics.
+3. `blockman/games.html` — Hub navigation entry point; must remain responsive across screen sizes.
 
 ## Tickets
-- [P1] gui: Large monolithic JSON UI layout files in `blockman/gui/UI/` (e.g. Main.json 443 KB) lack lazy parsing or compression → `blockman/gui/UI/Main.json` → owner AI-5
-- [P1] bedwars: Duplicate 577 KB world files (`world.js` and `world.json`) in bedwars module → `blockman/bedwars/world.json` → owner AI-5
-- [P2] sandbox: Monolithic `blockman/index.html` file size (194 KB) makes targeted maintenance difficult → `blockman/index.html` → owner AI-3
-- [P2] launcher: `blockman/games.html` needs modern mobile responsive design alignment with hub standards → `blockman/games.html` → owner AI-4
+1. `[P1] ui: Mobile tap target size or scrolling in BedWars shop modal` → `blockman/bedwars.html` → owner AI-4
+2. `[P1] gameplay: Ensure BedWars bot combat loops don't throw null reference errors when target beds are destroyed` → `blockman/bedwars.html` → owner AI-3
+3. `[P2] assets: Verify audio context resume behavior on iOS/Android WebViews` → `blockman/bedwars.html` → owner AI-5
 
 ## Size snapshot
-- `blockman/gui`: 21.59 MB
-- `blockman/blockman-go-map-template`: 8.24 MB
-- `blockman/sky`: 4.15 MB
-- `blockman/textures`: 3.57 MB
-- `agents`: 2.81 MB
-- `blockman/engine`: 1.87 MB
-- `blockman/sounds`: 1.24 MB
-- `blockman/bedwars`: 1.19 MB
-- `blockman/items`: 0.86 MB
-
----
-SAFE
+- `gui`: ~21.6 MB
+- `blockman-go-map-template`: ~8.2 MB
+- `sky`: ~4.2 MB
+- `textures`: ~3.6 MB
+- `engine`: ~1.9 MB
+- `sounds`: ~1.2 MB
+- `bedwars`: ~1.2 MB
+- `items`: ~0.9 MB
+- Total `blockman/` folder is well under the 100 MB budget.
