@@ -2496,7 +2496,8 @@ function createRoom(){
   const base=fbBase(); if(!base){ alert('Set Firebase URL in Settings > Multiplayer'); return; }
   const code=(document.getElementById('roomcode').value||Math.random().toString(36).slice(2,8)).toUpperCase();
   fetch(base+'/rooms/'+code+'.json', {method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify({seed:worldSeed, created:Date.now()})})
-    .then(()=>joinRoom(code)).catch(()=>alert('Create failed'));
+    .then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(()=>joinRoom(code)).catch(e=>{ console.error(e); alert('Create failed'); });
 }
 function joinRoomPrompt(){ const code=document.getElementById('roomcode').value.trim().toUpperCase(); if(code) joinRoom(code); }
 function joinRoom(code){
@@ -2515,7 +2516,7 @@ function joinRoom(code){
     gameStarted=true;
     controls.lock();
     startMpSync();
-  }).catch(()=>alert('Join failed'));
+  }).catch(e=>{ console.error(e); alert('Join failed'); });
 }
 function startMpSync(){
   if(mpTimer) clearInterval(mpTimer);
@@ -2523,7 +2524,7 @@ function startMpSync(){
     if(!mpRoom) return;
     const base=fbBase(); const p=controls.getObject().position;
     const payload={x:p.x,y:p.y,z:p.z,yaw:controls.getObject().rotation.y,t:Date.now()};
-    fetch(base+'/rooms/'+mpRoom+'/players/'+mpId+'.json', {method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)}).catch(()=>{});
+    fetch(base+'/rooms/'+mpRoom+'/players/'+mpId+'.json', {method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)}).catch(e=>console.error(e));
     // poll players
     fetch(base+'/rooms/'+mpRoom+'/players.json').then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }).then(d=>{
       if(!d) return;
@@ -2540,7 +2541,7 @@ function startMpSync(){
       });
       // remove stale
       Object.keys(mpRemote).forEach(pid=>{ if(!d[pid]){ scene.remove(mpRemote[pid]); delete mpRemote[pid]; } });
-    }).catch(()=>{});
+    }).catch(e=>console.error(e));
     // poll block deltas
     fetch(base+'/rooms/'+mpRoom+'/blocks.json').then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }).then(d=>{
       if(!d) return;
@@ -2553,7 +2554,7 @@ function startMpSync(){
         if(cur!==b.id){ setBlock(x,y,z,b.id); rebuildChunk(Math.floor(x/16), Math.floor(z/16)); }
       });
       mpApplyingRemote=false;
-    }).catch(()=>{ mpApplyingRemote=false; });
+    }).catch(e=>{ console.error(e); mpApplyingRemote=false; });
   }, 200);
 }
 // Hook block changes to push deltas
@@ -2563,7 +2564,7 @@ setBlock = function(x,y,z,id){
   _origSetBlock(x,y,z,id);
   if(mpRoom && !mpApplyingRemote){
     const base=fbBase(); const key=x+'_'+y+'_'+z;
-    fetch(base+'/rooms/'+mpRoom+'/blocks/'+key+'.json', {method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify({id:id,t:Date.now(),by:mpId})}).catch(()=>{});
+    fetch(base+'/rooms/'+mpRoom+'/blocks/'+key+'.json', {method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify({id:id,t:Date.now(),by:mpId})}).catch(e=>console.error(e));
   }
 };
 
