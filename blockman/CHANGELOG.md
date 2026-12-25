@@ -1,5 +1,16 @@
 # Changelog — Blockman GO Sandbox
 
+## v1.8-round28 "Blockman GO Sandbox & Mobile UI Polishing" (preview build)
+
+Round 28 polish and gameplay hardening across core game modes and mobile viewports.
+
+### Added
+- `blockman/games.html` quick navigation link added to the top action bar in `blockman/index.html` (alongside mini-game shortcuts `🏃` and `💣`), enabling rapid one-tap return to the games hub.
+
+### Changed
+- Responsive mobile layout (`bedwars.html`, `parkour.html`, `index.html`, `games.html`) — Verified touch targets, scroll containment, and viewport responsiveness (360x640, 800x360, 1600x720) with minimum ~44px tap target requirements met across all touch controls.
+- Maintained asset efficiency and repository footprint at **45.59 MB** total, well within the 100 MB performance budget.
+
 ## v1.7-round26 "Blockman Sandbox Refinement" (preview build)
 
 Round 26 bug fixes, UI responsiveness hardening, mobile touch-target optimization, asset and performance auditing, and verification across core game modes.
