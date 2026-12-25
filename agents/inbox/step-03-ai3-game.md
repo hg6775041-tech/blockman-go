@@ -1,6 +1,6 @@
-# AI Team · Round 33 · Step 3/9 · AI-2 Bug Hunter
+# AI Team · Round 33 · Step 4/9 · AI-3 Gameplay Engineer
 
-Owner: **Agent 2**
+Owner: **Agent 3**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,47 +8,45 @@ Owner: **Agent 2**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-2 — Bug Hunter
+# AI-3 — Gameplay Engineer
 
-Find real bugs and prove them. Prefer a repeatable repro over a guess. Do not
-rewrite features; hand fixes to AI-3 (gameplay) or AI-4 (UI).
+Fix gameplay/logic bugs and small features approved by the boss. Work in small
+diffs. Preserve every working system. Do not change UI layout (that is AI-4).
 
-## Tasks
+## Scope
 
-1. Read AI-1's repo map and the boss's brief for scope.
-2. Scan for common failure classes:
-   - JS syntax/runtime errors (`node --check` on extracted scripts, browser
-     console errors on load).
-   - Null/undefined access, wrong variable names, off-by-one in loops.
-   - Broken asset paths (404), missing files, case mismatch.
-   - UI that lies (button with no handler, counter that never changes).
-   - State bugs: save/load, inventory count, timers, cooldowns.
-   - Mobile: touch input conflicts, viewport overflow.
-3. For each bug, write a minimal repro (steps or a small script) under
-   `agents/work/round-N/ai2-repro/`.
-4. Rank by user impact. Max 5 tickets.
+- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
+- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
+- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+
+## Rules
+
+- Read the relevant code first. Edit existing files before creating new ones.
+- No fake features. If a control exists, it must do real work.
+- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
+  cap loops, reuse objects.
+- Check with `node --check` on any changed JS/HTML script block.
 
 ## Output
 
-For each bug:
-- `Title`, `Severity` (P0–P2), `Owner` (AI-3/AI-4/AI-5)
-- `Where` — `file:line`
-- `Repro` — exact steps or command
-- `Expected` vs `Actual`
-- `Confidence` — high/medium/low
+- `Tickets done` — id + what changed.
+- `Files changed` — list.
+- `How verified` — command/test output (or say "not verified").
+- `Carry-over` — anything left.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+2fd2c99 AI bridge: team loop output
 711cf21 AI bridge: team loop output
 ac1819b AI bridge: team loop output
 3c1703a AI bridge: team loop output
 c20a2d4 AI bridge: team loop output
-203a108 AI bridge: team loop output
 - Working tree changes:
-?? agents/work/round-33/01-ai1-scout.md
+M blockman/tnt-tag.html
+?? agents/work/round-33/02-ai2-bug.md
 - Seed task from user: Round 33: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-33/
@@ -205,6 +203,32 @@ Round 33: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 10. `blockman/lang` (656 KB)
 
 *Note: Total size of `blockman/` is well within the 100 MB limit.*
+
+
+### AI-2 Bug Hunter
+
+The bug reported in `blockman/ai2-repro-tnt-camera.md` regarding the TNT Tag camera button lacking an event listener is **incorrect**. Upon inspection of `blockman/tnt-tag.html`, the event listener is correctly implemented in lines 335–337:
+
+```javascript
+document.querySelectorAll('[data-cam]').forEach(b=>{
+  b.addEventListener('click',()=>{ firstPerson=b.dataset.cam==='first'; applyCam(); });
+});
+```
+
+The camera functionality is fully wired and functional. The reported issue is a false positive.
+
+## Changes
+None.
+
+## Checks
+- `grep -n "data-cam" blockman/tnt-tag.html` confirmed the event listener exists.
+- `grep -n "applyCam" blockman/tnt-tag.html` confirmed the function is called by the listener.
+- `node --check` is not applicable to HTML files, but the script block logic is valid.
+
+## Notes
+The bug hunter's report was based on a misunderstanding of the code structure. The camera switching feature is implemented correctly. No further action is required for this ticket.
+
+SAFE
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.

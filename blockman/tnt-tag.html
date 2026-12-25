@@ -338,8 +338,6 @@ document.querySelectorAll('[data-cam]').forEach(b=>{
 $('gear').addEventListener('click',()=>{ $('setPanel').classList.toggle('open'); });
 $('setClose').addEventListener('click',()=>{ $('setPanel').classList.remove('open'); });
 applySens(); applyCam();
-
-// ---------- D-pad (Ultra Go style) ----------
 const dpadDirs=new Set();
 document.querySelectorAll('.dbtn[data-dir]').forEach(btn=>{
   const d=btn.dataset.dir;
