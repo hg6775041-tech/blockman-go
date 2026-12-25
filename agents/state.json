@@ -1,13 +1,13 @@
 {
   "round": 30,
-  "step": 4,
+  "step": 5,
   "pending": {
     "round": 30,
-    "step": 4,
-    "role": "ai4-ui",
-    "owner": "agent-3",
-    "prompt": "agents/work/round-30/04-ai4-ui.prompt.md",
-    "emittedAt": "2026-12-25T11:39:32.495Z"
+    "step": 5,
+    "role": "ai5-assets",
+    "owner": "agent-1",
+    "prompt": "agents/work/round-30/05-ai5-assets.prompt.md",
+    "emittedAt": "2026-12-25T11:48:33.728Z"
   },
   "history": [
     {
