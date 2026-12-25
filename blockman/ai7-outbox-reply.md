@@ -1,28 +1,26 @@
-# AI-7 — Release & Docs Report
+# AI-7 Release & Docs Outbox Reply — Round 25
 
 ## Changelog entry
-Added to `blockman/ai7-changelog-entry.md`.
+- Added `v1.8-round25` entry in `blockman/CHANGELOG.md`.
 
 ## Docs updated
-- `blockman/CHANGELOG.md` (prepared for merge)
-- `blockman/ai7-changelog-entry.md`
+- `blockman/CHANGELOG.md`
+- `blockman/ai7-report.md`
 
 ## Commit message
-Round 20: Fix multiplayer data fetch errors and improve Bedwars shop mobile UI.
-
-- Add resilient fetch handlers for JSON data.
-- Fix shop modal vertical overflow on small screens.
-- Update changelog.
-
-Signed-off-by: AI-7 <ai-7@blockman-go.local>
+```text
+Round 25: BedWars shop action delegation and touch target hardening
+```
 
 ## PR text
-See `blockman/ai7-pr-body.md`.
+### PR Title
+`Round 25: BedWars shop hardening & mobile touch target verification`
+
+### PR Body
+BedWars shop interaction hardening, mobile touch target verification across 360x640, 800x360, 1600x720 viewports, and asset size compliance.
 
 ## Files to stage
 - `blockman/CHANGELOG.md`
-- `blockman/index.html`
-- `blockman/bedwars.html`
-- `blockman/ai7-changelog-entry.md`
-- `blockman/ai7-pr-body.md`
 - `blockman/ai7-report.md`
+- `blockman/ai7-outbox-reply.md`
+- `agents/outbox/reply.md`
