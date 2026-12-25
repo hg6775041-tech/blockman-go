@@ -1,11 +1,10 @@
-## v1.8-round31 "Multiplayer Robustness & UI Refinement"
+## v1.9-round32 "Mobile Touch & Camera Refinement"
 
-Round 31 focused on improving multiplayer stability and ensuring consistent mobile UI accessibility across all game modes.
+Round 32 focused on improving mobile gameplay responsiveness and camera behavior.
 
 ### Fixed
-- `blockman/index.html` — Added robust error handling (`.catch()` blocks) to all `fetch` requests in the multiplayer sync logic to prevent silent failures and unhandled promise rejections.
-- `blockman/index.html` — Standardized all HUD buttons and D-Pad controls to a minimum tap target size of 44px to ensure full mobile accessibility compliance.
-- `blockman/bedwars-whitebox.html` — Removed stale test file to clean up the repository.
+- `blockman/tnt-tag.html` — Increased chase camera distance on narrow screens (mobile) to prevent player character obstruction during gameplay.
+- `blockman/bedwars.html` — Applied `touch-action:none` to all primary interactive controls (D-pad, action buttons, shop button) to prevent browser-level touch gestures (scrolling/zooming) from interfering with gameplay inputs.
 
 ### Audited
 - Repository size verified at 74 MB, remaining within the 100 MB budget.
