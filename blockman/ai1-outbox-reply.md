@@ -1,31 +1,40 @@
-# AI-1 Scout Report — Round 20 Step 2
+# AI-1 Scout Report — Round 25
 
 ## Repo map
-- `blockman/index.html`: Sandbox freebuild & survival mode entry point with procedural terrain and inventory UI.
-- `blockman/games.html`: Arcade hub / game mode selector (Sandbox, BedWars, Parkour, TNT Tag).
-- `blockman/bedwars.html`: 4v4/8v8 BedWars multiplayer tactical game mode with shop, teams, upgrades.
-- `blockman/parkour.html`: 150-level parkour climb challenge with checkpoint system and mobile controls.
-- `blockman/tnt-tag.html`: TNT Tag mini-game arena with fast-paced tag mechanics and countdown timer.
-- `blockman/bedwars-whitebox.html`: Lightweight whitebox test bed for BedWars core mechanics.
-- `blockman/gui/`: UI graphics, HUD panels, menu skins, and touch control assets (21.5 MB).
-- `blockman/sky/`: Skybox textures, cubemap faces, and lighting manifests (4.1 MB).
-- `blockman/textures/`: Block textures, environment tiles, and terrain atlases (3.5 MB).
-- `blockman/sounds/`: Sound effects for jumping, UI clicks, hits, and ambient audio (1.2 MB).
-- `blockman/items/`: Item icons, 3D model assets, and item definitions (0.8 MB).
+- `blockman/index.html` — Main Blockman GO Sandbox & Hub entry point (three.js sandbox, block placement, chat, inventory, portals).
+- `blockman/games.html` — Game mode selection launcher hub linking to individual mini-games.
+- `blockman/bedwars.html` — BedWars mini-game mode (shop, teams, beds, generators).
+- `blockman/parkour.html` — Parkour mini-game mode (checkpoints, timers, jump platforming).
+- `blockman/tnt-tag.html` — TNT Tag mini-game mode (hot-potato tag mechanics, countdown timer, explosion FX).
+- `blockman/bedwars/` — BedWars core logic (`core.js`), world data (`world.js`, `world.json`), and documentation (`DESIGN.md`, `CREDITS.md`).
+- `blockman/gui/` — Extensive GUI definitions (`UI/`), imagesets, controls, and layout JSONs.
+- `blockman/textures/` — Minecraft-style block and entity textures.
+- `blockman/sky/` — Cubemap skybox textures and environment assets.
+- `blockman/sounds/` — Audio effects for gameplay, jumping, and UI interactions.
+- `blockman/items/` — Item definitions and icons.
+- `agents/` — AI team orchestration scripts, workflows, and task records (`BOSS-PLAN.md`).
 
 ## Hotspots
-- `blockman/bedwars.html` & `blockman/parkour.html`: Large monolithic HTML/JS files (>100KB) handling complex game state, touch D-pad event listeners, and audio synthesizers.
-- `blockman/gui/`: Large asset footprint (21.5 MB) containing many button states and background panels which need careful responsiveness checking across 360x640 and 1600x720.
+1. `blockman/bedwars/world.js` / `blockman/bedwars/world.json` (~577 KB each) — Large monolithic static data files that increase memory usage and load times.
+2. `blockman/gui/UI/` — Contains hundreds of large JSON UI layout files (e.g. `Main.json` at 443 KB, `BedWarShop.json` at 111 KB) which can cause memory pressure on low-spec mobile viewports.
+3. `blockman/index.html` (~194 KB) — Monolithic sandbox single-page application handling world rendering, touch controls, physics, and UI state.
 
 ## Tickets
-1. `[P1] gui: Mobile portrait layout vertical scrolling and tap target sizing in bedwars shop modal → blockman/bedwars.html:400 → owner AI-4`
-2. `[P2] audio: AudioContext autoplay policy warning on unmuted sound triggers in parkour and bedwars → blockman/parkour.html:120 → owner AI-3`
-3. `[P1] hud: D-pad stick centering on small screen viewports (360x640) → blockman/index.html:180 → owner AI-4`
+- [P1] gui: Large monolithic JSON UI layout files in `blockman/gui/UI/` (e.g. Main.json 443 KB) lack lazy parsing or compression → `blockman/gui/UI/Main.json` → owner AI-5
+- [P1] bedwars: Duplicate 577 KB world files (`world.js` and `world.json`) in bedwars module → `blockman/bedwars/world.json` → owner AI-5
+- [P2] sandbox: Monolithic `blockman/index.html` file size (194 KB) makes targeted maintenance difficult → `blockman/index.html` → owner AI-3
+- [P2] launcher: `blockman/games.html` needs modern mobile responsive design alignment with hub standards → `blockman/games.html` → owner AI-4
 
 ## Size snapshot
 - `blockman/gui`: 21.59 MB
+- `blockman/blockman-go-map-template`: 8.24 MB
 - `blockman/sky`: 4.15 MB
 - `blockman/textures`: 3.57 MB
+- `agents`: 2.81 MB
+- `blockman/engine`: 1.87 MB
 - `blockman/sounds`: 1.24 MB
+- `blockman/bedwars`: 1.19 MB
 - `blockman/items`: 0.86 MB
-- `blockman/models`: 0.13 MB
+
+---
+SAFE
