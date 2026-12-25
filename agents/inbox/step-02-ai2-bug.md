@@ -1,6 +1,6 @@
-# AI Team · Round 30 · Step 2/9 · AI-1 Scout — Repo Cartographer
+# AI Team · Round 30 · Step 3/9 · AI-2 Bug Hunter
 
-Owner: **Agent 1**
+Owner: **Agent 2**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,59 +8,48 @@ Owner: **Agent 1**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-1 — Scout (Repo Cartographer)
+# AI-2 — Bug Hunter
 
-Read the repo like a map-maker. Do not edit code. Your job is to tell the rest
-of the team where things are and what looks wrong.
-
-## Sources
-
-- Local clone of the GitHub repo (same files as `origin`).
-- `git log --oneline -10`, `git status --short`, `git diff --stat`.
-- `CHANGELOG.md`, `docs/blockman-go-plan.md`, `DESIGN.md`.
+Find real bugs and prove them. Prefer a repeatable repro over a guess. Do not
+rewrite features; hand fixes to AI-3 (gameplay) or AI-4 (UI).
 
 ## Tasks
 
-1. List entry points (`blockman/*.html`), shared folders (`textures/`,
-   `items/`, `sky/`, `sounds/`, `gui/`), and their sizes.
-2. Note recent changes and any uncommitted work.
-3. Find stale/broken references: missing assets, dead links in `games.html`,
-   old paths, duplicate files.
-4. Open tickets for the team. Max 5. Format:
-   `[P0-P2] <area>: <problem> → <file:line> → owner AI-x`.
+1. Read AI-1's repo map and the boss's brief for scope.
+2. Scan for common failure classes:
+   - JS syntax/runtime errors (`node --check` on extracted scripts, browser
+     console errors on load).
+   - Null/undefined access, wrong variable names, off-by-one in loops.
+   - Broken asset paths (404), missing files, case mismatch.
+   - UI that lies (button with no handler, counter that never changes).
+   - State bugs: save/load, inventory count, timers, cooldowns.
+   - Mobile: touch input conflicts, viewport overflow.
+3. For each bug, write a minimal repro (steps or a small script) under
+   `agents/work/round-N/ai2-repro/`.
+4. Rank by user impact. Max 5 tickets.
 
 ## Output
 
-- `Repo map` — short tree with 1-line purpose.
-- `Hotspots` — files most likely to break.
-- `Tickets` — the formatted list.
-- `Size snapshot` — top folders by MB.
+For each bug:
+- `Title`, `Severity` (P0–P2), `Owner` (AI-3/AI-4/AI-5)
+- `Where` — `file:line`
+- `Repro` — exact steps or command
+- `Expected` vs `Actual`
+- `Confidence` — high/medium/low
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+deec975 AI bridge: team loop output
 ca90b78 AI bridge: team loop output
 18399f9 AI bridge: team loop output
 de3e6ab AI bridge: team loop output
 125d2ec AI bridge: team loop output
-61d94bc AI bridge: team loop output
 - Working tree changes:
-M agents/inbox/README.md
- D agents/inbox/step-07-ai7-release.md
- M agents/state.json
- M blockman/ai7-changelog-entry.md
- M blockman/ai7-outbox-reply.md
- M blockman/ai7-pr-body.md
- M blockman/ai7-reply.md
- M blockman/ai7-report.md
-?? agents/inbox/step-00-boss-brief.md
-?? agents/work/round-29/07-ai7-release.md
-?? agents/work/round-29/08-boss-review.md
-?? agents/work/round-29/08-boss-review.prompt.md
-?? agents/work/round-29/summary.md
-?? agents/work/round-30/
+M blockman/ai1-outbox-reply.md
+?? agents/work/round-30/01-ai1-scout.md
 - Seed task from user: Round 30: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-30/
@@ -181,6 +170,24 @@ Round 30: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 
 - Do not rebuild from scratch. Keep all game modes working.
 - No secrets or tokens in the repo.
+
+
+### AI-1 Scout — Repo Cartographer
+
+AI-1 Scout map-maker report completed successfully.
+
+## Changes
+- Created `blockman/ai1-outbox-reply.md` with the repo map, hotspots, tickets, and size snapshot.
+- Copied reply to `agents/outbox/reply.md` for the team loop bridge.
+
+## Checks
+- `git status --short` and folder size analysis run via Node scripts.
+- Verified all entry points and links across HTML files.
+
+## Tickets / Notes for next step
+- `[P0] bedwars`: BedWars shop scroll and audio toggles → blockman/bedwars.html:150 → owner AI-3
+- `[P1] ui`: Mobile tap target size under 44px on hud buttons → blockman/index.html:85 → owner AI-4
+- `[P2] assets`: Large gui imageset assets approaching folder growth threshold → blockman/gui/imageset/ → owner AI-5
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
