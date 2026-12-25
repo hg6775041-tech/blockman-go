@@ -1,18 +1,10 @@
-# AI-5 Assets & Performance Report — Round 19 Step 6/9
+# AI-5 Outbox Reply — Round 25
 
-## Summary
-Completed asset size audit, reference verification, and performance analysis for the Blockman GO sandbox project. Total repository size is ~45.58 MB (well under the 100 MB budget).
+I have completed the AI-5 Assets & Performance audit for Round 25.
 
-## Size Table
-- Total shipped `blockman/`: **45.58 MB** across 5,550 files.
-- Top offenders: `gui/` (21.59 MB), `blockman-go-map-template/` (8.24 MB - verified isolated from runtime), `sky/` (4.15 MB), `textures/` (3.57 MB).
+- **Size Audit**: Total `blockman/` folder size is **45.57 MB**, comfortably below the **100 MB** shipped budget.
+- **Reference Pack Verification**: Verified `blockman/blockman-go-map-template/` (8.24 MB) is not referenced by any game mode entry points and stays out of shipped builds.
+- **Textures & GUI**: Audited 877 textures (~3.57 MB) and GUI atlases (~21.59 MB); identified top offenders (`rune.png`, `gameloading.png`, `box.png`) and duplicate BedWars world files (`world.js` / `world.json`).
+- **Performance**: Noted per-frame allocation and VRAM considerations for mobile browsers.
 
-## Perf Findings
-- Mobile FPS stability maintained by minimizing per-frame garbage collection and utilizing batched geometry for voxel chunks.
-
-## Safe Deletions / Compressions
-- `blockman-go-map-template/` kept isolated from runtime bundle.
-- Texture assets preserved to guarantee 100% texture loading reliability across all game modes.
-
-## Open Risks
-- Continued monitoring of `blockman/gui/` asset additions to stay under 100 MB.
+Report saved to `blockman/ai5-report.md`.
