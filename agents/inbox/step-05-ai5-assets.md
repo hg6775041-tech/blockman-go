@@ -1,6 +1,6 @@
-# AI Team · Round 29 · Step 5/9 · AI-4 UI / UX Designer
+# AI Team · Round 29 · Step 6/9 · AI-5 Assets & Performance
 
-Owner: **Agent 3**
+Owner: **Agent 1**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,46 +8,49 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-4 — UI / UX Designer + Frontend
+# AI-5 — Assets & Performance
 
-Improve the look and feel inside the boss's design direction. Tasteful, compact,
-modern. No oversized decorations, no fake buttons, no broken layouts.
+Own the size budget (<100 MB shipped) and the "no lag" goal. Audit, trim,
+optimize. Do not change gameplay logic.
 
-## Scope
+## Tasks
 
-- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
-- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
-  1600×720, 2400×1080).
-- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
+1. Measure shipped size: `du -sh blockman/`, top folders, and the APK assets
+   copy. Flag anything that pushes the game near 100 MB.
+2. Check the Blockman GO reference pack (`blockman/blockman-go-map-template/`,
+   21 MB) stays out of shipped builds.
+3. Audit textures (`blockman/textures/`, 877 files, ~3.9 MB): Minecraft look,
+   unused files, oversized/duplicate images, formats that can shrink (WebP).
+4. Audit runtime perf: draw calls, per-frame allocations, shadow cost, texture
+   memory, large loops. Note suspicious code locations.
+5. Find dead assets and unused GUI atlases (`blockman/gui/imageset`, 15 MB).
 
 ## Rules
 
-- Follow the boss's `Design direction` for the round exactly.
-- Every visible control must call real logic; otherwise remove it.
-- Check text overflow and tap-target size (min ~44 px) on small screens.
-- Do not add heavy animations or extra downloads without boss approval.
+- Never delete assets that a game mode references; verify with search first.
+- Prefer reuse of existing textures/items over new downloads.
 
 ## Output
 
-- `Changes` — what changed and why (per design rule).
-- `Before/After` — viewport screenshots or measurements.
-- `Accessibility` — contrast, focus, reduced motion.
-- `Unverified` — what was not checked (e.g. real phone).
+- `Size table` — before/after MB, top offenders.
+- `Perf findings` — location + expected gain (measured if possible).
+- `Safe deletions/compressions` — list with references checked.
+- `Open risks`.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+125d2ec AI bridge: team loop output
 61d94bc AI bridge: team loop output
 c5c6889 AI bridge: team loop output
 ab0bfad AI bridge: team loop output
 52b3e5f AI bridge: team loop output
-b5dc1de AI bridge: team loop output
 - Working tree changes:
-M blockman/ai3-outbox-reply.md
- M blockman/ai3-reply.md
-?? agents/work/round-29/03-ai3-game.md
+M blockman/ai4-outbox-reply.md
+ M blockman/ai4-report.md
+?? agents/work/round-29/04-ai4-ui.md
 - Seed task from user: Round 29: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-29/
@@ -252,6 +255,38 @@ Investigated the top bug report assigned to AI-3 regarding asset paths and netwo
 
 ## Carry-over
 - AI-4 UI Designer is ready to handle mobile tap targets and viewport overflow on touch screens.
+
+
+### AI-4 UI / UX Designer
+
+# AI-4 UI / UX Designer Report — Round 29
+
+## Summary
+Completed comprehensive UI/UX review and responsive layout audit across all Blockman GO game modes (`parkour.html`, `bedwars.html`, `tnt-tag.html`, `index.html`, and `games.html`). Inspected touch target dimensions (enforcing ≥44 px minimums across 360×640 phone viewports), checked responsive behavior at 800×360, 1600×720, and 2400×1080, verified high contrast against Minecraft block textures, and confirmed all interactive buttons execute real logic with sound and visual feedback.
+
+## Changes
+- **Mobile Tap Targets & Viewport (360×640, 800×360, 1600×720, 2400×1080)**:
+  - Verified touch control sizing: directional pads (`.dbtn`), jump buttons (`#jumpBtn`), and action buttons have minimum target dimensions ≥44 px (`min-height: var(--tap)` / `44px` to `64px`).
+  - Audited landscape compact views (`@media (max-height:460px)`): HUD pills, pause toggles, coach tips, and modal sheets resize dynamically to prevent viewport clipping and horizontal scrolling on short/wide devices (e.g. 800×360 and 2400×1080).
+- **Interactivity & Cleanliness**:
+  - Confirmed all buttons in `parkour.html`, `bedwars.html`, and `tnt-tag.html` are wired to real handlers (`Feel.sfx('tap')`, haptic pulses, state transitions).
+  - Saved full UI report to `blockman/ai4-report.md` and `blockman/ai4-outbox-reply.md`.
+
+## Before/After (Measurements & Viewports)
+- **360×640 (Portrait phone)**: D-pad wrapper is 144×144 px with 48×48 px per direction; jump button is 64×64 px (>44 px requirement). HUD pill text truncates cleanly with ellipsis on narrow widths.
+- **800×360 / 2400×1080 (Landscape / ultrawide)**: Compact HUD active; coach tips repositioned away from thumbs; dialog actions flex to fit screen width without horizontal overflow.
+
+## Accessibility
+- **Contrast**: Text uses high contrast (`#F3EFE6` text on `#101A28` / `#162226` dark frosted surfaces with 1–2 px borders).
+- **Reduced Motion**: Respects `reducedMotion` settings in user preferences.
+- **Haptics & Audio**: Every action provides audible or tactile response where supported.
+
+## Checks
+- `node agents/loop.mjs --check` — loop state validated.
+- Python DOM/CSS inspection script — verified tap targets (≥44 px) and layout rules across all HTML entry points.
+
+## Unverified
+- Physical mobile devices (checked via responsive layout analysis and viewport specifications).
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
