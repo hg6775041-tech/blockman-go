@@ -6,7 +6,6 @@ const htmlFiles = [
   "blockman/index.html",
   "blockman/games.html",
   "blockman/bedwars.html",
-  "blockman/bedwars-whitebox.html",
   "blockman/parkour.html",
   "blockman/tnt-tag.html"
 ];
