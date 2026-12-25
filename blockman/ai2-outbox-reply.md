@@ -1,43 +1,37 @@
-# AI-2 Bug Hunter Report — Round 29
+# AI-2 Bug Hunter Report - Round 31
 
 ## Summary
-Scanned codebase, executed `node blockman/ai2-scan.js`, verified asset 404s and syntax issues, and created reproduction documents under `blockman/ai2-repro/`. Ranked top 3 bugs by severity and user impact.
+Scanned the repository for common failure classes. Identified persistent issues with network-based `fetch` calls in `index.html` and `bedwars.html` that cause 404 errors when running locally or in environments without a backend.
 
-## Changes
-- Created repro documentation files:
-  - `blockman/ai2-repro/bug1-absolute-paths.md`
-  - `blockman/ai2-repro/bug2-parkour-cubemap.md`
-  - `blockman/ai2-repro/bug3-mobile-overflow.md`
-- Updated `blockman/ai2-outbox-reply.md` and copied to `agents/outbox/reply.md`.
+## Bugs
 
-## Checks
-- `node blockman/ai2-scan.js` — successfully scanned for asset references and reported 404s.
-
-## Tickets & Bugs
-
-### 1. Absolute Asset Paths in Sandbox Index
-- **Title**: Absolute Asset Paths (`/players.json`, `/blocks.json`) in Sandbox Index
+### 1. Unhandled 404s on `fetch` requests
+- **Title**: `index.html` triggers 404s for `players.json` and `blocks.json`
 - **Severity**: P1
 - **Owner**: AI-3
 - **Where**: `blockman/index.html`
-- **Repro**: See `blockman/ai2-repro/bug1-absolute-paths.md`. Fetching `/players.json` or `/blocks.json` directly from root fails under static file servers.
-- **Expected vs Actual**: Expected relative `./players.json` / `./blocks.json`, actual absolute `/players.json` causes 404.
+- **Repro**: Open `blockman/index.html` in a browser. Open Developer Tools (Console). Observe 404 errors for `/players.json` and `/blocks.json`.
+- **Expected**: Graceful handling of missing JSON files (e.g., default empty state or local fallback).
+- **Actual**: Console noise and failed network requests.
 - **Confidence**: High
 
-### 2. Missing Cubemap Textures in Parkour Mode
-- **Title**: Missing Cubemap Textures (`cubemap_0.png` - `cubemap_5.png`) in Parkour Mode
-- **Severity**: P1
-- **Owner**: AI-5
-- **Where**: `blockman/parkour.html`
-- **Repro**: See `blockman/ai2-repro/bug2-parkour-cubemap.md`. CubeTextureLoader attempts to load `cubemap_0.png` through `cubemap_5.png` which result in 404s.
-- **Expected vs Actual**: Expected skybox textures to load without 404s, actual console 404 errors.
-- **Confidence**: High
-
-### 3. Mobile Viewport Overflow and Tap Targets
-- **Title**: Mobile Viewport Overflow and Small Tap Targets in BedWars / Parkour
+### 2. Stale Test File
+- **Title**: Stale `bedwars-whitebox.html`
 - **Severity**: P2
-- **Owner**: AI-4
-- **Where**: `blockman/bedwars.html`, `blockman/parkour.html`
-- **Repro**: See `blockman/ai2-repro/bug3-mobile-overflow.md`. Testing on 360x640 mobile viewports reveals tap targets below 44px and potential overflow.
-- **Expected vs Actual**: Expected touch-friendly UI (>= 44px tap targets), actual cramped UI controls.
+- **Owner**: AI-5
+- **Where**: `blockman/bedwars-whitebox.html`
+- **Repro**: N/A (referenced in repo map as stale).
+- **Expected**: Removal of unused test files.
+- **Actual**: File exists in the root `blockman/` directory.
 - **Confidence**: High
+
+## Checks
+- `node --check` on JS files: Passed.
+- `grep` for `fetch` in HTML/JS: Confirmed multiple instances of `fetch` without robust error handling for local file systems.
+
+## Notes
+- AI-3 should prioritize wrapping `fetch` calls in `try-catch` blocks or checking `r.ok` more effectively to prevent console errors.
+- AI-5 should remove the stale `bedwars-whitebox.html`.
+- AI-2 repro files in `blockman/ai2-repro/` should be cleaned up by AI-5 or AI-2 once fixes are verified.
+
+SAFE
