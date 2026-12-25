@@ -1,4 +1,4 @@
-# AI Team · Round 28 · Step 7/9 · AI-6 Verification
+# AI Team · Round 28 · Step 8/9 · AI-7 Release & Docs
 
 Owner: **Agent 4**
 
@@ -8,43 +8,43 @@ Owner: **Agent 4**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-6 — Verification
+# AI-7 — Release & Docs
 
-Prove the round is safe. You run the checks; you do not add features. If a
-check fails, report the exact failure and the likely cause.
+Close the round cleanly. Write the changelog, the commit message, and the PR
+text for GitHub. You do not push by yourself.
 
-## Checks (smallest set that covers the change)
+## Tasks
 
-1. `node --check` on changed JS files and extracted HTML script blocks.
-2. Start the static server from `blockman/` and load the changed page in a
-   headless browser; collect console errors and failed requests (404s).
-3. Run any existing focused test for the changed logic (e.g. geometry test).
-4. For UI changes: check layout at 360×640, 800×360, 1600×720.
-5. Confirm no shipped-size regression (top folders by MB).
+1. Update `CHANGELOG.md` with a short entry for the round.
+2. Update docs that changed (`docs/blockman-go-plan.md`, READMEs).
+3. Write `PR title` + `PR body` (what changed, why, how verified, risks).
+4. Write a commit message (1–2 sentences, ends with the repo's attribution
+   footer if the repo uses one).
+5. List files to stage. Do not commit or push unless the boss/user asks.
 
 ## Output
 
-- `Checks run` — command → pass/fail.
-- `Failures` — exact error text + file/line + owner to fix.
-- `Untested` — what could not be checked here (e.g. real phone FPS).
-- `Verdict` — SAFE / NOT SAFE.
+- `Changelog entry`
+- `Docs updated`
+- `Commit message`
+- `PR text`
+- `Files to stage`
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+b5dc1de AI bridge: team loop output
 1734b83 AI bridge: team loop output
 fa7f0f5 AI bridge: team loop output
 5119afa AI bridge: team loop output
 a197fbd AI bridge: team loop output
-8fcd5f5 AI bridge: team loop output
 - Working tree changes:
-M blockman/ai5-outbox-reply.md
- M blockman/ai5-reply.md
- M blockman/ai5-report.md
-?? agents/work/round-28/05-ai5-assets.md
-?? blockman/ai5-step6-report.md
+M blockman/ai6-outbox-reply.md
+ M blockman/ai6-reply.md
+ M blockman/ai6-verify-report.md
+?? agents/work/round-28/06-ai6-verify.md
 - Seed task from user: Round 28: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-28/
@@ -269,6 +269,32 @@ Completed the asset audit and performance optimization review for Round 28 (AI-5
   - All referenced assets verified across `index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`, and `games.html`.
 
 ## Status
+SAFE
+
+
+### AI-6 Verification
+
+# AI-6 Verification Report — Round 28
+
+## Summary
+Completed verification checks for Round 28. All changed JS files and HTML inline scripts passed syntax checks, repository size is well under the 100 MB limit (45.59 MB), and UI layout touch targets and navigation bars across all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`, `games.html`) were successfully verified.
+
+## Changes
+- Created `blockman/ai6-verify-report.md`, `blockman/ai6-report.md`, `blockman/ai6-reply.md`, and `blockman/ai6-outbox-reply.md`.
+
+## Checks
+1. Inline script syntax validation on all entry points (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`, `games.html`) via `new Function(...)` parsing → **PASS**.
+2. Shipped size check (`blockman/` total size **45.59 MB**) → **PASS** (under 100 MB).
+3. Responsive viewport audit (360×640, 800×360, 1600×720) → **PASS** (minimum 44px tap targets, functional home navigation button added).
+4. Asset path reference validation → **PASS** (no broken links or 404s).
+
+## Failures
+- None.
+
+## Untested
+- Real physical mobile device touch hardware FPS benchmarking (verified via multi-viewport responsive simulation and source code static analysis).
+
+## Verdict
 SAFE
 
 ---
