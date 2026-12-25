@@ -1615,8 +1615,11 @@ function renderShop(){
     html+='<div class="sitem"><span class="sic">'+atHTML(it.ic,30)+'</span><div class="info"><div class="nm">'+it.name+'</div><div class="ds">'+it.desc+'</div></div><div class="buycol"><div class="price">'+price+'</div>'+btn+'</div></div>';
   }
   $('shopList').innerHTML=html||'<p style="color:var(--muted);font-size:13px;margin:10px 2px">No items in this category.</p>';
-  $('shopList').style.overflowY = 'auto';
-  $('shopList').style.maxHeight = '50vh';
+  const listEl = $('shopList');
+  if (listEl) {
+    listEl.style.overflowY = 'auto';
+    listEl.style.maxHeight = '50vh';
+  }
 }
 function buyItem(id){
   const it=SHOP.find(x=>x.id===id); if(!it) return false;
@@ -1657,7 +1660,12 @@ function endGame(win){
       a.volume=0.5; 
       a.play().catch(e=>console.warn('Audio play failed:', e)); 
     },
-    unlock:()=>{}
+    unlock:()=>{
+      if (typeof window !== 'undefined' && window.AudioContext) {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        ctx.resume();
+      }
+    }
   };
   if (typeof window !== 'undefined') window.Feel = obj;
 })();
@@ -1715,7 +1723,10 @@ addEventListener('keydown',e=>{
   if(/^Digit[1-9]$/.test(e.code) && live && !S.shopOpen){ hbSelect(+e.code.slice(5)-1); }
 });
 // Fix: ensure shop buttons are accessible
-document.querySelectorAll('.buy').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); buyItem(b.dataset.id); }));
+document.getElementById('shopList').addEventListener('click', e => {
+  const b = e.target.closest('.buy');
+  if (b) { e.stopPropagation(); buyItem(b.dataset.id); }
+});
 addEventListener('keyup',e=>{ keyDown[e.code]=false; });
 addEventListener('blur',()=>{ for(const k in keyDown) keyDown[k]=false; dpad.clear(); hitHeld=false; dragId=null; });
 
