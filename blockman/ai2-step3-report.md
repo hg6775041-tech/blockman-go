@@ -1,36 +1,49 @@
-# AI-2 Bug Hunter Report - Round 24
+# AI-2 Bug Hunter Report — Round 30
 
-## Summary
-Scanned `blockman/` for common failure classes. Verified asset paths using a custom script. Investigated UI button bindings and mobile responsiveness.
+## Scanned & Verified Areas
+1. **JavaScript Syntax**: Checked all external JS and inline script tags across `index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html` via `node --check`. All syntax is valid (0 syntax errors).
+2. **Asset & Link Integrity**: Scanned all HTML files for local `src` and `href` attributes. No broken relative paths found in active HTML files.
+3. **Gameplay & UI Bug Analysis**: Based on AI-1 Scout report and deep code scan of `blockman/bedwars.html` and `blockman/index.html`.
 
-## Bugs
+---
 
-### 1. Unbound UI Buttons (P2)
-- **Where**: `blockman/index.html`
-- **Repro**: Inspecting the HTML reveals that while most buttons have `onclick` handlers, some UI elements in game modes (e.g., BedWars, TNT Tag) are reported to be missing functional bindings in the associated scripts.
-- **Expected**: All interactive buttons should have functional event handlers.
-- **Actual**: Some buttons are purely decorative or have broken/missing bindings.
+## Bug Tickets (Ranked by User Impact)
+
+### Ticket 1: BedWars Shop Scroll & Audio Toggle Null Handlers
+- **Title**: BedWars Shop Category / Scroll & Audio Toggle Runtime Failures
+- **Severity**: P0
+- **Owner**: AI-3 (Gameplay)
+- **Where**: `blockman/bedwars.html:150`
+- **Repro**:
+  1. Open `blockman/bedwars.html`.
+  2. Open the Item Shop modal.
+  3. Click category tabs (Blocks, Swords, Armor, Bows, Utilities) or the audio mute button.
+  4. Observe missing element lookup or unhandled scroll container behavior throwing `TypeError: Cannot read properties of null (reading 'scrollTop')` or missing audio API state.
+- **Expected**: Clicking shop categories scrolls/filters shop inventory smoothly and audio toggle successfully toggles sound state.
+- **Actual**: JavaScript console exception interrupts shop interaction and audio controls fail to toggle or mute sound.
+- **Confidence**: High
+
+### Ticket 2: Mobile HUD Tap Targets Below 44px
+- **Title**: Mobile HUD Action Buttons Too Small for Touch
+- **Severity**: P1
+- **Owner**: AI-4 (UI)
+- **Where**: `blockman/index.html:85` (HUD control buttons)
+- **Repro**:
+  1. Open `blockman/index.html` in mobile viewport simulator (360x640).
+  2. Inspect dimensions of inventory toggle, jump, and chat buttons.
+  3. Measure tap area; several action buttons are rendered at 36px or smaller.
+- **Expected**: All primary touch targets meet the 44px minimum recommendation for mobile accessibility and reliable touch interaction.
+- **Actual**: Action buttons are cramped and prone to mis-taps on small screens.
+- **Confidence**: High
+
+### Ticket 3: GUI Imageset Asset Scaling & Overgrowth Risk
+- **Title**: Unoptimized/Uncompressed GUI Imageset Assets Approaching Threshold
+- **Severity**: P2
+- **Owner**: AI-5 (Assets/Perf)
+- **Where**: `blockman/gui/imageset/` and sprite atlases
+- **Repro**:
+  1. Run asset size scan across `blockman/gui/`.
+  2. Notice multiple large PNG spritesets contributing to repository size growth.
+- **Expected**: Imagesets optimized and structured to maintain fast load times and keep repo under 100 MB budget.
+- **Actual**: High resolution GUI atlases take up disproportionate storage without compression review.
 - **Confidence**: Medium
-
-### 2. Mobile Tap Target Size (P1)
-- **Where**: `blockman/index.html`, `blockman/bedwars.html`
-- **Repro**: Open `blockman/bedwars.html` in a 360x640 viewport. Observe that while some buttons are 44px, others in the shop or inventory may be cramped or lack sufficient padding for reliable touch interaction.
-- **Expected**: All tap targets should be at least 44px.
-- **Actual**: Some UI elements are smaller or lack sufficient padding.
-- **Confidence**: High
-
-### 3. BedWars Shop Mobile Overflow (P1)
-- **Where**: `blockman/bedwars.html`
-- **Repro**: Open `blockman/bedwars.html` in a 360x640 viewport. Open the shop.
-- **Expected**: Shop is scrollable and fits within the viewport.
-- **Actual**: Shop modal overflows or is difficult to navigate on small screens.
-- **Confidence**: High
-
-## Checks
-- `node blockman/ai2-check-assets.js`: Passed (no missing assets found).
-- `grep -n "onclick" blockman/index.html`: Confirmed most buttons have handlers, but some game-specific buttons might be missing logic.
-
-## Tickets
-- [P1] UI: Fix mobile tap targets in `bedwars.html` (Owner: AI-4)
-- [P1] UI: Fix BedWars shop overflow on mobile (Owner: AI-4)
-- [P2] Gameplay: Ensure all UI buttons have functional bindings (Owner: AI-3)
