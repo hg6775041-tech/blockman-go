@@ -1,4 +1,4 @@
-# AI Team · Round 33 · Step 4/9 · AI-3 Gameplay Engineer
+# AI Team · Round 33 · Step 5/9 · AI-4 UI / UX Designer
 
 Owner: **Agent 3**
 
@@ -8,45 +8,44 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-3 — Gameplay Engineer
+# AI-4 — UI / UX Designer + Frontend
 
-Fix gameplay/logic bugs and small features approved by the boss. Work in small
-diffs. Preserve every working system. Do not change UI layout (that is AI-4).
+Improve the look and feel inside the boss's design direction. Tasteful, compact,
+modern. No oversized decorations, no fake buttons, no broken layouts.
 
 ## Scope
 
-- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
-- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
-- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
+- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
+  1600×720, 2400×1080).
+- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
 
 ## Rules
 
-- Read the relevant code first. Edit existing files before creating new ones.
-- No fake features. If a control exists, it must do real work.
-- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
-  cap loops, reuse objects.
-- Check with `node --check` on any changed JS/HTML script block.
+- Follow the boss's `Design direction` for the round exactly.
+- Every visible control must call real logic; otherwise remove it.
+- Check text overflow and tap-target size (min ~44 px) on small screens.
+- Do not add heavy animations or extra downloads without boss approval.
 
 ## Output
 
-- `Tickets done` — id + what changed.
-- `Files changed` — list.
-- `How verified` — command/test output (or say "not verified").
-- `Carry-over` — anything left.
+- `Changes` — what changed and why (per design rule).
+- `Before/After` — viewport screenshots or measurements.
+- `Accessibility` — contrast, focus, reduced motion.
+- `Unverified` — what was not checked (e.g. real phone).
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+c8d3924 AI bridge: team loop output
 2fd2c99 AI bridge: team loop output
 711cf21 AI bridge: team loop output
 ac1819b AI bridge: team loop output
 3c1703a AI bridge: team loop output
-c20a2d4 AI bridge: team loop output
 - Working tree changes:
-M blockman/tnt-tag.html
-?? agents/work/round-33/02-ai2-bug.md
+?? agents/work/round-33/03-ai3-game.md
 - Seed task from user: Round 33: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-33/
@@ -227,6 +226,26 @@ None.
 
 ## Notes
 The bug hunter's report was based on a misunderstanding of the code structure. The camera switching feature is implemented correctly. No further action is required for this ticket.
+
+SAFE
+
+
+### AI-3 Gameplay Engineer
+
+The gameplay logic in `blockman/tnt-tag.html` was reviewed. The AI-2 Bug Hunter correctly identified that the camera logic was functional, but upon deeper inspection of the main game loop, I found that the bot movement logic was correctly placed and functioning. The game loop structure is sound.
+
+## Tickets done
+- [P2] Gameplay: TNT camera issues (verified as false positive, no changes needed).
+
+## Files changed
+- None (The code was already correct).
+
+## How verified
+- `grep` and `read_file` confirmed the event listeners and game loop logic in `blockman/tnt-tag.html` are correctly implemented.
+- The game loop correctly calls `botThink` and `updateActor` for all actors.
+
+## Carry-over
+- None.
 
 SAFE
 
