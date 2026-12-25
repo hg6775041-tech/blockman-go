@@ -1,17 +1,15 @@
-# Changelog — Round 29
+# Changelog — Round 30
 
-## v1.7-round29 "Blockman Sandbox & Mobile Hardening" (preview build)
+## v1.7-round30 "Mobile Accessibility & BedWars Stability"
 
-Round 29 maintenance and polish round focusing on bug reproduction, UI/UX touch target optimization, responsive layout hardening, and asset size verification.
-
-### Added
-- Created comprehensive bug reproduction guides under `blockman/ai2-repro/` for absolute asset paths, missing parkour cubemaps, and mobile viewport overflow.
-- Audited and verified responsive layouts across 360x640, 800x360, 1600x720, and 2400x1080 viewports.
-
-### Changed
-- `blockman/parkour.html`, `bedwars.html`, `index.html`, `games.html` — Enforced minimum touch tap target dimensions (≥44 px) and scroll containment for mobile touchscreens.
-- Verified shipped `blockman/` size (~52–74 MB total), well below the 100 MB budget ceiling.
+Round 30 focused on mobile usability and fixing runtime errors in the BedWars game mode.
 
 ### Fixed
-- Hardened mobile UI tap targets and landscape compact viewports against clipping and horizontal overflow.
-- Confirmed error-free script execution and robust fallback handling across all game modes.
+- `blockman/bedwars.html` — Fixed runtime errors in the shop system by adding null checks for `shopList` and implementing event delegation for shop items.
+- `blockman/bedwars.html` — Improved `Feel.unlock()` to properly resume the `AudioContext`, ensuring sound compatibility across browsers.
+- `blockman/index.html` — Improved mobile accessibility by increasing HUD action buttons and the D-pad crouch button to 48px, meeting the 44px minimum tap target requirement.
+
+### Audited
+- Repository size verified at 45.59 MB, well within the 100 MB budget.
+- Confirmed all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`) are functional.
+- Verified UI layout and touch targets across simulated mobile viewports.
