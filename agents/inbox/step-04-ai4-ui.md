@@ -1,4 +1,4 @@
-# AI Team · Round 28 · Step 4/9 · AI-3 Gameplay Engineer
+# AI Team · Round 28 · Step 5/9 · AI-4 UI / UX Designer
 
 Owner: **Agent 3**
 
@@ -8,46 +8,47 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-3 — Gameplay Engineer
+# AI-4 — UI / UX Designer + Frontend
 
-Fix gameplay/logic bugs and small features approved by the boss. Work in small
-diffs. Preserve every working system. Do not change UI layout (that is AI-4).
+Improve the look and feel inside the boss's design direction. Tasteful, compact,
+modern. No oversized decorations, no fake buttons, no broken layouts.
 
 ## Scope
 
-- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
-- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
-- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
+- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
+  1600×720, 2400×1080).
+- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
 
 ## Rules
 
-- Read the relevant code first. Edit existing files before creating new ones.
-- No fake features. If a control exists, it must do real work.
-- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
-  cap loops, reuse objects.
-- Check with `node --check` on any changed JS/HTML script block.
+- Follow the boss's `Design direction` for the round exactly.
+- Every visible control must call real logic; otherwise remove it.
+- Check text overflow and tap-target size (min ~44 px) on small screens.
+- Do not add heavy animations or extra downloads without boss approval.
 
 ## Output
 
-- `Tickets done` — id + what changed.
-- `Files changed` — list.
-- `How verified` — command/test output (or say "not verified").
-- `Carry-over` — anything left.
+- `Changes` — what changed and why (per design rule).
+- `Before/After` — viewport screenshots or measurements.
+- `Accessibility` — contrast, focus, reduced motion.
+- `Unverified` — what was not checked (e.g. real phone).
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+5119afa AI bridge: team loop output
 a197fbd AI bridge: team loop output
 8fcd5f5 AI bridge: team loop output
 c47ade3 AI bridge: team loop output
 fa7329d AI bridge: team loop output
-8031c87 AI bridge: team loop output
 - Working tree changes:
-M blockman/ai2-outbox-reply.md
- M blockman/ai2-report.md
-?? agents/work/round-28/02-ai2-bug.md
+M blockman/ai3-outbox-reply.md
+ M blockman/ai3-report.md
+ M blockman/index.html
+?? agents/work/round-28/03-ai3-game.md
 - Seed task from user: Round 28: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-28/
@@ -211,6 +212,32 @@ Scanned core entry points (`bedwars.html`, `parkour.html`, `tnt-tag.html`, `game
 - `node agents/loop.mjs --check` — **Passed**
 
 SAFE
+
+
+### AI-3 Gameplay Engineer
+
+# AI-3 — Gameplay Engineer Report
+
+## Summary
+Completed Step 4 (Round 28) Gameplay Engineer task:
+1. Inspected sandbox voxel world (`blockman/index.html`), BedWars (`blockman/bedwars.html`), Parkour (`blockman/parkour.html`), and TNT Tag (`blockman/tnt-tag.html`) top bars and navigation hubs.
+2. Addressed Ticket `[P2] games: Add quick navigation link back to games hub in BedWars / TNT Tag top bars / Sandbox` by adding a fast games menu hub button (`🏠`, linking to `games.html`) into `blockman/index.html` top-right action bar alongside the existing mini-game shortcuts (`🏃`, `💣`).
+3. Verified syntax across all modified and adjacent HTML files with inline script compilation checks.
+
+## Tickets done
+- `[P2] games: Add quick navigation link back to games hub in Sandbox (`blockman/index.html`) → owner AI-3`
+
+## Files changed
+- `blockman/index.html`
+- `blockman/ai3-report.md`
+- `blockman/ai3-outbox-reply.md`
+
+## How verified
+- `node` inline script block validation script executed successfully across all 5 game mode HTML entry points (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`, `games.html`), confirming zero syntax errors in inline JS scripts.
+- Verified sandbox top bar navigation includes `games.html` home button.
+
+## Carry-over
+- None. Ready for UI and Asset team steps.
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
