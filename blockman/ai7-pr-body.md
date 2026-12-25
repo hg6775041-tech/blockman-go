@@ -1,20 +1,17 @@
-# PR: Round 31 - Multiplayer Robustness & UI Refinement
+# PR Title: Round 32: Mobile Touch & Camera Refinement
 
-## What changed
-- **Multiplayer**: Added error handling to `fetch` calls in `blockman/index.html` to improve network reliability.
-- **UI/UX**: Standardized HUD and D-Pad tap targets to 44px minimum for mobile accessibility.
-- **Cleanup**: Removed stale `blockman/bedwars-whitebox.html`.
+## Description
+This PR addresses mobile gameplay issues identified during Round 32. Key improvements include:
+- **TNT Camera**: Increased chase camera distance on narrow screens (mobile) to prevent player character obstruction.
+- **Touch Controls**: Applied `touch-action:none` to primary interactive controls (D-pad, action buttons, shop button) in `bedwars.html` to prevent browser-level touch gestures (scrolling/zooming) from interfering with gameplay.
 
 ## Why
-- To prevent game crashes due to unhandled network errors.
-- To ensure the game is fully playable and accessible on mobile devices.
-- To maintain a clean and efficient repository.
+These changes improve the mobile user experience by ensuring responsive touch controls and a clearer field of view during gameplay.
 
-## How verified
-- Code inspection of `fetch` error handling.
-- `grep` verification of tap target sizes.
-- Repository size audit (74 MB).
-- Functional verification of all game modes.
+## How Verified
+- Code inspection and CSS rule validation.
+- Verified that all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`) remain functional.
+- Repository size remains at 74 MB, well within the 100 MB budget.
 
 ## Risks
-- Minimal. Changes are localized to error handling and CSS sizing.
+- Minimal risk; changes are restricted to CSS and specific camera logic in game modes. Real-device testing is recommended to confirm the feel of the touch response.
