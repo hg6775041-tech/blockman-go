@@ -1,6 +1,6 @@
-# AI Team · Round 31 · Step 5/9 · AI-4 UI / UX Designer
+# AI Team · Round 31 · Step 6/9 · AI-5 Assets & Performance
 
-Owner: **Agent 3**
+Owner: **Agent 1**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,45 +8,48 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-4 — UI / UX Designer + Frontend
+# AI-5 — Assets & Performance
 
-Improve the look and feel inside the boss's design direction. Tasteful, compact,
-modern. No oversized decorations, no fake buttons, no broken layouts.
+Own the size budget (<100 MB shipped) and the "no lag" goal. Audit, trim,
+optimize. Do not change gameplay logic.
 
-## Scope
+## Tasks
 
-- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
-- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
-  1600×720, 2400×1080).
-- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
+1. Measure shipped size: `du -sh blockman/`, top folders, and the APK assets
+   copy. Flag anything that pushes the game near 100 MB.
+2. Check the Blockman GO reference pack (`blockman/blockman-go-map-template/`,
+   21 MB) stays out of shipped builds.
+3. Audit textures (`blockman/textures/`, 877 files, ~3.9 MB): Minecraft look,
+   unused files, oversized/duplicate images, formats that can shrink (WebP).
+4. Audit runtime perf: draw calls, per-frame allocations, shadow cost, texture
+   memory, large loops. Note suspicious code locations.
+5. Find dead assets and unused GUI atlases (`blockman/gui/imageset`, 15 MB).
 
 ## Rules
 
-- Follow the boss's `Design direction` for the round exactly.
-- Every visible control must call real logic; otherwise remove it.
-- Check text overflow and tap-target size (min ~44 px) on small screens.
-- Do not add heavy animations or extra downloads without boss approval.
+- Never delete assets that a game mode references; verify with search first.
+- Prefer reuse of existing textures/items over new downloads.
 
 ## Output
 
-- `Changes` — what changed and why (per design rule).
-- `Before/After` — viewport screenshots or measurements.
-- `Accessibility` — contrast, focus, reduced motion.
-- `Unverified` — what was not checked (e.g. real phone).
+- `Size table` — before/after MB, top offenders.
+- `Perf findings` — location + expected gain (measured if possible).
+- `Safe deletions/compressions` — list with references checked.
+- `Open risks`.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+71166ee AI bridge: team loop output
 bbb947d AI bridge: team loop output
 571dd35 AI bridge: team loop output
 b2c3e6b AI bridge: team loop output
 83328b3 AI bridge: team loop output
-de4933c AI bridge: team loop output
 - Working tree changes:
 M blockman/index.html
-?? agents/work/round-31/03-ai3-game.md
+?? agents/work/round-31/04-ai4-ui.md
 - Seed task from user: Round 31: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-31/
@@ -246,6 +249,28 @@ The gameplay logic bug involving unhandled `fetch` requests in `blockman/index.h
 ## Tickets/Notes
 - The multiplayer functionality now handles network errors gracefully.
 - No further gameplay logic bugs were identified in this scope.
+
+SAFE
+
+
+### AI-4 UI / UX Designer
+
+# AI Team · Round 31 · Step 5/9 · AI-4 UI / UX Designer
+
+## Changes
+- `blockman/index.html`: Updated HUD buttons and D-Pad controls to ensure a minimum tap target size of 44px, adhering to the design requirement for mobile accessibility.
+
+## Before/After
+- **Before**: Several HUD buttons were 48px, but lacked explicit `min-width`/`min-height` constraints, potentially causing issues on specific mobile browser scaling.
+- **After**: All interactive HUD buttons and D-Pad controls now have `min-width: 44px; min-height: 44px` explicitly set in their inline styles to guarantee compliance with touch target guidelines.
+
+## Accessibility
+- **Contrast**: Maintained existing high-contrast styling for buttons.
+- **Tap Targets**: Explicitly set `min-width` and `min-height` to 44px for all primary HUD buttons and D-Pad controls.
+- **Reduced Motion**: No new animations added.
+
+## Unverified
+- Real device testing (e.g., iPhone/Android physical devices) was not performed; changes were verified via code inspection and layout analysis.
 
 SAFE
 
