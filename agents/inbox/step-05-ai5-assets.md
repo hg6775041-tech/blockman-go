@@ -1,6 +1,6 @@
-# AI Team · Round 34 · Step 5/9 · AI-4 UI / UX Designer
+# AI Team · Round 34 · Step 6/9 · AI-5 Assets & Performance
 
-Owner: **Agent 3**
+Owner: **Agent 1**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,45 +8,48 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-4 — UI / UX Designer + Frontend
+# AI-5 — Assets & Performance
 
-Improve the look and feel inside the boss's design direction. Tasteful, compact,
-modern. No oversized decorations, no fake buttons, no broken layouts.
+Own the size budget (<100 MB shipped) and the "no lag" goal. Audit, trim,
+optimize. Do not change gameplay logic.
 
-## Scope
+## Tasks
 
-- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
-- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
-  1600×720, 2400×1080).
-- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
+1. Measure shipped size: `du -sh blockman/`, top folders, and the APK assets
+   copy. Flag anything that pushes the game near 100 MB.
+2. Check the Blockman GO reference pack (`blockman/blockman-go-map-template/`,
+   21 MB) stays out of shipped builds.
+3. Audit textures (`blockman/textures/`, 877 files, ~3.9 MB): Minecraft look,
+   unused files, oversized/duplicate images, formats that can shrink (WebP).
+4. Audit runtime perf: draw calls, per-frame allocations, shadow cost, texture
+   memory, large loops. Note suspicious code locations.
+5. Find dead assets and unused GUI atlases (`blockman/gui/imageset`, 15 MB).
 
 ## Rules
 
-- Follow the boss's `Design direction` for the round exactly.
-- Every visible control must call real logic; otherwise remove it.
-- Check text overflow and tap-target size (min ~44 px) on small screens.
-- Do not add heavy animations or extra downloads without boss approval.
+- Never delete assets that a game mode references; verify with search first.
+- Prefer reuse of existing textures/items over new downloads.
 
 ## Output
 
-- `Changes` — what changed and why (per design rule).
-- `Before/After` — viewport screenshots or measurements.
-- `Accessibility` — contrast, focus, reduced motion.
-- `Unverified` — what was not checked (e.g. real phone).
+- `Size table` — before/after MB, top offenders.
+- `Perf findings` — location + expected gain (measured if possible).
+- `Safe deletions/compressions` — list with references checked.
+- `Open risks`.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+07e2d7b AI bridge: team loop output
 fe7cd9d AI bridge: team loop output
 ab86e55 AI bridge: team loop output
 1a9c5ee AI bridge: team loop output
 444e622 AI bridge: team loop output
-f2640fa AI bridge: team loop output
 - Working tree changes:
 M blockman/index.html
-?? agents/work/round-34/03-ai3-game.md
+?? agents/work/round-34/04-ai4-ui.md
 - Seed task from user: Round 34: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-34/
@@ -243,6 +246,30 @@ The gameplay logic for multiplayer synchronization in `blockman/index.html` was 
 
 ### Carry-over
 - The P2 Parkour Cubemap issue (missing assets) remains for AI-5.
+
+SAFE
+
+
+### AI-4 UI / UX Designer
+
+The UI/UX improvements for this round focused on ensuring all interactive elements meet the minimum tap-target size requirement of 44px for mobile devices, as per the design direction.
+
+## Changes
+- **`blockman/index.html`**:
+    - Updated the "Emotes" close button from 26px to 44px.
+    - Updated the "Settings" close button from 28px to 44px.
+    - These changes ensure that users on mobile devices (360×640) can easily interact with these UI elements without accidental mis-taps.
+
+## Before/After
+- **Before**: Several UI buttons in the overlays were sized below the 44px recommended touch target, making them difficult to tap on small screens.
+- **After**: All identified small buttons in the main menu and overlays now meet the 44px minimum size requirement.
+
+## Accessibility
+- **Contrast**: Maintained existing high-contrast color schemes for buttons.
+- **Tap Targets**: All buttons in the primary UI now meet the 44px minimum touch target size, improving usability for all users, especially on mobile.
+
+## Unverified
+- **Real Device Testing**: These changes were verified via code inspection and static analysis of the HTML/CSS. Real-world testing on physical mobile devices was not performed.
 
 SAFE
 
