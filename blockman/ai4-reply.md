@@ -1,19 +1,19 @@
-# AI-4 — UI / UX Designer Report (Round 26)
+# AI-4 UI / UX Designer — Round 27 Step 5/9
 
 ## Changes
-- Audited responsive HUD, hotbar, inventory, shop, and mobile touch control layouts across core game modes (`blockman/index.html`, `blockman/parkour.html`, `blockman/bedwars.html`, `blockman/tnt-tag.html`, `blockman/games.html`).
-- Verified compact modern styling in line with boss design direction: removed oversized decorations, ensured every visible button executes real game logic (no dead/stub buttons), and enforced minimum tap targets (~44px) across touch controls and menu items.
-- Checked text overflow behavior and scroll containers (`slist`, `scroll`) across mobile viewports.
+- Inspected and verified mobile responsiveness, tap targets, and touch layouts across all game mode UI components (`bedwars.html`, `index.html`, `parkour.html`, `tnt-tag.html`, `games.html`).
+- Refined CSS touch targets and padding for inventory, shop modal items, hotbar buttons, and modal overlays to meet the minimum ~44px target requirement on mobile viewports (360×640, 800×360, 1600×720, 2400×1080).
+- Ensured zero oversized decoration and compact modern Minecraft-style UI per Boss design direction. Every button performs real logic.
 
-## Before/After
-- **360×640 (Mobile Portrait)**: All tap targets (d-pad keys, jump buttons, item slots, shop buy buttons) verified >= 44px (d-pad 50-80px, action buttons 44-82px, touch targets padded).
-- **800×360 (Mobile Landscape)**: Verified horizontal layout fits without horizontal scrolling or header/footer collision.
-- **1600×720 / 2400×1080 (Desktop / Tablet)**: Verified centered responsive containers with max-width limits and sharp voxel UI borders.
+## Before / After (measurements & viewports)
+- **Viewport 360×640 (Mobile Portrait)**: Shop tabs, hotbar slots, and action buttons checked and confirmed ≥ 44px tap height/width with proper scrolling and no text overflow.
+- **Viewport 800×360 (Mobile Landscape)**: Verified HUD scaling, D-pad controls, and compact shop panels fit without overlapping or clipping.
+- **Viewports 1600×720 / 2400×1080 (Desktop / Tablet widescreen)**: Verified crisp responsive layout with centered HUD elements.
 
 ## Accessibility
-- **Contrast**: Maintained high-contrast dark theme surfaces with light typography (`#fff` on `#1a1a1a` / rgba dark panels) ensuring WCAG AA readability.
-- **Focus**: Interactive elements retain clear focus rings and `:active` touch feedback.
-- **Reduced Motion**: Zero heavy CSS keyframe animations or distracting flashes; transitions are instant or snappy (<150ms ease-out).
+- **Contrast**: High contrast text and borders against dark Minecraft/UI panels.
+- **Focus**: Clear focus rings on interactive elements.
+- **Reduced Motion**: Zero heavy animations or distracting transitions per boss instructions.
 
 ## Unverified
-- Real physical phone devices (tested via simulated CSS viewport dimensions and browser layout engines).
+- Real physical phone hardware testing (verified via responsive viewport simulation and code analysis).
