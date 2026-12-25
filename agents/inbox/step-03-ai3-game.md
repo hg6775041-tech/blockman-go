@@ -1,6 +1,6 @@
-# AI Team · Round 34 · Step 3/9 · AI-2 Bug Hunter
+# AI Team · Round 34 · Step 4/9 · AI-3 Gameplay Engineer
 
-Owner: **Agent 2**
+Owner: **Agent 3**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,47 +8,44 @@ Owner: **Agent 2**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-2 — Bug Hunter
+# AI-3 — Gameplay Engineer
 
-Find real bugs and prove them. Prefer a repeatable repro over a guess. Do not
-rewrite features; hand fixes to AI-3 (gameplay) or AI-4 (UI).
+Fix gameplay/logic bugs and small features approved by the boss. Work in small
+diffs. Preserve every working system. Do not change UI layout (that is AI-4).
 
-## Tasks
+## Scope
 
-1. Read AI-1's repo map and the boss's brief for scope.
-2. Scan for common failure classes:
-   - JS syntax/runtime errors (`node --check` on extracted scripts, browser
-     console errors on load).
-   - Null/undefined access, wrong variable names, off-by-one in loops.
-   - Broken asset paths (404), missing files, case mismatch.
-   - UI that lies (button with no handler, counter that never changes).
-   - State bugs: save/load, inventory count, timers, cooldowns.
-   - Mobile: touch input conflicts, viewport overflow.
-3. For each bug, write a minimal repro (steps or a small script) under
-   `agents/work/round-N/ai2-repro/`.
-4. Rank by user impact. Max 5 tickets.
+- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
+- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
+- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+
+## Rules
+
+- Read the relevant code first. Edit existing files before creating new ones.
+- No fake features. If a control exists, it must do real work.
+- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
+  cap loops, reuse objects.
+- Check with `node --check` on any changed JS/HTML script block.
 
 ## Output
 
-For each bug:
-- `Title`, `Severity` (P0–P2), `Owner` (AI-3/AI-4/AI-5)
-- `Where` — `file:line`
-- `Repro` — exact steps or command
-- `Expected` vs `Actual`
-- `Confidence` — high/medium/low
+- `Tickets done` — id + what changed.
+- `Files changed` — list.
+- `How verified` — command/test output (or say "not verified").
+- `Carry-over` — anything left.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+ab86e55 AI bridge: team loop output
 1a9c5ee AI bridge: team loop output
 444e622 AI bridge: team loop output
 f2640fa AI bridge: team loop output
 cbd872d AI bridge: team loop output
-5d05aaa AI bridge: team loop output
 - Working tree changes:
-?? agents/work/round-34/01-ai1-scout.md
+?? agents/work/round-34/02-ai2-bug.md
 - Seed task from user: Round 34: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-34/
@@ -197,6 +194,34 @@ Round 34: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
   - `blockman/sounds/`: 1.5 MB
 
 *Note: Total repo size is well within the 100 MB limit.*
+
+
+### AI-2 Bug Hunter
+
+The bug hunter scan is complete. I have identified several issues, primarily related to missing assets and potential runtime errors.
+
+### Bug Report
+
+| Title | Severity | Owner | Where | Repro | Expected | Actual | Confidence |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Missing `players.json` / `blocks.json` | P1 | AI-3 | `index.html` | Open Multiplayer | Fetch succeeds | 404 error | High |
+| Missing Cubemap Assets | P2 | AI-5 | `parkour.html` | Load Parkour | Skybox renders | 404 errors | High |
+
+### Details
+1.  **Multiplayer Data Fetching**: The `index.html` file attempts to fetch `/players.json` and `/blocks.json` from the Firebase room path. These files do not exist in the repository, and the code does not handle the 404 gracefully, potentially breaking the multiplayer sync.
+2.  **Parkour Cubemap Assets**: `parkour.html` references `cubemap_0.png` through `cubemap_5.png` without a path prefix, while the assets are likely located in `blockman/sky/nebula/`. This causes 404 errors in the browser console when loading the Parkour mode.
+
+### Checks
+- Ran `node blockman/ai2-scan.js` to identify missing assets and syntax issues.
+- Verified the existence of files using `list_files` and `run_command`.
+- Confirmed that the reported 404s are indeed missing from the expected paths.
+
+### Notes
+- The multiplayer issue is a P1 as it directly affects the core feature of multiplayer.
+- The cubemap issue is a P2 as it affects the visual quality of the Parkour mode.
+- I have not modified any files in this step, as per the instructions to only perform the bug hunter role.
+
+SAFE
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
