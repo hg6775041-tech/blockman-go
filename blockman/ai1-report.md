@@ -1,35 +1,32 @@
-# AI-1 Scout Report — Round 13
+# AI-1 Scout Report — Round 28
 
-## Repo map
-- `blockman/index.html` — Main landing page & sandbox entry point.
-- `blockman/games.html` — Game mode selection hub (Bedwars, Parkour, TNT Tag, Sandbox).
-- `blockman/bedwars.html` — Bedwars multiplayer / solo gameplay mode with shop and item physics.
-- `blockman/parkour.html` — Parkour obstacle course mode.
-- `blockman/tnt-tag.html` — TNT Tag mini-game mode.
-- `blockman/bedwars-whitebox.html` — Lightweight bedwars debug/test whitebox view.
-- `blockman/engine/` — Core 3D engine, physics, voxel world generator.
-- `blockman/gui/` — UI overlays, HUDs, buttons, shop interfaces.
-- `blockman/textures/`, `blockman/sky/`, `blockman/items/`, `blockman/sounds/` — Asset packs.
+## Repo Map
+
+- `./index.html` — Main landing / APK download & web game hub.
+- `./BlockWorldGO.html` & `./BlockWorldGO-Android13.html` — Mobile landing and APK portal pages.
+- `./blockman/index.html` — Sandbox Voxel World entry point (Three.js, inventory, multiplayer).
+- `./blockman/games.html` — Game Hub / Menu linking Parkour, BedWars, Sandbox, and TNT Tag.
+- `./blockman/bedwars.html` — BedWars 4v4 tactical mode with bots, shop, and team bed defense.
+- `./blockman/parkour.html` — Parkour obstacle course (100 levels) and full map world.
+- `./blockman/tnt-tag.html` — TNT Tag arena minigame with bomb passing and timers.
+- `./blockman/` — Shared core library, Three.js loaders, templates, and map data.
 
 ## Hotspots
-1. `blockman/bedwars.html` — Complex shop logic and inventory management; previous rounds noted audio / scroll issues.
-2. `blockman/games.html` — Central hub linking all game modes; vulnerable to broken links if paths shift.
-3. `blockman/engine/` — Core voxel rendering and controls (`PointerLockControls.js`, GLTF loaders).
+
+1. `blockman/bedwars.html` & `bedwars/world.js` — Large monolithic files handling complex game logic, bot AI, and shop rendering.
+2. `blockman/parkour.html` — Complex touch/keyboard controls and level state management.
+3. `blockman/blockman-go-map-template/` — Large map data template (~30+ MB) containing binary Minecraft region files (`.mca`) and localization strings.
 
 ## Tickets
-1. `[P0] bedwars: Bedwars shop audio / item purchase click responsiveness → blockman/bedwars.html:200 → owner AI-3`
-2. `[P1] gui: Mobile tap target sizing (<44px) on compact viewports (360x640) → blockman/games.html:45 → owner AI-4`
-3. `[P1] assets: Missing audio assets or fallback handling in bedwars shop → blockman/bedwars.html:350 → owner AI-5`
-4. `[P2] docs: Stale documentation / orphaned reports in root blockman/ folder → blockman/ai7-report.md → owner AI-7`
 
-## Size snapshot (top folders in `blockman/`)
-- `gui`: 21.40 MB
-- `blockman-go-map-template`: 8.24 MB
-- `sky`: 4.15 MB
-- `textures`: 3.57 MB
-- `engine`: 1.87 MB
-- `sounds`: 1.24 MB
-- `bedwars`: 1.19 MB
-- `items`: 0.86 MB
-- `lang`: 0.62 MB
-- **Total `blockman/` folder size**: 45.56 MB (well under the 100 MB limit).
+- `[P1] bedwars: BedWars shop scroll and touch targets on mobile viewports (<380px) → blockman/bedwars.html → owner AI-4`
+- `[P1] parkour: Touch button overlay padding on portrait mobile devices → blockman/parkour.html → owner AI-4`
+- `[P2] games: Add quick navigation link back to games hub in BedWars / TNT Tag top bars → blockman/bedwars.html → owner AI-3`
+- `[P2] assets: Monitor map template and archive size to stay well under 100 MB limit → blockman/blockman-go-map-template/ → owner AI-5`
+
+## Size Snapshot
+
+- `blockman/`: 45.59 MB (includes `blockman-go-map-template/` which holds `.mca` region files and language packs)
+- `.git/`: 28.56 MB
+- `agents/`: 3.10 MB
+- Total workspace size is well under the 100 MB repo limit.
