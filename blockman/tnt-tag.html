@@ -25,7 +25,7 @@
   .dbtn{width:58px;height:58px;margin:3px;border-radius:14px;border:1px solid rgba(140,190,255,.4);background:rgba(14,26,46,.75);color:#cfe4ff;font-size:18px;font-weight:900;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.35);padding:0}
   .dbtn.on{background:linear-gradient(145deg,#4ff0a8,#38a3ff);color:#04121f;border-color:transparent}
   .dbtn.up{grid-area:1/2}.dbtn.left{grid-area:2/1}.dbtn.right{grid-area:2/3}.dbtn.down{grid-area:3/2}
-  .dbtn.mid{grid-area:2/2;width:46px;height:46px;margin:9px;border-radius:50%;background:rgba(8,16,30,.45);font-size:10px;color:#9db7dd;border-color:rgba(120,170,255,.2)}
+  .dbtn img{pointer-events:none}
   #gear{position:absolute;top:10px;right:12px;width:44px;height:44px;border-radius:12px;border:1px solid rgba(120,170,255,.3);background:rgba(8,16,30,.78);color:#dbe8ff;font-size:19px;pointer-events:auto;z-index:14;padding:0}
   #setPanel{display:none;position:absolute;top:58px;right:12px;width:236px;padding:14px;border-radius:14px;background:rgba(10,18,32,.96);border:1px solid rgba(120,170,255,.3);pointer-events:auto;z-index:15}
   #setPanel.open{display:block}
@@ -69,11 +69,11 @@
   <div id="tips" class="pill">Movement > aim. Keep moving, use platforms, avoid the carrier.</div>
   <div id="toast"></div>
   <div id="dpad">
-    <button class="dbtn up" data-dir="up" type="button">▲</button>
-    <button class="dbtn left" data-dir="left" type="button">◀</button>
+    <button class="dbtn up" data-dir="up" type="button"><img src="textures/dpad_up.png" width="32" height="32" alt="Up"></button>
+    <button class="dbtn left" data-dir="left" type="button"><img src="textures/dpad_left.png" width="32" height="32" alt="Left"></button>
     <button class="dbtn mid" type="button">MOVE</button>
-    <button class="dbtn right" data-dir="right" type="button">▶</button>
-    <button class="dbtn down" data-dir="down" type="button">▼</button>
+    <button class="dbtn right" data-dir="right" type="button"><img src="textures/dpad_right.png" width="32" height="32" alt="Right"></button>
+    <button class="dbtn down" data-dir="down" type="button"><img src="textures/dpad_down.png" width="32" height="32" alt="Down"></button>
   </div>
   <button id="gear" type="button">⚙</button>
   <div id="setPanel">
