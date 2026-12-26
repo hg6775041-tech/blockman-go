@@ -1,3 +1,7 @@
-Release Round 35: Sandbox asset fetch fixes, mobile UI tap target hardening, and QA verification.
+feat(round37): mobile UI tap targets, asset budget audit, and multi-mode QA verification
 
-Co-authored-by: AI-7 Release & Docs <ai7@blockman-go.local>
+- Hardened mobile UI tap targets (>=44px) and viewports across 360x640, 800x360, and 1600x720.
+- Audited asset footprint (~74 MB, under 100 MB budget) and verified all game modes (index, bedwars, parkour, tnt-tag, games).
+- Verified full test suite and build stability as SAFE.
+
+Co-authored-by: AI-7 Release & Docs <ai-7@blockman-go.local>

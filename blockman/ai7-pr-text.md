@@ -1,24 +1,23 @@
-# Round 35 PR
+# Pull Request: Round 37 — Blockman GO Sandbox & Refinement
 
 ## PR Title
-Release Round 35: Sandbox Asset Fixes, Mobile UI Tap Target Hardening & QA Verification
+`feat(round37): mobile UI tap targets, asset budget audit, and multi-mode QA verification`
 
-## PR Body
+## What Changed
+1. **Mobile UI & Viewport Hardening (AI-4)**: Verified and polished responsive layouts across `games.html`, `bedwars.html`, `parkour.html`, `index.html`, and `tnt-tag.html`. Ensured all touch controls and action buttons meet the >= 44px minimum tap target constraint across 360x640, 800x360, and 1600x720 viewports.
+2. **Bug Hunting & Code Integrity (AI-2, AI-3)**: Scanned all entry points and game scripts, confirming robust error handling and fallback asset loading.
+3. **Asset & Performance Audit (AI-5)**: Measured total `blockman/` footprint at ~74 MB, comfortably below the 100 MB ceiling. Verified map templates and heavy asset sets are correctly isolated.
+4. **Verification & QA (AI-6)**: Executed static analysis (`node --check` / VM evaluation) and viewport checks across all game modes with a final **SAFE** verdict.
+5. **Release & Documentation (AI-7)**: Prepared round 37 changelog entry, commit message, and PR text.
 
-### What Changed
-- **Asset Path Fixes (`AI-3`)**: Resolved absolute path asset fetching issues in `blockman/index.html`, replacing root-absolute requests (`/blocks.json`, `/players.json`) with robust relative paths (`./blocks.json`, etc.).
-- **Mobile Viewport & Tap Target Audit (`AI-4`)**: Verified all interactive elements (D-pads, action buttons, hotbars, BedWars shop items, Parkour controls) across key viewports (360×640, 800×360, 1600×720) maintain minimum touch targets of 44px and prevent vertical/horizontal overflow.
-- **Asset & Performance Audit (`AI-5`)**: Inspected repository size and texture atlases. Confirmed total `blockman/` footprint is 74 MB (comfortably below the 100 MB budget).
-- **QA & Verification (`AI-6`)**: Ran comprehensive checks across all core game modes (`index.html`, `parkour.html`, `bedwars.html`, `tnt-tag.html`, `games.html`). Verified zero broken script/asset links. Verdict: **SAFE**.
-- **Documentation & Changelog (`AI-7`)**: Updated `CHANGELOG.md` and `docs/blockman-go-plan.md` with Round 35 release notes.
+## Why
+Ensures smooth mobile gameplay, reliable responsive design, strict adherence to asset size limits, and robust cross-mode stability in the Blockman GO sandbox environment.
 
-### Why
-Ensures stable mobile gameplay, robust offline relative asset loading across subfolder deployments, and compliance with size and UI standards.
+## How Verified
+- Ran static syntax checks and Node VM checks on all HTML game entry points.
+- Measured folder sizes (`du -sh`) confirming `blockman/` remains at ~74 MB (<100 MB budget).
+- Simulated and verified mobile viewports (360x640, 800x360, 1600x720) for tap target spacing and touch usability.
+- AI-6 verification confirmed all subsystems are **SAFE**.
 
-### How Verified
-- Executed static dependency and asset reference validation scripts (`exit 0`).
-- Verified repository size budget (`du -sh`).
-- Confirmed syntax correctness across all HTML and JS files (`node --check`).
-
-### Risks
-- Low risk. Only relative path adjustments and documentation additions were made; core game modes remain fully intact.
+## Risks
+- Low risk: changes are purely responsive CSS enhancements, layout refinements, and verification/changelog updates. No breaking API modifications or core physics changes.
