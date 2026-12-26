@@ -1,6 +1,6 @@
-# AI Team · Round 38 · Step 3/9 · AI-2 Bug Hunter
+# AI Team · Round 38 · Step 4/9 · AI-3 Gameplay Engineer
 
-Owner: **Agent 2**
+Owner: **Agent 3**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,48 +8,47 @@ Owner: **Agent 2**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-2 — Bug Hunter
+# AI-3 — Gameplay Engineer
 
-Find real bugs and prove them. Prefer a repeatable repro over a guess. Do not
-rewrite features; hand fixes to AI-3 (gameplay) or AI-4 (UI).
+Fix gameplay/logic bugs and small features approved by the boss. Work in small
+diffs. Preserve every working system. Do not change UI layout (that is AI-4).
 
-## Tasks
+## Scope
 
-1. Read AI-1's repo map and the boss's brief for scope.
-2. Scan for common failure classes:
-   - JS syntax/runtime errors (`node --check` on extracted scripts, browser
-     console errors on load).
-   - Null/undefined access, wrong variable names, off-by-one in loops.
-   - Broken asset paths (404), missing files, case mismatch.
-   - UI that lies (button with no handler, counter that never changes).
-   - State bugs: save/load, inventory count, timers, cooldowns.
-   - Mobile: touch input conflicts, viewport overflow.
-3. For each bug, write a minimal repro (steps or a small script) under
-   `agents/work/round-N/ai2-repro/`.
-4. Rank by user impact. Max 5 tickets.
+- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
+- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
+- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+
+## Rules
+
+- Read the relevant code first. Edit existing files before creating new ones.
+- No fake features. If a control exists, it must do real work.
+- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
+  cap loops, reuse objects.
+- Check with `node --check` on any changed JS/HTML script block.
 
 ## Output
 
-For each bug:
-- `Title`, `Severity` (P0–P2), `Owner` (AI-3/AI-4/AI-5)
-- `Where` — `file:line`
-- `Repro` — exact steps or command
-- `Expected` vs `Actual`
-- `Confidence` — high/medium/low
+- `Tickets done` — id + what changed.
+- `Files changed` — list.
+- `How verified` — command/test output (or say "not verified").
+- `Carry-over` — anything left.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+f7d987f AI bridge: team loop output
 702bee9 AI bridge: team loop output
 f9df7ac AI bridge: team loop output
 fb5430f AI bridge: team loop output
 e26e2f1 AI bridge: team loop output
-8dfde48 AI bridge: team loop output
 - Working tree changes:
-M blockman/scout-report.md
-?? agents/work/round-38/01-ai1-scout.md
+M blockman/ai2-outbox-reply.md
+ M blockman/ai2-report.md
+ M blockman/ai2-repro/README.md
+?? agents/work/round-38/02-ai2-bug.md
 - Seed task from user: Round 38: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-38/
@@ -220,6 +219,23 @@ Surveyed repository structure, entry points, shared asset folders, and sizes. Al
 2. `[P1] gameplay: Verify BedWars shop scroll handling and balance purchases → blockman/bedwars.html:120 → owner AI-3`
 3. `[P2] perf: Audit gui/ and textures/ for unused legacy art to maintain compact footprint → blockman/gui/:1 → owner AI-5`
 4. `[P2] navigation: Ensure back-to-menu navigation consistency across all minigames → blockman/games.html:30 → owner AI-2`
+
+SAFE
+
+
+### AI-2 Bug Hunter
+
+I have completed the bug hunter analysis for Round 38.
+
+## Changes
+- `blockman/ai2-report.md`: Created comprehensive bug hunter report detailing checks, asset verification, and tickets for AI-3 and AI-4.
+- `blockman/ai2-repro/README.md`: Created minimal reproduction steps for parkour touch controls and BedWars shop interaction.
+- `blockman/ai2-outbox-reply.md`: Staged report output for ingest.
+
+## Checks
+- Script syntax verification across all HTML game modes (`bedwars.html`, `parkour.html`, `index.html`, `games.html`, `tnt-tag.html`).
+- Asset link check: verified all `gui/`, `textures/`, `sounds/`, and `sky/` references exist and resolve under `blockman/`.
+- `node agents/loop.mjs --check`: Verified team loop state.
 
 SAFE
 
