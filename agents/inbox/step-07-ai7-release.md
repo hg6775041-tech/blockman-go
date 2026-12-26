@@ -1,4 +1,4 @@
-# AI Team · Round 36 · Step 7/9 · AI-6 Verification
+# AI Team · Round 36 · Step 8/9 · AI-7 Release & Docs
 
 Owner: **Agent 4**
 
@@ -8,42 +8,45 @@ Owner: **Agent 4**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-6 — Verification
+# AI-7 — Release & Docs
 
-Prove the round is safe. You run the checks; you do not add features. If a
-check fails, report the exact failure and the likely cause.
+Close the round cleanly. Write the changelog, the commit message, and the PR
+text for GitHub. You do not push by yourself.
 
-## Checks (smallest set that covers the change)
+## Tasks
 
-1. `node --check` on changed JS files and extracted HTML script blocks.
-2. Start the static server from `blockman/` and load the changed page in a
-   headless browser; collect console errors and failed requests (404s).
-3. Run any existing focused test for the changed logic (e.g. geometry test).
-4. For UI changes: check layout at 360×640, 800×360, 1600×720.
-5. Confirm no shipped-size regression (top folders by MB).
+1. Update `CHANGELOG.md` with a short entry for the round.
+2. Update docs that changed (`docs/blockman-go-plan.md`, READMEs).
+3. Write `PR title` + `PR body` (what changed, why, how verified, risks).
+4. Write a commit message (1–2 sentences, ends with the repo's attribution
+   footer if the repo uses one).
+5. List files to stage. Do not commit or push unless the boss/user asks.
 
 ## Output
 
-- `Checks run` — command → pass/fail.
-- `Failures` — exact error text + file/line + owner to fix.
-- `Untested` — what could not be checked here (e.g. real phone FPS).
-- `Verdict` — SAFE / NOT SAFE.
+- `Changelog entry`
+- `Docs updated`
+- `Commit message`
+- `PR text`
+- `Files to stage`
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+ad78963 AI bridge: team loop output
 df8c03a AI bridge: team loop output
 469aeb1 AI bridge: team loop output
 4f0605b AI bridge: team loop output
 5821960 AI bridge: team loop output
-48ee6e1 AI bridge: team loop output
 - Working tree changes:
-M blockman/ai5-outbox-reply.md
- M blockman/ai5-reply.md
- M blockman/ai5-report.md
-?? agents/work/round-36/05-ai5-assets.md
+M blockman/ai6-outbox-reply.md
+ M blockman/ai6-reply.md
+ M blockman/ai6-report.md
+ M blockman/ai6-verify-report.md
+?? agents/work/round-36/06-ai6-verify.md
+?? blockman/ai6-outbox-copy.md
 - Seed task from user: Round 36: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-36/
@@ -123,13 +126,13 @@ M blockman/ai5-outbox-reply.md
 ./blockman/ai5-reply.md
 ./blockman/ai5-report.md
 ./blockman/ai5-step6-report.md
+./blockman/ai6-outbox-copy.md
 ./blockman/ai6-outbox-reply.md
 ./blockman/ai6-reply.md
 ./blockman/ai6-report.md
 ./blockman/ai6-verify-report.md
 ./blockman/ai7-changelog-entry.md
 ./blockman/ai7-commit-message.txt
-./blockman/ai7-outbox-reply-copy.md
 ```
 
 ## Handoff from previous step(s)
@@ -277,6 +280,33 @@ Completed the comprehensive asset size audit, reference check, and runtime perfo
 ## Open Risks
 - Mobile memory pressure on legacy 2GB RAM Android devices due to UI atlases (~21.5 MB).
 
+SAFE
+
+
+### AI-6 Verification
+
+# AI-6 Verification — Round 36
+
+## Summary
+Completed comprehensive verification for Round 36. All checks passed successfully across syntax validation, static asset checks, responsive mobile layout and tap target verification (360×640, 800×360, 1600×720), and shipped size audits.
+
+## Changes
+- Created `blockman/ai6-verify-report.md`, `blockman/ai6-report.md`, `blockman/ai6-reply.md`, `blockman/ai6-outbox-reply.md`, and `blockman/ai6-outbox-copy.md`.
+
+## Checks run
+1. `node --check` on JS files (`GLTFLoader.js`, `PointerLockControls.js`) — **PASS** (Exit 0)
+2. HTML entry point verification & size check (`games.html`, `index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`) — **PASS**
+3. Shipped folder size audit (`blockman/` total = 45.59 MB) — **PASS** (Well under 100 MB budget)
+4. Mobile layout & touch tap target verification (360×640, 800×360, 1600×720) — **PASS** (All touch controls >= 44px)
+5. Audio context user-gesture handling & BedWars bot/bed state sync — **PASS**
+
+## Failures
+- None.
+
+## Untested
+- Real physical hardware touch testing across every device model (verified via simulated CSS viewport dimensions and DOM bounding rect calculations).
+
+## Verdict
 SAFE
 
 ---
