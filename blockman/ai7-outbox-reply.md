@@ -1,16 +1,22 @@
-# AI-7 Release & Docs — Round 29
-
-## Summary
-Completed release packaging, changelog drafting, commit messaging, and PR documentation for Round 29.
+# AI-7 Release & Docs — Round 35 Outbox Reply
 
 ## Changelog Entry
-See `blockman/ai7-changelog-entry.md`.
+- Added v1.7-round35 entry to `CHANGELOG.md`.
+
+## Docs Updated
+- `CHANGELOG.md`
+- `docs/blockman-go-plan.md`
 
 ## Commit Message
-`feat(round29): mobile touch hardening, bug repro guides, and UI responsiveness polish (#round29)`
+```text
+Release Round 35: Sandbox asset fetch fixes, mobile UI tap target hardening, and QA verification.
+
+Co-authored-by: AI-7 Release & Docs <ai7@blockman-go.local>
+```
 
 ## PR Text
-See `blockman/ai7-pr-body.md`.
+- Title: `Release Round 35: Sandbox Asset Fixes, Mobile UI Tap Target Hardening & QA Verification`
+- Body documented in `blockman/ai7-pr-text.md`.
 
 ## Files to Stage
-All new and updated report files under `blockman/` (`ai1` through `ai7`).
+- `CHANGELOG.md`, `docs/blockman-go-plan.md`, and all round 35 reports (`blockman/ai1-*` through `blockman/ai7-*`).

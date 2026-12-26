@@ -1,0 +1,3 @@
+Release Round 35: Sandbox asset fetch fixes, mobile UI tap target hardening, and QA verification.
+
+Co-authored-by: AI-7 Release & Docs <ai7@blockman-go.local>

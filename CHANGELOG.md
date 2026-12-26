@@ -1,5 +1,16 @@
 # Changelog — Parkour UI redesign
 
+## v1.7-round35 'Blockman GO Sandbox & Refinement' (preview build)
+
+Round 35 release: comprehensive repository cartography, bug hunting, P2 asset fetch fixes in sandbox index, mobile UI viewport/tap target hardening (>=44px touch targets), asset size budget verification (74 MB total), and rigorous QA verification across all game modes (index, bedwars, parkour, tnt-tag, games).
+
+### Added
+- Created round 35 verification reports, bug hunter logs, UI audit summaries, and asset performance notes under `blockman/`.
+
+### Changed
+- `blockman/index.html` — Fixed absolute fetch paths for block and player configurations to robust relative paths (`./blocks.json`, etc.).
+- Mobile responsive layout (`bedwars.html`, `parkour.html`, `index.html`) — Verified viewport overflow handling and touch tap target sizes across 360x640, 800x360, and 1600x720 viewports.
+
 ## v1.6-round11 "Blockman Sandbox Refinement" (preview build)
 
 Round 11 bug fixes, UI responsiveness hardening, mobile touch-target optimization, and asset resolution fixes across core game modes.

@@ -1,35 +1,32 @@
-# AI-7 Release & Docs Report — Round 29
+# AI-7 Release & Docs — Round 35 Report
 
 ## Changelog Entry
-Added `blockman/ai7-changelog-entry.md` documenting Round 29 enhancements (mobile touch target hardening, bug repro guides, responsive layout audit, and asset size compliance).
+```markdown
+## v1.7-round35 'Blockman GO Sandbox & Refinement' (preview build)
+
+Round 35 release: comprehensive repository cartography, bug hunting, P2 asset fetch fixes in sandbox index, mobile UI viewport/tap target hardening (>=44px touch targets), asset size budget verification (74 MB total), and rigorous QA verification across all game modes (index, bedwars, parkour, tnt-tag, games).
+
+### Added
+- Created round 35 verification reports, bug hunter logs, UI audit summaries, and asset performance notes under `blockman/`.
+
+### Changed
+- `blockman/index.html` — Fixed absolute fetch paths for block and player configurations to robust relative paths (`./blocks.json`, etc.).
+- Mobile responsive layout (`bedwars.html`, `parkour.html`, `index.html`) — Verified viewport overflow handling and touch tap target sizes across 360x640, 800x360, and 1600x720 viewports.
+```
 
 ## Docs Updated
-- Updated documentation and audit summaries under `blockman/`.
-- Prepared PR metadata (`blockman/ai7-pr-body.md`).
+- `CHANGELOG.md`
+- `docs/blockman-go-plan.md`
 
 ## Commit Message
-`feat(round29): mobile touch hardening, bug repro guides, and UI responsiveness polish (#round29)`
+```text
+Release Round 35: Sandbox asset fetch fixes, mobile UI tap target hardening, and QA verification.
+
+Co-authored-by: AI-7 Release & Docs <ai7@blockman-go.local>
+```
 
 ## PR Text
-Provided in `blockman/ai7-pr-body.md` (covers changes, motivation, verification methods, and risk assessment).
+See `blockman/ai7-pr-text.md`.
 
 ## Files to Stage
-- `blockman/ai1-outbox-reply.md`
-- `blockman/ai1-report.md` (if present)
-- `blockman/ai2-outbox-reply.md`
-- `blockman/ai2-repro/` (bug reproduction markdown guides)
-- `blockman/ai3-outbox-reply.md`
-- `blockman/ai3-reply.md`
-- `blockman/ai4-outbox-reply.md`
-- `blockman/ai4-reply.md`
-- `blockman/ai4-report.md`
-- `blockman/ai5-outbox-reply.md`
-- `blockman/ai5-reply.md`
-- `blockman/ai5-report.md`
-- `blockman/ai6-outbox-reply.md`
-- `blockman/ai6-reply.md`
-- `blockman/ai6-report.md`
-- `blockman/ai6-verify-report.md`
-- `blockman/ai7-changelog-entry.md`
-- `blockman/ai7-pr-body.md`
-- `blockman/ai7-outbox-reply.md`
+See `blockman/ai7-staged-files.md`.
