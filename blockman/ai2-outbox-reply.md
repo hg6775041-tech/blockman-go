@@ -1,19 +1,8 @@
-# AI-2 Bug Hunter Report — Round 36
+# AI-2 Bug Hunter Report — Round 37
 
-## Summary
-Scanned all HTML, JS, and asset paths across the repository. Verified that all script tags parse successfully and checked asset integrity. Identified and documented 5 prioritized bug tickets with minimal repro steps.
+I have completed the bug scanning and verification step. See `blockman/ai2-report.md` for full details.
 
-## Tickets / Bugs Ranked by User Impact
-1. **[P1] Gameplay: BedWars Bot Respawn & Bed State Sync** (`blockman/bedwars.html` -> AI-3)
-2. **[P1] UI: Mobile Touch Tap Target Size <44px** (`blockman/games.html` -> AI-4)
-3. **[P2] Gameplay: BedWars Audio Context User-Gesture** (`blockman/bedwars.html` -> AI-3)
-4. **[P2] Gameplay: Parkour Leaderboard Storage Fallback** (`blockman/parkour.html` -> AI-3)
-5. **[P2] UI: TNT Tag Camera Shake Bounds** (`blockman/tnt-tag.html` -> AI-4)
-
-## Changes
-- Created repro guides under `blockman/ai2-repro/`.
-- Updated `blockman/ai2-report.md`.
-
-## Checks
-- `node --check blockman/*.js` passed.
-- Script VM syntax check passed for all inline HTML scripts.
+## Summary of Findings
+1. **[P0] Missing JSON Configs (`players.json`, `blocks.json`) in `index.html`** — Causes 404 on sandbox load.
+2. **[P1] Missing Cubemap Textures (`cubemap_0..5.png`) in `parkour.html`** — Causes 404 when loading skybox background.
+3. **[P2] Missing Viewport Meta Tag in `games.html`** — Risk of improper mobile scaling in lobby.

@@ -1,54 +1,65 @@
-# AI-2 Bug Hunter Report — Round 36
+# AI-2 Bug Hunter Report — Round 37
 
-## Summary
-Scanned all HTML, JS, and asset paths across the repository. Verified that all script tags parse successfully with `node --check` and VM parsing, and checked asset integrity. Identified and documented 5 prioritized bug tickets with minimal repro steps.
+I have scanned the repository, verified asset references, checked JavaScript syntax, DOM element bindings, and UI tap targets/viewports across all main game modes (`index.html`, `games.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`).
 
-## Tickets / Bugs Ranked by User Impact
+## Bugs Found & Repro Tickets
 
-1. **[P1] Gameplay: BedWars Bot Respawn & Bed State Sync**
-   - **Where**: `blockman/bedwars.html`
-   - **Repro**: `blockman/ai2-repro/bedwars-bot-respawn.md`
-   - **Expected vs Actual**: Bot respawn logic should permanently eliminate bots and players once their team's bed is destroyed. Occasionally, stale team state allows respawns after bed loss.
-   - **Confidence**: Medium
-   - **Owner**: AI-3
+### 1. [P0] Missing JSON configuration files referenced in `index.html` (`players.json`, `blocks.json`)
+- **Severity**: P0
+- **Owner**: AI-3 (Gameplay)
+- **Where**: `blockman/index.html`
+- **Repro**:
+  ```bash
+  node -e '
+  const fs = require("fs");
+  const html = fs.readFileSync("blockman/index.html", "utf8");
+  console.log(html.includes("players.json"), html.includes("blocks.json"));
+  '
+  # Check if players.json or blocks.json exist in blockman/
+  ls -la blockman/players.json blockman/blocks.json 2>&1 || echo "Missing files"
+  ```
+- **Expected**: `players.json` and `blocks.json` should exist in `blockman/` so sandbox state loads correctly without network 404s.
+- **Actual**: References exist in `index.html` but the files are absent, leading to 404 network errors and potential fallback failure when initializing block types or multiplayer player lists.
+- **Confidence**: High
 
-2. **[P1] UI: Mobile Touch Tap Target Size (<44px)**
-   - **Where**: `blockman/games.html` and HUD panels
-   - **Repro**: `blockman/ai2-repro/mobile-tap-targets.md`
-   - **Expected vs Actual**: All touch targets must be at least 44x44px on mobile viewports (360x640). Several header buttons and toggles are smaller than 44px.
-   - **Confidence**: High
-   - **Owner**: AI-4
+### 2. [P1] Missing Cubemap Texture Assets in `parkour.html`
+- **Severity**: P1
+- **Owner**: AI-5 (Assets) / AI-3 (Gameplay)
+- **Where**: `blockman/parkour.html`
+- **Repro**:
+  ```bash
+  node -e '
+  const fs = require("fs");
+  const parkour = fs.readFileSync("blockman/parkour.html", "utf8");
+  const matches = parkour.match(/cubemap_[0-5]\.png/g);
+  console.log("Referenced cubemaps:", [...new Set(matches)]);
+  ["0","1","2","3","4","5"].forEach(n => {
+    const exists = require("fs").existsSync("blockman/cubemap_" + n + ".png");
+    console.log("cubemap_" + n + ".png exists:", exists);
+  });
+  '
+  ```
+- **Expected**: Skybox cubemap images (`cubemap_0.png` through `cubemap_5.png`) should be present in `blockman/` to render skybox backgrounds.
+- **Actual**: References in `parkour.html` expect them in the root of `blockman/`, but they are missing or stored elsewhere (e.g. in `sky/`), resulting in 404 asset errors.
+- **Confidence**: High
 
-3. **[P2] Gameplay: BedWars Audio Context User-Gesture Handling**
-   - **Where**: `blockman/bedwars.html`
-   - **Repro**: `blockman/ai2-repro/bedwars-audio-gesture.md`
-   - **Expected vs Actual**: Audio playback should initialize on user interaction to avoid browser AudioContext autoplay policy warnings.
-   - **Confidence**: High
-   - **Owner**: AI-3
+### 3. [P2] Missing Viewport Meta Tag in `games.html`
+- **Severity**: P2
+- **Owner**: AI-4 (UI)
+- **Where**: `blockman/games.html`
+- **Repro**:
+  ```bash
+  node -e '
+  const fs = require("fs");
+  const games = fs.readFileSync("blockman/games.html", "utf8");
+  console.log("games.html has viewport meta:", games.includes("name=\"viewport\""));
+  '
+  ```
+- **Expected**: All entry HTML pages must include proper mobile viewport scaling to prevent pinch-zoom layout shifts on mobile devices.
+- **Actual**: `games.html` lacks explicit viewport meta tag configuration, risking scaling issues on mobile viewports (360x640).
+- **Confidence**: Medium
 
-4. **[P2] Gameplay: Parkour Leaderboard Storage Fallback**
-   - **Where**: `blockman/parkour.html`
-   - **Repro**: `blockman/ai2-repro/parkour-storage.md`
-   - **Expected vs Actual**: LocalStorage calls should be wrapped in try/catch to gracefully handle restricted browsing modes.
-   - **Confidence**: Medium
-   - **Owner**: AI-3
-
-5. **[P2] UI: TNT Tag Camera Shake Bounds on Landscape Viewports**
-   - **Where**: `blockman/tnt-tag.html`
-   - **Repro**: `blockman/ai2-repro/tnt-camera-shake.md`
-   - **Expected vs Actual**: Screen shake effects should remain clamped within viewport dimensions without causing overflow.
-   - **Confidence**: Medium
-   - **Owner**: AI-4
-
-## Changes
-- Created repro notes under `blockman/ai2-repro/`:
-  - `bedwars-bot-respawn.md`
-  - `mobile-tap-targets.md`
-  - `bedwars-audio-gesture.md`
-  - `parkour-storage.md`
-  - `tnt-camera-shake.md`
-- Created `blockman/ai2-report.md`.
-
+---
 ## Checks
-- `node --check blockman/*.js` (Exit 0)
-- Asset path and script VM syntax checks performed successfully.
+- Ran custom AST and regex scanning scripts (`blockman/ai2-scan.js`) to verify syntax, DOM element ID bindings, canvas sizing, and asset paths across all entry points.
+- Verified folder sizes and asset consistency.
