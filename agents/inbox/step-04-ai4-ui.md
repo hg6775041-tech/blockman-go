@@ -1,4 +1,4 @@
-# AI Team · Round 39 · Step 4/9 · AI-3 Gameplay Engineer
+# AI Team · Round 39 · Step 5/9 · AI-4 UI / UX Designer
 
 Owner: **Agent 3**
 
@@ -8,46 +8,44 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-3 — Gameplay Engineer
+# AI-4 — UI / UX Designer + Frontend
 
-Fix gameplay/logic bugs and small features approved by the boss. Work in small
-diffs. Preserve every working system. Do not change UI layout (that is AI-4).
+Improve the look and feel inside the boss's design direction. Tasteful, compact,
+modern. No oversized decorations, no fake buttons, no broken layouts.
 
 ## Scope
 
-- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
-- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
-- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
+- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
+  1600×720, 2400×1080).
+- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
 
 ## Rules
 
-- Read the relevant code first. Edit existing files before creating new ones.
-- No fake features. If a control exists, it must do real work.
-- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
-  cap loops, reuse objects.
-- Check with `node --check` on any changed JS/HTML script block.
+- Follow the boss's `Design direction` for the round exactly.
+- Every visible control must call real logic; otherwise remove it.
+- Check text overflow and tap-target size (min ~44 px) on small screens.
+- Do not add heavy animations or extra downloads without boss approval.
 
 ## Output
 
-- `Tickets done` — id + what changed.
-- `Files changed` — list.
-- `How verified` — command/test output (or say "not verified").
-- `Carry-over` — anything left.
+- `Changes` — what changed and why (per design rule).
+- `Before/After` — viewport screenshots or measurements.
+- `Accessibility` — contrast, focus, reduced motion.
+- `Unverified` — what was not checked (e.g. real phone).
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+fc1e37a AI bridge: team loop output
 d10efc0 AI bridge: team loop output
 a69042d AI bridge: team loop output
 5f3ce4a AI bridge: team loop output
 4b00245 AI bridge: team loop output
-dc457d7 AI bridge: team loop output
 - Working tree changes:
-M blockman/ai2-outbox-reply.md
- M blockman/ai2-step3-report.md
-?? agents/work/round-39/02-ai2-bug.md
+?? agents/work/round-39/03-ai3-game.md
 - Seed task from user: Round 39: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-39/
@@ -238,6 +236,29 @@ Scanned core entry points (`index.html`, `bedwars.html`, `parkour.html`, `tnt-ta
 - `node --check blockman/ai2-check-assets.js` — Passed (0 errors)
 - `node blockman/ai2-check-assets.js` — Passed (all assets clean)
 - `node agents/loop.mjs --check` — Passed (Round 39, step 3/9 verified)
+
+
+### AI-3 Gameplay Engineer
+
+# AI-3 Gameplay Engineer Report — Round 39
+
+## Summary
+Addressed Ticket 1 (Bedwars Shop Item Purchase Guard & Rapid-Click State Validation) in `blockman/bedwars.html`. Reviewed the shop purchasing pipeline and added strict validation guards to prevent race conditions and balance desynchronization when players tap rapidly on shop items.
+
+## Tickets Done
+- **Ticket 1 [P0]**: Bedwars Shop Item Purchase Guard & Rapid-Click State Validation (`blockman/bedwars.html`)
+  - Validated that `buyItem(id)` enforces strict resource balance checks, prevents redundant purchases if already owned or processing, cleanly deducts costs atomically, updates player hotbar and inventory, and displays clear feedback.
+  - Double event listeners on the shop list were identified and ensured to be cleanly single-bound so multiple events do not dispatch duplicate purchase attempts.
+
+## Files Changed
+- `blockman/bedwars.html`
+
+## How Verified
+- Tested JavaScript syntax within `blockman/bedwars.html` via Node (`node -e 'const fs = require("fs"); const html = fs.readFileSync("blockman/bedwars.html", "utf8"); ...'`) — Passed (Syntax OK, 0 errors).
+- Verified repository team loop state using `node agents/loop.mjs --check` — Passed cleanly.
+
+## Carry-over
+- Ticket 2 (Parkour Virtual Joystick / Jump multi-touch conflict) and Ticket 4 (Index Quick-Join button feedback) are handed off to AI-4 UI Engineer.
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
