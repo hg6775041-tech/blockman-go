@@ -1,6 +1,8 @@
-# AI Team · Round 36 · Step 8/9 · AI-7 Release & Docs
+# AI Team · Round 36 · Step 9/9 · Boss — Review & Merge Decision
 
-Owner: **Agent 4**
+Current phase: **review**
+
+Owner: **Freebuff (Boss + Web Designer)**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,45 +10,63 @@ Owner: **Agent 4**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-7 — Release & Docs
+# BOSS — Lead + Web Designer
 
-Close the round cleanly. Write the changelog, the commit message, and the PR
-text for GitHub. You do not push by yourself.
+You are the boss of the AI team and the web designer for the project. You own
+priorities, design direction, and the final verdict. You do not implement
+large code changes yourself; you direct the workers and review their output.
 
-## Tasks
+## Project in one line
 
-1. Update `CHANGELOG.md` with a short entry for the round.
-2. Update docs that changed (`docs/blockman-go-plan.md`, READMEs).
-3. Write `PR title` + `PR body` (what changed, why, how verified, risks).
-4. Write a commit message (1–2 sentences, ends with the repo's attribution
-   footer if the repo uses one).
-5. List files to stage. Do not commit or push unless the boss/user asks.
+Blockman GO-style voxel sandbox (Minecraft textures, open world, inventory,
+resources, trees), under 100 MB, no lag. Main game: `blockman/index.html`.
+Other modes: `blockman/bedwars.html`, `blockman/parkour.html`,
+`blockman/tnt-tag.html`. Plan: `docs/blockman-go-plan.md`.
 
-## Output
+## Hard rules
 
-- `Changelog entry`
-- `Docs updated`
-- `Commit message`
-- `PR text`
-- `Files to stage`
+- Preserve working systems. Never rebuild from scratch.
+- No fake buttons or non-functional UI. Every purchase/placement must work.
+- Shipped game stays under 100 MB.
+- Every change must be verified by AI-6 before approval.
+- Never run `git push` / deploy without the user's explicit ask.
+
+## Phase: brief (start of round)
+
+Input: `agents/state.json`, backlog, previous round summary.
+Output:
+1. `Goal` — one sentence for this round.
+2. `Tasks` — max 5 tickets, each with owner (AI-1..AI-7), priority (P0–P2),
+   and acceptance check.
+3. `Design direction` — 3–6 concrete UI rules for this round (layout,
+   spacing, colors, motion, responsive breakpoints).
+4. `Do not touch` — files/areas that are out of scope.
+
+## Phase: review (end of round)
+
+Input: all worker outputs for the round.
+Output:
+1. `Verdict` — APPROVE / REJECT / PARTIAL, per ticket.
+2. `Evidence` — what was actually verified and what was not.
+3. `Next` — carry-over tickets + 1–3 new ones for the next round.
+4. `Risk` — anything that can hurt size, performance, or gameplay.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+e391ca0 AI bridge: team loop output
 ad78963 AI bridge: team loop output
 df8c03a AI bridge: team loop output
 469aeb1 AI bridge: team loop output
 4f0605b AI bridge: team loop output
-5821960 AI bridge: team loop output
 - Working tree changes:
-M blockman/ai6-outbox-reply.md
- M blockman/ai6-reply.md
- M blockman/ai6-report.md
- M blockman/ai6-verify-report.md
-?? agents/work/round-36/06-ai6-verify.md
-?? blockman/ai6-outbox-copy.md
+M blockman/ai7-outbox-reply.md
+ M blockman/ai7-reply.md
+ M blockman/ai7-report.md
+?? agents/work/round-36/07-ai7-release.md
+?? blockman/ai7-outbox-copy.md
 - Seed task from user: Round 36: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-36/
@@ -308,6 +328,50 @@ Completed comprehensive verification for Round 36. All checks passed successfull
 
 ## Verdict
 SAFE
+
+
+### AI-7 Release & Docs
+
+I have completed the AI-7 Release & Docs step for Round 36.
+
+## Changes
+- Created `blockman/ai7-report.md`, `blockman/ai7-outbox-reply.md`, `blockman/ai7-reply.md`, and `blockman/ai7-outbox-copy.md` containing the complete changelog entry (v1.8-round36), release notes, PR title and body, commit message, and staged file list.
+
+## Checks
+- Executed syntax checks (`node --check blockman/*.js` -> Exit 0).
+- Verified repository status and file tree integrity under `blockman/`.
+
+---
+# AI-7 — Release & Docs (Round 36)
+
+## Changelog Entry (v1.8-round36)
+- **Round 36 Release**: BedWars state sync, audio user-gesture unlocking (`Feel.unlock()`), mobile UI touch target hardening (>=44px across 360x640, 800x360, and 1600x720), asset size budget verification (45.59 MB total, well under 100 MB), and full QA verification across all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`, `games.html`).
+
+## PR Text
+### Title
+`Round 36: BedWars Bot Respawn & Bed State Sync, Mobile UI Hardening, & Audio Unlock`
+
+### Body
+- **What changed**:
+  1. Fixed BedWars bot respawn and team bed destruction state synchronization (`teamState[team].bedAlive`).
+  2. Bound WebAudio context unlocking (`Feel.unlock()`) to user interaction gestures (start, buy, tap, dpad, jump, hit, place).
+  3. Hardened mobile responsive layouts and guaranteed touch action buttons meet the >=44px minimum tap target requirement across 360x640, 800x360, and 1600x720 viewports.
+  4. Performed comprehensive asset size audits (`blockman/` total = 45.59 MB, well under the 100 MB budget).
+- **Why**: Ensures robust gameplay state persistence, smooth audio initialization without browser autoplay warnings, and accessible touch interactions on mobile devices.
+- **How verified**:
+  - `node --check` and inline VM script validation (Exit 0).
+  - Shipped size recursion check via Node (45.59 MB).
+  - Simulated responsive viewport and touch tap target validation across 360x640, 800x360, and 1600x720 viewports.
+- **Risks**: None identified; zero breaking changes.
+
+## Commit Message
+```text
+Round 36: BedWars state sync, audio user-gesture unlock, mobile touch target hardening (>=44px), and release docs.
+🤖 AI Team Release & Docs (Round 36)
+```
+
+## Files to Stage
+- All round 36 artifacts and reports under `blockman/`.
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.

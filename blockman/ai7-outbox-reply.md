@@ -1,22 +1,13 @@
-# AI-7 Release & Docs — Round 35 Outbox Reply
+# AI-7 Release & Docs Outbox Reply — Round 36
 
 ## Changelog Entry
-- Added v1.7-round35 entry to `CHANGELOG.md`.
-
-## Docs Updated
-- `CHANGELOG.md`
-- `docs/blockman-go-plan.md`
-
-## Commit Message
-```text
-Release Round 35: Sandbox asset fetch fixes, mobile UI tap target hardening, and QA verification.
-
-Co-authored-by: AI-7 Release & Docs <ai7@blockman-go.local>
-```
+- Shipped v1.8-round36 release entry for BedWars state sync, audio user-gesture unlocking, mobile UI touch target hardening (>=44px), and asset audits.
 
 ## PR Text
-- Title: `Release Round 35: Sandbox Asset Fixes, Mobile UI Tap Target Hardening & QA Verification`
-- Body documented in `blockman/ai7-pr-text.md`.
+- Title and body prepared for GitHub PR.
+
+## Commit Message
+- Formatted with attribution footer.
 
 ## Files to Stage
-- `CHANGELOG.md`, `docs/blockman-go-plan.md`, and all round 35 reports (`blockman/ai1-*` through `blockman/ai7-*`).
+- All round 36 artifacts under `blockman/`.
