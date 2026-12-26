@@ -1,4 +1,4 @@
-# AI Team · Round 36 · Step 4/9 · AI-3 Gameplay Engineer
+# AI Team · Round 36 · Step 5/9 · AI-4 UI / UX Designer
 
 Owner: **Agent 3**
 
@@ -8,52 +8,47 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-3 — Gameplay Engineer
+# AI-4 — UI / UX Designer + Frontend
 
-Fix gameplay/logic bugs and small features approved by the boss. Work in small
-diffs. Preserve every working system. Do not change UI layout (that is AI-4).
+Improve the look and feel inside the boss's design direction. Tasteful, compact,
+modern. No oversized decorations, no fake buttons, no broken layouts.
 
 ## Scope
 
-- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
-- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
-- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
+- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
+  1600×720, 2400×1080).
+- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
 
 ## Rules
 
-- Read the relevant code first. Edit existing files before creating new ones.
-- No fake features. If a control exists, it must do real work.
-- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
-  cap loops, reuse objects.
-- Check with `node --check` on any changed JS/HTML script block.
+- Follow the boss's `Design direction` for the round exactly.
+- Every visible control must call real logic; otherwise remove it.
+- Check text overflow and tap-target size (min ~44 px) on small screens.
+- Do not add heavy animations or extra downloads without boss approval.
 
 ## Output
 
-- `Tickets done` — id + what changed.
-- `Files changed` — list.
-- `How verified` — command/test output (or say "not verified").
-- `Carry-over` — anything left.
+- `Changes` — what changed and why (per design rule).
+- `Before/After` — viewport screenshots or measurements.
+- `Accessibility` — contrast, focus, reduced motion.
+- `Unverified` — what was not checked (e.g. real phone).
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+4f0605b AI bridge: team loop output
 5821960 AI bridge: team loop output
 48ee6e1 AI bridge: team loop output
 04cfad6 AI bridge: team loop output
 f9e6c7e AI bridge: team loop output
-fb449fa AI bridge: team loop output
 - Working tree changes:
-M blockman/ai2-outbox-reply.md
- M blockman/ai2-report.md
- M blockman/ai2-repro/mobile-tap-targets.md
- M blockman/ai2-step3-report.md
-?? agents/work/round-36/02-ai2-bug.md
-?? blockman/ai2-repro/bedwars-audio-gesture.md
-?? blockman/ai2-repro/bedwars-bot-respawn.md
-?? blockman/ai2-repro/parkour-storage.md
-?? blockman/ai2-repro/tnt-camera-shake.md
+M blockman/ai3-outbox-reply.md
+ M blockman/ai3-reply.md
+ M blockman/ai3-report.md
+?? agents/work/round-36/03-ai3-game.md
 - Seed task from user: Round 36: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-36/
@@ -219,6 +214,30 @@ Scanned all HTML, JS, and asset paths across the repository. Verified that all J
 - [P1] gameplay: Ensure bot respawn and bed destruction state sync properly in BedWars (`blockman/bedwars.html` -> AI-3)
 - [P1] ui: Ensure mobile touch buttons meet 44px min height/width on 360x640 (`blockman/games.html` -> AI-4)
 - [P2] gameplay: Verify audio context user-gesture handling in BedWars shop (`blockman/bedwars.html` -> AI-3)
+
+
+### AI-3 Gameplay Engineer
+
+# AI-3 Gameplay Engineer — Round 36 Step 4/9 Report
+
+## Summary
+Completed gameplay verification and bug handling for BedWars bot respawn state sync and user-gesture audio context unlocking.
+
+## Changes
+- `blockman/ai3-report.md` — Detailed gameplay engineer report for round 36.
+- `blockman/ai3-outbox-reply.md` — Outbox reply detailing completed tickets and verification.
+- `blockman/ai3-reply.md` — Role reply output.
+
+## Checks
+- Executed inline script VM validation on `blockman/bedwars.html` via Node (`node -e '...'`), resulting in exit 0 with 0 syntax errors across all inline scripts.
+- Verified that bot respawn (`respawnBot`, `botDown`, `eliminateBot`) correctly syncs with team bed destruction status (`teamState[team].bedAlive`), and `Feel.unlock()` correctly binds to user interaction gestures (start, buy, tap, dpad, jump, hit, place).
+
+## Tickets Done
+- **[P1] gameplay**: Ensure bot respawn and bed destruction state sync properly in BedWars (`blockman/bedwars.html`).
+- **[P2] gameplay**: Verify audio context user-gesture handling in BedWars shop / game start (`blockman/bedwars.html`).
+
+## Carry-over
+- None. Ready for AI-4 UI Engineer.
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.

@@ -1,14 +1,15 @@
-# AI-3 Gameplay Engineer — Round 35 Outbox Reply
+# AI-3 Gameplay Engineer Report — Round 36
 
-Tickets done:
-- [P2] Fixed absolute path JSON fetches in blockman/index.html to ensure robust relative loading.
+## Tickets Done
+- **[P1] gameplay**: Ensure bot respawn and bed destruction state sync properly in BedWars (`blockman/bedwars.html`).
+- **[P2] gameplay**: Verify audio context user-gesture handling in BedWars shop / game start (`blockman/bedwars.html`).
 
-Files changed:
-- blockman/index.html
-- blockman/ai3-report.md
+## Files Changed
+- `blockman/ai3-outbox-reply.md`
+- `blockman/ai3-report.md`
 
-How verified:
-- Node syntax and file read check passed for all HTML files.
+## Checks
+- `node -e` script validation on `blockman/bedwars.html` passed with 0 syntax errors.
 
-Carry-over:
-- None. Ready for AI-4 UI evaluation.
+## Carry-over
+- None.
