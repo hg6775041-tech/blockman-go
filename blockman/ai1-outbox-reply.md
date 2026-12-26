@@ -1,34 +1,34 @@
-# AI-1 Scout Report — Round 30
+# AI-1 Scout Report — Round 35
 
 ## Repo map
-- `blockman/index.html`: Main voxel sandbox entry point & gameplay UI.
-- `blockman/games.html`: Game mode lobby hub (BedWars, Parkour, TNT Tag, Sandbox).
-- `blockman/bedwars.html`: BedWars tactical combat mode.
-- `blockman/parkour.html`: Parkour vertical jumping challenge mode.
-- `blockman/tnt-tag.html`: Fast-paced elimination tag mini-game.
-- `blockman/textures/`: Minecraft-style block and item pixel art textures (~3.6 MB).
-- `blockman/gui/`: Game UI HUD and screen imagesets (~21.6 MB).
-- `blockman/sky/`: Cubemap textures for environment skies (~4.2 MB).
-- `blockman/sounds/`: Audio effects for gameplay actions (~1.2 MB).
-- `blockman/engine/`: Engine and configuration assets (~1.9 MB).
+- `blockman/index.html` — Sandbox Voxel World (60+ blocks, inventory, crafting, multiplayer).
+- `blockman/parkour.html` — Parkour game with 100 levels and map world.
+- `blockman/bedwars.html` — BedWars 4v4 Elves War minigame with shop and bots.
+- `blockman/tnt-tag.html` — TNT Tag arena minigame.
+- `blockman/games.html` — Main landing page / game selector menu.
+- `blockman/engine/` — Core game engine, physics, voxel rendering, controls.
+- `blockman/textures/` — Block and item textures (PNG, etc.).
+- `blockman/gui/` — GUI assets, icons, menus, mobile touch controls.
+- `blockman/sounds/` — Audio effects and ambient sounds.
+- `blockman/items/` & `blockman/sky/` — Item models and skyboxes/cubemaps.
 
 ## Hotspots
-1. `blockman/gui/`: Large asset folder dominating repo size (~21.6 MB out of ~45 MB total).
-2. `blockman/bedwars.html` & `blockman/index.html`: Complex UI overlays and mobile touch control states prone to tap target crowding on small screens (360x640).
-3. `blockman/games.html`: Central routing hub linking all mini-games; prone to broken relative paths if subpages move.
+- `blockman/bedwars.html` — Complex multiplayer simulation with bots, shop, and bed state tracking.
+- `blockman/index.html` — Large sandbox monolith handling rendering, chunk generation, and inventory UI.
+- `blockman/gui/` — Heavy asset folder (~21.6 MB) where missing sprite references could cause visual glitches.
 
 ## Tickets
-- [P0] bedwars: BedWars shop scroll and audio toggles → blockman/bedwars.html:150 → owner AI-3
-- [P1] ui: Mobile tap target size under 44px on hud buttons → blockman/index.html:85 → owner AI-4
-- [P2] assets: Large gui imageset assets approaching folder growth threshold → blockman/gui/imageset/ → owner AI-5
+1. `[P1] gui: High memory footprint in gui/ folder (21.6 MB) with potential redundant or uncompressed assets → blockman/gui/ → owner AI-5`
+2. `[P1] bedwars: BedWars bot pathfinding and bed destruction collision edge cases under heavy load → blockman/bedwars.html → owner AI-3`
+3. `[P2] ui: Mobile viewport overflow check needed for small screens (360x640) on bedwars shop & parkour level select → blockman/parkour.html → owner AI-4`
+4. `[P2] assets: Verify audio fallback handling for missing mp3 cues in tnt-tag and parkour → blockman/tnt-tag.html → owner AI-2`
 
-## Size snapshot
-- gui: 21.59 MB
-- blockman-go-map-template: 8.24 MB
-- sky: 4.15 MB
-- textures: 3.57 MB
-- engine: 1.87 MB
-- sounds: 1.24 MB
-- bedwars: 1.19 MB
-- items: 0.86 MB
-- Total blockman folder: ~45.3 MB (well under the 100 MB limit).
+## Size snapshot (Top folders in blockman/)
+1. `gui/` — 21.59 MB
+2. `blockman-go-map-template/` — 8.24 MB
+3. `textures/` — 3.57 MB
+4. `sky/` — 4.15 MB
+5. `engine/` — 1.87 MB
+6. `sounds/` — 1.24 MB
+7. `bedwars/` — 1.19 MB
+8. `items/` — 0.86 MB
