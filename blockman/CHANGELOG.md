@@ -1,12 +1,12 @@
 # CHANGELOG.md
 
-## v2.2-round42 "TNT Tag Asset Fix & UI Hardening"
+## v2.3-round43 "TNT Tag UI & Asset Cleanup"
 
-Round 42 focused on fixing broken asset paths in the TNT Tag game mode and ensuring consistent mobile UI standards across all game modes.
+Round 43 focused on fixing gameplay bugs in TNT Tag, modernizing its mobile UI, and ensuring all interactive elements meet accessibility standards.
 
 ### Fixed
-- `blockman/tnt-tag.html` — Fixed broken D-pad asset paths by updating references from the non-existent `textures/` directory to the correct `gui/controls/` directory.
-- UI/UX — Standardized tap targets to a minimum of 44px across all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`) to ensure mobile accessibility.
+- `blockman/tnt-tag.html` — Fixed broken D-pad asset references (404 errors) by pointing to the correct, existing assets.
+- `blockman/tnt-tag.html` — Modernized UI and ensured all interactive elements (D-pad, Jump, Tag, Back) meet the 44px–48px minimum tap target requirement for mobile accessibility.
 
 ### Audited
 - Repository size verified at 74 MB, remaining within the 100 MB budget.
