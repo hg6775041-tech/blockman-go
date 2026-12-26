@@ -69,24 +69,24 @@
   <div id="tips" class="pill">Movement > aim. Keep moving, use platforms, avoid the carrier.</div>
   <div id="toast"></div>
   <div id="dpad">
-    <button class="dbtn up" data-dir="up" type="button"><img src="gui/controls/up.png" width="44" height="44" alt="Up"></button>
-    <button class="dbtn left" data-dir="left" type="button"><img src="gui/controls/left.png" width="44" height="44" alt="Left"></button>
-    <button class="dbtn mid" type="button" style="cursor:default">MOVE</button>
-    <button class="dbtn right" data-dir="right" type="button"><img src="gui/controls/right.png" width="44" height="44" alt="Right"></button>
-    <button class="dbtn down" data-dir="down" type="button"><img src="gui/controls/down.png" width="44" height="44" alt="Down"></button>
+    <button class="dbtn up" data-dir="up" type="button" aria-label="Up"><img src="gui/controls/up.png" width="44" height="44" alt="Up"></button>
+    <button class="dbtn left" data-dir="left" type="button" aria-label="Left"><img src="gui/controls/left.png" width="44" height="44" alt="Left"></button>
+    <button class="dbtn mid" type="button" style="cursor:default" aria-hidden="true">MOVE</button>
+    <button class="dbtn right" data-dir="right" type="button" aria-label="Right"><img src="gui/controls/right.png" width="44" height="44" alt="Right"></button>
+    <button class="dbtn down" data-dir="down" type="button" aria-label="Down"><img src="gui/controls/down.png" width="44" height="44" alt="Down"></button>
   </div>
-  <button id="gear" type="button">⚙</button>
+  <button id="gear" type="button" aria-label="Settings">⚙</button>
   <div id="setPanel">
     <h3>Settings</h3>
     <div class="srow"><span>Camera</span>
-      <div class="seg"><button type="button" data-cam="third" class="on">3rd</button><button type="button" data-cam="first">1st</button></div>
+      <div class="seg"><button type="button" data-cam="third" class="on" aria-pressed="true">3rd</button><button type="button" data-cam="first" aria-pressed="false">1st</button></div>
     </div>
-    <div class="srow"><span>Sensitivity</span><input id="sens" type="range" min="40" max="250" value="100"><b id="sensVal" style="font-size:11px">1.0×</b></div>
+    <div class="srow"><span>Sensitivity</span><input id="sens" type="range" min="40" max="250" value="100" aria-label="Sensitivity"><b id="sensVal" style="font-size:11px">1.0×</b></div>
     <button id="setClose" type="button">Done</button>
   </div>
   <div id="btns">
-    <div class="tbtn jump" id="jumpBtn">JUMP</div>
-    <div class="tbtn tag" id="tagBtn">TAG</div>
+    <button class="tbtn jump" id="jumpBtn" type="button" aria-label="Jump">JUMP</button>
+    <button class="tbtn tag" id="tagBtn" type="button" aria-label="Tag">TAG</button>
   </div>
   <a id="back" href="games.html">← Game</a>
 </div>
