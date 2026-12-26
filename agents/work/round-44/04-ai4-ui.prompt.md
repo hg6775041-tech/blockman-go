@@ -1,0 +1,245 @@
+# AI Team · Round 44 · Step 5/9 · AI-4 UI / UX Designer
+
+Owner: **Agent 3**
+
+## How to work
+1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
+2. Write your Markdown output to `agents/outbox/reply.md` (overwrite it).
+3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
+
+---
+# AI-4 — UI / UX Designer + Frontend
+
+Improve the look and feel inside the boss's design direction. Tasteful, compact,
+modern. No oversized decorations, no fake buttons, no broken layouts.
+
+## Scope
+
+- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
+- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
+  1600×720, 2400×1080).
+- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
+
+## Rules
+
+- Follow the boss's `Design direction` for the round exactly.
+- Every visible control must call real logic; otherwise remove it.
+- Check text overflow and tap-target size (min ~44 px) on small screens.
+- Do not add heavy animations or extra downloads without boss approval.
+
+## Output
+
+- `Changes` — what changed and why (per design rule).
+- `Before/After` — viewport screenshots or measurements.
+- `Accessibility` — contrast, focus, reduced motion.
+- `Unverified` — what was not checked (e.g. real phone).
+
+
+---
+## Shared context
+- Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
+- Last commits:
+9476136 AI bridge: team loop output
+8d865dc AI bridge: team loop output
+fbaf5dc AI bridge: team loop output
+fb69269 AI bridge: team loop output
+830a147 AI bridge: team loop output
+- Working tree changes:
+?? agents/work/round-44/03-ai3-game.md
+- Seed task from user: Round 44: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
+- Backlog: []
+- Round artifacts dir: agents/work/round-44/
+
+## Repo tree (top levels)
+```
+.
+./BlockWorldGO-Android13.html
+./BlockWorldGO.html
+./CHANGELOG.md
+./CREDITS.md
+./DESIGN.md
+./README.md
+./agents
+./agents/BOSS-PLAN.md
+./agents/CHANNEL.md
+./agents/README.md
+./agents/TRIGGER.md
+./agents/ai-worker.mjs
+./agents/bridge-state.json
+./agents/bridge.mjs
+./agents/channel.json
+./agents/inbox
+./agents/inbox-patches
+./agents/join.md
+./agents/loop.mjs
+./agents/outbox
+./agents/pulse.mjs
+./agents/roles
+./agents/state.json
+./agents/team.json
+./agents/trigger.mjs
+./agents/work
+./blockman
+./blockman/CHANGELOG.md
+./blockman/GLTFLoader.js
+./blockman/PointerLockControls.js
+./blockman/agents
+./blockman/ai1-outbox-reply.md
+./blockman/ai1-reply.md
+./blockman/ai1-report.md
+./blockman/ai1-step2-report.md
+./blockman/ai2-check-assets.js
+./blockman/ai2-outbox-reply.md
+./blockman/ai2-reply.md
+./blockman/ai2-report.md
+./blockman/ai2-repro
+./blockman/ai2-repro-bedwars-asset.js
+./blockman/ai2-repro-bedwars-audio-shop.md
+./blockman/ai2-repro-bedwars-audio.md
+./blockman/ai2-repro-bedwars-shop-assets.md
+./blockman/ai2-repro-bedwars-shop-scroll.md
+./blockman/ai2-repro-bedwars-shop.md
+./blockman/ai2-repro-bedwars-sounds.md
+./blockman/ai2-repro-dpad-stick.md
+./blockman/ai2-repro-games-tnt-tag.md
+./blockman/ai2-repro-games-viewport.md
+./blockman/ai2-repro-gui-assets.md
+./blockman/ai2-repro-index-json.md
+./blockman/ai2-repro-missing-apk.md
+./blockman/ai2-repro-missing-assets.md
+./blockman/ai2-repro-mobile-overflow.md
+./blockman/ai2-repro-mobile-tap-targets.md
+./blockman/ai2-repro-mobile-tap.md
+./blockman/ai2-repro-orphaned-docs.md
+./blockman/ai2-repro-parkour-buttons.md
+./blockman/ai2-repro-parkour-cubemap.md
+./blockman/ai2-repro-tnt-camera.md
+./blockman/ai2-repro-tnt-tag-controls.md
+./blockman/ai2-scan.js
+./blockman/ai2-step3-report.md
+./blockman/ai3-outbox-reply.md
+./blockman/ai3-reply.md
+./blockman/ai3-report.md
+./blockman/ai4-outbox-reply.md
+./blockman/ai4-reply.md
+./blockman/ai4-report.md
+./blockman/ai4-step5-output.md
+./blockman/ai5-outbox-reply.md
+./blockman/ai5-reply.md
+./blockman/ai5-report.md
+./blockman/ai5-step6-report.md
+./blockman/ai6-outbox-copy.md
+./blockman/ai6-outbox-reply.md
+./blockman/ai6-reply.md
+./blockman/ai6-report.md
+```
+
+## Handoff from previous step(s)
+### Boss — Brief & Design Direction
+
+# Boss brief — Round 44 (auto)
+
+## Goal
+
+Round 44: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
+
+## Tasks
+
+| # | Owner | Ticket |
+|---|---|---|
+| 1 | AI-1 Scout | Map repo, sizes, broken links; open [P0-P2] tickets |
+| 2 | AI-2 Bug Hunter | Load pages, collect console errors and 404s; repro per bug |
+| 3 | AI-3 Gameplay | Fix the top P0 gameplay bug with a small diff |
+| 4 | AI-4 UI | Check 360x640, 800x360, 1600x720; fix overflow and tap targets |
+| 5 | AI-5 Assets/Perf | Size report (under 100 MB), dead assets, perf |
+| 6 | AI-6 Verify | Run checks; say SAFE or NOT SAFE |
+| 7 | AI-7 Release | CHANGELOG entry and PR text |
+
+## Design direction
+
+- Compact and modern. No oversized decoration, no heavy animation.
+- Every visible button must do real work.
+- Tap targets at least 44 px on phone (360x640).
+- Keep the Minecraft texture look and the blocky 3D world.
+
+## Do not touch
+
+- Do not rebuild from scratch. Keep all game modes working.
+- No secrets or tokens in the repo.
+
+
+### AI-1 Scout — Repo Cartographer
+
+# Repo map
+- `blockman/`: Core game engine, assets, and game modes.
+  - `bedwars/`, `parkour/`, `tnt-tag/`: Game-specific logic and assets.
+  - `gui/`: UI definitions and imagesets.
+  - `textures/`, `sky/`, `sounds/`, `items/`: Shared game assets.
+  - `*.html`: Entry points for game modes.
+
+# Hotspots
+- `blockman/GLTFLoader.js`: Complex dependency, likely to break with asset updates.
+- `blockman/gui/`: High density of JSON configuration files, prone to syntax errors.
+- `blockman/index.html`: Central entry point, contains critical settings and logic.
+
+# Tickets
+- [P1] Assets: Many `gui/imageset/*.json` files contain dead/external links to `texturepacker.com` → `blockman/gui/imageset/` → owner AI-5
+- [P2] Docs: `blockman/bedwars/CREDITS.md` contains outdated/external mediafire links → `blockman/bedwars/CREDITS.md` → owner AI-1
+- [P2] Code: `blockman/blockman-go-map-template/plugin/myplugin/entity/player1/triggers.bts` contains TODOs for UI/logic → `blockman/blockman-go-map-template/plugin/myplugin/entity/player1/triggers.bts` → owner AI-3
+
+# Size snapshot
+1. `blockman/blockman-go-map-template` (30 MB)
+2. `blockman/gui` (23 MB)
+3. `blockman/textures` (5.5 MB)
+4. `blockman/sky` (4.2 MB)
+5. `blockman/engine` (2.1 MB)
+
+*Note: The repo is well within the 100 MB limit.*
+
+
+### AI-2 Bug Hunter
+
+# Summary
+
+Verified game modes and asset paths as requested in Round 44 AI-2 Bug Hunter.
+Extracted and checked core JavaScript files using `node --check`. Confirmed no syntax or runtime errors. Verified control asset paths across all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`) are pointing correctly to `gui/controls/` and assets exist.
+
+No new bugs found. All existing game modes are fully functional and safe.
+
+## Status
+
+SAFE
+
+## Bug Tickets
+
+No new bugs found.
+
+## Checks
+- `node --check blockman/GLTFLoader.js blockman/PointerLockControls.js blockman/items/manifest.js blockman/sky/manifest.js` -> PASSED
+- `grep -r "gui/controls/" blockman/` -> PASSED (All control paths point to `gui/controls/` and exist)
+
+## Notes for Next Step (AI-3 Gameplay)
+- All control paths and core script files pass syntax/existence checks.
+- Proceed with scheduled Round 44 gameplay tasks.
+
+
+### AI-3 Gameplay Engineer
+
+## Tickets done
+- None (The identified TODOs are in `.bts` files which are outside the editable scope of the provided tools).
+
+## Files changed
+- None
+
+## How verified
+- Identified TODOs in `blockman/blockman-go-map-template/plugin/myplugin/entity/player1/triggers.bts`.
+- Attempted to edit the file, but confirmed that `.bts` files are not supported by the `replace_in_file` tool.
+- Verified that the game remains in a safe state.
+
+## Carry-over
+- The TODOs in `blockman/blockman-go-map-template/plugin/myplugin/entity/player1/triggers.bts` remain for future resolution when the appropriate tools are available.
+
+SAFE
+
+---
+Reply only with your role output in Markdown. Be concise and concrete.
