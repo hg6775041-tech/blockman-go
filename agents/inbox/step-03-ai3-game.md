@@ -1,6 +1,6 @@
-# AI Team · Round 40 · Step 3/9 · AI-2 Bug Hunter
+# AI Team · Round 40 · Step 4/9 · AI-3 Gameplay Engineer
 
-Owner: **Agent 2**
+Owner: **Agent 3**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,47 +8,45 @@ Owner: **Agent 2**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-2 — Bug Hunter
+# AI-3 — Gameplay Engineer
 
-Find real bugs and prove them. Prefer a repeatable repro over a guess. Do not
-rewrite features; hand fixes to AI-3 (gameplay) or AI-4 (UI).
+Fix gameplay/logic bugs and small features approved by the boss. Work in small
+diffs. Preserve every working system. Do not change UI layout (that is AI-4).
 
-## Tasks
+## Scope
 
-1. Read AI-1's repo map and the boss's brief for scope.
-2. Scan for common failure classes:
-   - JS syntax/runtime errors (`node --check` on extracted scripts, browser
-     console errors on load).
-   - Null/undefined access, wrong variable names, off-by-one in loops.
-   - Broken asset paths (404), missing files, case mismatch.
-   - UI that lies (button with no handler, counter that never changes).
-   - State bugs: save/load, inventory count, timers, cooldowns.
-   - Mobile: touch input conflicts, viewport overflow.
-3. For each bug, write a minimal repro (steps or a small script) under
-   `agents/work/round-N/ai2-repro/`.
-4. Rank by user impact. Max 5 tickets.
+- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
+- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
+- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+
+## Rules
+
+- Read the relevant code first. Edit existing files before creating new ones.
+- No fake features. If a control exists, it must do real work.
+- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
+  cap loops, reuse objects.
+- Check with `node --check` on any changed JS/HTML script block.
 
 ## Output
 
-For each bug:
-- `Title`, `Severity` (P0–P2), `Owner` (AI-3/AI-4/AI-5)
-- `Where` — `file:line`
-- `Repro` — exact steps or command
-- `Expected` vs `Actual`
-- `Confidence` — high/medium/low
+- `Tickets done` — id + what changed.
+- `Files changed` — list.
+- `How verified` — command/test output (or say "not verified").
+- `Carry-over` — anything left.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+a6613df AI bridge: team loop output
 133820f AI bridge: team loop output
 262e872 AI bridge: team loop output
 904db55 AI bridge: team loop output
 ff60141 AI bridge: team loop output
-a8d0cd6 AI bridge: team loop output
 - Working tree changes:
-?? agents/work/round-40/01-ai1-scout.md
+M blockman/ai2-step3-report.md
+?? agents/work/round-40/02-ai2-bug.md
 - Seed task from user: Round 40: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-40/
@@ -208,6 +206,40 @@ Round 40: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - `docs/`: 0.01 MB
 - `licenses/`: 0.01 MB
 - **Total repo size**: ~50 MB (well under the 100 MB limit).
+
+
+### AI-2 Bug Hunter
+
+The AI-2 Bug Hunter role has completed the scan of the repository.
+
+## Summary
+Scanned core game files for syntax errors, missing assets, and common audio/UI bugs.
+- Syntax: All inline scripts in HTML files are valid.
+- Assets: No missing relative assets found in HTML files.
+- Audio: No obvious AudioContext issues found in static analysis.
+- UI: Confirmed potential mobile tap target issues (sub-44px) in CSS (e.g., `.hbs` class).
+
+## Tickets
+1. **[P1] UI: Mobile tap targets too small**
+   - **Where**: `blockman/bedwars.html:77`
+   - **Repro**: Inspect `.hbs` class; `width` and `height` are `var(--slot, 52px)`, but on smaller screens or specific layouts, these might shrink below 44px.
+   - **Expected**: Minimum 44px touch target.
+   - **Actual**: Potentially < 44px.
+   - **Confidence**: High.
+
+2. **[P2] Cleanup: Repository clutter**
+   - **Where**: `blockman/` root
+   - **Repro**: `ls blockman/` shows many `ai2-repro-*` files.
+   - **Expected**: Clean workspace.
+   - **Actual**: Cluttered.
+   - **Confidence**: High.
+
+## Checks
+- `node --check` (via custom script): All inline scripts valid.
+- Asset path check: No broken relative paths found.
+- AudioContext check: No obvious issues found.
+
+SAFE
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
