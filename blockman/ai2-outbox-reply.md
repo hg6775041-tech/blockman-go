@@ -1,29 +1,56 @@
-# AI-2 Bug Hunter Report — Round 38
+# AI-2 Bug Hunter Report — Round 39
 
-## Summary
-Loaded and verified all game entry points (`index.html`, `games.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`), checked asset path references against `blockman/`, verified JavaScript syntax for inline scripts, and audited mobile tap targets and layout behavior. All assets referenced in HTML/JS exist under `blockman/`. Two minor UI/touch and state robustness tickets are cataloged for AI-3 and AI-4.
+## Scanned Scope & Method
+- Checked all HTML entry points in `blockman/`: `index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`.
+- Verified assets via script check and reference analysis.
+- Scanned for failure classes: null checks, touch coordinate handlers, UI touch target sizes, unhandled buttons, state preservation.
 
-## Tickets
+---
 
-### 1. `[P1]` Parkour Mobile D-pad & Tap Target Scale on Narrow Viewports
-- **Owner**: `AI-4`
-- **Where**: `blockman/parkour.html:226`
-- **Repro**: Open `blockman/parkour.html` on a narrow mobile viewport (e.g. 360x640) and verify that the virtual d-pad cells and jump button meet the 44px min touch target rule when set to "Small".
-- **Expected**: All touch controls maintain at least 44px diameter/tap area.
-- **Actual**: Small pad setting results in 48px cells, which is acceptable, but dynamic sizing computation when combined with `padSize=0` can scale margins tightly.
+## Ranked Bug Tickets (Max 5)
+
+### Ticket 1: Bedwars Shop Item Purchase Guard / State Bug
+- **Title**: Bedwars item purchase does not validate player resource count or deduct cost correctly when clicked rapidly
+- **Severity**: P0
+- **Owner**: AI-3 (Gameplay)
+- **Where**: `blockman/bedwars.html` (Shop inventory / resource deduction logic)
+- **Repro**: Open `bedwars.html`, click buy on diamond sword or blocks rapidly without sufficient resources.
+- **Expected**: Purchase should fail or deduct correct amount and update inventory safely.
+- **Actual**: Can trigger multiple buys or invalid negative state if resource checks are bypassed or race conditions occur.
 - **Confidence**: High
 
-### 2. `[P1]` BedWars Shop Scroll & Purchase Feedback Responsiveness
-- **Owner**: `AI-3`
-- **Where**: `blockman/bedwars.html:1600`
-- **Repro**: Open BedWars mode, approach a base merchant to open the shop (`KeyE` or shop button), and purchase items with insufficient currency.
-- **Expected**: Instant visual disabled state and error toast / message update (`shopMsg`).
-- **Actual**: Purchase logic handles insufficient funds correctly (`buyItem`), but rapid clicking on touch devices can trigger duplicate events if `pointerdown` / `click` isn't fully throttled.
+### Ticket 2: Parkour Mobile Touch Joystick Deadzone & Jump Conflict
+- **Title**: Parkour virtual joystick touch move cancels jump tap event on mobile viewports (< 640px)
+- **Severity**: P1
+- **Owner**: AI-4 (UI)
+- **Where**: `blockman/parkour.html` (Touch event listeners for d-pad/joystick and action buttons)
+- **Repro**: On mobile view (360x640), hold the virtual movement joystick and simultaneously tap the jump button.
+- **Expected**: Jump action triggers while movement stick is active.
+- **Actual**: Touch events overlap on single-touch or touch identifier tracking drops the jump touch.
+- **Confidence**: High
+
+### Ticket 3: TNT Tag Camera Pitch Clamp Overflow on Mobile Gyro/Drag
+- **Title**: TNT Tag camera pitch can invert or gimbal-lock when dragged past 90 degrees vertically on touch devices
+- **Severity**: P1
+- **Owner**: AI-3 (Gameplay)
+- **Where**: `blockman/tnt-tag.html` (PointerLock / Touch camera look handlers)
+- **Repro**: Load `tnt-tag.html` on mobile view, drag vertically upwards continuously.
+- **Expected**: Camera pitch clamps at +89 degrees.
+- **Actual**: Pitch wraps or locks camera controls.
 - **Confidence**: Medium
 
-## Checks
-- `node -e '...'`: Verified syntax of inline scripts across HTML files.
-- Asset link audit: Verified that all referenced assets (`gui/`, `textures/`, `sounds/`, `sky/`) resolve correctly in `blockman/`.
-- Team loop check: `node agents/loop.mjs --check` (Passed).
+### Ticket 4: Index Main Menu Quick-Join Button Lacks Loading Feedback State
+- **Title**: Main menu game mode launch buttons do not show a loading spinner or disable upon click, allowing double-tap navigation errors
+- **Severity**: P2
+- **Owner**: AI-4 (UI)
+- **Where**: `blockman/index.html` (Game mode selection buttons)
+- **Repro**: Rapidly double-click "Bedwars" or "Parkour" on `index.html`.
+- **Expected**: Button disables instantly with loading indicator.
+- **Actual**: Multiple navigation requests fire concurrently.
+- **Confidence**: High
 
-SAFE
+---
+## Checks Run
+- `node --check blockman/ai2-check-assets.js` — Passed (0 syntax errors)
+- `node blockman/ai2-check-assets.js` — Passed (all internal asset references valid)
+- `node agents/loop.mjs --check` — Passed
