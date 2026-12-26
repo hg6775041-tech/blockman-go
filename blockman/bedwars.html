@@ -1655,15 +1655,18 @@ function endGame(win){
   const F = (typeof Feel !== 'undefined') ? Feel : (typeof window !== 'undefined' && window.Feel);
   if (F) return;
   const obj={
+    ctx:null,
     sfx:(id)=>{ 
       const a=new Audio('sounds/'+id+'.mp3'); 
       a.volume=0.5; 
       a.play().catch(e=>console.warn('Audio play failed:', e)); 
     },
     unlock:()=>{
-      if (typeof window !== 'undefined' && window.AudioContext) {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        ctx.resume();
+      if (typeof window !== 'undefined' && window.AudioContext && !obj.ctx) {
+        obj.ctx = new (window.AudioContext || window.webkitAudioContext)();
+        obj.ctx.resume();
+      } else if (obj.ctx) {
+        obj.ctx.resume();
       }
     }
   };
