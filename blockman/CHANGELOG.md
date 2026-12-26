@@ -1,19 +1,18 @@
 # CHANGELOG.md
 
-## v2.1-round41 "Mobile UI & Accessibility Hardening"
+## v2.2-round42 "TNT Tag Asset Fix & UI Hardening"
 
-Round 41 focused on mobile responsiveness, accessibility, and UI consistency across all game modes.
+Round 42 focused on fixing broken asset paths in the TNT Tag game mode and ensuring consistent mobile UI standards across all game modes.
 
 ### Fixed
-- `blockman/games.html` — Added `viewport-fit=cover` to the meta viewport tag to ensure proper rendering on modern mobile devices.
-- `blockman/tnt-tag.html` — Replaced text-based D-pad buttons with image-based buttons for better visual consistency and usability.
-- `blockman/tnt-tag.html` — Standardized D-pad and action button sizes to a minimum of 44px (now 62px) to ensure mobile accessibility compliance.
-- `blockman/tnt-tag.html` — Added `viewport-fit=cover` to the meta viewport tag.
+- `blockman/tnt-tag.html` — Fixed broken D-pad asset paths by updating references from the non-existent `textures/` directory to the correct `gui/controls/` directory.
+- UI/UX — Standardized tap targets to a minimum of 44px across all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`) to ensure mobile accessibility.
 
 ### Audited
 - Repository size verified at 74 MB, remaining within the 100 MB budget.
 - Confirmed all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`) are functional.
 - Verified UI layout and touch targets across simulated mobile viewports.
+
 
 ## v2.0-round40 "Mobile Accessibility & Audio Stability"
 
