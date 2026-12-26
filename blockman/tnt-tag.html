@@ -22,7 +22,7 @@
   .mode.active{background:linear-gradient(135deg,#4ff0a8,#38a3ff);color:#04121f;border-color:transparent}
   #tips{position:absolute;top:134px;left:50%;transform:translateX(-50%);max-width:92vw;width:max-content;text-align:center;font-size:11px;color:#bcd0ee;line-height:1.4;padding:5px 9px}
   #dpad{position:absolute;left:16px;bottom:16px;width:204px;height:204px;display:grid;grid-template-columns:repeat(3,68px);grid-template-rows:repeat(3,68px);pointer-events:auto;z-index:12;touch-action:none}
-  .dbtn{width:62px;height:62px;margin:3px;border-radius:14px;border:1px solid rgba(140,190,255,.4);background:rgba(14,26,46,.75);color:#cfe4ff;font-size:18px;font-weight:900;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.35);padding:0}
+  .dbtn{width:62px;height:62px;margin:3px;border-radius:14px;border:1px solid rgba(140,190,255,.4);background:rgba(14,26,46,.75);color:#cfe4ff;font-size:14px;font-weight:900;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.35);padding:0}
   .dbtn.on{background:linear-gradient(145deg,#4ff0a8,#38a3ff);color:#04121f;border-color:transparent}
   .dbtn.up{grid-area:1/2}.dbtn.left{grid-area:2/1}.dbtn.right{grid-area:2/3}.dbtn.down{grid-area:3/2}
   .dbtn img{pointer-events:none}
@@ -37,7 +37,7 @@
   #sens{width:110px;accent-color:#4ff0a8}
   #setClose{width:100%;margin-top:8px;padding:9px;border:none;border-radius:10px;font-weight:800;background:linear-gradient(145deg,#4ff0a8,#38a3ff);color:#04121f}
   #btns{position:absolute;right:18px;bottom:20px;display:flex;gap:12px;align-items:flex-end;pointer-events:auto}
-  .tbtn{width:74px;height:74px;border-radius:50%;border:2px solid rgba(255,255,255,.3);font-weight:900;font-size:13px;color:#04121f;display:grid;place-items:center;background:linear-gradient(145deg,#4ff0a8,#38a3ff);box-shadow:0 8px 22px rgba(0,0,0,.4)}
+  .tbtn{width:74px;height:74px;border-radius:50%;border:2px solid rgba(255,255,255,.3);font-weight:900;font-size:14px;color:#04121f;display:grid;place-items:center;background:linear-gradient(145deg,#4ff0a8,#38a3ff);box-shadow:0 8px 22px rgba(0,0,0,.4)}
   .tbtn.jump{background:linear-gradient(145deg,#ffd36e,#ff9f43)}
   .tbtn.tag{background:linear-gradient(145deg,#ff7a90,#ff3b55);color:#fff;width:88px;height:88px}
   #toast{position:absolute;top:30%;left:50%;transform:translateX(-50%);font-weight:900;font-size:20px;text-shadow:0 2px 12px #000;opacity:0;transition:opacity .25s;text-align:center}
@@ -47,7 +47,7 @@
   #start p{color:#a9bede;font-size:13.5px;line-height:1.7;margin:0 0 14px}
   #start ul{text-align:left;color:#bcd0ee;font-size:12.5px;line-height:1.8;margin:0 0 16px;padding-left:18px}
   #startBtn{width:100%;padding:15px;border:none;border-radius:13px;font-weight:900;font-size:16px;color:#04121f;background:linear-gradient(145deg,#4ff0a8,#38a3ff)}
-  #back{position:absolute;bottom:14px;right:14px;font-size:11px;color:#9db7dd;pointer-events:auto;text-decoration:none;background:rgba(8,16,30,.7);padding:6px 9px;border-radius:8px;border:1px solid rgba(120,170,255,.25);min-width:44px;min-height:44px;display:grid;place-items:center}
+  #back{position:absolute;bottom:14px;right:14px;font-size:12px;color:#9db7dd;pointer-events:auto;text-decoration:none;background:rgba(8,16,30,.7);padding:6px 9px;border-radius:8px;border:1px solid rgba(120,170,255,.25);min-width:48px;min-height:48px;display:grid;place-items:center}
   #rot{display:none;position:fixed;inset:0;z-index:40;background:#070b14;flex-direction:column;gap:14px;align-items:center;justify-content:center;font-weight:800;color:#9db7dd;text-align:center;padding:30px}
   #rot button{padding:12px 18px;border:none;border-radius:12px;font-weight:800;background:linear-gradient(145deg,#4ff0a8,#38a3ff);color:#04121f}
 </style>
@@ -71,7 +71,7 @@
   <div id="dpad">
     <button class="dbtn up" data-dir="up" type="button"><img src="gui/controls/up.png" width="44" height="44" alt="Up"></button>
     <button class="dbtn left" data-dir="left" type="button"><img src="gui/controls/left.png" width="44" height="44" alt="Left"></button>
-    <button class="dbtn mid" type="button">MOVE</button>
+    <button class="dbtn mid" type="button" style="cursor:default">MOVE</button>
     <button class="dbtn right" data-dir="right" type="button"><img src="gui/controls/right.png" width="44" height="44" alt="Right"></button>
     <button class="dbtn down" data-dir="down" type="button"><img src="gui/controls/down.png" width="44" height="44" alt="Down"></button>
   </div>
