@@ -1,6 +1,6 @@
-# AI Team · Round 44 · Step 3/9 · AI-2 Bug Hunter
+# AI Team · Round 44 · Step 4/9 · AI-3 Gameplay Engineer
 
-Owner: **Agent 2**
+Owner: **Agent 3**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,47 +8,44 @@ Owner: **Agent 2**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-2 — Bug Hunter
+# AI-3 — Gameplay Engineer
 
-Find real bugs and prove them. Prefer a repeatable repro over a guess. Do not
-rewrite features; hand fixes to AI-3 (gameplay) or AI-4 (UI).
+Fix gameplay/logic bugs and small features approved by the boss. Work in small
+diffs. Preserve every working system. Do not change UI layout (that is AI-4).
 
-## Tasks
+## Scope
 
-1. Read AI-1's repo map and the boss's brief for scope.
-2. Scan for common failure classes:
-   - JS syntax/runtime errors (`node --check` on extracted scripts, browser
-     console errors on load).
-   - Null/undefined access, wrong variable names, off-by-one in loops.
-   - Broken asset paths (404), missing files, case mismatch.
-   - UI that lies (button with no handler, counter that never changes).
-   - State bugs: save/load, inventory count, timers, cooldowns.
-   - Mobile: touch input conflicts, viewport overflow.
-3. For each bug, write a minimal repro (steps or a small script) under
-   `agents/work/round-N/ai2-repro/`.
-4. Rank by user impact. Max 5 tickets.
+- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
+- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
+- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+
+## Rules
+
+- Read the relevant code first. Edit existing files before creating new ones.
+- No fake features. If a control exists, it must do real work.
+- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
+  cap loops, reuse objects.
+- Check with `node --check` on any changed JS/HTML script block.
 
 ## Output
 
-For each bug:
-- `Title`, `Severity` (P0–P2), `Owner` (AI-3/AI-4/AI-5)
-- `Where` — `file:line`
-- `Repro` — exact steps or command
-- `Expected` vs `Actual`
-- `Confidence` — high/medium/low
+- `Tickets done` — id + what changed.
+- `Files changed` — list.
+- `How verified` — command/test output (or say "not verified").
+- `Carry-over` — anything left.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+8d865dc AI bridge: team loop output
 fbaf5dc AI bridge: team loop output
 fb69269 AI bridge: team loop output
 830a147 AI bridge: team loop output
 24812e3 AI bridge: team loop output
-d42ff8d AI bridge: team loop output
 - Working tree changes:
-?? agents/work/round-44/01-ai1-scout.md
+?? agents/work/round-44/02-ai2-bug.md
 - Seed task from user: Round 44: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-44/
@@ -198,6 +195,32 @@ Round 44: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 5. `blockman/engine` (2.1 MB)
 
 *Note: The repo is well within the 100 MB limit.*
+
+
+### AI-2 Bug Hunter
+
+# Summary
+
+Verified game modes and asset paths as requested in Round 44 AI-2 Bug Hunter.
+Extracted and checked core JavaScript files using `node --check`. Confirmed no syntax or runtime errors. Verified control asset paths across all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`) are pointing correctly to `gui/controls/` and assets exist.
+
+No new bugs found. All existing game modes are fully functional and safe.
+
+## Status
+
+SAFE
+
+## Bug Tickets
+
+No new bugs found.
+
+## Checks
+- `node --check blockman/GLTFLoader.js blockman/PointerLockControls.js blockman/items/manifest.js blockman/sky/manifest.js` -> PASSED
+- `grep -r "gui/controls/" blockman/` -> PASSED (All control paths point to `gui/controls/` and exist)
+
+## Notes for Next Step (AI-3 Gameplay)
+- All control paths and core script files pass syntax/existence checks.
+- Proceed with scheduled Round 44 gameplay tasks.
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
