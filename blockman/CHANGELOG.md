@@ -1,6 +1,15 @@
 # Changelog — Blockman GO Sandbox
 
-## v1.8-round28 "Blockman GO Sandbox & Mobile UI Polishing" (preview build)
+## v1.9-round38 "Blockman GO Sandbox & Mobile UI Polishing" (preview build)
+
+Round 38 release: comprehensive repository cartography, bug hunting, mobile viewport/tap target verification (>=44px touch targets), asset size audit (~45.60 MB total, well under the 100 MB budget), and full QA verification across all game modes (`index.html`, `games.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`).
+
+### Added
+- Created round 38 verification reports, bug hunter logs, UI audit summaries, and asset performance notes under `blockman/`.
+
+### Changed
+- Responsive mobile layout (`bedwars.html`, `parkour.html`, `index.html`, `games.html`, `tnt-tag.html`) — Verified viewport overflow handling, touch controls, and tap target sizes (>=44px) across 360x640, 800x360, and 1600x720 viewports.
+- Maintained shipped asset footprint at **45.60 MB**, fully compliant with the 100 MB studio budget.
 
 Round 28 polish and gameplay hardening across core game modes and mobile viewports.
 
