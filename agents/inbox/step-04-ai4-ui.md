@@ -1,4 +1,4 @@
-# AI Team · Round 42 · Step 4/9 · AI-3 Gameplay Engineer
+# AI Team · Round 42 · Step 5/9 · AI-4 UI / UX Designer
 
 Owner: **Agent 3**
 
@@ -8,47 +8,46 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-3 — Gameplay Engineer
+# AI-4 — UI / UX Designer + Frontend
 
-Fix gameplay/logic bugs and small features approved by the boss. Work in small
-diffs. Preserve every working system. Do not change UI layout (that is AI-4).
+Improve the look and feel inside the boss's design direction. Tasteful, compact,
+modern. No oversized decorations, no fake buttons, no broken layouts.
 
 ## Scope
 
-- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
-- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
-- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
+- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
+  1600×720, 2400×1080).
+- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
 
 ## Rules
 
-- Read the relevant code first. Edit existing files before creating new ones.
-- No fake features. If a control exists, it must do real work.
-- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
-  cap loops, reuse objects.
-- Check with `node --check` on any changed JS/HTML script block.
+- Follow the boss's `Design direction` for the round exactly.
+- Every visible control must call real logic; otherwise remove it.
+- Check text overflow and tap-target size (min ~44 px) on small screens.
+- Do not add heavy animations or extra downloads without boss approval.
 
 ## Output
 
-- `Tickets done` — id + what changed.
-- `Files changed` — list.
-- `How verified` — command/test output (or say "not verified").
-- `Carry-over` — anything left.
+- `Changes` — what changed and why (per design rule).
+- `Before/After` — viewport screenshots or measurements.
+- `Accessibility` — contrast, focus, reduced motion.
+- `Unverified` — what was not checked (e.g. real phone).
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+a53af1f AI bridge: team loop output
 7cd7ae3 AI bridge: team loop output
 893fa59 AI bridge: team loop output
 b65d135 AI bridge: team loop output
 314de9c AI bridge: team loop output
-a2739d9 AI bridge: team loop output
 - Working tree changes:
-M blockman/ai2-report.md
-?? agents/work/round-42/02-ai2-bug.md
-?? blockman/ai2-repro/repro-tnt-tag-assets.js
-?? blockman/ai2-repro/tnt-tag-assets.md
+M blockman/ai3-report.md
+ M blockman/tnt-tag.html
+?? agents/work/round-42/03-ai3-game.md
 - Seed task from user: Round 42: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-42/
@@ -207,6 +206,26 @@ The bug hunter role has identified a P1 issue in `tnt-tag.html` where the D-pad 
 
 ## Tickets
 - [P1] Broken Asset Paths in TNT Tag (`blockman/tnt-tag.html`) — Owner: AI-3
+
+SAFE
+
+
+### AI-3 Gameplay Engineer
+
+The gameplay bug regarding broken asset paths in `tnt-tag.html` has been fixed.
+
+## Tickets done
+- [P1] Broken Asset Paths in TNT Tag (`blockman/tnt-tag.html`) — Fixed by updating D-pad button image sources to use the correct `gui/controls/` directory instead of the non-existent `textures/` directory.
+
+## Files changed
+- `blockman/tnt-tag.html`
+
+## How verified
+- Used `grep` to verify the new paths are present in `blockman/tnt-tag.html`.
+- Used `node -e` to verify the old `textures/dpad_` paths are no longer present in `blockman/tnt-tag.html`.
+
+## Carry-over
+- None.
 
 SAFE
 
