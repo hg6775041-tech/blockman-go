@@ -1,6 +1,6 @@
-# AI Team · Round 36 · Step 3/9 · AI-2 Bug Hunter
+# AI Team · Round 36 · Step 4/9 · AI-3 Gameplay Engineer
 
-Owner: **Agent 2**
+Owner: **Agent 3**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,48 +8,52 @@ Owner: **Agent 2**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-2 — Bug Hunter
+# AI-3 — Gameplay Engineer
 
-Find real bugs and prove them. Prefer a repeatable repro over a guess. Do not
-rewrite features; hand fixes to AI-3 (gameplay) or AI-4 (UI).
+Fix gameplay/logic bugs and small features approved by the boss. Work in small
+diffs. Preserve every working system. Do not change UI layout (that is AI-4).
 
-## Tasks
+## Scope
 
-1. Read AI-1's repo map and the boss's brief for scope.
-2. Scan for common failure classes:
-   - JS syntax/runtime errors (`node --check` on extracted scripts, browser
-     console errors on load).
-   - Null/undefined access, wrong variable names, off-by-one in loops.
-   - Broken asset paths (404), missing files, case mismatch.
-   - UI that lies (button with no handler, counter that never changes).
-   - State bugs: save/load, inventory count, timers, cooldowns.
-   - Mobile: touch input conflicts, viewport overflow.
-3. For each bug, write a minimal repro (steps or a small script) under
-   `agents/work/round-N/ai2-repro/`.
-4. Rank by user impact. Max 5 tickets.
+- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
+- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
+- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+
+## Rules
+
+- Read the relevant code first. Edit existing files before creating new ones.
+- No fake features. If a control exists, it must do real work.
+- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
+  cap loops, reuse objects.
+- Check with `node --check` on any changed JS/HTML script block.
 
 ## Output
 
-For each bug:
-- `Title`, `Severity` (P0–P2), `Owner` (AI-3/AI-4/AI-5)
-- `Where` — `file:line`
-- `Repro` — exact steps or command
-- `Expected` vs `Actual`
-- `Confidence` — high/medium/low
+- `Tickets done` — id + what changed.
+- `Files changed` — list.
+- `How verified` — command/test output (or say "not verified").
+- `Carry-over` — anything left.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+5821960 AI bridge: team loop output
 48ee6e1 AI bridge: team loop output
 04cfad6 AI bridge: team loop output
 f9e6c7e AI bridge: team loop output
 fb449fa AI bridge: team loop output
-96911ff AI bridge: team loop output
 - Working tree changes:
-M blockman/ai1-outbox-reply.md
-?? agents/work/round-36/01-ai1-scout.md
+M blockman/ai2-outbox-reply.md
+ M blockman/ai2-report.md
+ M blockman/ai2-repro/mobile-tap-targets.md
+ M blockman/ai2-step3-report.md
+?? agents/work/round-36/02-ai2-bug.md
+?? blockman/ai2-repro/bedwars-audio-gesture.md
+?? blockman/ai2-repro/bedwars-bot-respawn.md
+?? blockman/ai2-repro/parkour-storage.md
+?? blockman/ai2-repro/tnt-camera-shake.md
 - Seed task from user: Round 36: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-36/
@@ -187,6 +191,34 @@ I have completed the Scout (Repo Cartographer) analysis for Round 36.
 - [P1] ui: Ensure all mobile touch buttons meet 44px min height/width on 360x640 → `blockman/games.html` → owner AI-4
 - [P2] assets: Verify audio context user-gesture handling in BedWars shop → `blockman/bedwars.html` → owner AI-3
 - [P1] gameplay: Ensure bot respawn and bed destruction state sync properly in BedWars → `blockman/bedwars.html` → owner AI-3
+
+
+### AI-2 Bug Hunter
+
+AI-2 Bug Hunter analysis for Round 36 complete.
+
+## Summary
+Scanned all HTML, JS, and asset paths across the repository. Verified that all JS scripts parse successfully with `node --check` and inline VM script validation. Identified and documented 5 prioritized bug tickets with minimal repro steps under `blockman/ai2-repro/`.
+
+## Changes
+- Created repro guides under `blockman/ai2-repro/`:
+  - `bedwars-bot-respawn.md`
+  - `mobile-tap-targets.md`
+  - `bedwars-audio-gesture.md`
+  - `parkour-storage.md`
+  - `tnt-camera-shake.md`
+- Created `blockman/ai2-report.md`, `blockman/ai2-outbox-reply.md`, and `blockman/ai2-step3-report.md`.
+- Copied outbox reply to `agents/outbox/reply.md`.
+
+## Checks
+- `node --check blockman/*.js` (Exit 0)
+- Inline script VM syntax validation (0 syntax errors).
+- Asset reference checks across HTML entry points (0 missing assets).
+
+## Next step / Tickets for AI-3 and AI-4
+- [P1] gameplay: Ensure bot respawn and bed destruction state sync properly in BedWars (`blockman/bedwars.html` -> AI-3)
+- [P1] ui: Ensure mobile touch buttons meet 44px min height/width on 360x640 (`blockman/games.html` -> AI-4)
+- [P2] gameplay: Verify audio context user-gesture handling in BedWars shop (`blockman/bedwars.html` -> AI-3)
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
