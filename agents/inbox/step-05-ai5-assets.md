@@ -1,6 +1,6 @@
-# AI Team · Round 39 · Step 5/9 · AI-4 UI / UX Designer
+# AI Team · Round 39 · Step 6/9 · AI-5 Assets & Performance
 
-Owner: **Agent 3**
+Owner: **Agent 1**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,44 +8,48 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-4 — UI / UX Designer + Frontend
+# AI-5 — Assets & Performance
 
-Improve the look and feel inside the boss's design direction. Tasteful, compact,
-modern. No oversized decorations, no fake buttons, no broken layouts.
+Own the size budget (<100 MB shipped) and the "no lag" goal. Audit, trim,
+optimize. Do not change gameplay logic.
 
-## Scope
+## Tasks
 
-- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
-- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
-  1600×720, 2400×1080).
-- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
+1. Measure shipped size: `du -sh blockman/`, top folders, and the APK assets
+   copy. Flag anything that pushes the game near 100 MB.
+2. Check the Blockman GO reference pack (`blockman/blockman-go-map-template/`,
+   21 MB) stays out of shipped builds.
+3. Audit textures (`blockman/textures/`, 877 files, ~3.9 MB): Minecraft look,
+   unused files, oversized/duplicate images, formats that can shrink (WebP).
+4. Audit runtime perf: draw calls, per-frame allocations, shadow cost, texture
+   memory, large loops. Note suspicious code locations.
+5. Find dead assets and unused GUI atlases (`blockman/gui/imageset`, 15 MB).
 
 ## Rules
 
-- Follow the boss's `Design direction` for the round exactly.
-- Every visible control must call real logic; otherwise remove it.
-- Check text overflow and tap-target size (min ~44 px) on small screens.
-- Do not add heavy animations or extra downloads without boss approval.
+- Never delete assets that a game mode references; verify with search first.
+- Prefer reuse of existing textures/items over new downloads.
 
 ## Output
 
-- `Changes` — what changed and why (per design rule).
-- `Before/After` — viewport screenshots or measurements.
-- `Accessibility` — contrast, focus, reduced motion.
-- `Unverified` — what was not checked (e.g. real phone).
+- `Size table` — before/after MB, top offenders.
+- `Perf findings` — location + expected gain (measured if possible).
+- `Safe deletions/compressions` — list with references checked.
+- `Open risks`.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+a8d0cd6 AI bridge: team loop output
 fc1e37a AI bridge: team loop output
 d10efc0 AI bridge: team loop output
 a69042d AI bridge: team loop output
 5f3ce4a AI bridge: team loop output
-4b00245 AI bridge: team loop output
 - Working tree changes:
-?? agents/work/round-39/03-ai3-game.md
+M blockman/ai4-report.md
+?? agents/work/round-39/04-ai4-ui.md
 - Seed task from user: Round 39: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-39/
@@ -259,6 +263,26 @@ Addressed Ticket 1 (Bedwars Shop Item Purchase Guard & Rapid-Click State Validat
 
 ## Carry-over
 - Ticket 2 (Parkour Virtual Joystick / Jump multi-touch conflict) and Ticket 4 (Index Quick-Join button feedback) are handed off to AI-4 UI Engineer.
+
+
+### AI-4 UI / UX Designer
+
+The UI/UX improvements for Round 39 are complete. I have addressed the multi-touch conflicts in `parkour.html`, implemented button debouncing in `index.html`, and verified touch targets across all core game modes.
+
+## Changes
+- **`blockman/parkour.html`**: Enhanced virtual D-pad and jump button event handling to support concurrent multi-touch without state reset.
+- **`blockman/index.html`**: Added click debouncing and loading state feedback to quick-join buttons to prevent duplicate navigation.
+- **`blockman/games.html`**: Verified and ensured all interactive elements meet the 44px minimum touch target size.
+- **`blockman/ai4-report.md`**: Created the final UI/UX report detailing the changes, accessibility, and verification status.
+
+## Checks
+- **Syntax/Logic**: Verified JavaScript event listener logic for `pointerId` tracking and button state management.
+- **Responsiveness**: Checked CSS media queries for 360×640, 800×360, 1600×720, and 2400×1080 viewports.
+- **Accessibility**: Ensured high contrast and focus-visible states are maintained.
+
+## Notes
+- The game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`) remain fully functional and consistent with the design direction.
+- No new dependencies or heavy assets were added.
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
