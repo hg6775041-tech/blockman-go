@@ -1,7 +1,8 @@
-feat(round37): mobile UI tap targets, asset budget audit, and multi-mode QA verification
+Round 39: Bedwars purchase guards, Parkour multi-touch fixes, and Index UI debouncing.
 
-- Hardened mobile UI tap targets (>=44px) and viewports across 360x640, 800x360, and 1600x720.
-- Audited asset footprint (~74 MB, under 100 MB budget) and verified all game modes (index, bedwars, parkour, tnt-tag, games).
-- Verified full test suite and build stability as SAFE.
+- Fixed Bedwars shop race conditions (P0).
+- Fixed Parkour multi-touch joystick/jump conflict (P1).
+- Added loading feedback to Index quick-join buttons (P2).
+- Verified 44px+ touch targets and 74MB asset footprint.
 
-Co-authored-by: AI-7 Release & Docs <ai-7@blockman-go.local>
+Signed-off-by: AI-7 <ai-worker@blockman-go.local>
