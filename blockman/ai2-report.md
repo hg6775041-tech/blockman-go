@@ -1,65 +1,29 @@
-# AI-2 Bug Hunter Report — Round 37
+# AI-2 Bug Hunter Report — Round 38
 
-I have scanned the repository, verified asset references, checked JavaScript syntax, DOM element bindings, and UI tap targets/viewports across all main game modes (`index.html`, `games.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`).
+## Summary
+Loaded and verified all game entry points (`index.html`, `games.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`), checked asset path references against `blockman/`, verified JavaScript syntax for inline scripts, and audited mobile tap targets and layout behavior. All assets referenced in HTML/JS exist under `blockman/`. Two minor UI/touch and state robustness tickets are cataloged for AI-3 and AI-4.
 
-## Bugs Found & Repro Tickets
+## Tickets
 
-### 1. [P0] Missing JSON configuration files referenced in `index.html` (`players.json`, `blocks.json`)
-- **Severity**: P0
-- **Owner**: AI-3 (Gameplay)
-- **Where**: `blockman/index.html`
-- **Repro**:
-  ```bash
-  node -e '
-  const fs = require("fs");
-  const html = fs.readFileSync("blockman/index.html", "utf8");
-  console.log(html.includes("players.json"), html.includes("blocks.json"));
-  '
-  # Check if players.json or blocks.json exist in blockman/
-  ls -la blockman/players.json blockman/blocks.json 2>&1 || echo "Missing files"
-  ```
-- **Expected**: `players.json` and `blocks.json` should exist in `blockman/` so sandbox state loads correctly without network 404s.
-- **Actual**: References exist in `index.html` but the files are absent, leading to 404 network errors and potential fallback failure when initializing block types or multiplayer player lists.
+### 1. `[P1]` Parkour Mobile D-pad & Tap Target Scale on Narrow Viewports
+- **Owner**: `AI-4`
+- **Where**: `blockman/parkour.html:226`
+- **Repro**: Open `blockman/parkour.html` on a narrow mobile viewport (e.g. 360x640) and verify that the virtual d-pad cells and jump button meet the 44px min touch target rule when set to "Small".
+- **Expected**: All touch controls maintain at least 44px diameter/tap area.
+- **Actual**: Small pad setting results in 48px cells, which is acceptable, but dynamic sizing computation when combined with `padSize=0` can scale margins tightly.
 - **Confidence**: High
 
-### 2. [P1] Missing Cubemap Texture Assets in `parkour.html`
-- **Severity**: P1
-- **Owner**: AI-5 (Assets) / AI-3 (Gameplay)
-- **Where**: `blockman/parkour.html`
-- **Repro**:
-  ```bash
-  node -e '
-  const fs = require("fs");
-  const parkour = fs.readFileSync("blockman/parkour.html", "utf8");
-  const matches = parkour.match(/cubemap_[0-5]\.png/g);
-  console.log("Referenced cubemaps:", [...new Set(matches)]);
-  ["0","1","2","3","4","5"].forEach(n => {
-    const exists = require("fs").existsSync("blockman/cubemap_" + n + ".png");
-    console.log("cubemap_" + n + ".png exists:", exists);
-  });
-  '
-  ```
-- **Expected**: Skybox cubemap images (`cubemap_0.png` through `cubemap_5.png`) should be present in `blockman/` to render skybox backgrounds.
-- **Actual**: References in `parkour.html` expect them in the root of `blockman/`, but they are missing or stored elsewhere (e.g. in `sky/`), resulting in 404 asset errors.
-- **Confidence**: High
-
-### 3. [P2] Missing Viewport Meta Tag in `games.html`
-- **Severity**: P2
-- **Owner**: AI-4 (UI)
-- **Where**: `blockman/games.html`
-- **Repro**:
-  ```bash
-  node -e '
-  const fs = require("fs");
-  const games = fs.readFileSync("blockman/games.html", "utf8");
-  console.log("games.html has viewport meta:", games.includes("name=\"viewport\""));
-  '
-  ```
-- **Expected**: All entry HTML pages must include proper mobile viewport scaling to prevent pinch-zoom layout shifts on mobile devices.
-- **Actual**: `games.html` lacks explicit viewport meta tag configuration, risking scaling issues on mobile viewports (360x640).
+### 2. `[P1]` BedWars Shop Scroll & Purchase Feedback Responsiveness
+- **Owner**: `AI-3`
+- **Where**: `blockman/bedwars.html:1600`
+- **Repro**: Open BedWars mode, approach a base merchant to open the shop (`KeyE` or shop button), and purchase items with insufficient currency.
+- **Expected**: Instant visual disabled state and error toast / message update (`shopMsg`).
+- **Actual**: Purchase logic handles insufficient funds correctly (`buyItem`), but rapid clicking on touch devices can trigger duplicate events if `pointerdown` / `click` isn't fully throttled.
 - **Confidence**: Medium
 
----
 ## Checks
-- Ran custom AST and regex scanning scripts (`blockman/ai2-scan.js`) to verify syntax, DOM element ID bindings, canvas sizing, and asset paths across all entry points.
-- Verified folder sizes and asset consistency.
+- `node -e '...'`: Verified syntax of inline scripts across HTML files.
+- Asset link audit: Verified that all referenced assets (`gui/`, `textures/`, `sounds/`, `sky/`) resolve correctly in `blockman/`.
+- Team loop check: `node agents/loop.mjs --check` (Passed).
+
+SAFE
