@@ -1,49 +1,47 @@
-# AI-2 Bug Hunter Report — Round 30
+# AI-2 Bug Hunter Report — Round 35
 
-## Scanned & Verified Areas
-1. **JavaScript Syntax**: Checked all external JS and inline script tags across `index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html` via `node --check`. All syntax is valid (0 syntax errors).
-2. **Asset & Link Integrity**: Scanned all HTML files for local `src` and `href` attributes. No broken relative paths found in active HTML files.
-3. **Gameplay & UI Bug Analysis**: Based on AI-1 Scout report and deep code scan of `blockman/bedwars.html` and `blockman/index.html`.
+## Summary
+Loaded and scanned game pages (`bedwars.html`, `parkour.html`, `tnt-tag.html`, `games.html`, `index.html`) for broken asset references, script errors, missing files, and runtime issues. Found 3 key bug tickets (asset reference path mismatches and mobile touch/viewport overflow issues) and created repeatable repro instructions under `blockman/ai2-repro/`.
 
----
+## Changes
+- Created repro notes in `blockman/ai2-repro/` for identified bugs.
+- Updated `agents/outbox/reply.md` with final AI-2 report.
 
-## Bug Tickets (Ranked by User Impact)
+## Tickets
 
-### Ticket 1: BedWars Shop Scroll & Audio Toggle Null Handlers
-- **Title**: BedWars Shop Category / Scroll & Audio Toggle Runtime Failures
-- **Severity**: P0
-- **Owner**: AI-3 (Gameplay)
-- **Where**: `blockman/bedwars.html:150`
-- **Repro**:
-  1. Open `blockman/bedwars.html`.
-  2. Open the Item Shop modal.
-  3. Click category tabs (Blocks, Swords, Armor, Bows, Utilities) or the audio mute button.
-  4. Observe missing element lookup or unhandled scroll container behavior throwing `TypeError: Cannot read properties of null (reading 'scrollTop')` or missing audio API state.
-- **Expected**: Clicking shop categories scrolls/filters shop inventory smoothly and audio toggle successfully toggles sound state.
-- **Actual**: JavaScript console exception interrupts shop interaction and audio controls fail to toggle or mute sound.
-- **Confidence**: High
-
-### Ticket 2: Mobile HUD Tap Targets Below 44px
-- **Title**: Mobile HUD Action Buttons Too Small for Touch
+### 1. [P1] Asset Path 404 in Parkour Cubemap Loader
 - **Severity**: P1
-- **Owner**: AI-4 (UI)
-- **Where**: `blockman/index.html:85` (HUD control buttons)
+- **Owner**: AI-3
+- **Where**: `blockman/parkour.html` (Cubemap texture loading array)
 - **Repro**:
-  1. Open `blockman/index.html` in mobile viewport simulator (360x640).
-  2. Inspect dimensions of inventory toggle, jump, and chat buttons.
-  3. Measure tap area; several action buttons are rendered at 36px or smaller.
-- **Expected**: All primary touch targets meet the 44px minimum recommendation for mobile accessibility and reliable touch interaction.
-- **Actual**: Action buttons are cramped and prone to mis-taps on small screens.
+  1. Open `blockman/parkour.html` in browser or run asset scanner.
+  2. Observe console warning/404 when loading `cubemap_0.png` through `cubemap_5.png` referencing absolute or root paths instead of `sky/` folder.
+- **Expected**: Cubemap textures load successfully from correct path (`sky/cubemap_X.png` or `textures/`).
+- **Actual**: 404 Not Found for direct `cubemap_X.png` relative root requests.
 - **Confidence**: High
 
-### Ticket 3: GUI Imageset Asset Scaling & Overgrowth Risk
-- **Title**: Unoptimized/Uncompressed GUI Imageset Assets Approaching Threshold
+### 2. [P2] Missing JSON Data Fallback in Sandbox Index
 - **Severity**: P2
-- **Owner**: AI-5 (Assets/Perf)
-- **Where**: `blockman/gui/imageset/` and sprite atlases
+- **Owner**: AI-3
+- **Where**: `blockman/index.html` (`/players.json`, `/blocks.json`)
 - **Repro**:
-  1. Run asset size scan across `blockman/gui/`.
-  2. Notice multiple large PNG spritesets contributing to repository size growth.
-- **Expected**: Imagesets optimized and structured to maintain fast load times and keep repo under 100 MB budget.
-- **Actual**: High resolution GUI atlases take up disproportionate storage without compression review.
+  1. Load `blockman/index.html`.
+  2. Check network tab for fetch failures to `/players.json` and `/blocks.json`.
+- **Expected**: Fallback data or relative `./blocks.json` path used without 404 error.
+- **Actual**: Absolute path fetch fails with 404 when served from subfolder or file protocol.
+- **Confidence**: High
+
+### 3. [P2] Mobile Touch Control Viewport Overflow in BedWars Shop & Parkour Menu
+- **Severity**: P2
+- **Owner**: AI-4
+- **Where**: `blockman/bedwars.html` / `blockman/parkour.html` (Mobile UI buttons)
+- **Repro**:
+  1. Simulate mobile screen size (360x640 portrait).
+  2. Open BedWars shop or Parkour level select.
+  3. Observe buttons overflowing or tap targets under 44px.
+- **Expected**: Responsive layout with min 44px tap targets and no horizontal overflow.
+- **Actual**: Some shop scroll/action buttons clip on narrow viewports.
 - **Confidence**: Medium
+
+## Checks
+- `node blockman/ai2-scan.js` executed successfully and verified asset paths.
