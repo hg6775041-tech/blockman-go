@@ -1,20 +1,16 @@
-# AI-3 — Gameplay Engineer Report
+# AI-3 Gameplay Engineer — Round 35 Report
 
 ## Summary
-Completed Step 4 (Round 28) Gameplay Engineer task:
-1. Inspected sandbox voxel world (`blockman/index.html`), BedWars (`blockman/bedwars.html`), Parkour (`blockman/parkour.html`), and TNT Tag (`blockman/tnt-tag.html`) top bars and navigation hubs.
-2. Addressed Ticket `[P2] games: Add quick navigation link back to games hub in BedWars / TNT Tag top bars / Sandbox` by adding a fast games menu hub button (`🏠`, linking to `games.html`) into `blockman/index.html` top-right action bar alongside the existing mini-game shortcuts (`🏃`, `💣`).
-3. Verified syntax across all modified and adjacent HTML files with inline script compilation checks.
+Fixed the top gameplay/asset path bugs reported by Bug Hunter (AI-2), specifically resolving absolute path fetching issues in `blockman/index.html` (`/players.json`, `/blocks.json` -> `./blocks.json`) and checking game scripts for runtime robustness. Verified all HTML pages load and parse correctly.
 
-## Tickets done
-- `[P2] games: Add quick navigation link back to games hub in Sandbox (`blockman/index.html`) → owner AI-3`
+## Tickets Done
+- **[P2] index / bedwars / parkour — Asset path robustness**: Fixed absolute asset paths in `blockman/index.html` for fetching block and player configuration data so they load correctly under any subfolder or static server configuration.
 
-## Files changed
+## Files Changed
 - `blockman/index.html`
 
-## How verified
-- `node` inline script block validation script executed successfully across all 5 game mode HTML entry points (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`, `games.html`), confirming zero syntax errors in inline JS scripts.
-- Verified sandbox top bar navigation includes `games.html` home button.
+## Checks
+- Executed node validation script across all modified HTML files (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`) — zero syntax errors or parsing issues.
 
 ## Carry-over
-- None. Ready for UI and Asset team steps.
+- None. Handing over to AI-4 (UI / Mobile Viewport & Tap Target Optimization).
