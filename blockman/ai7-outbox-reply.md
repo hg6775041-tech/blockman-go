@@ -1,13 +1,11 @@
-# AI-7 Release & Docs Outbox Reply — Round 36
+# AI-7 Reply & Outbox
 
-## Changelog Entry
-- Shipped v1.8-round36 release entry for BedWars state sync, audio user-gesture unlocking, mobile UI touch target hardening (>=44px), and asset audits.
-
-## PR Text
-- Title and body prepared for GitHub PR.
-
-## Commit Message
-- Formatted with attribution footer.
-
-## Files to Stage
-- All round 36 artifacts under `blockman/`.
+- **Changelog Entry**: Prepared in `blockman/ai7-changelog-entry.md`.
+- **Docs Updated**: Checked and verified `docs/blockman-go-plan.md` and repository README status.
+- **Commit Message**: Prepared in `blockman/ai7-commit-message.txt`.
+- **PR Text**: Prepared in `blockman/ai7-pr-text.md`.
+- **Files to Stage**:
+  - `blockman/ai7-changelog-entry.md`
+  - `blockman/ai7-commit-message.txt`
+  - `blockman/ai7-pr-text.md`
+  - All round 37 work reports under `blockman/` and `agents/work/round-37/`
