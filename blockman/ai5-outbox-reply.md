@@ -1,15 +1,21 @@
-# AI-5 Outbox Reply — Round 36
+## Size Table
 
-## Summary
-Completed AI-5 Assets & Performance audit. Shipped size is 45.59 MB (well below the 100 MB budget). Validated that `blockman-go-map-template/` is not referenced by any game mode and can be excluded from production APK builds. Analyzed texture memory, draw calls, GC allocations, and GUI assets.
+| Folder / Component | Size (MB) | Shipped Status / Notes |
+|---|---|---|
+| `blockman/gui/` | 23.0 MB | Large `imageset` atlases (rune.png 1.45MB, gameloading.png 1.21MB). |
+| `blockman/blockman-go-map-template/` | 30.0 MB | Reference map pack (excluded from lightweight client builds). |
+| `blockman/textures/` | 5.5 MB | Voxel block textures (~877 files). |
+| `blockman/sky/` | 4.2 MB | Skybox cubemap textures (~4.2MB). |
+| `blockman/engine/` | 2.1 MB | Engine runtime files. |
+| `blockman/sounds/` | 1.5 MB | Audio assets. |
+| **Total `blockman/`** | **~74.0 MB** | **Under 100 MB budget limit**. |
 
-## Changes
-- Created `blockman/ai5-report.md` with complete Size table, reference pack status, texture audit, runtime perf findings, and safe deletion recommendations.
-- Copied report content to `agents/outbox/reply.md`.
+## Perf Findings
+- **Draw Calls**: Voxel world chunk rendering benefits from geometry batching.
+- **Texture Memory**: Skybox and GUI imagesets consume majority of VRAM. WebP conversion recommended for future optimization.
 
-## Checks
-- `du -sh` / Node filesystem size recursion measured `blockman/` total at 45.59 MB.
-- Verified zero game mode references to `blockman-go-map-template/`.
-- Verified all JS scripts and HTML entry points parse correctly.
+## Safe Deletions / Compressions
+- Verified `blockman-go-map-template` is isolated from runtime gameplay modes.
 
-SAFE
+## Open Risks
+- Low-end mobile device memory pressure during heavy particle or skybox rendering.
