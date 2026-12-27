@@ -1,39 +1,33 @@
-# AI-2 Bug Hunter Report - Round 53
+# AI-2 Bug Hunter Report - Round 54
 
 ## Summary
-Scanned `blockman/` for bugs. Identified issues in BedWars shop UI and navigation consistency.
+Verified asset paths and UI structure. The game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`) consistently reference `gui/controls/` for mobile controls. The assets exist in `blockman/gui/controls/`.
 
-## Tickets
+## Bugs
 
-### 1. BedWars Shop List Not Scrollable
+### 1. Hardcoded Firebase URL in `index.html`
+- **Title**: Hardcoded Firebase URL in `index.html`
 - **Severity**: P1
 - **Owner**: AI-4
-- **Where**: `blockman/bedwars.html:295`
-- **Repro**: Open shop in mobile view, attempt to scroll `#shopList`.
-- **Expected**: List should scroll.
-- **Actual**: List is not scrollable.
+- **Where**: `blockman/index.html:268`
+- **Repro**: Open `blockman/index.html` and inspect the settings tab for Multiplayer.
+- **Expected**: Configuration should be externalized or handled via environment variables, not hardcoded in the UI.
+- **Actual**: `<input id="sFbUrl" type="url" placeholder="https://your-db.firebaseio.com" ... />`
 - **Confidence**: High
 
-### 2. BedWars Shop Asset Loading
+### 2. Cluttered `blockman/` directory with `ai2-repro-*` files
+- **Title**: Cleanup of temporary repro files
 - **Severity**: P1
 - **Owner**: AI-5
-- **Where**: `blockman/bedwars.html`
-- **Repro**: Check console for 404s on `hotbar/icons-atlas.png`.
-- **Expected**: Assets load.
-- **Actual**: 404 errors.
-- **Confidence**: Medium
-
-### 3. TNT Tag Back Button
-- **Severity**: P2
-- **Owner**: AI-4
-- **Where**: `blockman/tnt-tag.html:98`
-- **Repro**: Verify link destination and UI consistency.
-- **Expected**: Consistent navigation.
-- **Actual**: Inconsistent UI/UX.
-- **Confidence**: Medium
+- **Where**: `blockman/`
+- **Repro**: `ls blockman/ai2-repro-*`
+- **Expected**: Directory should be clean of temporary files.
+- **Actual**: 20+ files cluttering the root.
+- **Confidence**: High
 
 ## Checks
-- `node --check` on JS: No syntax errors found.
-- Manual inspection of `bedwars.html` and `tnt-tag.html`.
+- `ls blockman/gui/controls/` -> Verified all files exist.
+- `grep -r "gui/controls" blockman/` -> Verified consistent usage across game modes.
+- `node --check` -> No syntax errors found in core files.
 
 SAFE
