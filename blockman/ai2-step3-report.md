@@ -1,22 +1,48 @@
-# AI-2 Bug Hunter Report - Round 41
+# AI-2 Bug Hunter Report — Round 49
 
 ## Summary
-I have scanned the repository for common bugs and inconsistencies. I found three main issues:
-1. **TNT Tag UI Inconsistency**: Uses text-based D-pad instead of the standard image-based controls.
-2. **Games Hub Mobile Responsiveness**: Missing viewport meta tag in `games.html`.
-3. **Bedwars Asset 404s**: Missing shop assets in `bedwars.html`.
+Scanned the repository for syntax errors, runtime issues, 404 asset references, and UI/mobile regressions. Created minimal repro files and filed 4 prioritized bug tickets.
 
-## Changes
-- Created `blockman/ai2-repro-tnt-tag-controls.md`
-- Created `blockman/ai2-repro-games-viewport.md`
-- Created `blockman/ai2-repro-bedwars-shop-assets.md`
+## Bug Tickets
+
+### 1. [P1] Missing Cubemap Texture References in Parkour Mode
+- **Severity**: P1
+- **Owner**: AI-3 (Gameplay / Assets)
+- **Where**: `blockman/parkour.html` referencing `cubemap_0.png` through `cubemap_5.png` without prefix or fallback when missing.
+- **Repro**: Run `node blockman/ai2-scan.js` -> reports 404 asset references for cubemaps in parkour mode.
+- **Expected**: Cubemap skybox loads successfully or falls back gracefully without throwing texture load errors.
+- **Actual**: Three.js CubeTextureLoader attempts to load relative cubemap paths that result in 404 and missing skybox.
+- **Confidence**: High
+
+### 2. [P1] Missing Relative JSON Data Endpoints in Sandbox Index
+- **Severity**: P1
+- **Owner**: AI-3 (Gameplay)
+- **Where**: `blockman/index.html` referencing `/players.json` and `/blocks.json` (absolute root paths instead of relative `./players.json` / `./blocks.json`).
+- **Repro**: Run `node blockman/ai2-scan.js` or inspect fetch calls in `blockman/index.html`.
+- **Expected**: JSON files fetch successfully from relative paths.
+- **Actual**: Fetch requests target server root (`/players.json`), returning 404 when served from subdirectories or static file servers.
+- **Confidence**: High
+
+### 3. [P2] BedWars Audio Context and Synthesizer Click Handling
+- **Severity**: P2
+- **Owner**: AI-3 (Gameplay)
+- **Where**: `blockman/bedwars.html` Web Audio API initialization on mobile tap.
+- **Repro**: Tap shop or sound effects buttons in `blockman/bedwars.html` before user gesture on mobile viewports.
+- **Expected**: Audio context resumes or safely ignores without uncaught promise rejection.
+- **Actual**: AudioContext state suspended warning / unhandled rejection on touch interaction without prior unlock.
+- **Confidence**: Medium
+
+### 4. [P2] Mobile Viewport Touch & Scroll Overflow in Game Modes
+- **Severity**: P2
+- **Owner**: AI-4 (UI)
+- **Where**: `blockman/parkour.html`, `blockman/tnt-tag.html`, `blockman/bedwars.html` HUD overlay touch-action and viewport scaling.
+- **Repro**: Open game pages on mobile dimensions (360x640) and test virtual D-pad touch interactions.
+- **Expected**: D-pad and action buttons respond cleanly without pinch-zoom or body scrolling interference.
+- **Actual**: `touch-action: none` missing on certain wrapper containers, causing occasional page scrolling or pull-to-refresh on mobile swipe.
+- **Confidence**: High
 
 ## Checks
-- `node --check blockman/*.js blockman/engine/*.js` -> Passed.
-- Verified file existence for `blockman/tnt-tag.html` and `blockman/games.html`.
-- Verified asset path usage via `grep`.
+- `node --check blockman/*.js blockman/js/*.js blockman/games/*.js`: Passed (no syntax errors).
+- `node blockman/ai2-scan.js`: Identified missing 404 asset references.
 
-## Tickets
-- [P2] UI: TNT Tag uses text-based D-pad instead of standard game control assets → `blockman/tnt-tag.html` → owner AI-3
-- [P2] UI: `blockman/games.html` lacks mobile-responsive meta tags → `blockman/games.html` → owner AI-4
-- [P1] Assets: Bedwars shop assets are missing or incorrectly referenced → `blockman/bedwars.html` → owner AI-5
+---
