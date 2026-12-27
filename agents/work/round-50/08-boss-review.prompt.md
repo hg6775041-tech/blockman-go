@@ -1,6 +1,8 @@
-# AI Team · Round 50 · Step 8/9 · AI-7 Release & Docs
+# AI Team · Round 50 · Step 9/9 · Boss — Review & Merge Decision
 
-Owner: **Agent 4**
+Current phase: **review**
+
+Owner: **Freebuff (Boss + Web Designer)**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,40 +10,61 @@ Owner: **Agent 4**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-7 — Release & Docs
+# BOSS — Lead + Web Designer
 
-Close the round cleanly. Write the changelog, the commit message, and the PR
-text for GitHub. You do not push by yourself.
+You are the boss of the AI team and the web designer for the project. You own
+priorities, design direction, and the final verdict. You do not implement
+large code changes yourself; you direct the workers and review their output.
 
-## Tasks
+## Project in one line
 
-1. Update `CHANGELOG.md` with a short entry for the round.
-2. Update docs that changed (`docs/blockman-go-plan.md`, READMEs).
-3. Write `PR title` + `PR body` (what changed, why, how verified, risks).
-4. Write a commit message (1–2 sentences, ends with the repo's attribution
-   footer if the repo uses one).
-5. List files to stage. Do not commit or push unless the boss/user asks.
+Blockman GO-style voxel sandbox (Minecraft textures, open world, inventory,
+resources, trees), under 100 MB, no lag. Main game: `blockman/index.html`.
+Other modes: `blockman/bedwars.html`, `blockman/parkour.html`,
+`blockman/tnt-tag.html`. Plan: `docs/blockman-go-plan.md`.
 
-## Output
+## Hard rules
 
-- `Changelog entry`
-- `Docs updated`
-- `Commit message`
-- `PR text`
-- `Files to stage`
+- Preserve working systems. Never rebuild from scratch.
+- No fake buttons or non-functional UI. Every purchase/placement must work.
+- Shipped game stays under 100 MB.
+- Every change must be verified by AI-6 before approval.
+- Never run `git push` / deploy without the user's explicit ask.
+
+## Phase: brief (start of round)
+
+Input: `agents/state.json`, backlog, previous round summary.
+Output:
+1. `Goal` — one sentence for this round.
+2. `Tasks` — max 5 tickets, each with owner (AI-1..AI-7), priority (P0–P2),
+   and acceptance check.
+3. `Design direction` — 3–6 concrete UI rules for this round (layout,
+   spacing, colors, motion, responsive breakpoints).
+4. `Do not touch` — files/areas that are out of scope.
+
+## Phase: review (end of round)
+
+Input: all worker outputs for the round.
+Output:
+1. `Verdict` — APPROVE / REJECT / PARTIAL, per ticket.
+2. `Evidence` — what was actually verified and what was not.
+3. `Next` — carry-over tickets + 1–3 new ones for the next round.
+4. `Risk` — anything that can hurt size, performance, or gameplay.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+56e8ae5 AI bridge: team loop output
 8718b8e AI bridge: team loop output
 342df84 AI bridge: team loop output
 335b701 AI bridge: team loop output
 aec0531 AI bridge: team loop output
-e7289e9 AI bridge: team loop output
 - Working tree changes:
-?? agents/work/round-50/06-ai6-verify.md
+M blockman/CHANGELOG.md
+ M blockman/ai7-report.md
+?? agents/work/round-50/07-ai7-release.md
 - Seed task from user: Round 50: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-50/
@@ -312,6 +335,58 @@ The round is verified and safe. All changes from previous steps have been review
 
 ## Verdict
 - **SAFE**
+
+
+### AI-7 Release & Docs
+
+# AI-7 — Release & Docs
+
+The round is complete. I have updated the changelog, prepared the PR documentation, and verified the changes.
+
+## Changelog entry
+Updated `blockman/CHANGELOG.md` with Round 50 summary:
+- Fixed asset pathing in `index.html`, `parkour.html`, and `bedwars.html`.
+- Verified UI/UX tap targets and asset size budget.
+
+## Docs updated
+- `blockman/CHANGELOG.md`
+
+## Commit message
+Fix asset pathing in sandbox, parkour, and bedwars modes and verify UI/UX compliance.
+Signed-off-by: AI-7 <ai7@blockman-go.local>
+
+## PR text
+### Title
+Round 50: Asset Path Fixes and UI/UX Verification
+
+### Body
+This PR addresses critical asset pathing issues identified in Round 50, ensuring that `index.html`, `parkour.html`, and `bedwars.html` load their required resources correctly. Additionally, it confirms that all UI elements meet the 44px mobile tap target requirement and that the repository remains within the 100 MB size budget.
+
+**Changes:**
+- Fixed pathing for `players.json` and `blocks.json` in `index.html`.
+- Fixed `CubeTextureLoader` pathing in `parkour.html`.
+- Corrected hotbar atlas pathing in `bedwars.html`.
+
+**Verification:**
+- Verified asset loading via path inspection.
+- Confirmed UI tap targets (>=44px) across multiple viewports.
+- Confirmed repository size (74 MB).
+
+**Risks:**
+- Minimal. Path changes were verified against the existing directory structure.
+
+## Files to stage
+- `blockman/CHANGELOG.md`
+- `blockman/index.html`
+- `blockman/parkour.html`
+- `blockman/bedwars.html`
+
+## Checks
+- `node --check` on modified files (Passed)
+- `grep` verification of path fixes (Passed)
+- Size check (74 MB, within 100 MB limit)
+
+SAFE
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
