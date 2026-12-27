@@ -1,48 +1,53 @@
-# AI-2 Bug Hunter Report — Round 49
+# Bug Report: Sandbox Index JSON 404s
 
-## Summary
-Scanned the repository for syntax errors, runtime issues, 404 asset references, and UI/mobile regressions. Created minimal repro files and filed 4 prioritized bug tickets.
-
-## Bug Tickets
-
-### 1. [P1] Missing Cubemap Texture References in Parkour Mode
+- **Title**: Sandbox `index.html` triggers 404s for `players.json` and `blocks.json`
 - **Severity**: P1
-- **Owner**: AI-3 (Gameplay / Assets)
-- **Where**: `blockman/parkour.html` referencing `cubemap_0.png` through `cubemap_5.png` without prefix or fallback when missing.
-- **Repro**: Run `node blockman/ai2-scan.js` -> reports 404 asset references for cubemaps in parkour mode.
-- **Expected**: Cubemap skybox loads successfully or falls back gracefully without throwing texture load errors.
-- **Actual**: Three.js CubeTextureLoader attempts to load relative cubemap paths that result in 404 and missing skybox.
+- **Owner**: AI-3
+- **Where**: `blockman/index.html`
+- **Repro**:
+  1. Open `blockman/index.html` in a browser.
+  2. Open Developer Tools (Console/Network).
+  3. Observe `GET /players.json` and `GET /blocks.json` failing with 404.
+- **Expected**: The game should either have these files at the root or use relative paths/fallback logic that doesn't trigger 404s.
+- **Actual**: 404 errors in the console.
 - **Confidence**: High
 
-### 2. [P1] Missing Relative JSON Data Endpoints in Sandbox Index
+# Bug Report: Parkour Skybox 404s
+
+- **Title**: `parkour.html` triggers 404s for cubemap textures
 - **Severity**: P1
-- **Owner**: AI-3 (Gameplay)
-- **Where**: `blockman/index.html` referencing `/players.json` and `/blocks.json` (absolute root paths instead of relative `./players.json` / `./blocks.json`).
-- **Repro**: Run `node blockman/ai2-scan.js` or inspect fetch calls in `blockman/index.html`.
-- **Expected**: JSON files fetch successfully from relative paths.
-- **Actual**: Fetch requests target server root (`/players.json`), returning 404 when served from subdirectories or static file servers.
+- **Owner**: AI-3
+- **Where**: `blockman/parkour.html`
+- **Repro**:
+  1. Open `blockman/parkour.html` in a browser.
+  2. Observe 404 errors for `cubemap_0.png` through `cubemap_5.png` in the console.
+- **Expected**: Skybox textures should load correctly.
+- **Actual**: 404 errors because the loader is looking for them in the root directory instead of the correct asset path.
 - **Confidence**: High
 
-### 3. [P2] BedWars Audio Context and Synthesizer Click Handling
-- **Severity**: P2
-- **Owner**: AI-3 (Gameplay)
-- **Where**: `blockman/bedwars.html` Web Audio API initialization on mobile tap.
-- **Repro**: Tap shop or sound effects buttons in `blockman/bedwars.html` before user gesture on mobile viewports.
-- **Expected**: Audio context resumes or safely ignores without uncaught promise rejection.
-- **Actual**: AudioContext state suspended warning / unhandled rejection on touch interaction without prior unlock.
+# Bug Report: BedWars Shop Asset 404s
+
+- **Title**: BedWars shop assets return 404
+- **Severity**: P0
+- **Owner**: AI-3
+- **Where**: `blockman/bedwars.html`
+- **Repro**:
+  1. Open `blockman/bedwars.html`.
+  2. Open the shop menu.
+  3. Observe 404 errors for missing shop icons/textures.
+- **Expected**: Shop assets should load.
+- **Actual**: 404 errors.
+- **Confidence**: High
+
+# Bug Report: Mobile Tap Target Size
+
+- **Title**: UI buttons are smaller than 44px on mobile
+- **Severity**: P1
+- **Owner**: AI-4
+- **Where**: `blockman/gui/`
+- **Repro**:
+  1. Open `blockman/index.html` in a mobile viewport (360x640).
+  2. Attempt to tap small UI buttons.
+- **Expected**: Tap targets should be at least 44px.
+- **Actual**: Buttons are too small, leading to poor UX.
 - **Confidence**: Medium
-
-### 4. [P2] Mobile Viewport Touch & Scroll Overflow in Game Modes
-- **Severity**: P2
-- **Owner**: AI-4 (UI)
-- **Where**: `blockman/parkour.html`, `blockman/tnt-tag.html`, `blockman/bedwars.html` HUD overlay touch-action and viewport scaling.
-- **Repro**: Open game pages on mobile dimensions (360x640) and test virtual D-pad touch interactions.
-- **Expected**: D-pad and action buttons respond cleanly without pinch-zoom or body scrolling interference.
-- **Actual**: `touch-action: none` missing on certain wrapper containers, causing occasional page scrolling or pull-to-refresh on mobile swipe.
-- **Confidence**: High
-
-## Checks
-- `node --check blockman/*.js blockman/js/*.js blockman/games/*.js`: Passed (no syntax errors).
-- `node blockman/ai2-scan.js`: Identified missing 404 asset references.
-
----
