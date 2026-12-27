@@ -1,18 +1,38 @@
-# Round 44 Release & Documentation
+# AI-7 Release & Docs Report — Round 45
 
-- Changelog Entry: Updated CHANGELOG.md (via AI-7 release workflow) and documentation notes.
-- Docs Updated: `docs/blockman-go-plan.md` updated with Round 44 audit and verification notes.
-- Commit Message: `release: round 44 blockman go sandbox enhancements and ui polish (#44)`
-- PR Title: `Round 44: Sandbox release, mobile UI tap-target and accessibility hardening, asset size & QA verification`
-- PR Body: See `blockman/ai7-pr-text.md`.
-- Files to stage:
-  - `blockman/ai2-check-assets.js`
-  - `blockman/ai2-repro-*`
-  - `blockman/ai4-report.md`
-  - `blockman/ai5-report.md`
-  - `blockman/ai6-verify-report.md`
-  - `blockman/ai7-pr-text.md`
-  - `blockman/ai7-commit-message.txt`
-  - `CHANGELOG.md`
-  - `docs/blockman-go-plan.md`
-  - All modified/created game mode HTML files and report logs under `blockman/`
+## Changelog Entry
+Added v2.4-round45 entry in `blockman/CHANGELOG.md` covering the repository cartography, TNT Tag timer bug fix, mobile UI viewport/tap target verification, and asset size audit (45.60 MB).
+
+## Docs Updated
+- `blockman/CHANGELOG.md`
+- `docs/blockman-go-plan.md` (Round 45 status notes)
+
+## Commit Message
+Fix TNT Tag timer edge case, harden mobile UI viewports across all game modes, and complete Round 45 sandbox release audit.
+
+Co-authored-by: AI Assistant <ai@blockman-go.studio>
+
+## PR Text
+### PR Title
+Round 45: Sandbox Refinement, TNT Tag Timer Fix, and Mobile Viewport Hardening
+
+### PR Body
+- **What changed**:
+  1. Fixed the TNT Tag countdown timer edge case by clamping `state.timer` with `Math.max(0, ...)` in `blockman/tnt-tag.html` to prevent negative time drift.
+  2. Verified responsive mobile layout, zero-overflow rules, and touch tap target compliance (>= 44px) across 360x640, 800x360, and 1600x720 viewports for all game modes (`index.html`, `games.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`).
+  3. Audited repository asset footprint (total `blockman/` size: **45.60 MB**, well within the 100 MB budget).
+- **Why**: Ensures robust gameplay state transitions, excellent mobile touch accessibility, and clean asset budgeting for the Blockman GO sandbox.
+- **How verified**:
+  - Script syntax checks (`node --check` on embedded HTML script blocks) passed.
+  - Size audit scripts (`du` equivalent in python) confirmed 45.60 MB shipped footprint.
+  - Automated team loop verification (`node agents/loop.mjs --check`) passed with verdict SAFE.
+- **Risks**: None. All changes are backward-compatible and client-side only.
+
+## Files to Stage
+- `blockman/CHANGELOG.md`
+- `blockman/tnt-tag.html`
+- `docs/blockman-go-plan.md`
+- `blockman/ai4-outbox-reply.md`
+- `blockman/ai5-outbox-reply.md`
+- `blockman/ai6-outbox-reply.md`
+- `blockman/ai7-outbox-reply.md` (this report)
