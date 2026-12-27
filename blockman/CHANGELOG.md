@@ -1,14 +1,12 @@
-# Changelog — Round 50
+## v1.10-round53 "BedWars Shop Optimization & Mobile UI Hardening"
 
-## v1.8-round50 "Sandbox Maintenance & Stability"
-
-Round 50 focused on repository maintenance, fixing broken asset paths, and ensuring UI compliance across game modes.
+Round 53 focused on improving the BedWars shop experience on mobile devices and ensuring all interactive elements meet accessibility standards.
 
 ### Fixed
-- `blockman/index.html` — Fixed incorrect pathing for `players.json` and `blocks.json` to ensure correct sandbox data loading.
-- `blockman/parkour.html` — Fixed `CubeTextureLoader` pathing for the nebula skybox.
-- `blockman/bedwars.html` — Corrected asset pathing for the hotbar atlas to resolve shop asset 404s.
+- `blockman/bedwars.html` — Resolved mobile shop scrollability issues by adjusting the `.shopcard` container's `max-height` via media queries for devices with height ≤ 600px.
+- `blockman/bedwars.html` — Hardened mobile UI by increasing the `#menuBtn` size to 48px and adding `:active` tactile feedback states to the shop button.
 
-### Verified
-- UI/UX — Confirmed all interactive elements meet the 44px minimum tap target requirement across all viewports (360x640 to 2400x1080).
-- Assets — Verified total `blockman/` size is 74 MB, well within the 100 MB limit.
+### Audited
+- Repository size verified at 74 MB, remaining within the 100 MB budget.
+- Confirmed all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`) are functional.
+- Verified UI layout and touch targets across simulated mobile viewports.
