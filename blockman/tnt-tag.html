@@ -24,8 +24,14 @@
   #dpad{position:absolute;left:16px;bottom:16px;width:204px;height:204px;display:grid;grid-template-columns:repeat(3,68px);grid-template-rows:repeat(3,68px);pointer-events:auto;z-index:12;touch-action:none}
   .dbtn{width:62px;height:62px;margin:3px;border-radius:14px;border:1px solid rgba(140,190,255,.4);background:rgba(14,26,46,.75);color:#cfe4ff;font-size:14px;font-weight:900;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.35);padding:0}
   .dbtn.on{background:linear-gradient(145deg,#4ff0a8,#38a3ff);color:#04121f;border-color:transparent}
-  .dbtn.up{grid-area:1/2}.dbtn.left{grid-area:2/1}.dbtn.right{grid-area:2/3}.dbtn.down{grid-area:3/2}
-  .dbtn img{pointer-events:none}
+  .dbtn.up{grid-area:1/2;background-image:url('gui/controls/up.png');background-position:center;background-repeat:no-repeat;background-size:contain}
+  .dbtn.left{grid-area:2/1;background-image:url('gui/controls/left.png');background-position:center;background-repeat:no-repeat;background-size:contain}
+  .dbtn.right{grid-area:2/3;background-image:url('gui/controls/right.png');background-position:center;background-repeat:no-repeat;background-size:contain}
+  .dbtn.down{grid-area:3/2;background-image:url('gui/controls/down.png');background-position:center;background-repeat:no-repeat;background-size:contain}
+  .dbtn.up.on{background-image:url('gui/controls/up_pressed.png')}
+  .dbtn.left.on{background-image:url('gui/controls/left_pressed.png')}
+  .dbtn.right.on{background-image:url('gui/controls/right_pressed.png')}
+  .dbtn.down.on{background-image:url('gui/controls/down_pressed.png')}
   #gear{position:absolute;top:10px;right:12px;width:44px;height:44px;border-radius:12px;border:1px solid rgba(120,170,255,.3);background:rgba(8,16,30,.78);color:#dbe8ff;font-size:19px;pointer-events:auto;z-index:14;padding:0}
   #setPanel{display:none;position:absolute;top:58px;right:12px;width:236px;padding:14px;border-radius:14px;background:rgba(10,18,32,.96);border:1px solid rgba(120,170,255,.3);pointer-events:auto;z-index:15}
   #setPanel.open{display:block}
@@ -38,8 +44,9 @@
   #setClose{width:100%;margin-top:8px;padding:9px;border:none;border-radius:10px;font-weight:800;background:linear-gradient(145deg,#4ff0a8,#38a3ff);color:#04121f}
   #btns{position:absolute;right:18px;bottom:20px;display:flex;gap:12px;align-items:flex-end;pointer-events:auto}
   .tbtn{width:74px;height:74px;border-radius:50%;border:2px solid rgba(255,255,255,.3);font-weight:900;font-size:14px;color:#04121f;display:grid;place-items:center;background:linear-gradient(145deg,#4ff0a8,#38a3ff);box-shadow:0 8px 22px rgba(0,0,0,.4)}
-  .tbtn.jump{background:linear-gradient(145deg,#ffd36e,#ff9f43)}
-  .tbtn.tag{background:linear-gradient(145deg,#ff7a90,#ff3b55);color:#fff;width:88px;height:88px}
+  .tbtn.jump{background:linear-gradient(145deg,#ffd36e,#ff9f43);background-image:url('gui/controls/jump.png');background-position:center;background-repeat:no-repeat;background-size:contain;color:transparent}
+  .tbtn.jump.on{background-image:url('gui/controls/jump_pressed.png')}
+  .tbtn.tag{background:linear-gradient(145deg,#ff7a90,#ff3b55);color:#fff;width:88px;height:88px;font-size:14px}
   #toast{position:absolute;top:30%;left:50%;transform:translateX(-50%);font-weight:900;font-size:20px;text-shadow:0 2px 12px #000;opacity:0;transition:opacity .25s;text-align:center}
   #start{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:radial-gradient(900px 500px at 50% 30%,#173055,#070b14);padding:20px}
   #start .card{max-width:520px;background:rgba(18,28,48,.9);border:1px solid rgba(120,170,255,.25);border-radius:20px;padding:26px;text-align:center}
@@ -69,11 +76,11 @@
   <div id="tips" class="pill">Movement > aim. Keep moving, use platforms, avoid the carrier.</div>
   <div id="toast"></div>
   <div id="dpad">
-    <button class="dbtn up" data-dir="up" type="button" aria-label="Up"><div style="width:44px;height:44px;background:url('gui/controls/up.png') center/contain no-repeat"></div></button>
-    <button class="dbtn left" data-dir="left" type="button" aria-label="Left"><div style="width:44px;height:44px;background:url('gui/controls/left.png') center/contain no-repeat"></div></button>
+    <button class="dbtn up" data-dir="up" type="button" aria-label="Up"></button>
+    <button class="dbtn left" data-dir="left" type="button" aria-label="Left"></button>
     <button class="dbtn mid" type="button" style="cursor:default" aria-hidden="true">MOVE</button>
-    <button class="dbtn right" data-dir="right" type="button" aria-label="Right"><div style="width:44px;height:44px;background:url('gui/controls/right.png') center/contain no-repeat"></div></button>
-    <button class="dbtn down" data-dir="down" type="button" aria-label="Down"><div style="width:44px;height:44px;background:url('gui/controls/down.png') center/contain no-repeat"></div></button>
+    <button class="dbtn right" data-dir="right" type="button" aria-label="Right"></button>
+    <button class="dbtn down" data-dir="down" type="button" aria-label="Down"></button>
   </div>
   <button id="gear" type="button" aria-label="Settings">⚙</button>
   <div id="setPanel">
