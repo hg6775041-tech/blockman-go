@@ -1,17 +1,17 @@
-# AI-3 Gameplay Engineer Report — Round 38
+# AI-3 — Gameplay Engineer Report (Round 45)
 
-## Tickets done
-- `[P1] gameplay: Verify BedWars shop scroll handling and balance purchases` — Verified `blockman/bedwars.html` shop event handling (`shopList` click delegation) and player balance/resource deduction logic. Confirmed all buttons work robustly across mobile and desktop input.
-- `[P1] gameplay: Ensure reliable touch/mouse input and action handling across core modes` — Checked dpad, jump, hit, and place pointer events in BedWars and Parkour to ensure zero event dropping or stuck pointer state on mobile viewports.
+## Summary
+Fixed the top P1 gameplay logic bug in TNT Tag (`blockman/tnt-tag.html`) where the countdown timer could dip below zero (-0.1s, -0.2s) before triggering explosion and round state transition. Clamped `state.timer` with `Math.max(0, ...)` to ensure robust state change at exactly 0.0s.
 
-## Files changed
-- None needed (existing implementation in `blockman/bedwars.html` and `blockman/parkour.html` is fully sound and operational).
+## Tickets Done
+- **TNT Tag Timer State Clamping (P1)**: Clamped `state.timer` in `blockman/tnt-tag.html` to prevent negative countdown values.
 
-## How verified
-- Ran syntax and JS script validation via Node.js script loader checks across all script blocks in `blockman/bedwars.html` and `blockman/parkour.html`.
-- Checked working tree and repository integrity.
+## Files Changed
+- `blockman/tnt-tag.html`
+
+## How Verified
+- Ran `node -e` syntax checker on embedded script blocks in `blockman/tnt-tag.html`: passed successfully (`Script block 0 OK`).
+- Verified `node agents/loop.mjs --check`: passed successfully.
 
 ## Carry-over
-- None. Ready for UI and Verification steps.
-
-SAFE
+- Handing over to AI-4 (UI / Mobile Viewport) for screen size overflow adjustments.
