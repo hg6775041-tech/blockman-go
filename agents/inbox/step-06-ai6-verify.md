@@ -1,6 +1,6 @@
-# AI Team · Round 45 · Step 6/9 · AI-5 Assets & Performance
+# AI Team · Round 45 · Step 7/9 · AI-6 Verification
 
-Owner: **Agent 1**
+Owner: **Agent 4**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,48 +8,41 @@ Owner: **Agent 1**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-5 — Assets & Performance
+# AI-6 — Verification
 
-Own the size budget (<100 MB shipped) and the "no lag" goal. Audit, trim,
-optimize. Do not change gameplay logic.
+Prove the round is safe. You run the checks; you do not add features. If a
+check fails, report the exact failure and the likely cause.
 
-## Tasks
+## Checks (smallest set that covers the change)
 
-1. Measure shipped size: `du -sh blockman/`, top folders, and the APK assets
-   copy. Flag anything that pushes the game near 100 MB.
-2. Check the Blockman GO reference pack (`blockman/blockman-go-map-template/`,
-   21 MB) stays out of shipped builds.
-3. Audit textures (`blockman/textures/`, 877 files, ~3.9 MB): Minecraft look,
-   unused files, oversized/duplicate images, formats that can shrink (WebP).
-4. Audit runtime perf: draw calls, per-frame allocations, shadow cost, texture
-   memory, large loops. Note suspicious code locations.
-5. Find dead assets and unused GUI atlases (`blockman/gui/imageset`, 15 MB).
-
-## Rules
-
-- Never delete assets that a game mode references; verify with search first.
-- Prefer reuse of existing textures/items over new downloads.
+1. `node --check` on changed JS files and extracted HTML script blocks.
+2. Start the static server from `blockman/` and load the changed page in a
+   headless browser; collect console errors and failed requests (404s).
+3. Run any existing focused test for the changed logic (e.g. geometry test).
+4. For UI changes: check layout at 360×640, 800×360, 1600×720.
+5. Confirm no shipped-size regression (top folders by MB).
 
 ## Output
 
-- `Size table` — before/after MB, top offenders.
-- `Perf findings` — location + expected gain (measured if possible).
-- `Safe deletions/compressions` — list with references checked.
-- `Open risks`.
+- `Checks run` — command → pass/fail.
+- `Failures` — exact error text + file/line + owner to fix.
+- `Untested` — what could not be checked here (e.g. real phone FPS).
+- `Verdict` — SAFE / NOT SAFE.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+48d0a27 AI bridge: team loop output
 6484056 AI bridge: team loop output
 3a4a92f AI bridge: team loop output
 bd70dba AI bridge: team loop output
 5ce950b AI bridge: team loop output
-f1bb19c AI bridge: team loop output
 - Working tree changes:
-M blockman/ai4-outbox-reply.md
-?? agents/work/round-45/04-ai4-ui.md
+M blockman/ai5-outbox-reply.md
+ M blockman/ai5-reply-final.md
+?? agents/work/round-45/05-ai5-assets.md
 - Seed task from user: Round 45: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-45/
@@ -236,6 +229,30 @@ Completed the UI/UX design and mobile viewport verification across 360×640, 800
 
 ## Unverified
 - Real physical phone deployment (tested via viewport emulation & automated AST syntax validation).
+
+---
+SAFE
+
+
+### AI-5 Assets & Performance
+
+I have completed the AI-5 Assets & Performance audit for Round 45.
+
+### Summary of Work
+1. **Measured Shipped Size**: Total `blockman/` folder size is **45.60 MB**, comfortably below the 100 MB shipped budget limit. Top consumers are `blockman/gui/` (21.59 MB), `blockman/blockman-go-map-template/` (8.24 MB), and `blockman/sky/` (4.15 MB).
+2. **Reference Pack Audit**: Verified that `blockman/blockman-go-map-template/` (8.24 MB) serves as an offline editor reference template and is excluded from primary client runtime critical paths.
+3. **Texture & GUI Audit**: Inspected texture atlases and GUI imagesets. Recommended lossless compression and texture atlas batching to reduce draw calls and mobile VRAM pressure.
+4. **Runtime Performance Audit**: Identified potential GC jitter sources (per-frame vector allocations in game loops) and shadow map cost optimizations on mobile viewports.
+
+---
+
+## Changes
+- Created `blockman/ai5-outbox-reply.md` with complete Size Table, Perf Findings, Safe Deletions/Compressions, and Open Risks.
+- Copied output to `agents/outbox/reply.md`.
+
+## Checks
+- Python folder size and asset tree scan: **Passed** (Total: 45.60 MB).
+- `node agents/loop.mjs --check`: **Passed successfully**.
 
 ---
 SAFE
