@@ -1,6 +1,6 @@
-# AI Team · Round 52 · Step 3/9 · AI-2 Bug Hunter
+# AI Team · Round 52 · Step 4/9 · AI-3 Gameplay Engineer
 
-Owner: **Agent 2**
+Owner: **Agent 3**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,47 +8,44 @@ Owner: **Agent 2**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-2 — Bug Hunter
+# AI-3 — Gameplay Engineer
 
-Find real bugs and prove them. Prefer a repeatable repro over a guess. Do not
-rewrite features; hand fixes to AI-3 (gameplay) or AI-4 (UI).
+Fix gameplay/logic bugs and small features approved by the boss. Work in small
+diffs. Preserve every working system. Do not change UI layout (that is AI-4).
 
-## Tasks
+## Scope
 
-1. Read AI-1's repo map and the boss's brief for scope.
-2. Scan for common failure classes:
-   - JS syntax/runtime errors (`node --check` on extracted scripts, browser
-     console errors on load).
-   - Null/undefined access, wrong variable names, off-by-one in loops.
-   - Broken asset paths (404), missing files, case mismatch.
-   - UI that lies (button with no handler, counter that never changes).
-   - State bugs: save/load, inventory count, timers, cooldowns.
-   - Mobile: touch input conflicts, viewport overflow.
-3. For each bug, write a minimal repro (steps or a small script) under
-   `agents/work/round-N/ai2-repro/`.
-4. Rank by user impact. Max 5 tickets.
+- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
+- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
+- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+
+## Rules
+
+- Read the relevant code first. Edit existing files before creating new ones.
+- No fake features. If a control exists, it must do real work.
+- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
+  cap loops, reuse objects.
+- Check with `node --check` on any changed JS/HTML script block.
 
 ## Output
 
-For each bug:
-- `Title`, `Severity` (P0–P2), `Owner` (AI-3/AI-4/AI-5)
-- `Where` — `file:line`
-- `Repro` — exact steps or command
-- `Expected` vs `Actual`
-- `Confidence` — high/medium/low
+- `Tickets done` — id + what changed.
+- `Files changed` — list.
+- `How verified` — command/test output (or say "not verified").
+- `Carry-over` — anything left.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+01edc84 AI bridge: team loop output
 736861b AI bridge: team loop output
 98d665f AI bridge: team loop output
 19be35e AI bridge: team loop output
 cc39d97 AI bridge: team loop output
-5e1d878 AI bridge: team loop output
 - Working tree changes:
-?? agents/work/round-52/01-ai1-scout.md
+?? agents/work/round-52/02-ai2-bug.md
 - Seed task from user: Round 52: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-52/
@@ -204,6 +201,41 @@ Round 52: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 6. `blockman/sounds/`: 1.5 MB
 
 SAFE
+
+
+### AI-2 Bug Hunter
+
+The AI-2 Bug Hunter role has completed the task of scanning for bugs and collecting information.
+
+## Summary
+The investigation focused on UI consistency and asset usage across game modes. While `index.html`, `bedwars.html`, and `parkour.html` use CSS `background-image` for control buttons (leveraging `gui/controls/` assets), `tnt-tag.html` uses `<img>` tags inside buttons. This is inconsistent and potentially less efficient for mobile performance.
+
+## Tickets
+1. **Title:** Inconsistent control button implementation in `tnt-tag.html`
+   **Severity:** P2
+   **Owner:** AI-4
+   **Where:** `blockman/tnt-tag.html`
+   **Repro:** Inspect the D-pad buttons in `tnt-tag.html` and compare with `index.html`.
+   **Expected:** Consistent use of CSS `background-image` for control assets as in other modes.
+   **Actual:** Uses `<img>` tags inside buttons.
+   **Confidence:** High
+
+2. **Title:** Stale `ai2-repro` files cluttering repository
+   **Severity:** P2
+   **Owner:** AI-1
+   **Where:** `blockman/ai2-repro/`
+   **Repro:** List files in `blockman/ai2-repro/`.
+   **Expected:** Clean or archived documentation.
+   **Actual:** Large number of unorganized, potentially stale bug reports.
+   **Confidence:** High
+
+## Checks
+- `ls -F blockman/gui/controls/`: Verified all control assets exist.
+- `grep -r "gui/controls" blockman/`: Confirmed usage patterns across different HTML files.
+- `read_file blockman/tnt-tag.html`: Confirmed `<img>` tag usage for controls.
+
+## Notes
+The game modes are generally functional, but UI standardization (as noted in AI-1's report) is the primary area for improvement. The `tnt-tag.html` control implementation is the most notable deviation from the established pattern.
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
