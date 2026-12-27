@@ -1653,10 +1653,11 @@ function endGame(win){
 /* Audio fix: ensure Feel is initialized */
 (function(){
   const F = (typeof Feel !== 'undefined') ? Feel : (typeof window !== 'undefined' && window.Feel);
-  if (F) return;
+  if (F && F.ctx) return;
   const obj={
     ctx:null,
     sfx:(id)=>{ 
+      if (obj.ctx && obj.ctx.state === 'suspended') obj.ctx.resume();
       const a=new Audio('sounds/'+id+'.mp3'); 
       a.volume=0.5; 
       a.play().catch(e=>console.warn('Audio play failed:', e)); 
@@ -1664,10 +1665,8 @@ function endGame(win){
     unlock:()=>{
       if (typeof window !== 'undefined' && window.AudioContext && !obj.ctx) {
         obj.ctx = new (window.AudioContext || window.webkitAudioContext)();
-        obj.ctx.resume();
-      } else if (obj.ctx) {
-        obj.ctx.resume();
       }
+      if (obj.ctx && obj.ctx.state === 'suspended') obj.ctx.resume();
     }
   };
   if (typeof window !== 'undefined') window.Feel = obj;

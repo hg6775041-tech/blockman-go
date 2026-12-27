@@ -1,4 +1,4 @@
-# AI Team · Round 49 · Step 4/9 · AI-3 Gameplay Engineer
+# AI Team · Round 49 · Step 5/9 · AI-4 UI / UX Designer
 
 Owner: **Agent 3**
 
@@ -8,46 +8,47 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-3 — Gameplay Engineer
+# AI-4 — UI / UX Designer + Frontend
 
-Fix gameplay/logic bugs and small features approved by the boss. Work in small
-diffs. Preserve every working system. Do not change UI layout (that is AI-4).
+Improve the look and feel inside the boss's design direction. Tasteful, compact,
+modern. No oversized decorations, no fake buttons, no broken layouts.
 
 ## Scope
 
-- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
-- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
-- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
+- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
+  1600×720, 2400×1080).
+- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
 
 ## Rules
 
-- Read the relevant code first. Edit existing files before creating new ones.
-- No fake features. If a control exists, it must do real work.
-- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
-  cap loops, reuse objects.
-- Check with `node --check` on any changed JS/HTML script block.
+- Follow the boss's `Design direction` for the round exactly.
+- Every visible control must call real logic; otherwise remove it.
+- Check text overflow and tap-target size (min ~44 px) on small screens.
+- Do not add heavy animations or extra downloads without boss approval.
 
 ## Output
 
-- `Tickets done` — id + what changed.
-- `Files changed` — list.
-- `How verified` — command/test output (or say "not verified").
-- `Carry-over` — anything left.
+- `Changes` — what changed and why (per design rule).
+- `Before/After` — viewport screenshots or measurements.
+- `Accessibility` — contrast, focus, reduced motion.
+- `Unverified` — what was not checked (e.g. real phone).
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+4f62938 AI bridge: team loop output
 aeb44f3 AI bridge: team loop output
 e140292 AI bridge: team loop output
 f9b028f AI bridge: team loop output
 b3f0a78 AI bridge: team loop output
-c84e870 AI bridge: team loop output
 - Working tree changes:
-M blockman/ai2-outbox-reply.md
- M blockman/ai2-step3-report.md
-?? agents/work/round-49/02-ai2-bug.md
+M blockman/bedwars.html
+ M blockman/index.html
+ M blockman/parkour.html
+?? agents/work/round-49/03-ai3-game.md
 - Seed task from user: Round 49: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-49/
@@ -211,6 +212,29 @@ Scanned the repository for syntax errors, runtime issues, 404 asset references, 
 2. **[P1] Missing Relative JSON Data Endpoints** (`blockman/index.html`): Change `/players.json` and `/blocks.json` to relative `./players.json` and `./blocks.json`.
 3. **[P2] BedWars Audio Context and Synthesizer Click Handling** (`blockman/bedwars.html`): Add audio unlock gesture handler and unhandled rejection catch.
 4. **[P2] Mobile Viewport Touch & Scroll Overflow** (`blockman/parkour.html`, `tnt-tag.html`, `bedwars.html`): Add `touch-action: none` on mobile HUD overlays.
+
+
+### AI-3 Gameplay Engineer
+
+The gameplay logic and asset path issues have been addressed.
+
+## Tickets done
+- **[P1] Missing Cubemap Texture References** (`blockman/parkour.html`): Updated `CubeTextureLoader` path to correctly point to `blockman/sky/nebula/`.
+- **[P1] Missing Relative JSON Data Endpoints** (`blockman/index.html`): Updated `players.json` and `blocks.json` fetch paths to be relative.
+- **[P2] BedWars Audio Context and Synthesizer Click Handling** (`blockman/bedwars.html`): Added robust audio context resumption and error handling for `Feel` audio manager.
+
+## Files changed
+- `blockman/parkour.html` (line 611)
+- `blockman/index.html` (lines 2529, 2546)
+- `blockman/bedwars.html` (lines 1655-1675)
+
+## Checks
+- `python3 -c "..."` (HTML file integrity check): All files OK.
+- `grep` checks: Verified path updates in `index.html` and `parkour.html`.
+- Manual code review of `bedwars.html` audio fix: Logic ensures `AudioContext` is resumed on interaction.
+
+## Carry-over
+- None.
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
