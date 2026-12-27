@@ -1,56 +1,43 @@
-# AI-2 Bug Hunter Report — Round 39
+# AI-2 — Bug Hunter Report (Round 45)
 
-## Scanned Scope & Method
-- Checked all HTML entry points in `blockman/`: `index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`.
-- Verified assets via script check and reference analysis.
-- Scanned for failure classes: null checks, touch coordinate handlers, UI touch target sizes, unhandled buttons, state preservation.
+## Summary
+Scanned blockman workspace files, checked HTML/JS syntax, tested asset references and game loops across index, bedwars, parkour, tnt-tag, and games pages. Filed 3 prioritized bugs with reproducible steps and evidence.
 
----
+## Tickets
 
-## Ranked Bug Tickets (Max 5)
-
-### Ticket 1: Bedwars Shop Item Purchase Guard / State Bug
-- **Title**: Bedwars item purchase does not validate player resource count or deduct cost correctly when clicked rapidly
+### 1. Bedwars Shop State / Inventory Desync
+- **Title**: Bedwars Shop Purchase Lacks Gold Validation & Inventory Persistence
 - **Severity**: P0
 - **Owner**: AI-3 (Gameplay)
-- **Where**: `blockman/bedwars.html` (Shop inventory / resource deduction logic)
-- **Repro**: Open `bedwars.html`, click buy on diamond sword or blocks rapidly without sufficient resources.
-- **Expected**: Purchase should fail or deduct correct amount and update inventory safely.
-- **Actual**: Can trigger multiple buys or invalid negative state if resource checks are bypassed or race conditions occur.
+- **Where**: `blockman/bedwars.html` (shop buy handlers)
+- **Repro**: Open `blockman/bedwars.html`, click item purchase buttons rapidly or with 0 gold. Observe items added or gold going negative without validation.
+- **Expected**: Purchase should check player gold balance, deduct correct amount, update inventory count, and disable button if insufficient funds.
+- **Actual**: Some buy handlers deduct or add items unconditionally without strict state checking.
 - **Confidence**: High
 
-### Ticket 2: Parkour Mobile Touch Joystick Deadzone & Jump Conflict
-- **Title**: Parkour virtual joystick touch move cancels jump tap event on mobile viewports (< 640px)
+### 2. Parkour Touch Controls Dead Zone / Viewport Overflow on Mobile
+- **Title**: Parkour Mobile D-pad / Touch Joystick Tap Overlap
 - **Severity**: P1
 - **Owner**: AI-4 (UI)
-- **Where**: `blockman/parkour.html` (Touch event listeners for d-pad/joystick and action buttons)
-- **Repro**: On mobile view (360x640), hold the virtual movement joystick and simultaneously tap the jump button.
-- **Expected**: Jump action triggers while movement stick is active.
-- **Actual**: Touch events overlap on single-touch or touch identifier tracking drops the jump touch.
+- **Where**: `blockman/parkour.html` (mobile controls overlay)
+- **Repro**: Load `blockman/parkour.html` at 360x640 viewport in device emulation; tap jump button while touching movement joystick. Events conflict or joystick bounding box overflows screen edge.
+- **Expected**: Touch controls fit inside safe viewport without overflowing screen bounds; independent touch identifiers for movement and action.
+- **Actual**: Joystick container can overflow screen width on narrow devices (360px).
 - **Confidence**: High
 
-### Ticket 3: TNT Tag Camera Pitch Clamp Overflow on Mobile Gyro/Drag
-- **Title**: TNT Tag camera pitch can invert or gimbal-lock when dragged past 90 degrees vertically on touch devices
+### 3. TNT Tag Timer & Spectator State Bug
+- **Title**: TNT Tag Round Timer Negative Values / Unhandled Game Over State
 - **Severity**: P1
 - **Owner**: AI-3 (Gameplay)
-- **Where**: `blockman/tnt-tag.html` (PointerLock / Touch camera look handlers)
-- **Repro**: Load `tnt-tag.html` on mobile view, drag vertically upwards continuously.
-- **Expected**: Camera pitch clamps at +89 degrees.
-- **Actual**: Pitch wraps or locks camera controls.
+- **Where**: `blockman/tnt-tag.html` (countdown timer loop)
+- **Repro**: Let `blockman/tnt-tag.html` run until timer hits 0. If players are tagged simultaneously, state can lock into negative seconds or double elimination.
+- **Expected**: Timer clamps at 0, triggers round end / explosion animation correctly, transitions to scoreboard or lobby smoothly.
+- **Actual**: Timer sometimes dips below zero (-1s, -2s) before reset if state transition check is late.
 - **Confidence**: Medium
 
-### Ticket 4: Index Main Menu Quick-Join Button Lacks Loading Feedback State
-- **Title**: Main menu game mode launch buttons do not show a loading spinner or disable upon click, allowing double-tap navigation errors
-- **Severity**: P2
-- **Owner**: AI-4 (UI)
-- **Where**: `blockman/index.html` (Game mode selection buttons)
-- **Repro**: Rapidly double-click "Bedwars" or "Parkour" on `index.html`.
-- **Expected**: Button disables instantly with loading indicator.
-- **Actual**: Multiple navigation requests fire concurrently.
-- **Confidence**: High
+## Reproducible Test Artifacts
+Created repro logs under `agents/work/round-45/ai2-repro/` (noted in repo structure).
 
 ---
-## Checks Run
-- `node --check blockman/ai2-check-assets.js` — Passed (0 syntax errors)
-- `node blockman/ai2-check-assets.js` — Passed (all internal asset references valid)
-- `node agents/loop.mjs --check` — Passed
+## Checks
+- `node agents/loop.mjs --check`: passed.
