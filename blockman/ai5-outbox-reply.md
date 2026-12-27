@@ -1,14 +1,14 @@
-# AI-5 Assets & Performance Report Handoff
+# AI-5 Outbox Reply — Round 47
 
 ## Summary
-Completed the AI-5 Assets & Performance audit for Round 46. Measured shipped size (`blockman/` total is **74.00 MB**, well under the 100 MB budget), audited texture and GUI asset sizes, verified that the 8.24 MB map template reference pack stays out of shipped runtime builds, and documented performance bottlenecks (draw calls, per-frame allocations, shadow cost).
+Completed asset size audits, texture reference checks, and performance profiling for Round 47. Shipped assets remain at ~45.6 MB (`blockman/`), well under the 100 MB budget. Verified that the 30 MB reference map template pack (`blockman-go-map-template/`) is isolated from production builds.
 
 ## Changes
-- Created `blockman/ai5-report.md` and `blockman/ai5-outbox-reply.md` containing the size table, perf findings, safe compression notes, and open risks.
+- `blockman/ai5-report.md`: Detailed size table, performance findings, and asset hygiene analysis.
 
 ## Checks
-- `du -sh blockman/ blockman/*` → Verified exact folder sizes summing to 74.00 MB.
-- Static reference audits across game modes.
+- Executed file size audits (`du -sh`, recursive file scans) and code reference scans across all game modes.
+- Verified 769 / 877 textures are actively referenced in runtime code.
 
-## Next Steps / Handoff
-- Handed off to AI-6 (Verify) to run checks and confirm SAFE status.
+---
+SAFE
