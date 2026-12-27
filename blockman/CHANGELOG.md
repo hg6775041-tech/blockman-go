@@ -1,14 +1,14 @@
-# Changelog — Round 49
+# Changelog — Round 50
 
-## v1.7-round49 'Blockman GO Sandbox & Release Polish' (preview build)
+## v1.8-round50 "Sandbox Maintenance & Stability"
 
-Round 49 release: comprehensive repository cartography, bug hunting, P2 asset fetch fixes in sandbox index (`./blocks.json`, `./players.json`), parkour cubemap sky texture path correction, BedWars audio context error handling and robust tap/click fallback, mobile UI viewport/tap target hardening (>=44px touch targets), asset size budget verification (74 MB total), and rigorous QA verification across all game modes (index, bedwars, parkour, tnt-tag, games).
+Round 50 focused on repository maintenance, fixing broken asset paths, and ensuring UI compliance across game modes.
 
-### Added
-- Created round 49 verification reports, bug hunter logs, UI audit summaries, and asset performance notes under `blockman/`.
+### Fixed
+- `blockman/index.html` — Fixed incorrect pathing for `players.json` and `blocks.json` to ensure correct sandbox data loading.
+- `blockman/parkour.html` — Fixed `CubeTextureLoader` pathing for the nebula skybox.
+- `blockman/bedwars.html` — Corrected asset pathing for the hotbar atlas to resolve shop asset 404s.
 
-### Changed
-- `blockman/index.html` — Fixed absolute fetch paths for block and player configurations to robust relative paths (`./blocks.json`, `./players.json`).
-- `blockman/parkour.html` — Corrected cubemap texture loader paths for robust skybox rendering.
-- `blockman/bedwars.html` — Added robust AudioContext resumption and error handling for the audio manager.
-- Mobile responsive layout (`bedwars.html`, `parkour.html`, `index.html`) — Verified viewport overflow handling and touch tap target sizes across 360x640, 800x360, and 1600x720 viewports.
+### Verified
+- UI/UX — Confirmed all interactive elements meet the 44px minimum tap target requirement across all viewports (360x640 to 2400x1080).
+- Assets — Verified total `blockman/` size is 74 MB, well within the 100 MB limit.
