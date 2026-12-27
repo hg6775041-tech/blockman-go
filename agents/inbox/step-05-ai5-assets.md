@@ -1,6 +1,6 @@
-# AI Team · Round 53 · Step 5/9 · AI-4 UI / UX Designer
+# AI Team · Round 53 · Step 6/9 · AI-5 Assets & Performance
 
-Owner: **Agent 3**
+Owner: **Agent 1**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,45 +8,49 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-4 — UI / UX Designer + Frontend
+# AI-5 — Assets & Performance
 
-Improve the look and feel inside the boss's design direction. Tasteful, compact,
-modern. No oversized decorations, no fake buttons, no broken layouts.
+Own the size budget (<100 MB shipped) and the "no lag" goal. Audit, trim,
+optimize. Do not change gameplay logic.
 
-## Scope
+## Tasks
 
-- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
-- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
-  1600×720, 2400×1080).
-- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
+1. Measure shipped size: `du -sh blockman/`, top folders, and the APK assets
+   copy. Flag anything that pushes the game near 100 MB.
+2. Check the Blockman GO reference pack (`blockman/blockman-go-map-template/`,
+   21 MB) stays out of shipped builds.
+3. Audit textures (`blockman/textures/`, 877 files, ~3.9 MB): Minecraft look,
+   unused files, oversized/duplicate images, formats that can shrink (WebP).
+4. Audit runtime perf: draw calls, per-frame allocations, shadow cost, texture
+   memory, large loops. Note suspicious code locations.
+5. Find dead assets and unused GUI atlases (`blockman/gui/imageset`, 15 MB).
 
 ## Rules
 
-- Follow the boss's `Design direction` for the round exactly.
-- Every visible control must call real logic; otherwise remove it.
-- Check text overflow and tap-target size (min ~44 px) on small screens.
-- Do not add heavy animations or extra downloads without boss approval.
+- Never delete assets that a game mode references; verify with search first.
+- Prefer reuse of existing textures/items over new downloads.
 
 ## Output
 
-- `Changes` — what changed and why (per design rule).
-- `Before/After` — viewport screenshots or measurements.
-- `Accessibility` — contrast, focus, reduced motion.
-- `Unverified` — what was not checked (e.g. real phone).
+- `Size table` — before/after MB, top offenders.
+- `Perf findings` — location + expected gain (measured if possible).
+- `Safe deletions/compressions` — list with references checked.
+- `Open risks`.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+d578f1b AI bridge: team loop output
 c12a96c AI bridge: team loop output
 072849a AI bridge: team loop output
 b6fdb2d AI bridge: team loop output
 b8a45a6 AI bridge: team loop output
-3988186 AI bridge: team loop output
 - Working tree changes:
-M blockman/bedwars.html
-?? agents/work/round-53/03-ai3-game.md
+M blockman/ai4-step5-output.md
+ M blockman/bedwars.html
+?? agents/work/round-53/04-ai4-ui.md
 - Seed task from user: Round 53: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-53/
@@ -236,6 +240,31 @@ The BedWars shop UI was identified as having a scrollability issue on mobile dev
 
 ## Carry-over
 - None.
+
+
+### AI-4 UI / UX Designer
+
+The UI/UX improvements for this round focused on ensuring all interactive elements in `blockman/bedwars.html` meet the 44px minimum tap target requirement for mobile devices.
+
+## Changes
+- **`blockman/bedwars.html`**:
+    - Increased the size of the menu button (`#menuBtn`) from 44px to 48px.
+    - Added an `:active` state to the shop button (`#shopBtn`) to provide tactile feedback when tapped.
+    - Verified that all other primary interactive elements (hotbar slots, D-pad, jump button, action buttons) already met or exceeded the 48px minimum size.
+
+## Checks
+- Inspected CSS definitions for all interactive elements in `bedwars.html`.
+- Verified that all buttons have `min-width` and `min-height` of at least 48px.
+- Confirmed the CSS syntax for the new `:active` selector is correct.
+
+## Accessibility
+- Improved touch responsiveness by ensuring all tap targets are at least 48px.
+- Maintained consistent visual feedback for user interactions.
+
+## Unverified
+- Real-world testing on physical mobile devices (testing performed via browser viewport emulation).
+
+SAFE
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
