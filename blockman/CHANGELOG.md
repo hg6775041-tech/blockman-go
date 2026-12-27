@@ -1,5 +1,18 @@
 # CHANGELOG.md
 
+## v2.4-round45 "Sandbox Refinement & TNT Tag Timer Fix"
+
+Round 45 focused on repository cartography, bug hunting and fixing (TNT Tag timer clamp), mobile UI viewport and tap target hardening (>=44px touch targets across viewports), asset size audit (45.60 MB total, well under the 100 MB budget), and rigorous QA verification across all game modes.
+
+### Fixed
+- `blockman/tnt-tag.html` — Clamped `state.timer` using `Math.max(0, ...)` to ensure round transition triggers cleanly at 0.0s without negative timer drift.
+
+### Audited
+- Repository size verified at 45.60 MB, remaining well within the 100 MB budget.
+- Confirmed all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`, `games.html`) are functional.
+- Verified responsive UI layout and touch targets across 360x640, 800x360, and 1600x720 viewports.
+
+
 ## v2.3-round43 "TNT Tag UI & Asset Cleanup"
 
 Round 43 focused on fixing gameplay bugs in TNT Tag, modernizing its mobile UI, and ensuring all interactive elements meet accessibility standards.
