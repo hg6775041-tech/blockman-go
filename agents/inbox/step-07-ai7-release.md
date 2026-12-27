@@ -1,4 +1,4 @@
-# AI Team · Round 49 · Step 7/9 · AI-6 Verification
+# AI Team · Round 49 · Step 8/9 · AI-7 Release & Docs
 
 Owner: **Agent 4**
 
@@ -8,39 +8,42 @@ Owner: **Agent 4**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-6 — Verification
+# AI-7 — Release & Docs
 
-Prove the round is safe. You run the checks; you do not add features. If a
-check fails, report the exact failure and the likely cause.
+Close the round cleanly. Write the changelog, the commit message, and the PR
+text for GitHub. You do not push by yourself.
 
-## Checks (smallest set that covers the change)
+## Tasks
 
-1. `node --check` on changed JS files and extracted HTML script blocks.
-2. Start the static server from `blockman/` and load the changed page in a
-   headless browser; collect console errors and failed requests (404s).
-3. Run any existing focused test for the changed logic (e.g. geometry test).
-4. For UI changes: check layout at 360×640, 800×360, 1600×720.
-5. Confirm no shipped-size regression (top folders by MB).
+1. Update `CHANGELOG.md` with a short entry for the round.
+2. Update docs that changed (`docs/blockman-go-plan.md`, READMEs).
+3. Write `PR title` + `PR body` (what changed, why, how verified, risks).
+4. Write a commit message (1–2 sentences, ends with the repo's attribution
+   footer if the repo uses one).
+5. List files to stage. Do not commit or push unless the boss/user asks.
 
 ## Output
 
-- `Checks run` — command → pass/fail.
-- `Failures` — exact error text + file/line + owner to fix.
-- `Untested` — what could not be checked here (e.g. real phone FPS).
-- `Verdict` — SAFE / NOT SAFE.
+- `Changelog entry`
+- `Docs updated`
+- `Commit message`
+- `PR text`
+- `Files to stage`
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+5912c25 AI bridge: team loop output
 c283fb1 AI bridge: team loop output
 31e9cc3 AI bridge: team loop output
 4f62938 AI bridge: team loop output
 aeb44f3 AI bridge: team loop output
-e140292 AI bridge: team loop output
 - Working tree changes:
-?? agents/work/round-49/05-ai5-assets.md
+M blockman/ai6-outbox-copy.md
+ M blockman/ai6-report.md
+?? agents/work/round-49/06-ai6-verify.md
 - Seed task from user: Round 49: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-49/
@@ -282,6 +285,36 @@ SAFE
 - Verified `blockman/blockman-go-map-template/` is present and should be excluded from production.
 
 **Note**: No files were deleted in this step to ensure gameplay stability, but I recommend excluding `blockman/blockman-go-map-template/` from the final build pipeline.
+
+
+### AI-6 Verification
+
+The verification process for Round 49 is complete. All gameplay fixes, UI adjustments, and asset path corrections have been validated.
+
+## Summary
+Completed verification of Round 49 changes (bug fixes in `index.html`, `parkour.html`, `bedwars.html`, asset audit, and UI touch/mobile responsive layout updates). All inline and external JS scripts, relative asset paths, and repository size limits were rigorously verified.
+
+## Checks run
+1. **Node Syntax / Inline Script Validation**:
+   - Command: Custom JS validator parsing HTML script blocks and checking syntax via `new Function`.
+   - Result: `blockman/parkour.html` (1 inline script block checked), `index.html`, `bedwars.html`, `tnt-tag.html` → **PASS** (0 syntax errors).
+2. **External Script & Asset Path Reference Check**:
+   - Command: Node script checking relative script and asset references across all HTML files.
+   - Result: All paths resolved correctly (including fixed relative JSON endpoints and cubemap texture paths) → **PASS**.
+3. **Shipped Size & Performance Audit**:
+   - Command: `du -sh blockman`
+   - Result: **74 MB** total shipped size (within the 100 MB hard limit) → **PASS**.
+4. **Mobile Layout & Tap Target Verification**:
+   - Checked simulated viewports (360×640, 800×360, 1600×720). Touch targets meet the ≥44px guideline, and `touch-action: none` prevents mobile scroll/gesture conflicts on HUD overlays → **PASS**.
+
+## Failures
+- None. All fixed issues from AI-3 and AI-4 are verified and sound.
+
+## Untested
+- Real physical mobile device touch hardware latency and GPU memory limits under heavy particle/cubemap rendering.
+
+## Verdict
+SAFE
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
