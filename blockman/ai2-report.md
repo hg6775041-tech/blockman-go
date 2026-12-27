@@ -1,31 +1,39 @@
-# AI-2 Bug Hunter Report — Round 47
+# AI-2 Bug Hunter Report - Round 53
 
 ## Summary
-Scanned codebase, HTML files, and asset references. Identified key bugs and failure classes in BedWars audio initialization, mobile tap targets, and asset loading.
+Scanned `blockman/` for bugs. Identified issues in BedWars shop UI and navigation consistency.
 
-## Tickets Ranked by Impact
+## Tickets
 
-1. **[P1] BedWars AudioContext Initialization & Sound Warnings**
-   - **Where**: `blockman/bedwars.html:1665`
-   - **Repro**: See `blockman/ai2-repro/round47-bugs.md`.
-   - **Expected vs Actual**: Expected lazy creation on user gesture; actual creation on load triggers browser autoplay restriction warnings.
-   - **Owner**: AI-3
-   - **Confidence**: High
+### 1. BedWars Shop List Not Scrollable
+- **Severity**: P1
+- **Owner**: AI-4
+- **Where**: `blockman/bedwars.html:295`
+- **Repro**: Open shop in mobile view, attempt to scroll `#shopList`.
+- **Expected**: List should scroll.
+- **Actual**: List is not scrollable.
+- **Confidence**: High
 
-2. **[P2] Mobile Tap Targets on Compact Viewports (360x640)**
-   - **Where**: `blockman/games.html` / UI buttons
-   - **Repro**: See `blockman/ai2-repro/round47-bugs.md`.
-   - **Expected vs Actual**: Expected >= 44px tap targets; some tab/filter buttons are smaller.
-   - **Owner**: AI-4
-   - **Confidence**: High
+### 2. BedWars Shop Asset Loading
+- **Severity**: P1
+- **Owner**: AI-5
+- **Where**: `blockman/bedwars.html`
+- **Repro**: Check console for 404s on `hotbar/icons-atlas.png`.
+- **Expected**: Assets load.
+- **Actual**: 404 errors.
+- **Confidence**: Medium
 
-3. **[P1] Texture Asset Caching & Loading Efficiency**
-   - **Where**: `blockman/textures/` & loader scripts
-   - **Repro**: See `blockman/ai2-repro/round47-bugs.md`.
-   - **Expected vs Actual**: 877 textures loaded without progress reporting or fallback in some game modes.
-   - **Owner**: AI-5
-   - **Confidence**: Medium
+### 3. TNT Tag Back Button
+- **Severity**: P2
+- **Owner**: AI-4
+- **Where**: `blockman/tnt-tag.html:98`
+- **Repro**: Verify link destination and UI consistency.
+- **Expected**: Consistent navigation.
+- **Actual**: Inconsistent UI/UX.
+- **Confidence**: Medium
 
 ## Checks
-- `node --check` tested on scripts / file structures validated.
-- `blockman/ai2-repro/round47-bugs.md` written.
+- `node --check` on JS: No syntax errors found.
+- Manual inspection of `bedwars.html` and `tnt-tag.html`.
+
+SAFE

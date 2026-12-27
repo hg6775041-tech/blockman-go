@@ -1,27 +1,25 @@
-# Bug Report: Broken Asset Path in Bedwars
+# Bug Report: BedWars Shop Asset Loading
 
 ## Title
-Bedwars shop assets are missing or incorrectly referenced
+BedWars Shop Assets (Icons) Fail to Load
 
 ## Severity
 P1
-
-## Owner
-AI-5
 
 ## Where
 `blockman/bedwars.html`
 
 ## Repro
-1. Open `blockman/bedwars.html` in a browser.
-2. Open the browser console (F12).
-3. Look for 404 errors related to shop assets.
+1. Open `blockman/bedwars.html`.
+2. Open the browser console.
+3. Observe 404 errors for `hotbar/icons-atlas.png` or other assets.
+4. Open the shop; icons are missing.
 
 ## Expected
-All shop assets should load correctly.
+All assets should load correctly.
 
 ## Actual
-Console shows multiple 404 errors for assets in `gui/imageset/` or similar.
+404 errors for assets.
 
 ## Confidence
 Medium
