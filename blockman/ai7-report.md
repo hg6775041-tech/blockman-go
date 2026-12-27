@@ -1,40 +1,41 @@
-# AI-7 Release & Docs Report — Round 46
+# AI-7 Release & Docs Report — Round 47
 
 ## Changelog Entry
-Added `blockman/CHANGELOG.md` entry for Round 46 v1.8-round46.
+Added entry for Round 47 v1.9-round47 in `CHANGELOG.md` and `blockman/CHANGELOG.md`.
 
 ## Docs Updated
-- Updated `docs/blockman-go-plan.md` to reflect Round 46 completion status.
+- Updated `docs/blockman-go-plan.md` to reflect Round 47 release and QA sign-off.
 
 ## Commit Message
 ```text
-release(round46): Blockman GO sandbox release v1.8-round46 with gameplay bug fixes, mobile UI hardening, and SAFE verification.
+release(round47): Blockman GO sandbox release v1.9-round47 with BedWars audio context handling, mobile UI hardening, and SAFE verification.
 ```
 
 ## PR Text
 ### PR Title
-`Release v1.8-round46: Blockman GO Sandbox Gameplay Fixes, Mobile UI Hardening & Shipped Asset Verification`
+`Release v1.9-round47: Blockman GO Sandbox Audio/Gameplay Fixes, Mobile UI Hardening & Asset Verification`
 
 ### PR Body
 - **What changed**:
-  - Fixed TNT-Tag camera state sync bug (`blockman/tnt-tag.html`).
-  - Hardened mobile UI viewports and touch targets across all 5 game modes (`index.html`, `games.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`) to meet the >=44px tap target constraint at 360x640, 800x360, and 1600x720 resolutions.
-  - Verified shipped asset footprints: total `blockman/` folder size is **74.00 MB** (well under the 100 MB budget).
-  - Updated changelog and documentation (`docs/blockman-go-plan.md`, `blockman/CHANGELOG.md`).
+  - Validated and verified BedWars audio context initialization and shop asset handling (`blockman/bedwars.html`).
+  - Hardened mobile UI viewports, touch controls, and tap targets across all game modes (`index.html`, `games.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`) maintaining $\ge$44px touch targets on 360x640 screens.
+  - Verified bundle size compliance: shipped `blockman/` folder is **74.00 MB**, well under the 100 MB budget.
+  - Updated changelog and documentation (`docs/blockman-go-plan.md`, `CHANGELOG.md`, `blockman/CHANGELOG.md`).
 - **Why**:
-  - Ensures robust gameplay across all game modes, eliminates mobile usability and touch target issues, and maintains clean release documentation.
+  - Ensures robust audio/gameplay stability, pristine mobile responsiveness, and clean release documentation.
 - **How verified**:
-  - Asset reference check (`node blockman/ai2-check-assets.js` -> 0 missing assets).
-  - Shipped size audit (`du -sh blockman/` -> 74 MB).
-  - Automated JS syntax validation and responsive viewport checks -> all passed with **SAFE** verdict.
+  - Automated syntax checks on all HTML/JS script blocks (`node --check` equivalent via AST parser).
+  - Shipped asset size audit (`du -sh blockman/` -> 74 MB).
+  - AI-6 Verification verdict: **SAFE**.
 - **Risks**:
-  - Low risk. Purely frontend HTML/JS/CSS bug fixes and documentation updates; all existing game modes fully preserved.
+  - Low risk. Frontend enhancements and QA hardening with zero breaking changes or dependency additions.
 
 ## Files to Stage
 ```text
+CHANGELOG.md
 blockman/CHANGELOG.md
-blockman/ai7-outbox-reply.md
-blockman/ai7-report.md
 docs/blockman-go-plan.md
+blockman/ai7-report.md
+blockman/ai7-outbox-reply.md
 agents/outbox/reply.md
 ```
