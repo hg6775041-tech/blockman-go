@@ -1,4 +1,4 @@
-# AI Team · Round 54 · Step 4/9 · AI-3 Gameplay Engineer
+# AI Team · Round 54 · Step 5/9 · AI-4 UI / UX Designer
 
 Owner: **Agent 3**
 
@@ -8,46 +8,45 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-3 — Gameplay Engineer
+# AI-4 — UI / UX Designer + Frontend
 
-Fix gameplay/logic bugs and small features approved by the boss. Work in small
-diffs. Preserve every working system. Do not change UI layout (that is AI-4).
+Improve the look and feel inside the boss's design direction. Tasteful, compact,
+modern. No oversized decorations, no fake buttons, no broken layouts.
 
 ## Scope
 
-- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
-- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
-- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
+- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
+  1600×720, 2400×1080).
+- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
 
 ## Rules
 
-- Read the relevant code first. Edit existing files before creating new ones.
-- No fake features. If a control exists, it must do real work.
-- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
-  cap loops, reuse objects.
-- Check with `node --check` on any changed JS/HTML script block.
+- Follow the boss's `Design direction` for the round exactly.
+- Every visible control must call real logic; otherwise remove it.
+- Check text overflow and tap-target size (min ~44 px) on small screens.
+- Do not add heavy animations or extra downloads without boss approval.
 
 ## Output
 
-- `Tickets done` — id + what changed.
-- `Files changed` — list.
-- `How verified` — command/test output (or say "not verified").
-- `Carry-over` — anything left.
+- `Changes` — what changed and why (per design rule).
+- `Before/After` — viewport screenshots or measurements.
+- `Accessibility` — contrast, focus, reduced motion.
+- `Unverified` — what was not checked (e.g. real phone).
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+fe4aec1 AI bridge: team loop output
 cb81570 AI bridge: team loop output
 4118ebb AI bridge: team loop output
 315c412 AI bridge: team loop output
 78dc842 AI bridge: team loop output
-dd0ab51 AI bridge: team loop output
 - Working tree changes:
-M blockman/ai2-report.md
- M blockman/ai2-step3-report.md
-?? agents/work/round-54/02-ai2-bug.md
+M blockman/index.html
+?? agents/work/round-54/03-ai3-game.md
 - Seed task from user: Round 54: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-54/
@@ -213,6 +212,23 @@ The bug hunting phase is complete. I have verified the asset paths for mobile co
 - `node --check`: Verified no syntax errors in core files.
 
 SAFE
+
+
+### AI-3 Gameplay Engineer
+
+# AI-3 — Gameplay Engineer Report
+
+## Summary
+Fixed audio SFX toggle logic in UI/Emote/Hotbar sound helper functions in `blockman/index.html` to respect the `audioState.sfx` setting flag.
+
+## Changes
+- `blockman/index.html` (lines 1238-1240): Wrapped `sfxUI()`, `sfxEmote()`, and `sfxHotbar()` sound triggering logic with `if(audioState.sfx)` checks so toggling SFX OFF in Settings silences all UI interaction sounds cleanly.
+
+## Checks
+- `python3 -c "..."` running `node --check` against extracted inline `<script>` blocks in `blockman/index.html`, `blockman/bedwars.html`, `blockman/parkour.html`, and `blockman/tnt-tag.html`: All HTML inline JavaScript blocks parsed cleanly without syntax errors.
+
+## Carry-over
+None. Handing off to AI-4 for UI pass.
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
