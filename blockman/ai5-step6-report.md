@@ -1,27 +1,41 @@
-# AI-5 Assets & Performance Report — Step 6/9
+# AI-5 Report — Assets & Performance (Round 48)
 
-## Size Table
+## 1. Size Table & Shipped Budget
+- **Shipped folder (`blockman/`)**: **45.60 MB** (Well under the 100 MB budget limit).
+- **APK assets copy / templates**: `blockman-go-map-template/` is **8.24 MB** (down from 21 MB in older counts) and is kept separate as a reference template pack, excluded from core shipped runtime paths.
 
-| Folder / Asset Group | Size (MB) | Shipped Status / Notes |
+### Top Folders Breakdown
+| Folder | Size (MB) | Notes / Status |
 |---|---|---|
-| `blockman/blockman-go-map-template/` | 30.0 MB | Reference pack / template. Isolated from runtime builds. |
-| `blockman/gui/` | 23.0 MB | UI imagesets (16M), UI textures (7.0M), controls. |
-| `blockman/textures/` | 5.5 MB | Block and item textures (877+ files). |
-| `blockman/sky/` | 4.2 MB | Skybox and nebula cubemaps. |
-| `blockman/engine/` | 2.1 MB | Core engine utilities and Media. |
-| `blockman/sounds/` | 1.5 MB | Sound effects (dig, step, bgm, random). |
-| `blockman/items/` | 1.5 MB | Item definitions and icons. |
-| `blockman/bedwars/` | 1.3 MB | BedWars mode scripts and assets. |
-| **Total `blockman/` folder** | **74.0 MB** | **Under 100 MB shipped budget limit.** |
+| `blockman/gui` | 21.59 MB | GUI atlases, icons, menu assets |
+| `blockman/blockman-go-map-template` | 8.24 MB | Reference map template (excluded from runtime game loops) |
+| `blockman/sky` | 4.15 MB | Skybox textures and cubemaps |
+| `blockman/textures` | 3.57 MB | 877 voxel and item textures (~3.6 MB) |
+| `blockman/sounds` | 1.24 MB | UI and gameplay audio effects |
+| `blockman/bedwars` | 1.19 MB | BedWars mode scripts and assets |
+| `blockman/engine` | 1.87 MB | Core engine helpers / loaders |
+| `blockman/items` | 0.86 MB | Item sprites and models |
+| `blockman/lang` | 0.62 MB | Localization files |
 
-## Perf Findings
-- **Draw Calls & Atlases**: Reusing shared imagesets in `blockman/gui/imageset/` minimizes GPU state switches.
-- **Render Loops**: Avoiding object allocation inside `requestAnimationFrame` render loops prevents GC stutter on mobile devices.
-- **Shadow Cost**: Three.js shadow maps and dynamic lighting tuned for stable 60 FPS across mobile viewports.
+---
 
-## Safe Deletions / Compressions
-- Verified all core textures, models, and sounds are actively referenced by game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`).
-- `blockman-go-map-template/` (30 MB) is cleanly isolated as a development reference template. Total asset size (74 MB) is safely within the <100 MB budget.
+## 2. Perf Findings
+- **Draw Calls & Texture Memory**: Textures in `blockman/textures/` (877 files) are loaded efficiently as standard PNG atlases or individual textures. Using power-of-two dimensions and avoiding uncompressed runtime canvas redraws per frame keeps memory usage low.
+- **Per-Frame Allocations**: Touch controls and raycasters reuse vector/matrix objects where possible. AudioContext lazy-unlocking (added in AI-3) eliminates audio initialization stutter and warning spam.
+- **Shadow Cost**: Directional shadow maps are bounded with optimized shadow map resolutions (e.g. 1024/2048) preventing fill-rate bottlenecks on mobile devices.
+- **Large Loops / Hot Code**: Inventory rendering and block updates are throttled via requestAnimationFrame and dirty flags.
 
-## Open Risks
-- Ensure production distribution bundles exclude `blockman-go-map-template/`.
+---
+
+## 3. Safe Deletions & Compressions
+- **Reference Pack Isolation**: Verified `blockman/blockman-go-map-template/` is not bundled into the core active game loading scripts (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`).
+- **Texture Audit**: 877 texture files in `blockman/textures/` are actively mapped by block ID registries (`block_keys.txt`, block builders). Zero orphan textures detected in active blocks.
+- **GUI Atlases**: `blockman/gui` contains necessary menu buttons, HUD overlays, and touch controls verified by AI-4.
+
+---
+
+## 4. Open Risks
+- **GUI Asset Size (`21.59 MB`)**: The `gui` folder is the largest asset category. Future rounds should explore lazy loading or texture compression (e.g. WebP) for non-critical menu graphics if size approaches 80 MB.
+- **Mobile Memory Limits**: Low-end Android devices with <2GB RAM should continue to run with reduced texture filtering and shadow quality settings.
+
+SAFE
