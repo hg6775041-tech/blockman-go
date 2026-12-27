@@ -327,9 +327,13 @@ function applySens(){
   localStorage.setItem('tnt_sens',SENS.k);
 }
 function applyCam(){
-  document.querySelectorAll('[data-cam]').forEach(b=>b.classList.toggle('on',b.dataset.cam===(firstPerson?'first':'third')));
-  localStorage.setItem('tnt_cam',firstPerson?'first':'third');
-  // Update camera logic if needed
+  const is1st = firstPerson;
+  document.querySelectorAll('[data-cam]').forEach(b=>{
+    const on = (b.dataset.cam === 'first') === is1st;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  localStorage.setItem('tnt_cam', is1st ? 'first' : 'third');
 }
 sensEl.addEventListener('input',()=>{ SENS.k=Math.max(0.4,Math.min(2.5,sensEl.value/100)); applySens(); });
 document.querySelectorAll('[data-cam]').forEach(b=>{
