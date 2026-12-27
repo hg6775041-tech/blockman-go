@@ -64,7 +64,7 @@
   .brow .bstate.bad{color:var(--danger)}
   .brow .bstate.ok{color:var(--success)}
   .brow .bstate .ic{width:13px;height:13px}
-  #menuBtn{position:absolute;top:calc(10px + var(--sat));right:calc(10px + var(--sar));pointer-events:auto;width:44px;height:44px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:var(--hud);color:var(--text);box-shadow:0 8px 22px rgba(0,0,0,.3)}
+  #menuBtn{position:absolute;top:calc(10px + var(--sat));right:calc(10px + var(--sar));pointer-events:auto;width:48px;height:48px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:var(--hud);color:var(--text);box-shadow:0 8px 22px rgba(0,0,0,.3)}
   #menuBtn:active{transform:translateY(1px)}
   #crosshair{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:rgba(255,255,255,.72);box-shadow:0 0 0 1px rgba(0,0,0,.4)}
   /* ---------- Compact hotbar + combat feedback (DOM/CSS above the canvas; icons from the atlas) ---------- */
@@ -141,6 +141,7 @@
   #placeBtn:active,#placeBtn.on{filter:brightness(1.25);transform:scale(.94)}
   #placeBtn.no{opacity:.45}
   #shopBtn{width:56px;height:56px;min-width:48px;min-height:48px;background:radial-gradient(circle at 35% 28%,#8be0c8,#2f8f86 72%);border-color:rgba(205,255,242,.75);color:#06201d;touch-action:none}
+  #shopBtn:active{transform:translateY(1px)}
   @media (max-height:460px){
     :root{--pad-cell:46px;--jump-size:78px}
     .act{width:66px;height:66px}
