@@ -665,8 +665,8 @@ function loop(now){
       }
       // timer
       if(state.carrier && state.carrier.alive){
-        state.timer-=dt;
-        if(state.timer<=0){ explode(state.carrier); }
+        state.timer=Math.max(0, state.timer-dt);
+        if(state.timer===0){ explode(state.carrier); }
       }
       // CPS
       state.tapTimes=state.tapTimes.filter(t=>now-t<1000);
