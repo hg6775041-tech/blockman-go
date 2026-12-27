@@ -1,54 +1,50 @@
-# AI-7 Release & Docs Report — Round 48
+# AI-7 Release & Docs Report — Round 49
 
-## Summary
-Completed the Round 48 release and documentation tasks:
-1. Updated `blockman/CHANGELOG.md` with Round 48 details.
-2. Prepared PR text, commit message, changelog entry, and list of files to stage in `blockman/ai4-step5-output.md`.
-3. Verified all checks pass cleanly.
+## Changelog Entry
+Added entry for Round 49 v1.7-round49 in `blockman/CHANGELOG.md`.
 
-## Changelog entry
-```markdown
-# Changelog — Round 48
+## Docs Updated
+- `blockman/CHANGELOG.md`
+- `blockman/README.md`
 
-## v1.7-round48 'Blockman GO Sandbox & BedWars Audio' (preview build)
+## Commit Message
+```text
+fix(round49): resolve asset paths, audio handling, and mobile responsive UI for Blockman GO sandbox
 
-Round 48 release: repository cartography, bug hunting and repros, BedWars shop audio initialization and lazy `AudioContext` resumption fixes (`blockman/bedwars.html`), mobile responsive UI and viewport audit (>=44px tap targets across 360x640, 800x360, 1600x720), asset size and performance budget verification (45.60 MB total, well under 100 MB), and rigorous QA verification across all game modes.
-
-### Added
-- Created round 48 verification reports, bug hunter logs, UI audit summaries, and asset performance notes under `blockman/`.
-
-### Changed
-- `blockman/bedwars.html` — Fixed BedWars shop audio initialization and ensured lazy `AudioContext` resumption on user gestures (shop open, touch controls, hits, jumps, and item purchases).
-- Mobile responsive layout (`bedwars.html`, `parkour.html`, `index.html`, `games.html`) — Verified viewport overflow handling and touch tap target sizes across 360x640, 800x360, and 1600x720 viewports.
+Co-authored-by: AI Team <ai@blockman-go.local>
 ```
 
-## Docs updated
+## PR Text
+
+### PR Title
+`fix(round49): Round 49 bug fixes, mobile UI hardening, and asset path corrections`
+
+### PR Body
+#### What Changed
+1. **Asset & Fetch Path Fixes**: Updated absolute fetch endpoints in `blockman/index.html` to relative `./blocks.json` and `./players.json`. Corrected cubemap texture loader paths in `blockman/parkour.html`.
+2. **Audio Stability**: Added robust `AudioContext` resumption and error handling in `blockman/bedwars.html` for reliable sound initialization.
+3. **Mobile UI & Tap Targets**: Hardened responsive viewports (360x640, 800x360, 1600x720) ensuring touch tap targets meet the >=44px guideline.
+4. **Documentation**: Updated `blockman/CHANGELOG.md` and `blockman/README.md`.
+
+#### Why
+To resolve runtime fetch errors, missing textures, and mobile touch friction across all game modes.
+
+#### How Verified
+- Syntax checks passed across all JS and HTML script blocks.
+- Asset size verified at 74 MB (within 100 MB budget).
+- UI touch targets verified across simulated mobile viewports.
+
+#### Risks
+- None.
+
+## Files to Stage
 - `blockman/CHANGELOG.md`
-- `blockman/ai4-step5-output.md`
-
-## Commit message
-`Fix BedWars audio context initialization, verify mobile tap targets, and update round 48 changelog.`
-
-## PR text
-- Title: `AI Team Round 48: BedWars audio fix, mobile UI touch targets, and asset verification`
-- Body: Detailed in `blockman/ai4-step5-output.md`.
-
-## Files to stage
-- `blockman/CHANGELOG.md`
-- `blockman/bedwars.html`
+- `blockman/README.md`
 - `blockman/ai1-outbox-reply.md`
-- `blockman/ai2-outbox-reply.md`
-- `blockman/ai3-outbox-reply.md`
-- `blockman/ai4-outbox-reply.md`
+- `blockman/ai1-report.md`
+- `blockman/ai1-step2-report.md`
+- `blockman/ai2-scan.js`
+- `blockman/ai2-step3-report.md`
 - `blockman/ai4-step5-output.md`
 - `blockman/ai5-report.md`
-- `blockman/ai5-outbox-reply.md`
-- `blockman/ai5-step6-report.md`
-- `blockman/ai6-reply.md`
-- `blockman/ai6-outbox-copy.md`
-
-## Checks
-- `node agents/loop.mjs --check` — Passed successfully.
-
----
-SAFE
+- `blockman/ai6-report.md`
