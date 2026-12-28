@@ -1,4 +1,4 @@
-# AI Team · Round 61 · Step 4/9 · AI-3 Gameplay Engineer
+# AI Team · Round 61 · Step 5/9 · AI-4 UI / UX Designer
 
 Owner: **Agent 3**
 
@@ -8,45 +8,45 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-3 — Gameplay Engineer
+# AI-4 — UI / UX Designer + Frontend
 
-Fix gameplay/logic bugs and small features approved by the boss. Work in small
-diffs. Preserve every working system. Do not change UI layout (that is AI-4).
+Improve the look and feel inside the boss's design direction. Tasteful, compact,
+modern. No oversized decorations, no fake buttons, no broken layouts.
 
 ## Scope
 
-- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
-- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
-- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
+- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
+  1600×720, 2400×1080).
+- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
 
 ## Rules
 
-- Read the relevant code first. Edit existing files before creating new ones.
-- No fake features. If a control exists, it must do real work.
-- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
-  cap loops, reuse objects.
-- Check with `node --check` on any changed JS/HTML script block.
+- Follow the boss's `Design direction` for the round exactly.
+- Every visible control must call real logic; otherwise remove it.
+- Check text overflow and tap-target size (min ~44 px) on small screens.
+- Do not add heavy animations or extra downloads without boss approval.
 
 ## Output
 
-- `Tickets done` — id + what changed.
-- `Files changed` — list.
-- `How verified` — command/test output (or say "not verified").
-- `Carry-over` — anything left.
+- `Changes` — what changed and why (per design rule).
+- `Before/After` — viewport screenshots or measurements.
+- `Accessibility` — contrast, focus, reduced motion.
+- `Unverified` — what was not checked (e.g. real phone).
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+8921d19 AI bridge: team loop output
 1b6b630 AI bridge: team loop output
 87f47e4 AI bridge: team loop output
 fdc546d AI bridge: team loop output
 020ba2b AI bridge: team loop output
-cf1d5d6 AI bridge: team loop output
 - Working tree changes:
-M blockman/ai2-step3-report.md
-?? agents/work/round-61/02-ai2-bug.md
+M blockman/bedwars.html
+?? agents/work/round-61/03-ai3-game.md
 - Seed task from user: Round 61: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-61/
@@ -216,6 +216,23 @@ The AI-2 Bug Hunter role has completed the scan of the repository. I have identi
 - `node --check` on all JS files: Passed.
 - `grep` for `getElementById` and `addEventListener`: Confirmed multiple instances of direct DOM access without null checks.
 - `grep` for audio/asset references: Confirmed potential for 404s in game logic.
+
+SAFE
+
+
+### AI-3 Gameplay Engineer
+
+The gameplay logic bug in `blockman/bedwars.html` related to potential null reference errors when accessing the `shopList` DOM element has been fixed. I added a null check before attaching the event listener to ensure the game logic remains robust.
+
+## Tickets done
+- [P0] Gameplay: Fixed potential null reference error in `blockman/bedwars.html` by adding a check for `shopList` before adding an event listener.
+
+## Files changed
+- `blockman/bedwars.html` (lines 1729-1735)
+
+## Checks
+- `node -e` script to verify syntax of inline scripts in `blockman/bedwars.html`: Passed.
+- `grep` to verify the fix: Confirmed the null check is in place.
 
 SAFE
 
