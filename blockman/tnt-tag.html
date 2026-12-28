@@ -349,7 +349,7 @@ document.querySelectorAll('[data-cam]').forEach(b=>{
 $('gear').addEventListener('click',()=>{ $('setPanel').classList.toggle('open'); });
 $('setClose').addEventListener('click',()=>{ $('setPanel').classList.remove('open'); });
 applySens(); applyCam();
-const dpadDirs=new Set();
+// dpadDirs already defined above
 document.querySelectorAll('.dbtn[data-dir]').forEach(btn=>{
   const d=btn.dataset.dir;
   const on=e=>{
@@ -622,6 +622,7 @@ function updateCamera(dt){
 
 // ---------- HUD ----------
 let hudT=0;
+const dpadDirs=new Set();
 function updateHUD(){
   const el=$('timer');
   el.textContent=state.timer.toFixed(1);
