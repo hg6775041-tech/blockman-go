@@ -1,6 +1,6 @@
-# AI Team · Round 58 · Step 6/9 · AI-5 Assets & Performance
+# AI Team · Round 58 · Step 7/9 · AI-6 Verification
 
-Owner: **Agent 1**
+Owner: **Agent 4**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,49 +8,41 @@ Owner: **Agent 1**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-5 — Assets & Performance
+# AI-6 — Verification
 
-Own the size budget (<100 MB shipped) and the "no lag" goal. Audit, trim,
-optimize. Do not change gameplay logic.
+Prove the round is safe. You run the checks; you do not add features. If a
+check fails, report the exact failure and the likely cause.
 
-## Tasks
+## Checks (smallest set that covers the change)
 
-1. Measure shipped size: `du -sh blockman/`, top folders, and the APK assets
-   copy. Flag anything that pushes the game near 100 MB.
-2. Check the Blockman GO reference pack (`blockman/blockman-go-map-template/`,
-   21 MB) stays out of shipped builds.
-3. Audit textures (`blockman/textures/`, 877 files, ~3.9 MB): Minecraft look,
-   unused files, oversized/duplicate images, formats that can shrink (WebP).
-4. Audit runtime perf: draw calls, per-frame allocations, shadow cost, texture
-   memory, large loops. Note suspicious code locations.
-5. Find dead assets and unused GUI atlases (`blockman/gui/imageset`, 15 MB).
-
-## Rules
-
-- Never delete assets that a game mode references; verify with search first.
-- Prefer reuse of existing textures/items over new downloads.
+1. `node --check` on changed JS files and extracted HTML script blocks.
+2. Start the static server from `blockman/` and load the changed page in a
+   headless browser; collect console errors and failed requests (404s).
+3. Run any existing focused test for the changed logic (e.g. geometry test).
+4. For UI changes: check layout at 360×640, 800×360, 1600×720.
+5. Confirm no shipped-size regression (top folders by MB).
 
 ## Output
 
-- `Size table` — before/after MB, top offenders.
-- `Perf findings` — location + expected gain (measured if possible).
-- `Safe deletions/compressions` — list with references checked.
-- `Open risks`.
+- `Checks run` — command → pass/fail.
+- `Failures` — exact error text + file/line + owner to fix.
+- `Untested` — what could not be checked here (e.g. real phone FPS).
+- `Verdict` — SAFE / NOT SAFE.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+aab2fb1 AI bridge: team loop output
 2567ae5 AI bridge: team loop output
 ca428a0 AI bridge: team loop output
 23aeded AI bridge: team loop output
 ff4b450 AI bridge: team loop output
-e10ad4c AI bridge: team loop output
 - Working tree changes:
-M blockman/ai4-outbox-reply.md
- M blockman/ai4-report.md
-?? agents/work/round-58/04-ai4-ui.md
+M blockman/ai5-reply.md
+ M blockman/ai5-report.md
+?? agents/work/round-58/05-ai5-assets.md
 - Seed task from user: Round 58: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-58/
@@ -266,6 +258,23 @@ I have completed the UI/UX review and validation for Round 58 Step 5.
 
 ## Next Steps
 - Ready for AI-5 Assets & Performance Review.
+
+
+### AI-5 Assets & Performance
+
+## Summary
+Completed the comprehensive asset audit and performance evaluation for Round 58 (AI-5 Assets & Performance). Verified total shipped size against the <100 MB budget, cataloged top folders, audited 877 Minecraft textures and 388 GUI files against active game mode usages, and analyzed runtime performance bottlenecks (texture memory, GC allocations, shadow map cost).
+
+## Changes
+- Created `blockman/ai5-report.md` and `blockman/ai5-reply.md` with detailed size table, performance findings, safe compression/deletion analysis, and open mobile memory risks.
+
+## Checks
+- `du -sh blockman/` — Total shipped folder size is **74 MB** (well under the 100 MB budget limit).
+- `du -h --max-depth=1 blockman/` — Inspected top folders (`gui`: 23M, `blockman-go-map-template`: 30M, `sky`: 4.2M, `textures`: 5.5M, etc.).
+- Static code analysis scripts checking GUI references across all HTML/JS/CSS code — confirmed 383 of 388 GUI items are actively referenced and required.
+
+## Next Steps
+- Ready for AI-6 Verification (SAFE / NOT SAFE check).
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
