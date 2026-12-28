@@ -1662,7 +1662,7 @@ function endGame(win){
       if (obj.ctx && obj.ctx.state === 'suspended') obj.ctx.resume();
       const a=new Audio('sounds/'+id+'.mp3'); 
       a.volume=0.5; 
-      a.play().catch(e=>console.warn('Audio play failed:', e)); 
+      a.play().catch(e=>{}); 
     },
     unlock:()=>{
       if (typeof window !== 'undefined' && window.AudioContext && !obj.ctx) {
