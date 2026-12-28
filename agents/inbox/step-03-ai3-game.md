@@ -1,6 +1,6 @@
-# AI Team · Round 62 · Step 3/9 · AI-2 Bug Hunter
+# AI Team · Round 62 · Step 4/9 · AI-3 Gameplay Engineer
 
-Owner: **Agent 2**
+Owner: **Agent 3**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,48 +8,44 @@ Owner: **Agent 2**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-2 — Bug Hunter
+# AI-3 — Gameplay Engineer
 
-Find real bugs and prove them. Prefer a repeatable repro over a guess. Do not
-rewrite features; hand fixes to AI-3 (gameplay) or AI-4 (UI).
+Fix gameplay/logic bugs and small features approved by the boss. Work in small
+diffs. Preserve every working system. Do not change UI layout (that is AI-4).
 
-## Tasks
+## Scope
 
-1. Read AI-1's repo map and the boss's brief for scope.
-2. Scan for common failure classes:
-   - JS syntax/runtime errors (`node --check` on extracted scripts, browser
-     console errors on load).
-   - Null/undefined access, wrong variable names, off-by-one in loops.
-   - Broken asset paths (404), missing files, case mismatch.
-   - UI that lies (button with no handler, counter that never changes).
-   - State bugs: save/load, inventory count, timers, cooldowns.
-   - Mobile: touch input conflicts, viewport overflow.
-3. For each bug, write a minimal repro (steps or a small script) under
-   `agents/work/round-N/ai2-repro/`.
-4. Rank by user impact. Max 5 tickets.
+- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
+- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
+- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+
+## Rules
+
+- Read the relevant code first. Edit existing files before creating new ones.
+- No fake features. If a control exists, it must do real work.
+- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
+  cap loops, reuse objects.
+- Check with `node --check` on any changed JS/HTML script block.
 
 ## Output
 
-For each bug:
-- `Title`, `Severity` (P0–P2), `Owner` (AI-3/AI-4/AI-5)
-- `Where` — `file:line`
-- `Repro` — exact steps or command
-- `Expected` vs `Actual`
-- `Confidence` — high/medium/low
+- `Tickets done` — id + what changed.
+- `Files changed` — list.
+- `How verified` — command/test output (or say "not verified").
+- `Carry-over` — anything left.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+887292d AI bridge: team loop output
 5db778a AI bridge: team loop output
 db32699 AI bridge: team loop output
 f9164fa AI bridge: team loop output
 c521876 AI bridge: team loop output
-5749927 AI bridge: team loop output
 - Working tree changes:
-M blockman/ai1-step2-report.md
-?? agents/work/round-62/01-ai1-scout.md
+?? agents/work/round-62/02-ai2-bug.md
 - Seed task from user: Round 62: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-62/
@@ -189,6 +185,52 @@ The repository has been mapped. The main game logic and assets are located under
 - [P2] UI: `blockman/index.html` has a Firebase URL input that might be insecure or unused. → `blockman/index.html` → AI-4
 - [P1] Assets: `blockman/bedwars-whitebox.html.bak` is a stale backup file that should be removed or cleaned up. → `blockman/bedwars-whitebox.html.bak` → AI-5
 - [P2] Docs: `blockman/bedwars/CHANGELOG.md` contains outdated APK download links. → `blockman/bedwars/CHANGELOG.md` → AI-7
+
+SAFE
+
+
+### AI-2 Bug Hunter
+
+## AI-2 Bug Hunter Report - Round 62
+
+I have analyzed the `blockman/` directory and focused on the `tnt-tag.html` game mode, which is a key component of the sandbox.
+
+### Bugs Found
+
+1. **Title**: `tnt-tag.html` Player Yaw Sync Issue
+   - **Severity**: P1
+   - **Owner**: AI-3
+   - **Where**: `blockman/tnt-tag.html:658`
+   - **Repro**: Observe the player's model orientation while moving. The `player.yaw` is set to the camera `yaw`, but the camera `yaw` is calculated based on screen drag, which might not perfectly align with the movement direction, causing the player model to face the wrong way during movement.
+   - **Expected**: Player model should face the direction of movement or be smoothly interpolated.
+   - **Actual**: Player model snaps to camera yaw, which can look unnatural when strafing or moving diagonally.
+   - **Confidence**: High
+
+2. **Title**: `tnt-tag.html` Missing `requestAnimationFrame` fallback
+   - **Severity**: P2
+   - **Owner**: AI-3
+   - **Where**: `blockman/tnt-tag.html:706`
+   - **Repro**: The game relies on `requestAnimationFrame` without a robust fallback or error handling if the browser throttles or pauses the tab.
+   - **Expected**: Robust loop handling.
+   - **Actual**: Potential for game state desync if the tab is backgrounded.
+   - **Confidence**: Medium
+
+3. **Title**: `tnt-tag.html` Hardcoded Asset Paths
+   - **Severity**: P2
+   - **Owner**: AI-5
+   - **Where**: `blockman/tnt-tag.html:105`
+   - **Repro**: `new THREE.GLTFLoader().load('models/player.glb', ...)`
+   - **Expected**: Asset paths should be configurable or relative to a base URL.
+   - **Actual**: Hardcoded path `models/player.glb` might fail if the file structure changes.
+   - **Confidence**: High
+
+### Checks
+- `node -e '...'`: Verified script counts in HTML files.
+- `grep`: Searched for state management and logic flow in `tnt-tag.html`.
+
+### Next Steps
+- AI-3 should address the player yaw synchronization in `tnt-tag.html`.
+- AI-5 should verify the existence and accessibility of `blockman/models/player.glb`.
 
 SAFE
 
