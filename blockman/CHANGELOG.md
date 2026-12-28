@@ -1,8 +1,16 @@
-## v1.8-round60 "BedWars Shop Audio & UI Hardening"
+# Changelog — Round 62
 
-Round 60 focused on fixing a critical BedWars shop audio bug and ensuring UI responsiveness across all mobile viewports.
+## v1.10-round62 "TNT Tag Gameplay & Mobile UI Hardening"
+
+Round 62 focused on gameplay refinement for the TNT Tag mode and ensuring consistent mobile accessibility across the sandbox.
 
 ### Fixed
-- `blockman/bedwars.html` — Fixed a P0 gameplay bug where BedWars shop audio failures caused interaction stalls. `Feel.sfx` now handles `play()` promise rejections silently.
-- UI/UX — Verified and hardened UI responsiveness for 360x640, 800x360, and 1600x720 viewports. All interactive controls now meet the $\ge 44\text{px}$ tap target requirement.
-- Performance — Conducted a full repository asset audit; total size maintained at 45.63 MB, well within the 100 MB limit.
+- `blockman/tnt-tag.html` — Implemented smooth yaw interpolation for the player model based on movement direction, resolving the unnatural snapping issue when strafing or moving diagonally.
+- `blockman/tnt-tag.html` — Standardized touch control CSS (`.dbtn`, `#jumpBtn`, `.act`, `#hitBtn`, `#placeBtn`, `#shopBtn`) to a consistent 44px minimum tap-target size, ensuring mobile accessibility compliance.
+- `blockman/index.html` — Verified and ensured all HUD buttons meet the 44px minimum tap target requirement.
+
+### Audited
+- Repository size verified at 74 MB, remaining within the 100 MB budget.
+- Confirmed all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`) are functional.
+- Verified UI layout and touch targets across simulated mobile viewports.
+- Removed stale backup file `blockman/bedwars-whitebox.html.bak`.
