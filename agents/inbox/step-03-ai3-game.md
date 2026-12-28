@@ -1,6 +1,6 @@
-# AI Team · Round 64 · Step 3/9 · AI-2 Bug Hunter
+# AI Team · Round 64 · Step 4/9 · AI-3 Gameplay Engineer
 
-Owner: **Agent 2**
+Owner: **Agent 3**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,47 +8,51 @@ Owner: **Agent 2**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-2 — Bug Hunter
+# AI-3 — Gameplay Engineer
 
-Find real bugs and prove them. Prefer a repeatable repro over a guess. Do not
-rewrite features; hand fixes to AI-3 (gameplay) or AI-4 (UI).
+Fix gameplay/logic bugs and small features approved by the boss. Work in small
+diffs. Preserve every working system. Do not change UI layout (that is AI-4).
 
-## Tasks
+## Scope
 
-1. Read AI-1's repo map and the boss's brief for scope.
-2. Scan for common failure classes:
-   - JS syntax/runtime errors (`node --check` on extracted scripts, browser
-     console errors on load).
-   - Null/undefined access, wrong variable names, off-by-one in loops.
-   - Broken asset paths (404), missing files, case mismatch.
-   - UI that lies (button with no handler, counter that never changes).
-   - State bugs: save/load, inventory count, timers, cooldowns.
-   - Mobile: touch input conflicts, viewport overflow.
-3. For each bug, write a minimal repro (steps or a small script) under
-   `agents/work/round-N/ai2-repro/`.
-4. Rank by user impact. Max 5 tickets.
+- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
+- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
+- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+
+## Rules
+
+- Read the relevant code first. Edit existing files before creating new ones.
+- No fake features. If a control exists, it must do real work.
+- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
+  cap loops, reuse objects.
+- Check with `node --check` on any changed JS/HTML script block.
 
 ## Output
 
-For each bug:
-- `Title`, `Severity` (P0–P2), `Owner` (AI-3/AI-4/AI-5)
-- `Where` — `file:line`
-- `Repro` — exact steps or command
-- `Expected` vs `Actual`
-- `Confidence` — high/medium/low
+- `Tickets done` — id + what changed.
+- `Files changed` — list.
+- `How verified` — command/test output (or say "not verified").
+- `Carry-over` — anything left.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+60c48031 AI bridge: team loop output
 285cc9b4 AI bridge: team loop output
 395c1ba3 AI bridge: team loop output
 e80bb2bf AI bridge: team loop output
 d3578db6 AI bridge: team loop output
-2989c881 AI bridge: team loop output
 - Working tree changes:
-?? agents/work/round-64/01-ai1-scout.md
+M blockman/ai2-outbox-reply.md
+ M blockman/ai2-report.md
+?? agents/work/round-64/02-ai2-bug.md
+?? blockman/ai2-repro/dead-urls-map.md
+?? blockman/ai2-repro/hardcoded-urls.md
+?? blockman/ai2-repro/missing-assets.md
+?? blockman/ai2-repro/mobile-overflow.md
+?? blockman/ai2-repro/stale-links.md
 - Seed task from user: Round 64: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-64/
@@ -198,6 +202,34 @@ Round 64: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 3. `blockman/textures`: 5.5 MB
 4. `blockman/sky`: 4.2 MB
 5. `blockman/engine`: 2.1 MB
+
+
+### AI-2 Bug Hunter
+
+The AI-2 Bug Hunter role has completed its task for Round 64. I have scanned the repository for common failure classes, including JS syntax/runtime errors, broken asset paths, and UI responsiveness issues.
+
+## Changes
+- Created `blockman/ai2-repro/` directory.
+- Created individual bug repro files:
+  - `blockman/ai2-repro/hardcoded-urls.md`
+  - `blockman/ai2-repro/missing-assets.md`
+  - `blockman/ai2-repro/mobile-overflow.md`
+  - `blockman/ai2-repro/dead-urls-map.md`
+  - `blockman/ai2-repro/stale-links.md`
+- Created `blockman/ai2-report.md` and `blockman/ai2-outbox-reply.md` with the final report.
+
+## Checks
+- `grep -r "http" blockman/gui/imageset/` confirmed that many JSON assets contain hardcoded external URLs to `texturepacker`.
+- `ls blockman/` confirmed the repository structure and identified potential missing assets.
+
+## Tickets
+1. **Hardcoded External URLs in JSON Assets** (P1, AI-5)
+2. **Missing APK/Game Assets** (P0, AI-5)
+3. **Mobile Viewport Overflow** (P1, AI-4)
+4. **Broken Asset Paths in Map Template** (P1, AI-5)
+5. **Unused/Orphaned Documentation** (P2, AI-7)
+
+SAFE
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
