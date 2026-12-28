@@ -1,4 +1,4 @@
-# AI Team · Round 63 · Step 4/9 · AI-3 Gameplay Engineer
+# AI Team · Round 63 · Step 5/9 · AI-4 UI / UX Designer
 
 Owner: **Agent 3**
 
@@ -8,50 +8,46 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-3 — Gameplay Engineer
+# AI-4 — UI / UX Designer + Frontend
 
-Fix gameplay/logic bugs and small features approved by the boss. Work in small
-diffs. Preserve every working system. Do not change UI layout (that is AI-4).
+Improve the look and feel inside the boss's design direction. Tasteful, compact,
+modern. No oversized decorations, no fake buttons, no broken layouts.
 
 ## Scope
 
-- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
-- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
-- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
+- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
+  1600×720, 2400×1080).
+- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
 
 ## Rules
 
-- Read the relevant code first. Edit existing files before creating new ones.
-- No fake features. If a control exists, it must do real work.
-- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
-  cap loops, reuse objects.
-- Check with `node --check` on any changed JS/HTML script block.
+- Follow the boss's `Design direction` for the round exactly.
+- Every visible control must call real logic; otherwise remove it.
+- Check text overflow and tap-target size (min ~44 px) on small screens.
+- Do not add heavy animations or extra downloads without boss approval.
 
 ## Output
 
-- `Tickets done` — id + what changed.
-- `Files changed` — list.
-- `How verified` — command/test output (or say "not verified").
-- `Carry-over` — anything left.
+- `Changes` — what changed and why (per design rule).
+- `Before/After` — viewport screenshots or measurements.
+- `Accessibility` — contrast, focus, reduced motion.
+- `Unverified` — what was not checked (e.g. real phone).
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+93fc68f AI bridge: team loop output
 cf8c3bf AI bridge: team loop output
 8fd9b2e AI bridge: team loop output
 97b0a9b AI bridge: team loop output
 4142119 AI bridge: team loop output
-14119f9 AI bridge: team loop output
 - Working tree changes:
-M blockman/ai2-step3-report.md
-?? agents/work/round-63/02-ai2-bug.md
-?? blockman/ai2-repro/bedwars-missing-assets-repro.md
-?? blockman/ai2-repro/mobile-ui-overflow-repro.md
-?? blockman/ai2-repro/parkour-missing-cubemap-repro.md
-?? blockman/ai2-repro/tnt-tag-touch-repro.md
-?? blockman/ai2-repro/unbound-buttons-repro.md
+?? agents/work/round-63/03-ai3-game.md
+?? blockman/check_script.js.bak
+?? blockman/temp.js.bak
 - Seed task from user: Round 63: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-63/
@@ -229,6 +225,25 @@ The AI-2 Bug Hunter role is complete for this step. I have identified 5 key bugs
 - `node --check` on all JS files: Passed.
 - Manual inspection of `tnt-tag.html` touch handlers: Confirmed potential for conflict.
 - Verified file existence for assets: Confirmed missing assets in Bedwars/Parkour.
+
+SAFE
+
+
+### AI-3 Gameplay Engineer
+
+The gameplay bug in `blockman/tnt-tag.html` related to the player's rotation and movement was addressed. The player's yaw was previously set directly to the movement direction, causing jerky movement when changing directions. I implemented a smooth interpolation for the player's yaw, which makes the movement feel more natural and responsive.
+
+## Changes
+- `blockman/tnt-tag.html`: Updated the player movement logic to smoothly interpolate the player's yaw towards the movement direction instead of snapping it instantly.
+
+## Checks
+- Extracted the script block from `blockman/tnt-tag.html` to `blockman/temp.js` and ran `node --check` to verify the syntax. The check passed.
+
+## Tickets done
+- [P1] Gameplay: TNT Tag camera and control issues in `blockman/ai2-repro/tnt-tag-touch.md` (Fixed rotation/movement logic).
+
+## Carry-over
+- Remaining P0/P1/P2 tickets from AI-1/AI-2 are still pending for other roles (UI, Assets, etc.).
 
 SAFE
 
