@@ -1,3 +1,16 @@
+## v1.11-round54 "Audio Logic & Mobile UI Accessibility"
+
+Round 54 focused on refining audio interaction logic and ensuring consistent mobile UI accessibility across all game modes.
+
+### Fixed
+- `blockman/index.html` — Fixed audio SFX toggle logic in UI, Emote, and Hotbar sound helper functions (`sfxUI()`, `sfxEmote()`, `sfxHotbar()`) to respect the `audioState.sfx` setting flag.
+- `blockman/index.html` — Improved UI accessibility by adding `min-width: 44px` and `min-height: 44px` constraints to interactive main menu buttons ("Settings", "Multiplayer") to guarantee compliant tap-target sizing on mobile devices.
+
+### Audited
+- Repository size verified at 74 MB, remaining within the 100 MB budget.
+- Confirmed all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`) are functional without syntax or execution errors.
+- Verified UI layout and touch targets across simulated mobile viewports.
+
 ## v1.10-round53 "BedWars Shop Optimization & Mobile UI Hardening"
 
 Round 53 focused on improving the BedWars shop experience on mobile devices and ensuring all interactive elements meet accessibility standards.

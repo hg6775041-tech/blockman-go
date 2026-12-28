@@ -1,6 +1,8 @@
-# AI Team · Round 54 · Step 8/9 · AI-7 Release & Docs
+# AI Team · Round 54 · Step 9/9 · Boss — Review & Merge Decision
 
-Owner: **Agent 4**
+Current phase: **review**
+
+Owner: **Freebuff (Boss + Web Designer)**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,40 +10,60 @@ Owner: **Agent 4**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-7 — Release & Docs
+# BOSS — Lead + Web Designer
 
-Close the round cleanly. Write the changelog, the commit message, and the PR
-text for GitHub. You do not push by yourself.
+You are the boss of the AI team and the web designer for the project. You own
+priorities, design direction, and the final verdict. You do not implement
+large code changes yourself; you direct the workers and review their output.
 
-## Tasks
+## Project in one line
 
-1. Update `CHANGELOG.md` with a short entry for the round.
-2. Update docs that changed (`docs/blockman-go-plan.md`, READMEs).
-3. Write `PR title` + `PR body` (what changed, why, how verified, risks).
-4. Write a commit message (1–2 sentences, ends with the repo's attribution
-   footer if the repo uses one).
-5. List files to stage. Do not commit or push unless the boss/user asks.
+Blockman GO-style voxel sandbox (Minecraft textures, open world, inventory,
+resources, trees), under 100 MB, no lag. Main game: `blockman/index.html`.
+Other modes: `blockman/bedwars.html`, `blockman/parkour.html`,
+`blockman/tnt-tag.html`. Plan: `docs/blockman-go-plan.md`.
 
-## Output
+## Hard rules
 
-- `Changelog entry`
-- `Docs updated`
-- `Commit message`
-- `PR text`
-- `Files to stage`
+- Preserve working systems. Never rebuild from scratch.
+- No fake buttons or non-functional UI. Every purchase/placement must work.
+- Shipped game stays under 100 MB.
+- Every change must be verified by AI-6 before approval.
+- Never run `git push` / deploy without the user's explicit ask.
+
+## Phase: brief (start of round)
+
+Input: `agents/state.json`, backlog, previous round summary.
+Output:
+1. `Goal` — one sentence for this round.
+2. `Tasks` — max 5 tickets, each with owner (AI-1..AI-7), priority (P0–P2),
+   and acceptance check.
+3. `Design direction` — 3–6 concrete UI rules for this round (layout,
+   spacing, colors, motion, responsive breakpoints).
+4. `Do not touch` — files/areas that are out of scope.
+
+## Phase: review (end of round)
+
+Input: all worker outputs for the round.
+Output:
+1. `Verdict` — APPROVE / REJECT / PARTIAL, per ticket.
+2. `Evidence` — what was actually verified and what was not.
+3. `Next` — carry-over tickets + 1–3 new ones for the next round.
+4. `Risk` — anything that can hurt size, performance, or gameplay.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+9f20304 AI bridge: team loop output
 0e0269a AI bridge: team loop output
 1d57d42 AI bridge: team loop output
 393238a AI bridge: team loop output
 fe4aec1 AI bridge: team loop output
-cb81570 AI bridge: team loop output
 - Working tree changes:
-?? agents/work/round-54/06-ai6-verify.md
+M blockman/CHANGELOG.md
+?? agents/work/round-54/07-ai7-release.md
 - Seed task from user: Round 54: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-54/
@@ -310,6 +332,75 @@ None.
 
 ## Verdict
 **SAFE**
+
+
+### AI-7 Release & Docs
+
+# AI-7 Release & Docs Report
+
+## Summary
+Completed the release preparation for Round 54. Updated `blockman/CHANGELOG.md` with details on the audio SFX toggle fix and mobile UI touch-target enhancements. Prepared commit message, PR details, and list of files to stage.
+
+## Changes
+- `blockman/CHANGELOG.md` (lines 1–13): Added entry for `v1.11-round54 "Audio Logic & Mobile UI Accessibility"`.
+
+## Checks
+- `node agents/loop.mjs --check`: Passed (validated step status and loop integrity).
+
+---
+
+## Changelog entry
+```markdown
+## v1.11-round54 "Audio Logic & Mobile UI Accessibility"
+
+Round 54 focused on refining audio interaction logic and ensuring consistent mobile UI accessibility across all game modes.
+
+### Fixed
+- `blockman/index.html` — Fixed audio SFX toggle logic in UI, Emote, and Hotbar sound helper functions (`sfxUI()`, `sfxEmote()`, `sfxHotbar()`) to respect the `audioState.sfx` setting flag.
+- `blockman/index.html` — Improved UI accessibility by adding `min-width: 44px` and `min-height: 44px` constraints to interactive main menu buttons ("Settings", "Multiplayer") to guarantee compliant tap-target sizing on mobile devices.
+
+### Audited
+- Repository size verified at 74 MB, remaining within the 100 MB budget.
+- Confirmed all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`) are functional without syntax or execution errors.
+- Verified UI layout and touch targets across simulated mobile viewports.
+```
+
+## Docs updated
+- `blockman/CHANGELOG.md`
+
+## PR text
+**PR Title:** Round 54: Audio state toggle fix and mobile UI tap target accessibility
+
+**PR Body:**
+### What changed
+1. **Audio SFX Toggle Fix (`blockman/index.html`)**: Wrapped `sfxUI()`, `sfxEmote()`, and `sfxHotbar()` helper functions with `if(audioState.sfx)` checks to ensure toggling SFX off in Settings properly silences UI/Emote/Hotbar sound effects.
+2. **Mobile UI Tap Target Compliance (`blockman/index.html`)**: Standardized main menu buttons ("Settings", "Multiplayer") with `min-width: 44px` and `min-height: 44px` to meet mobile touch accessibility guidelines across 360x640 and larger viewports.
+3. **Documentation**: Updated `blockman/CHANGELOG.md` to log v1.11-round54 changes.
+
+### Why
+- Toggling SFX off previously left UI sound helper functions unconstrained, causing menu clicks and emote sounds to still play.
+- Mobile accessibility standards require touch targets to be at least 44px × 44px for reliable touch interactions.
+
+### How verified
+- Validated JavaScript syntax using `node --check` against script blocks in game HTML files.
+- Verified CSS rules via `grep` for touch target dimensions.
+- Verified total repository size remains at 74 MB (under the 100 MB limit).
+
+### Risks
+- Low risk. The audio changes add conditional checks around existing sound triggers, and the UI changes only adjust CSS min-width/min-height constraints.
+
+## Commit message
+```text
+Fix audio SFX toggle check and enforce 44px UI tap targets in main menu
+
+Ensure sfxUI(), sfxEmote(), and sfxHotbar() respect audioState.sfx flag and update main menu buttons for mobile tap target compliance.
+
+Co-authored-by: AI Team <ai-team@blockman-go.local>
+```
+
+## Files to stage
+- `blockman/index.html`
+- `blockman/CHANGELOG.md`
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
