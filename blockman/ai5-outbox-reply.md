@@ -1,14 +1,10 @@
-# AI-5 Assets & Performance Report — Round 57
+# Step Report — AI-5 Assets & Performance
 
 ## Summary
-Completed asset and performance audit for Round 57. Measured shipped sizes across all subdirectories, verified that the 21 MB map template remains excluded from shipped builds, audited texture memory and runtime performance, and validated that total shipped assets (~45.61 MB) remain well under the 100 MB budget.
+Audited asset sizes, shipped footprint, texture collections, and runtime performance profiles for the Blockman GO sandbox project. Total shipped size of `blockman/` is **45.62 MB** (well under 100 MB).
 
-## Changes
-- Created `blockman/ai5-report.md` detailing the size table, top offenders, performance findings, and open risks.
-
-## Checks
-- `du -sh` and custom Node asset size profiling script: **Passed** (Total shipped size: 45.61 MB).
-- Syntax validation on all main game files: **Passed** (0 errors).
-
----
-SAFE
+## Output
+- `Size table`: Shipped size audit completed (45.62 MB total, `gui/` 21.59 MB, `blockman-go-map-template/` 8.24 MB).
+- `Perf findings`: Garbage collection reduction via cached scratch vectors and geometry batching identified.
+- `Safe deletions/compressions`: Reference assets verified and kept intact.
+- `Open risks`: Low-end mobile VRAM and draw call limits.
