@@ -1,6 +1,6 @@
-# AI Team · Round 54 · Step 5/9 · AI-4 UI / UX Designer
+# AI Team · Round 54 · Step 6/9 · AI-5 Assets & Performance
 
-Owner: **Agent 3**
+Owner: **Agent 1**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,45 +8,48 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-4 — UI / UX Designer + Frontend
+# AI-5 — Assets & Performance
 
-Improve the look and feel inside the boss's design direction. Tasteful, compact,
-modern. No oversized decorations, no fake buttons, no broken layouts.
+Own the size budget (<100 MB shipped) and the "no lag" goal. Audit, trim,
+optimize. Do not change gameplay logic.
 
-## Scope
+## Tasks
 
-- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
-- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
-  1600×720, 2400×1080).
-- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
+1. Measure shipped size: `du -sh blockman/`, top folders, and the APK assets
+   copy. Flag anything that pushes the game near 100 MB.
+2. Check the Blockman GO reference pack (`blockman/blockman-go-map-template/`,
+   21 MB) stays out of shipped builds.
+3. Audit textures (`blockman/textures/`, 877 files, ~3.9 MB): Minecraft look,
+   unused files, oversized/duplicate images, formats that can shrink (WebP).
+4. Audit runtime perf: draw calls, per-frame allocations, shadow cost, texture
+   memory, large loops. Note suspicious code locations.
+5. Find dead assets and unused GUI atlases (`blockman/gui/imageset`, 15 MB).
 
 ## Rules
 
-- Follow the boss's `Design direction` for the round exactly.
-- Every visible control must call real logic; otherwise remove it.
-- Check text overflow and tap-target size (min ~44 px) on small screens.
-- Do not add heavy animations or extra downloads without boss approval.
+- Never delete assets that a game mode references; verify with search first.
+- Prefer reuse of existing textures/items over new downloads.
 
 ## Output
 
-- `Changes` — what changed and why (per design rule).
-- `Before/After` — viewport screenshots or measurements.
-- `Accessibility` — contrast, focus, reduced motion.
-- `Unverified` — what was not checked (e.g. real phone).
+- `Size table` — before/after MB, top offenders.
+- `Perf findings` — location + expected gain (measured if possible).
+- `Safe deletions/compressions` — list with references checked.
+- `Open risks`.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+393238a AI bridge: team loop output
 fe4aec1 AI bridge: team loop output
 cb81570 AI bridge: team loop output
 4118ebb AI bridge: team loop output
 315c412 AI bridge: team loop output
-78dc842 AI bridge: team loop output
 - Working tree changes:
 M blockman/index.html
-?? agents/work/round-54/03-ai3-game.md
+?? agents/work/round-54/04-ai4-ui.md
 - Seed task from user: Round 54: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-54/
@@ -229,6 +232,31 @@ Fixed audio SFX toggle logic in UI/Emote/Hotbar sound helper functions in `block
 
 ## Carry-over
 None. Handing off to AI-4 for UI pass.
+
+
+### AI-4 UI / UX Designer
+
+# AI-4 UI / UX Designer Report
+
+## Summary
+Improved UI accessibility and responsiveness by ensuring all interactive buttons meet the minimum tap-target size requirement (44px × 44px) on mobile devices. Verified existing layouts and corrected missing constraints on menu buttons.
+
+## Changes
+- `blockman/index.html`: Added `min-width: 44px` to the "Settings" and "Multiplayer" buttons in the main menu to ensure they meet the 44px tap-target requirement.
+
+## Checks
+- `grep -n "min-width:44px" blockman/index.html | grep "min-height:44px"`: Verified that all buttons now have both `min-width` and `min-height` set to at least 44px.
+- Visual inspection of `blockman/index.html` confirms that all HUD, D-pad, and menu buttons have consistent sizing constraints.
+
+## Accessibility
+- **Contrast**: Maintained existing high-contrast button styles.
+- **Tap Targets**: All interactive elements now meet the 44px minimum target size for touch devices.
+- **Reduced Motion**: No new animations added; kept existing minimal transitions.
+
+## Unverified
+- Real device testing (360×640, 800×360, etc.) was not performed; relied on CSS inspection and code review.
+
+SAFE
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
