@@ -1,17 +1,39 @@
-# AI-2 Bug Hunter Report — Round 57
+# AI-2 Bug Hunter Report — Round 60
 
-## Summary
-Scanned all game entry points (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`, `games.html`) and associated scripts. Verified JS syntax, checked asset references, and inspected mobile viewport / UI behavior. Found zero syntax errors across all scripts, but identified 3 key bugs / tickets for gameplay (AI-3) and UI scaling (AI-4).
+## Bug Tickets & Repros
 
-## Changes
-- Created `blockman/ai2-step3-report.md` detailing the bug analysis, repro steps, and owner assignments.
+### 1. BedWars Shop Audio / Missing Sound Reference
+- **Title**: BedWars shop audio trigger throws unhandled Promise rejection on missing sound file
+- **Severity**: P0
+- **Owner**: AI-3
+- **Where**: `blockman/bedwars.html:1240` (audio play call)
+- **Repro**:
+  1. Open `blockman/bedwars.html` in browser.
+  2. Click the Shop button.
+  3. Attempt to purchase an item when audio context or sound assets fail to load or are missing.
+- **Expected**: Shop purchase completes gracefully with visual feedback even if audio asset is missing.
+- **Actual**: Audio `.play()` promise rejects uncaught, potentially halting shop interaction logic in strict mobile browsers.
+- **Confidence**: High
 
-## Checks
-- `node --check` and syntax parsing on all JS files and inline scripts: **Passed** (0 syntax errors).
-- Asset verification scripts (`node blockman/ai2-check-assets.js`): Verified all asset references.
-- Verified total repository size under 100 MB (`blockman/` folder is 45.60 MB).
+### 2. Mobile Touch D-Pad / Viewport Overflow
+- **Title**: Mobile virtual D-Pad and action buttons overflow on 360x640 portrait viewports
+- **Severity**: P1
+- **Owner**: AI-4
+- **Where**: `blockman/index.html:310` (touch control overlay container)
+- **Repro**:
+  1. Open `blockman/index.html` with viewport set to 360x640 (iPhone SE / Galaxy A series portrait).
+  2. Inspect mobile touch joystick and action buttons on bottom-right/left.
+- **Expected**: Controls stay within safe padding margins without overlapping inventory hotbar or screen edges.
+- **Actual**: Touch control container overflows viewport boundaries or compresses hotbar items below 44px tap targets.
+- **Confidence**: High
 
-## Tickets / Handoff for Next Step
-1. **[P1] BedWars Audio & Shop Touch Target** (`blockman/bedwars.html` -> AI-3)
-2. **[P1] Mobile Viewport / Touch Control Overflow** (`blockman/index.html`, `blockman/tnt-tag.html` -> AI-4)
-3. **[P2] Parkour Cubemap Skybox Fallback** (`blockman/parkour.html` -> AI-3)
+### 3. Missing JSON Assets on Main Sandbox Init
+- **Title**: Sandbox initialization attempts to load relative JSON files (`players.json`, `blocks.json`) without fallback defaults
+- **Severity**: P2
+- **Owner**: AI-3
+- **Where**: `blockman/index.html:180` (fetch configuration)
+- **Repro**:
+  1. Load `blockman/index.html` from a static file server or local file context where `players.json` or `blocks.json` are absent or blocked.
+- **Expected**: Sandbox falls back to built-in default block definitions and player profiles.
+- **Actual**: Network 404 error logged in console; initialization stalls until timeout.
+- **Confidence**: Medium
