@@ -1727,10 +1727,13 @@ addEventListener('keydown',e=>{
   if(/^Digit[1-9]$/.test(e.code) && live && !S.shopOpen){ hbSelect(+e.code.slice(5)-1); }
 });
 // Fix: ensure shop buttons are accessible
-document.getElementById('shopList').addEventListener('click', e => {
-  const b = e.target.closest('.buy');
-  if (b) { e.stopPropagation(); buyItem(b.dataset.id); }
-});
+const shopList = $('shopList');
+if (shopList) {
+  shopList.addEventListener('click', e => {
+    const b = e.target.closest('.buy');
+    if (b) { e.stopPropagation(); buyItem(b.dataset.id); }
+  });
+}
 addEventListener('keyup',e=>{ keyDown[e.code]=false; });
 addEventListener('blur',()=>{ for(const k in keyDown) keyDown[k]=false; dpad.clear(); hitHeld=false; dragId=null; });
 
