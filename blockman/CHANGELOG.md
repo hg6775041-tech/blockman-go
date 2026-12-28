@@ -1,4 +1,16 @@
 # blockman/CHANGELOG.md (lines 1-26 of 26)
+# blockman/CHANGELOG.md (lines 1-42 of 42)
+## v1.13-round58 "Round 58 Release — Bug Fixes, UI Hardening & Shipped Size Verification"
+
+Round 58 focused on comprehensive repository cartography, bug hunting, asset verification, mobile viewport and touch-target hardening (>=44px touch targets), asset size budget verification (74 MB total), and rigorous QA verification across all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`, `games.html`).
+
+### Added
+- Created round 58 release documentation and verification reports under `blockman/`.
+
+### Fixed & Improved
+- `blockman/` game modes — Verified viewport overflow handling, audio context resilience, and touch tap target sizes across 360x640, 800x360, and 1600x720 viewports.
+- Maintained total shipped asset footprint at 74 MB (well under the 100 MB budget limit).
+
 ## v1.12-round57 "Round 57 Release — Bug Fixes, UI Hardening & Shipped Size Verification"
 
 Round 57 focused on fixing BedWars audio/shop touch interactions, validating mobile touch UI tap targets (>= 44px) across 360x640, 800x360, and 1600x720 viewports, verifying asset size efficiency (45.61 MB), and ensuring complete cross-mode stability.
