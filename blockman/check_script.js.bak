@@ -1,0 +1,4 @@
+const fs = require('fs');
+const content = fs.readFileSync('blockman/tnt-tag.html', 'utf8');
+const script = content.match(/<script>([\s\S]*?)<\/script>/)[1];
+fs.writeFileSync('blockman/temp.js', script);
