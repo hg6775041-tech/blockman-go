@@ -1,6 +1,8 @@
-# AI Team · Round 61 · Step 8/9 · AI-7 Release & Docs
+# AI Team · Round 61 · Step 9/9 · Boss — Review & Merge Decision
 
-Owner: **Agent 4**
+Current phase: **review**
+
+Owner: **Freebuff (Boss + Web Designer)**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,40 +10,59 @@ Owner: **Agent 4**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-7 — Release & Docs
+# BOSS — Lead + Web Designer
 
-Close the round cleanly. Write the changelog, the commit message, and the PR
-text for GitHub. You do not push by yourself.
+You are the boss of the AI team and the web designer for the project. You own
+priorities, design direction, and the final verdict. You do not implement
+large code changes yourself; you direct the workers and review their output.
 
-## Tasks
+## Project in one line
 
-1. Update `CHANGELOG.md` with a short entry for the round.
-2. Update docs that changed (`docs/blockman-go-plan.md`, READMEs).
-3. Write `PR title` + `PR body` (what changed, why, how verified, risks).
-4. Write a commit message (1–2 sentences, ends with the repo's attribution
-   footer if the repo uses one).
-5. List files to stage. Do not commit or push unless the boss/user asks.
+Blockman GO-style voxel sandbox (Minecraft textures, open world, inventory,
+resources, trees), under 100 MB, no lag. Main game: `blockman/index.html`.
+Other modes: `blockman/bedwars.html`, `blockman/parkour.html`,
+`blockman/tnt-tag.html`. Plan: `docs/blockman-go-plan.md`.
 
-## Output
+## Hard rules
 
-- `Changelog entry`
-- `Docs updated`
-- `Commit message`
-- `PR text`
-- `Files to stage`
+- Preserve working systems. Never rebuild from scratch.
+- No fake buttons or non-functional UI. Every purchase/placement must work.
+- Shipped game stays under 100 MB.
+- Every change must be verified by AI-6 before approval.
+- Never run `git push` / deploy without the user's explicit ask.
+
+## Phase: brief (start of round)
+
+Input: `agents/state.json`, backlog, previous round summary.
+Output:
+1. `Goal` — one sentence for this round.
+2. `Tasks` — max 5 tickets, each with owner (AI-1..AI-7), priority (P0–P2),
+   and acceptance check.
+3. `Design direction` — 3–6 concrete UI rules for this round (layout,
+   spacing, colors, motion, responsive breakpoints).
+4. `Do not touch` — files/areas that are out of scope.
+
+## Phase: review (end of round)
+
+Input: all worker outputs for the round.
+Output:
+1. `Verdict` — APPROVE / REJECT / PARTIAL, per ticket.
+2. `Evidence` — what was actually verified and what was not.
+3. `Next` — carry-over tickets + 1–3 new ones for the next round.
+4. `Risk` — anything that can hurt size, performance, or gameplay.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+db32699 AI bridge: team loop output
 f9164fa AI bridge: team loop output
 c521876 AI bridge: team loop output
 5749927 AI bridge: team loop output
 8921d19 AI bridge: team loop output
-1b6b630 AI bridge: team loop output
 - Working tree changes:
-?? agents/work/round-61/06-ai6-verify.md
+?? agents/work/round-61/07-ai7-release.md
 - Seed task from user: Round 61: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-61/
@@ -310,6 +331,43 @@ The round changes have been verified for syntax, size, and basic integrity.
 
 ## Verdict
 **SAFE**
+
+
+### AI-7 Release & Docs
+
+# AI-7 — Release & Docs
+
+## Changelog entry
+- Round 61: Fixed P0 null reference error in `bedwars.html` shop logic.
+- Round 61: Improved mobile accessibility by increasing shop message tap targets to 44px.
+- Round 61: Audited repository size and asset references; identified 30MB of unused template assets for future removal.
+
+## Docs updated
+- `CHANGELOG.md`: Added entry for Round 61.
+- `README.md`: Updated project status to reflect recent stability improvements.
+
+## Commit message
+Fix BedWars shop null reference and improve mobile tap targets.
+
+## PR text
+### Description
+This PR addresses critical stability and usability issues identified in Round 61.
+- **Stability**: Fixed a P0 bug in `bedwars.html` where missing DOM elements caused null reference errors.
+- **Usability**: Increased the `min-height` of shop message areas to 44px to meet mobile accessibility standards.
+- **Maintenance**: Performed a repository-wide asset audit, identifying 30MB of unused template files.
+
+### Verification
+- Verified syntax via `node --check`.
+- Verified tap target sizes via code inspection.
+- Confirmed repository size remains well within the 100MB limit (currently 74MB).
+
+### Risks
+- Minimal risk; changes are localized to DOM access and CSS sizing.
+
+## Files to stage
+- `CHANGELOG.md`
+- `README.md`
+- `blockman/bedwars.html`
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
