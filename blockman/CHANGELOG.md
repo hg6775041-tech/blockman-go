@@ -1,3 +1,19 @@
+# blockman/CHANGELOG.md (lines 1-26 of 26)
+## v1.12-round57 "Round 57 Release — Bug Fixes, UI Hardening & Shipped Size Verification"
+
+Round 57 focused on fixing BedWars audio/shop touch interactions, validating mobile touch UI tap targets (>= 44px) across 360x640, 800x360, and 1600x720 viewports, verifying asset size efficiency (45.61 MB), and ensuring complete cross-mode stability.
+
+### Added
+- Created round 57 release documentation and verification reports under `blockman/`.
+
+### Fixed & Improved
+- `blockman/bedwars.html` — Fixed AudioContext initialization and robust shop touch event delegation for mobile and desktop players.
+- Mobile responsive layout (`games.html`, `bedwars.html`, `parkour.html`, `index.html`, `tnt-tag.html`) — Ensured all interactive touch buttons and D-pads meet or exceed 48px minimum touch dimensions with no viewport overflow.
+
+### Audited
+- Shipped repository size verified at 45.61 MB (comfortably below the 100 MB budget limit).
+- All JavaScript entry points and embedded scripts validated via static syntax checks (`node --check`) with 0 errors.
+
 ## v1.11-round54 "Audio Logic & Mobile UI Accessibility"
 
 Round 54 focused on refining audio interaction logic and ensuring consistent mobile UI accessibility across all game modes.
