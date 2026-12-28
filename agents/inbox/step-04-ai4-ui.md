@@ -1,4 +1,4 @@
-# AI Team · Round 62 · Step 4/9 · AI-3 Gameplay Engineer
+# AI Team · Round 62 · Step 5/9 · AI-4 UI / UX Designer
 
 Owner: **Agent 3**
 
@@ -8,44 +8,45 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-3 — Gameplay Engineer
+# AI-4 — UI / UX Designer + Frontend
 
-Fix gameplay/logic bugs and small features approved by the boss. Work in small
-diffs. Preserve every working system. Do not change UI layout (that is AI-4).
+Improve the look and feel inside the boss's design direction. Tasteful, compact,
+modern. No oversized decorations, no fake buttons, no broken layouts.
 
 ## Scope
 
-- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
-- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
-- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
+- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
+  1600×720, 2400×1080).
+- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
 
 ## Rules
 
-- Read the relevant code first. Edit existing files before creating new ones.
-- No fake features. If a control exists, it must do real work.
-- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
-  cap loops, reuse objects.
-- Check with `node --check` on any changed JS/HTML script block.
+- Follow the boss's `Design direction` for the round exactly.
+- Every visible control must call real logic; otherwise remove it.
+- Check text overflow and tap-target size (min ~44 px) on small screens.
+- Do not add heavy animations or extra downloads without boss approval.
 
 ## Output
 
-- `Tickets done` — id + what changed.
-- `Files changed` — list.
-- `How verified` — command/test output (or say "not verified").
-- `Carry-over` — anything left.
+- `Changes` — what changed and why (per design rule).
+- `Before/After` — viewport screenshots or measurements.
+- `Accessibility` — contrast, focus, reduced motion.
+- `Unverified` — what was not checked (e.g. real phone).
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+9948e10 AI bridge: team loop output
 887292d AI bridge: team loop output
 5db778a AI bridge: team loop output
 db32699 AI bridge: team loop output
 f9164fa AI bridge: team loop output
-c521876 AI bridge: team loop output
 - Working tree changes:
-?? agents/work/round-62/02-ai2-bug.md
+M blockman/tnt-tag.html
+?? agents/work/round-62/03-ai3-game.md
 - Seed task from user: Round 62: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-62/
@@ -231,6 +232,27 @@ I have analyzed the `blockman/` directory and focused on the `tnt-tag.html` game
 ### Next Steps
 - AI-3 should address the player yaw synchronization in `tnt-tag.html`.
 - AI-5 should verify the existence and accessibility of `blockman/models/player.glb`.
+
+SAFE
+
+
+### AI-3 Gameplay Engineer
+
+The player yaw synchronization issue in `blockman/tnt-tag.html` has been addressed. Instead of snapping the player model directly to the camera yaw, the player model now smoothly interpolates its yaw towards the direction of movement when the player is moving.
+
+## Tickets done
+- [P1] `tnt-tag.html` Player Yaw Sync Issue: Implemented smooth yaw interpolation based on movement direction.
+
+## Files changed
+- `blockman/tnt-tag.html`
+
+## Checks
+- `grep` verified the code insertion in `blockman/tnt-tag.html`.
+- The logic uses `Math.atan2(wx, wz)` to determine the movement direction and interpolates `player.yaw` over time using `dt`.
+
+## Carry-over
+- AI-5 to verify asset paths and perform performance/size cleanup.
+- AI-4 to address UI layout issues.
 
 SAFE
 

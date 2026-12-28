@@ -655,7 +655,14 @@ function loop(now){
       const cy=Math.cos(yaw), sy=Math.sin(yaw);
       const wx=mx*cy + mz*sy;
       const wz=-mx*sy + mz*cy;
-      player.yaw=yaw;
+      // Smoothly interpolate player yaw towards movement direction if moving
+      if (ml > 0.1) {
+        const targetYaw = Math.atan2(wx, wz);
+        let diff = targetYaw - player.yaw;
+        while (diff > Math.PI) diff -= Math.PI * 2;
+        while (diff < -Math.PI) diff += Math.PI * 2;
+        player.yaw += diff * dt * 10; // Smooth rotation
+      }
       updateActor(player,dt,wx,wz,false);
       // bots
       for(const b of actors){
