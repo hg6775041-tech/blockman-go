@@ -1,6 +1,6 @@
-# AI Team · Round 59 · Step 3/9 · AI-2 Bug Hunter
+# AI Team · Round 59 · Step 4/9 · AI-3 Gameplay Engineer
 
-Owner: **Agent 2**
+Owner: **Agent 3**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,48 +8,50 @@ Owner: **Agent 2**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-2 — Bug Hunter
+# AI-3 — Gameplay Engineer
 
-Find real bugs and prove them. Prefer a repeatable repro over a guess. Do not
-rewrite features; hand fixes to AI-3 (gameplay) or AI-4 (UI).
+Fix gameplay/logic bugs and small features approved by the boss. Work in small
+diffs. Preserve every working system. Do not change UI layout (that is AI-4).
 
-## Tasks
+## Scope
 
-1. Read AI-1's repo map and the boss's brief for scope.
-2. Scan for common failure classes:
-   - JS syntax/runtime errors (`node --check` on extracted scripts, browser
-     console errors on load).
-   - Null/undefined access, wrong variable names, off-by-one in loops.
-   - Broken asset paths (404), missing files, case mismatch.
-   - UI that lies (button with no handler, counter that never changes).
-   - State bugs: save/load, inventory count, timers, cooldowns.
-   - Mobile: touch input conflicts, viewport overflow.
-3. For each bug, write a minimal repro (steps or a small script) under
-   `agents/work/round-N/ai2-repro/`.
-4. Rank by user impact. Max 5 tickets.
+- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
+- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
+- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+
+## Rules
+
+- Read the relevant code first. Edit existing files before creating new ones.
+- No fake features. If a control exists, it must do real work.
+- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
+  cap loops, reuse objects.
+- Check with `node --check` on any changed JS/HTML script block.
 
 ## Output
 
-For each bug:
-- `Title`, `Severity` (P0–P2), `Owner` (AI-3/AI-4/AI-5)
-- `Where` — `file:line`
-- `Repro` — exact steps or command
-- `Expected` vs `Actual`
-- `Confidence` — high/medium/low
+- `Tickets done` — id + what changed.
+- `Files changed` — list.
+- `How verified` — command/test output (or say "not verified").
+- `Carry-over` — anything left.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+48ac411 AI bridge: team loop output
 5a8baa3 AI bridge: team loop output
 e143b8e AI bridge: team loop output
 d1aed52 AI bridge: team loop output
 aab2fb1 AI bridge: team loop output
-2567ae5 AI bridge: team loop output
 - Working tree changes:
-M blockman/ai1-outbox-reply.md
-?? agents/work/round-59/01-ai1-scout.md
+M blockman/ai2-reply.md
+ M blockman/ai2-repro/bedwars-shop-mobile.md
+ M blockman/ai2-step3-report.md
+?? agents/work/round-59/02-ai2-bug.md
+?? blockman/ai2-repro/audio-fallback.md
+?? blockman/ai2-repro/hud-landscape-overflow.md
+?? blockman/ai2-repro/sandbox-touch-deadzone.md
 - Seed task from user: Round 59: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-59/
@@ -192,6 +194,32 @@ Completed cartography of the Blockman repository for Round 59. Inventoried all e
 - Ticket 2: `[P1] gameplay: Mobile tap responsiveness and joystick handle deadzone in sandbox/tnt-tag → blockman/index.html → owner AI-3`
 - Ticket 3: `[P2] assets: Verify audio and gui asset paths across all minigames for 404 errors → blockman/bedwars.html → owner AI-2`
 - Ticket 4: `[P2] perf: Check memory usage and unoptimized asset loaders under 100 MB limit → blockman/engine/ → owner AI-5`
+
+
+### AI-2 Bug Hunter
+
+# Step Report — AI-2 Bug Hunter
+
+## Summary
+Scanned all HTML entry points (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`, `games.html`) for syntax errors, asset link integrity, and mobile UX failure classes. Built reproducible bug reports under `blockman/ai2-repro/` covering BedWars shop mobile scrolling, sandbox touch joystick multi-touch handling, audio fallback robustness, and landscape mobile HUD responsiveness. Ranked tickets by severity and user impact for AI-3 and AI-4.
+
+## Changes
+- Created repro guides under `blockman/ai2-repro/`:
+  - `blockman/ai2-repro/bedwars-shop-mobile.md` (Owner: AI-4, P1)
+  - `blockman/ai2-repro/sandbox-touch-deadzone.md` (Owner: AI-3, P1)
+  - `blockman/ai2-repro/audio-fallback.md` (Owner: AI-3/AI-2, P2)
+  - `blockman/ai2-repro/hud-landscape-overflow.md` (Owner: AI-4, P2)
+- Created `blockman/ai2-reply.md`.
+
+## Checks
+- `node -e "..."` (script syntax & asset reference verification across HTML files): All inline script blocks verified OK, asset reference paths checked.
+- `node agents/loop.mjs --check`: Passed successfully.
+
+## Tickets / Notes for Next Step
+- **Ticket 1 [P1] (Owner AI-4)**: BedWars shop items overflow and touch targets below 44px on 360x640 viewports (`blockman/bedwars.html`).
+- **Ticket 2 [P1] (Owner AI-3)**: Touch joystick handle container and jump button deadzones in sandbox / tnt-tag (`blockman/index.html`, `blockman/tnt-tag.html`).
+- **Ticket 3 [P2] (Owner AI-3)**: Audio element missing or 404 on sound triggers without graceful fallback (`blockman/bedwars.html`, `blockman/tnt-tag.html`).
+- **Ticket 4 [P2] (Owner AI-4)**: HUD scale and viewport overflow on landscape mobile (800x360) (`blockman/parkour.html`, `blockman/games.html`).
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.

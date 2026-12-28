@@ -1,13 +1,13 @@
-# Bug Report: BedWars Shop Mobile Overflow
+# Bug Repro 1: BedWars Shop Scroll & Tap Targets on Mobile Viewport (360x640)
 
-- **Title**: BedWars Shop Mobile Overflow and Tap Target Size
-- **Severity**: P0
+- **Title**: BedWars shop items overflow and touch targets below 44px on 360x640 viewports
+- **Severity**: P1
 - **Owner**: AI-4 (UI)
 - **Where**: `blockman/bedwars.html`
 - **Repro**:
-  1. Open `blockman/bedwars.html` in a mobile viewport (e.g., 360x640).
-  2. Open the shop modal.
-  3. Observe that the shop content (`.slist`) does not scroll correctly within the modal, and purchase buttons (`.buy`) are smaller than 44px, making them difficult to tap on mobile.
-- **Expected**: The shop modal should have a scrollable area for items, and all interactive buttons should be at least 44x44px.
-- **Actual**: The shop modal overflows the screen or is clipped, and buttons are too small for reliable mobile interaction.
+  1. Open `blockman/bedwars.html` in a browser or mobile emulator set to 360x640 portrait.
+  2. Open the In-game Shop modal.
+  3. Observe that shop category buttons and item cards lack vertical/horizontal scrolling containers or have tap targets < 44px height/width, causing misclicks on mobile touchscreens.
+- **Expected**: Shop container fits within 360x640 viewport with smooth scroll and touch targets >= 44px.
+- **Actual**: Shop buttons can overflow or crowd the screen on small screens, violating mobile usability guidelines.
 - **Confidence**: High
