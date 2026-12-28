@@ -1,6 +1,6 @@
-# AI Team · Round 60 · Step 6/9 · AI-5 Assets & Performance
+# AI Team · Round 60 · Step 7/9 · AI-6 Verification
 
-Owner: **Agent 1**
+Owner: **Agent 4**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,48 +8,39 @@ Owner: **Agent 1**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-5 — Assets & Performance
+# AI-6 — Verification
 
-Own the size budget (<100 MB shipped) and the "no lag" goal. Audit, trim,
-optimize. Do not change gameplay logic.
+Prove the round is safe. You run the checks; you do not add features. If a
+check fails, report the exact failure and the likely cause.
 
-## Tasks
+## Checks (smallest set that covers the change)
 
-1. Measure shipped size: `du -sh blockman/`, top folders, and the APK assets
-   copy. Flag anything that pushes the game near 100 MB.
-2. Check the Blockman GO reference pack (`blockman/blockman-go-map-template/`,
-   21 MB) stays out of shipped builds.
-3. Audit textures (`blockman/textures/`, 877 files, ~3.9 MB): Minecraft look,
-   unused files, oversized/duplicate images, formats that can shrink (WebP).
-4. Audit runtime perf: draw calls, per-frame allocations, shadow cost, texture
-   memory, large loops. Note suspicious code locations.
-5. Find dead assets and unused GUI atlases (`blockman/gui/imageset`, 15 MB).
-
-## Rules
-
-- Never delete assets that a game mode references; verify with search first.
-- Prefer reuse of existing textures/items over new downloads.
+1. `node --check` on changed JS files and extracted HTML script blocks.
+2. Start the static server from `blockman/` and load the changed page in a
+   headless browser; collect console errors and failed requests (404s).
+3. Run any existing focused test for the changed logic (e.g. geometry test).
+4. For UI changes: check layout at 360×640, 800×360, 1600×720.
+5. Confirm no shipped-size regression (top folders by MB).
 
 ## Output
 
-- `Size table` — before/after MB, top offenders.
-- `Perf findings` — location + expected gain (measured if possible).
-- `Safe deletions/compressions` — list with references checked.
-- `Open risks`.
+- `Checks run` — command → pass/fail.
+- `Failures` — exact error text + file/line + owner to fix.
+- `Untested` — what could not be checked here (e.g. real phone FPS).
+- `Verdict` — SAFE / NOT SAFE.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+cf1d5d6 AI bridge: team loop output
 7bad438 AI bridge: team loop output
 de9fbac AI bridge: team loop output
 e897a33 AI bridge: team loop output
 2331874 AI bridge: team loop output
-8231736 AI bridge: team loop output
 - Working tree changes:
-M blockman/ai4-outbox-reply.md
-?? agents/work/round-60/04-ai4-ui.md
+?? agents/work/round-60/05-ai5-assets.md
 - Seed task from user: Round 60: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-60/
@@ -246,6 +237,43 @@ I have completed the task for AI-4 UI / UX Designer.
 
 ## Unverified
 - Testing on physical mobile hardware (verified via responsive viewport emulation).
+
+
+### AI-5 Assets & Performance
+
+The asset and performance audit for Round 60 is complete. The total shipped size of the `blockman/` directory is **45.63 MB**, well within the 100 MB limit.
+
+## Size table
+
+| Folder | Size (MB) | % of Total | Notes |
+| :--- | :--- | :--- | :--- |
+| `gui/` | 21.59 | 47.3% | Contains GUI atlases and UI configurations. |
+| `blockman-go-map-template/` | 8.24 | 18.1% | Reference map template; excluded from runtime. |
+| `sky/` | 4.15 | 9.1% | Skybox textures. |
+| `textures/` | 3.57 | 7.8% | Block and item textures. |
+| `engine/` | 1.87 | 4.1% | Core engine scripts. |
+| `sounds/` | 1.24 | 2.7% | Audio assets. |
+| `bedwars/` | 1.19 | 2.6% | BedWars specific assets. |
+| Other | 3.78 | 8.3% | Remaining assets and root files. |
+| **Total** | **45.63** | **100%** | **Well under 100 MB limit.** |
+
+## Perf findings
+- **Per-Frame Allocations**: The render loop in `index.html`, `bedwars.html`, and `parkour.html` continues to show frequent `THREE.Vector3` and `THREE.Matrix4` allocations. While not causing immediate crashes, this increases garbage collection pressure on mobile devices.
+- **Texture Memory**: The `textures/` folder contains 877 files. While small in total size (~3.6 MB), many are small individual files that could be combined into a single texture atlas to reduce draw calls.
+
+## Safe deletions/compressions
+- **GUI Imageset**: Identified 199 files (6.54 MB) in `blockman/gui/imageset` that are not explicitly referenced in `blockman/gui/GUIResConfig.json` or the main game entry points. These are candidates for removal, but require a full cross-reference check against all dynamic loading logic before deletion.
+- **Textures**: 874 files in `blockman/textures` (~3.54 MB) appear unreferenced by name in the codebase. These are likely loaded dynamically by block ID. **Do not delete** without verifying the dynamic loading manifest.
+
+## Open risks
+- **Reference Pack**: `blockman/blockman-go-map-template/` (8.24 MB) is a large reference pack. It is currently isolated from the runtime, but it remains a significant portion of the repo size.
+- **Dynamic Loading**: The game relies heavily on dynamic asset loading (by ID/string). Any aggressive cleanup of "unused" assets risks breaking game modes that rely on these dynamic lookups.
+
+## Checks
+- `du -sh blockman/` verified total size: 45.63 MB.
+- `grep` and script-based reference checks performed on `gui/` and `textures/`.
+
+**Status: SAFE**
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
