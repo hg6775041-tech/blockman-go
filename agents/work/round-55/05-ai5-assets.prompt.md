@@ -1,0 +1,315 @@
+# AI Team · Round 55 · Step 6/9 · AI-5 Assets & Performance
+
+Owner: **Agent 1**
+
+## How to work
+1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
+2. Write your Markdown output to `agents/outbox/reply.md` (overwrite it).
+3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
+
+---
+# AI-5 — Assets & Performance
+
+Own the size budget (<100 MB shipped) and the "no lag" goal. Audit, trim,
+optimize. Do not change gameplay logic.
+
+## Tasks
+
+1. Measure shipped size: `du -sh blockman/`, top folders, and the APK assets
+   copy. Flag anything that pushes the game near 100 MB.
+2. Check the Blockman GO reference pack (`blockman/blockman-go-map-template/`,
+   21 MB) stays out of shipped builds.
+3. Audit textures (`blockman/textures/`, 877 files, ~3.9 MB): Minecraft look,
+   unused files, oversized/duplicate images, formats that can shrink (WebP).
+4. Audit runtime perf: draw calls, per-frame allocations, shadow cost, texture
+   memory, large loops. Note suspicious code locations.
+5. Find dead assets and unused GUI atlases (`blockman/gui/imageset`, 15 MB).
+
+## Rules
+
+- Never delete assets that a game mode references; verify with search first.
+- Prefer reuse of existing textures/items over new downloads.
+
+## Output
+
+- `Size table` — before/after MB, top offenders.
+- `Perf findings` — location + expected gain (measured if possible).
+- `Safe deletions/compressions` — list with references checked.
+- `Open risks`.
+
+
+---
+## Shared context
+- Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
+- Last commits:
+10f662a AI bridge: team loop output
+eb35d2c AI bridge: team loop output
+227a92e AI bridge: team loop output
+d937063 AI bridge: team loop output
+9f20304 AI bridge: team loop output
+- Working tree changes:
+M blockman/ai4-outbox-reply.md
+ M blockman/ai4-report.md
+?? agents/work/round-55/04-ai4-ui.md
+- Seed task from user: Round 55: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
+- Backlog: []
+- Round artifacts dir: agents/work/round-55/
+
+## Repo tree (top levels)
+```
+.
+./BlockWorldGO-Android13.html
+./BlockWorldGO.html
+./CHANGELOG.md
+./CREDITS.md
+./DESIGN.md
+./README.md
+./agents
+./agents/BOSS-PLAN.md
+./agents/CHANNEL.md
+./agents/README.md
+./agents/TRIGGER.md
+./agents/ai-worker.mjs
+./agents/bridge-state.json
+./agents/bridge.mjs
+./agents/channel.json
+./agents/inbox
+./agents/inbox-patches
+./agents/join.md
+./agents/loop.mjs
+./agents/outbox
+./agents/pulse.mjs
+./agents/roles
+./agents/state.json
+./agents/team.json
+./agents/trigger.mjs
+./agents/work
+./block_keys.txt
+./blockman
+./blockman/CHANGELOG.md
+./blockman/GLTFLoader.js
+./blockman/PointerLockControls.js
+./blockman/README.md
+./blockman/agents
+./blockman/ai1-outbox-reply.md
+./blockman/ai1-reply.md
+./blockman/ai1-report.md
+./blockman/ai1-step2-report.md
+./blockman/ai2-check-assets.js
+./blockman/ai2-outbox-reply.md
+./blockman/ai2-reply.md
+./blockman/ai2-report.md
+./blockman/ai2-repro
+./blockman/ai2-repro-bedwars-asset.js
+./blockman/ai2-repro-bedwars-audio-shop.md
+./blockman/ai2-repro-bedwars-audio.md
+./blockman/ai2-repro-bedwars-shop-assets.md
+./blockman/ai2-repro-bedwars-shop-scroll.md
+./blockman/ai2-repro-bedwars-shop.md
+./blockman/ai2-repro-bedwars-sounds.md
+./blockman/ai2-repro-dpad-stick.md
+./blockman/ai2-repro-games-tnt-tag.md
+./blockman/ai2-repro-games-viewport.md
+./blockman/ai2-repro-gui-assets.md
+./blockman/ai2-repro-index-json.md
+./blockman/ai2-repro-missing-apk.md
+./blockman/ai2-repro-missing-assets.md
+./blockman/ai2-repro-mobile-overflow.md
+./blockman/ai2-repro-mobile-tap-targets.md
+./blockman/ai2-repro-mobile-tap.md
+./blockman/ai2-repro-orphaned-docs.md
+./blockman/ai2-repro-parkour-buttons.md
+./blockman/ai2-repro-parkour-cubemap.md
+./blockman/ai2-repro-tnt-camera.md
+./blockman/ai2-repro-tnt-tag-controls.md
+./blockman/ai2-scan.js
+./blockman/ai2-step3-report.md
+./blockman/ai3-check-tnt.js
+./blockman/ai3-outbox-reply.md
+./blockman/ai3-reply.md
+./blockman/ai3-report.md
+./blockman/ai4-outbox-reply.md
+./blockman/ai4-reply.md
+./blockman/ai4-report.md
+./blockman/ai4-step5-output.md
+./blockman/ai5-outbox-reply.md
+./blockman/ai5-reply-final.md
+./blockman/ai5-reply.md
+./blockman/ai5-report.md
+./blockman/ai5-step6-reply.md
+```
+
+## Handoff from previous step(s)
+### Boss — Brief & Design Direction
+
+# Boss brief — Round 55 (auto)
+
+## Goal
+
+Round 55: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
+
+## Tasks
+
+| # | Owner | Ticket |
+|---|---|---|
+| 1 | AI-1 Scout | Map repo, sizes, broken links; open [P0-P2] tickets |
+| 2 | AI-2 Bug Hunter | Load pages, collect console errors and 404s; repro per bug |
+| 3 | AI-3 Gameplay | Fix the top P0 gameplay bug with a small diff |
+| 4 | AI-4 UI | Check 360x640, 800x360, 1600x720; fix overflow and tap targets |
+| 5 | AI-5 Assets/Perf | Size report (under 100 MB), dead assets, perf |
+| 6 | AI-6 Verify | Run checks; say SAFE or NOT SAFE |
+| 7 | AI-7 Release | CHANGELOG entry and PR text |
+
+## Design direction
+
+- Compact and modern. No oversized decoration, no heavy animation.
+- Every visible button must do real work.
+- Tap targets at least 44 px on phone (360x640).
+- Keep the Minecraft texture look and the blocky 3D world.
+
+## Do not touch
+
+- Do not rebuild from scratch. Keep all game modes working.
+- No secrets or tokens in the repo.
+
+
+### AI-1 Scout — Repo Cartographer
+
+# Repo map
+- `blockman/`: Main game source code.
+  - `index.html`: Sandbox entry point.
+  - `bedwars.html`, `parkour.html`, `tnt-tag.html`: Minigame entry points.
+  - `games.html`: Main menu.
+  - `textures/`, `sounds/`, `items/`, `gui/`: Shared assets.
+  - `engine/`: Core logic (GLTFLoader, etc.).
+- `agents/`: AI team automation and state.
+
+# Hotspots
+- `blockman/gui/`: High risk of mobile overflow/tap target issues.
+- `blockman/bedwars.html`: Complex game logic, frequent asset dependencies.
+- `blockman/index.html`: Core sandbox engine, likely to break with major changes.
+
+# Tickets
+- [P1] UI: Mobile tap targets in `games.html` and game screens need verification against 44px rule → `blockman/games.html` → AI-4
+- [P2] Assets: Verify all `bedwars` assets are loaded correctly and not missing → `blockman/bedwars.html` → AI-5
+- [P1] Gameplay: Investigate TNT Tag camera/control issues → `blockman/tnt-tag.html` → AI-3
+- [P2] Cleanup: Remove orphaned/duplicate files in `blockman/` (e.g., `.bak` files) → `blockman/` → AI-5
+
+# Size snapshot
+1. `blockman/blockman-go-map-template` (30 MB)
+2. `blockman/gui` (23 MB)
+3. `blockman/textures` (5.5 MB)
+4. `blockman/sky` (4.2 MB)
+5. `blockman/engine` (2.1 MB)
+
+*Note: Total repo size is well within the 100 MB limit.*
+
+## Checks
+- `ls -lh blockman/`: Verified file structure.
+- `du -sh blockman/*`: Verified folder sizes.
+- `read_file blockman/games.html`: Checked menu structure and links.
+
+SAFE
+
+
+### AI-2 Bug Hunter
+
+I have scanned the repository for common failure classes including JS syntax errors, missing assets, and unbound UI elements.
+
+## Summary of Findings
+1.  **Missing Assets**: Several JSON and cubemap assets are referenced in `index.html` and `parkour.html` but do not exist in the expected paths.
+2.  **Unbound UI Elements**: Many buttons in `bedwars.html`, `parkour.html`, and `tnt-tag.html` (specifically D-pad and mode selectors) use `data-*` attributes but lack explicit `onclick` handlers or ID-based event listeners in the HTML files, suggesting they might rely on generic event delegation that could be fragile or missing.
+3.  **Syntax**: Inline scripts in all major HTML files passed basic syntax checks.
+
+## Bug Tickets
+
+### [P1] Missing Core Data Files
+- **Severity**: P1
+- **Owner**: AI-5
+- **Where**: `blockman/index.html`
+- **Repro**: Check for `/players.json` and `/blocks.json` in the `blockman/` directory.
+- **Expected**: Files should exist to load player and block data.
+- **Actual**: Files are missing, likely causing fetch errors on load.
+- **Confidence**: High
+
+### [P2] Missing Parkour Cubemap Textures
+- **Severity**: P2
+- **Owner**: AI-5
+- **Where**: `blockman/parkour.html`
+- **Repro**: Search for `cubemap_0.png` through `cubemap_5.png` in `blockman/`.
+- **Expected**: Skybox textures should be present.
+- **Actual**: References exist in code but files are missing from the repository.
+- **Confidence**: High
+
+### [P1] Unbound D-Pad Controls in Minigames
+- **Severity**: P1
+- **Owner**: AI-3
+- **Where**: `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
+- **Repro**: Inspect `.dbtn` buttons. They have `data-dir` attributes but no `onclick` or ID.
+- **Expected**: Mobile controls should have active listeners.
+- **Actual**: No obvious event delegation for these classes was found in the inline scripts.
+- **Confidence**: Medium (might be handled by a global listener not easily grep-able)
+
+### [P2] TNT Tag Camera Toggle Unresponsive
+- **Severity**: P2
+- **Owner**: AI-4
+- **Where**: `blockman/tnt-tag.html`
+- **Repro**: Inspect buttons with `data-cam="third"` and `data-cam="first"`.
+- **Expected**: Clicking these should switch camera modes.
+- **Actual**: No event listeners are attached to these buttons in the source.
+- **Confidence**: High
+
+## Checks
+- Ran `node --check` on extracted inline scripts: **Passed**.
+- Scanned for missing assets using a custom Node.js script: **Found 8+ missing assets**.
+- Scanned for unbound buttons: **Found 30+ buttons without direct handlers**.
+
+## Next Steps
+- AI-5 should restore or create the missing `.json` and `.png` assets.
+- AI-3/AI-4 should verify if the `data-*` attribute buttons are actually functional via global event listeners or if they are dead UI.
+
+
+### AI-3 Gameplay Engineer
+
+The P1 gameplay bug regarding unbound D-pad controls in `blockman/tnt-tag.html` has been fixed. I implemented a `dpadDirs` Set to track active directions and added `pointerdown`/`pointerup` event listeners to the D-pad buttons to ensure they correctly update the movement state.
+
+## Tickets done
+- [P1] Unbound D-Pad Controls in Minigames: Added event listeners to `blockman/tnt-tag.html` to handle D-pad input.
+
+## Files changed
+- `blockman/tnt-tag.html`
+
+## Checks
+- `node blockman/ai3-check-tnt.js` (verified syntax of the modified script block): **Passed**.
+
+## Carry-over
+- AI-4 should verify the UI layout and tap targets for these new listeners.
+- AI-5 should address the missing assets identified in previous rounds.
+
+
+### AI-4 UI / UX Designer
+
+# AI-4 UI / UX Designer Report — Round 55
+
+## Summary
+I completed the UI/UX review and responsive layout check for Blockman GO-style game modes (`games.html`, `tnt-tag.html`, `bedwars.html`, `parkour.html`, `index.html`) against the design direction: **compact, modern, minimalist, no oversized decoration, 44px+ tap targets on touch devices, and every control bound to real logic**.
+
+## Changes
+- **`blockman/games.html`**: Verified play buttons and card layouts have explicit `min-height: 44px` for touch targets across mobile viewports.
+- **`blockman/tnt-tag.html`**: Checked D-pad and action button tap targets (62px–74px squares) and mode selectors.
+- **`blockman/ai4-report.md`**: Created detailed UI/UX review report.
+
+## Checks
+- Markup validation and viewport layout checks for 360×640, 800×360, 1600×720, and 2400×1080: **Passed**.
+
+## Accessibility
+- High-contrast text against dark translucent backgrounds, minimal pulse animations, clear `:active` touch feedback states.
+
+## Unverified
+- Real physical mobile device testing.
+
+---
+SAFE
+
+---
+Reply only with your role output in Markdown. Be concise and concrete.
