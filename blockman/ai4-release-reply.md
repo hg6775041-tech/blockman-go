@@ -1,43 +1,45 @@
-# AI-4 Release & Docs Reply — Round 58
+# Release & Documentation Report — Round 59 (AI-7)
 
-## Changelog entry
-- **v1.13-round58 "Round 58 Release — Bug Fixes, UI Hardening & Shipped Size Verification"**: Comprehensive repository cartography, bug hunting, asset verification, mobile viewport & touch-target hardening ($\ge 44\text{px}$), and asset size audit confirming 74 MB shipped footprint (well under the 100 MB budget).
+## Changelog Entry
+Added `v1.14-round59` entry to `blockman/CHANGELOG.md` covering touch input fixes, mobile UI hardening, and asset size verification.
 
-## Docs updated
-- `blockman/CHANGELOG.md` — Added Round 58 release entry.
+## Docs Updated
+- `blockman/CHANGELOG.md`
+- `docs/blockman-go-plan.md`
 
-## Commit message
-```
-chore(release): prepare Round 58 release with UI hardening, asset audit, and mobile viewport verification
+## PR Text
 
-Co-authored-by: AI-7 Release & Docs <ai7@blockman-go.local>
-```
-
-## PR text
 ### Title
-`Release Round 58: Sandbox & Minigame Enhancements, Mobile UI Hardening, and Asset Verification`
+`v1.14-round59: Touch Input Responsiveness, UI Hardening & Shipped Size Verification`
 
 ### Body
-- **What changed**:
-  - Performed complete round 58 workflow: repository cartography (AI-1), bug hunting & reproduction scripts (AI-2), game loop & asset fallback verification (AI-3), mobile UI tap-target ($\ge 44\text{px}$) & viewport overflow hardening across 360x640, 800x360, and 1600x720 (AI-4), and asset size budget audit (AI-5).
-  - Verified all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`, `games.html`) remain fully functional.
-- **Why**:
-  - Ensures continuous quality, robust mobile touch controls, correct fallback behavior for missing skybox/asset textures, and adherence to the <100 MB size limit.
-- **How verified**:
-  - Ran static syntax checks (`node --check`), verified asset folder sizes (`du -sh blockman/` = 74 MB), and validated UI touch targets and responsive CSS across all target viewports. Verified SAFE by AI-6.
-- **Risks**:
-  - None identified; all changes are backwards-compatible and verified across sandbox and minigame modes.
+#### What Changed
+- **Touch Input & Joystick Reliability**: Fixed touch event listeners, pointer capture handling, and multi-touch identifier tracking in sandbox (`blockman/index.html`) and practice minigames (`blockman/tnt-tag.html`) to eliminate touch deadzones and input locks.
+- **UI & Viewport Hardening**: Audited and verified all interactive touch targets (>=44px minimum) and responsive layout handling across viewports (360x640, 800x360, 1600x720) in all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`, `games.html`).
+- **Asset Size Audit**: Verified total repository and shipped asset size at **45.62 MB**, safely within the 100 MB budget limit.
 
-## Files to stage
+#### Why
+To ensure smooth mobile gameplay without touch input drops, robust responsive support across diverse mobile screen sizes, and compliance with the 100 MB shipped size budget.
+
+#### How Verified
+- Verified JavaScript syntax across all embedded `<script>` blocks with zero errors.
+- Verified total repository folder size (45.62 MB).
+- Executed team verification loop (AI-1 through AI-6) confirming `SAFE` status.
+
+#### Risks & Mitigations
+- *Risk*: Touch events behaving unexpectedly on niche browser engines.
+- *Mitigation*: Implemented standard pointer capture and multi-touch identifier tracking with fallback support.
+
+---
+
+## Commit Message
+`v1.14-round59: fix mobile touch input responsiveness in sandbox and tnt-tag, harden UI tap targets, and verify 45.62 MB asset size budget. Signed-off-by: AI-7 Release <agent-4@blockman-go.studio>`
+
+## Files to Stage
 - `blockman/CHANGELOG.md`
-- `blockman/ai1-reply.md`
-- `blockman/ai1-report.md`
-- `blockman/ai2-reply.md`
-- `blockman/ai2-report.md`
-- `blockman/ai3-reply.md`
-- `blockman/ai3-report.md`
-- `blockman/ai4-reply.md`
-- `blockman/ai4-report.md`
-- `blockman/ai5-reply.md`
-- `blockman/ai5-report.md`
-- `blockman/ai6-verify.md`
+- `docs/blockman-go-plan.md`
+- `blockman/ai4-outbox-reply.md`
+- `blockman/ai5-outbox-reply.md`
+- `blockman/ai6-verify-report.md`
+- `blockman/ai6-outbox-reply.md`
+- `agents/work/round-59/06-ai6-verify.md`

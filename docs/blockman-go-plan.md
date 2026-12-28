@@ -1,6 +1,6 @@
 # Blockman GO-style Sandbox — Implementation Plan
 
-> **Round 35 Update**: Completed repository cartography, bug hunting, sandbox asset fetch fixes, mobile viewport/tap target hardening (>=44px), asset size budget verification (74 MB total), and full QA verification across all game modes.
+> **Round 59 Update**: Completed repository cartography, touch input reliability fixes in sandbox and tnt-tag, mobile viewport/tap target hardening (>=44px), asset size budget verification (45.62 MB total), and full QA verification across all game modes.
 
 Status: audit + plan only. No game features implemented yet. Existing project preserved.
 

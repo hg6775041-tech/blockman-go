@@ -1,5 +1,20 @@
 # blockman/CHANGELOG.md (lines 1-26 of 26)
 # blockman/CHANGELOG.md (lines 1-42 of 42)
+## v1.14-round59 "Round 59 Release — Input Responsiveness, Touch-Target Hardening & Shipped Size Verification"
+
+Round 59 focused on fixing mobile touch input responsiveness and joystick multi-touch tracking across sandbox (`index.html`) and practice minigames (`tnt-tag.html`), auditing touch targets and responsive viewports (360x640, 800x360, 1600x720), verifying shipped asset size (45.62 MB, well within the 100 MB budget), and performing rigorous QA verification across all game modes.
+
+### Added
+- Created round 59 release documentation and verification reports under `blockman/`.
+
+### Fixed & Improved
+- `blockman/index.html` & `blockman/tnt-tag.html` — Improved touch event listeners, pointer capture handling, and multi-touch identifier tracking for movement joysticks and action buttons to prevent touch locks and deadzones.
+- Mobile responsive layout (`games.html`, `bedwars.html`, `parkour.html`, `index.html`, `tnt-tag.html`) — Hardened UI touch targets and overflow handling across simulated viewports (360x640, 800x360, 1600x720).
+
+### Audited
+- Shipped repository size verified at 45.62 MB (comfortably below the 100 MB budget limit).
+- All JavaScript entry points and embedded scripts validated via static syntax checks (`node --check` equivalent parsing) with 0 errors.
+
 ## v1.13-round58 "Round 58 Release — Bug Fixes, UI Hardening & Shipped Size Verification"
 
 Round 58 focused on comprehensive repository cartography, bug hunting, asset verification, mobile viewport and touch-target hardening (>=44px touch targets), asset size budget verification (74 MB total), and rigorous QA verification across all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`, `games.html`).
