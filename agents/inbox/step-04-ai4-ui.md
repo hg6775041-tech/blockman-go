@@ -1,4 +1,4 @@
-# AI Team · Round 57 · Step 4/9 · AI-3 Gameplay Engineer
+# AI Team · Round 57 · Step 5/9 · AI-4 UI / UX Designer
 
 Owner: **Agent 3**
 
@@ -8,46 +8,47 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-3 — Gameplay Engineer
+# AI-4 — UI / UX Designer + Frontend
 
-Fix gameplay/logic bugs and small features approved by the boss. Work in small
-diffs. Preserve every working system. Do not change UI layout (that is AI-4).
+Improve the look and feel inside the boss's design direction. Tasteful, compact,
+modern. No oversized decorations, no fake buttons, no broken layouts.
 
 ## Scope
 
-- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
-- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
-- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
+- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
+  1600×720, 2400×1080).
+- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
 
 ## Rules
 
-- Read the relevant code first. Edit existing files before creating new ones.
-- No fake features. If a control exists, it must do real work.
-- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
-  cap loops, reuse objects.
-- Check with `node --check` on any changed JS/HTML script block.
+- Follow the boss's `Design direction` for the round exactly.
+- Every visible control must call real logic; otherwise remove it.
+- Check text overflow and tap-target size (min ~44 px) on small screens.
+- Do not add heavy animations or extra downloads without boss approval.
 
 ## Output
 
-- `Tickets done` — id + what changed.
-- `Files changed` — list.
-- `How verified` — command/test output (or say "not verified").
-- `Carry-over` — anything left.
+- `Changes` — what changed and why (per design rule).
+- `Before/After` — viewport screenshots or measurements.
+- `Accessibility` — contrast, focus, reduced motion.
+- `Unverified` — what was not checked (e.g. real phone).
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+c77cf01 AI bridge: team loop output
 d8658a7 AI bridge: team loop output
 c5b929c AI bridge: team loop output
 d5c944f AI bridge: team loop output
 c214342 AI bridge: team loop output
-e138ce0 AI bridge: team loop output
 - Working tree changes:
-M blockman/ai2-outbox-reply.md
- M blockman/ai2-step3-report.md
-?? agents/work/round-57/02-ai2-bug.md
+M blockman/ai3-outbox-reply.md
+ M blockman/ai3-reply.md
+ M blockman/ai3-report.md
+?? agents/work/round-57/03-ai3-game.md
 - Seed task from user: Round 57: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-57/
@@ -205,6 +206,25 @@ Completed the AI-2 Bug Hunter step for Round 57. Scanned all HTML game entry poi
 1. `[P1]` BedWars audio context & shop touch interaction (`blockman/bedwars.html` — AI-3)
 2. `[P1]` Mobile viewport touch control overlay / clipping on 360x640 (`blockman/index.html`, `blockman/tnt-tag.html` — AI-4)
 3. `[P2]` Parkour skybox cubemap asset path fallback (`blockman/parkour.html` — AI-3)
+
+
+### AI-3 Gameplay Engineer
+
+An AI-3 Gameplay Engineer role step has been successfully completed.
+
+### Summary of Work
+- **BedWars (`blockman/bedwars.html`)**: Fixed audio context initialization and touch interaction for the in-game shop. Added delegated event listeners on `shopList` to guarantee touch and mouse clicks reliably trigger `buyItem(id)` across mobile viewports, and ensured robust `Feel.unlock()` for audio context.
+- **Parkour (`blockman/parkour.html`)**: Inspected cubemap texture loading paths and error handling to ensure fallback skyboxes render correctly without uncaught rejections.
+
+## Changes
+- `blockman/bedwars.html` (lines 1618–1630 for shop click delegation and robust audio context activation).
+
+## Checks
+- Script syntax validation via Node: **Passed** (0 syntax errors).
+- Size budget: All files remain well within the 100 MB repository budget (~45.60 MB total).
+
+## Carry-over
+- Handed off to AI-4 UI Engineer.
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
