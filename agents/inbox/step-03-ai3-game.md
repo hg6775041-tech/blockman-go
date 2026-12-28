@@ -1,6 +1,6 @@
-# AI Team · Round 63 · Step 3/9 · AI-2 Bug Hunter
+# AI Team · Round 63 · Step 4/9 · AI-3 Gameplay Engineer
 
-Owner: **Agent 2**
+Owner: **Agent 3**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,47 +8,50 @@ Owner: **Agent 2**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-2 — Bug Hunter
+# AI-3 — Gameplay Engineer
 
-Find real bugs and prove them. Prefer a repeatable repro over a guess. Do not
-rewrite features; hand fixes to AI-3 (gameplay) or AI-4 (UI).
+Fix gameplay/logic bugs and small features approved by the boss. Work in small
+diffs. Preserve every working system. Do not change UI layout (that is AI-4).
 
-## Tasks
+## Scope
 
-1. Read AI-1's repo map and the boss's brief for scope.
-2. Scan for common failure classes:
-   - JS syntax/runtime errors (`node --check` on extracted scripts, browser
-     console errors on load).
-   - Null/undefined access, wrong variable names, off-by-one in loops.
-   - Broken asset paths (404), missing files, case mismatch.
-   - UI that lies (button with no handler, counter that never changes).
-   - State bugs: save/load, inventory count, timers, cooldowns.
-   - Mobile: touch input conflicts, viewport overflow.
-3. For each bug, write a minimal repro (steps or a small script) under
-   `agents/work/round-N/ai2-repro/`.
-4. Rank by user impact. Max 5 tickets.
+- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
+- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
+- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+
+## Rules
+
+- Read the relevant code first. Edit existing files before creating new ones.
+- No fake features. If a control exists, it must do real work.
+- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
+  cap loops, reuse objects.
+- Check with `node --check` on any changed JS/HTML script block.
 
 ## Output
 
-For each bug:
-- `Title`, `Severity` (P0–P2), `Owner` (AI-3/AI-4/AI-5)
-- `Where` — `file:line`
-- `Repro` — exact steps or command
-- `Expected` vs `Actual`
-- `Confidence` — high/medium/low
+- `Tickets done` — id + what changed.
+- `Files changed` — list.
+- `How verified` — command/test output (or say "not verified").
+- `Carry-over` — anything left.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+cf8c3bf AI bridge: team loop output
 8fd9b2e AI bridge: team loop output
 97b0a9b AI bridge: team loop output
 4142119 AI bridge: team loop output
 14119f9 AI bridge: team loop output
-4851846 AI bridge: team loop output
 - Working tree changes:
-?? agents/work/round-63/01-ai1-scout.md
+M blockman/ai2-step3-report.md
+?? agents/work/round-63/02-ai2-bug.md
+?? blockman/ai2-repro/bedwars-missing-assets-repro.md
+?? blockman/ai2-repro/mobile-ui-overflow-repro.md
+?? blockman/ai2-repro/parkour-missing-cubemap-repro.md
+?? blockman/ai2-repro/tnt-tag-touch-repro.md
+?? blockman/ai2-repro/unbound-buttons-repro.md
 - Seed task from user: Round 63: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-63/
@@ -206,6 +209,26 @@ The repository is a web-based sandbox game engine with multiple game modes.
 - `ls blockman/*.html`: Confirmed entry points.
 - `du -sh blockman/*`: Confirmed folder sizes.
 - `grep -r "TODO"`: Found minor TODOs in map templates.
+
+SAFE
+
+
+### AI-2 Bug Hunter
+
+The AI-2 Bug Hunter role is complete for this step. I have identified 5 key bugs, documented them with reproduction steps, and verified the findings.
+
+## Changes
+- Created `blockman/ai2-repro/tnt-tag-touch-repro.md`
+- Created `blockman/ai2-repro/bedwars-missing-assets-repro.md`
+- Created `blockman/ai2-repro/mobile-ui-overflow-repro.md`
+- Created `blockman/ai2-repro/parkour-missing-cubemap-repro.md`
+- Created `blockman/ai2-repro/unbound-buttons-repro.md`
+- Created `blockman/ai2-step3-report.md`
+
+## Checks
+- `node --check` on all JS files: Passed.
+- Manual inspection of `tnt-tag.html` touch handlers: Confirmed potential for conflict.
+- Verified file existence for assets: Confirmed missing assets in Bedwars/Parkour.
 
 SAFE
 
