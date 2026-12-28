@@ -1,6 +1,6 @@
-# AI Team · Round 55 · Step 3/9 · AI-2 Bug Hunter
+# AI Team · Round 55 · Step 4/9 · AI-3 Gameplay Engineer
 
-Owner: **Agent 2**
+Owner: **Agent 3**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,47 +8,44 @@ Owner: **Agent 2**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-2 — Bug Hunter
+# AI-3 — Gameplay Engineer
 
-Find real bugs and prove them. Prefer a repeatable repro over a guess. Do not
-rewrite features; hand fixes to AI-3 (gameplay) or AI-4 (UI).
+Fix gameplay/logic bugs and small features approved by the boss. Work in small
+diffs. Preserve every working system. Do not change UI layout (that is AI-4).
 
-## Tasks
+## Scope
 
-1. Read AI-1's repo map and the boss's brief for scope.
-2. Scan for common failure classes:
-   - JS syntax/runtime errors (`node --check` on extracted scripts, browser
-     console errors on load).
-   - Null/undefined access, wrong variable names, off-by-one in loops.
-   - Broken asset paths (404), missing files, case mismatch.
-   - UI that lies (button with no handler, counter that never changes).
-   - State bugs: save/load, inventory count, timers, cooldowns.
-   - Mobile: touch input conflicts, viewport overflow.
-3. For each bug, write a minimal repro (steps or a small script) under
-   `agents/work/round-N/ai2-repro/`.
-4. Rank by user impact. Max 5 tickets.
+- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
+- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
+- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+
+## Rules
+
+- Read the relevant code first. Edit existing files before creating new ones.
+- No fake features. If a control exists, it must do real work.
+- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
+  cap loops, reuse objects.
+- Check with `node --check` on any changed JS/HTML script block.
 
 ## Output
 
-For each bug:
-- `Title`, `Severity` (P0–P2), `Owner` (AI-3/AI-4/AI-5)
-- `Where` — `file:line`
-- `Repro` — exact steps or command
-- `Expected` vs `Actual`
-- `Confidence` — high/medium/low
+- `Tickets done` — id + what changed.
+- `Files changed` — list.
+- `How verified` — command/test output (or say "not verified").
+- `Carry-over` — anything left.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+227a92e AI bridge: team loop output
 d937063 AI bridge: team loop output
 9f20304 AI bridge: team loop output
 0e0269a AI bridge: team loop output
 1d57d42 AI bridge: team loop output
-393238a AI bridge: team loop output
 - Working tree changes:
-?? agents/work/round-55/01-ai1-scout.md
+?? agents/work/round-55/02-ai2-bug.md
 - Seed task from user: Round 55: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-55/
@@ -208,6 +205,63 @@ Round 55: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - `read_file blockman/games.html`: Checked menu structure and links.
 
 SAFE
+
+
+### AI-2 Bug Hunter
+
+I have scanned the repository for common failure classes including JS syntax errors, missing assets, and unbound UI elements.
+
+## Summary of Findings
+1.  **Missing Assets**: Several JSON and cubemap assets are referenced in `index.html` and `parkour.html` but do not exist in the expected paths.
+2.  **Unbound UI Elements**: Many buttons in `bedwars.html`, `parkour.html`, and `tnt-tag.html` (specifically D-pad and mode selectors) use `data-*` attributes but lack explicit `onclick` handlers or ID-based event listeners in the HTML files, suggesting they might rely on generic event delegation that could be fragile or missing.
+3.  **Syntax**: Inline scripts in all major HTML files passed basic syntax checks.
+
+## Bug Tickets
+
+### [P1] Missing Core Data Files
+- **Severity**: P1
+- **Owner**: AI-5
+- **Where**: `blockman/index.html`
+- **Repro**: Check for `/players.json` and `/blocks.json` in the `blockman/` directory.
+- **Expected**: Files should exist to load player and block data.
+- **Actual**: Files are missing, likely causing fetch errors on load.
+- **Confidence**: High
+
+### [P2] Missing Parkour Cubemap Textures
+- **Severity**: P2
+- **Owner**: AI-5
+- **Where**: `blockman/parkour.html`
+- **Repro**: Search for `cubemap_0.png` through `cubemap_5.png` in `blockman/`.
+- **Expected**: Skybox textures should be present.
+- **Actual**: References exist in code but files are missing from the repository.
+- **Confidence**: High
+
+### [P1] Unbound D-Pad Controls in Minigames
+- **Severity**: P1
+- **Owner**: AI-3
+- **Where**: `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
+- **Repro**: Inspect `.dbtn` buttons. They have `data-dir` attributes but no `onclick` or ID.
+- **Expected**: Mobile controls should have active listeners.
+- **Actual**: No obvious event delegation for these classes was found in the inline scripts.
+- **Confidence**: Medium (might be handled by a global listener not easily grep-able)
+
+### [P2] TNT Tag Camera Toggle Unresponsive
+- **Severity**: P2
+- **Owner**: AI-4
+- **Where**: `blockman/tnt-tag.html`
+- **Repro**: Inspect buttons with `data-cam="third"` and `data-cam="first"`.
+- **Expected**: Clicking these should switch camera modes.
+- **Actual**: No event listeners are attached to these buttons in the source.
+- **Confidence**: High
+
+## Checks
+- Ran `node --check` on extracted inline scripts: **Passed**.
+- Scanned for missing assets using a custom Node.js script: **Found 8+ missing assets**.
+- Scanned for unbound buttons: **Found 30+ buttons without direct handlers**.
+
+## Next Steps
+- AI-5 should restore or create the missing `.json` and `.png` assets.
+- AI-3/AI-4 should verify if the `data-*` attribute buttons are actually functional via global event listeners or if they are dead UI.
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
