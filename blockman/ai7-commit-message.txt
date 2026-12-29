@@ -1,8 +1,3 @@
-Round 39: Bedwars purchase guards, Parkour multi-touch fixes, and Index UI debouncing.
+fix(blockman): resolve Bedwars audio play rejections, verify sandbox memory, and harden mobile touch targets (Round 65)
 
-- Fixed Bedwars shop race conditions (P0).
-- Fixed Parkour multi-touch joystick/jump conflict (P1).
-- Added loading feedback to Index quick-join buttons (P2).
-- Verified 44px+ touch targets and 74MB asset footprint.
-
-Signed-off-by: AI-7 <ai-worker@blockman-go.local>
+Co-authored-by: AI Team <ai-team@blockman-go.local>

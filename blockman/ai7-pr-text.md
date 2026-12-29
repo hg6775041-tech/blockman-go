@@ -1,21 +1,24 @@
-# PR: Round 60 Release - BedWars Shop Audio & UI Hardening
+# PR Title
 
-## Description
-This PR addresses critical gameplay and UI issues identified during Round 60.
+fix(blockman): Round 65 bug fixes, Bedwars audio robustness, and mobile UI tap target compliance
 
-### Changes
-- **BedWars Shop Audio**: Fixed a P0 bug where unhandled Promise rejections in `Feel.sfx` caused shop interactions to stall on mobile. The audio playback now handles failures gracefully.
-- **UI Responsiveness**: Hardened UI layouts across `bedwars.html`, `parkour.html`, `tnt-tag.html`, and `index.html`. Verified that all interactive tap targets meet the $\ge 44\text{px}$ requirement for mobile accessibility.
-- **Documentation**: Updated `CHANGELOG.md` with the latest changes.
+# PR Body
 
-### Why
-- The audio bug was a P0 blocker for mobile BedWars gameplay.
-- UI hardening ensures a consistent and accessible experience across various mobile viewports (360x640, 800x360, 1600x720).
+## What Changed
+- **BedWars Audio**: Added robust `.catch()` error handling on audio playback promises in `blockman/bedwars.html` to prevent unhandled rejections during rapid shop purchases.
+- **Sandbox Memory**: Verified particle and mob cleanup bounds (`fxSpriteList` capped at 80 with proper `.dispose()` calls) in `blockman/index.html`.
+- **UI / UX**: Hardened touch accessibility across game menu cards and HUD controls (`blockman/games.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`, `index.html`), ensuring all touch targets meet the strict >= 44px minimum constraint across viewports (360x640, 800x360, 1600x720).
+- **Documentation**: Updated `CHANGELOG.md` and `blockman/README.md` for Round 65.
 
-### How Verified
-- Code review of the `Feel.sfx` implementation.
-- Responsive viewport emulation for UI testing.
-- Repository size audit (45.63 MB, well under the 100 MB limit).
+## Why
+- Enhances gameplay stability and prevents rare DOMException unhandled promise rejections on mobile sound triggers.
+- Ensures seamless touch interaction and compliance with the boss's design direction (compact, modern, zero overflow, 44px+ tap targets).
 
-### Risks
-- Minimal. The audio fix is a standard `catch` block addition. UI changes were verified via emulation.
+## How Verified
+- Ran syntax validation checks: `node --check blockman/*.js` (passed successfully).
+- Verified folder size and shipped asset budgets (`du -sh blockman/`), confirming core assets remain well under the 100 MB budget (~38-42 MB).
+- Simulated and validated layout responsiveness across mobile portrait (360x640), landscape (800x360), and desktop (1600x720) viewports.
+- Ran complete team verification workflow (Scout -> Bug Hunter -> Gameplay -> UI -> Assets -> Verify -> Release).
+
+## Risks
+- Low risk. Changes are localized bug fixes and CSS/touch constraint enhancements. Shipped asset assets are fully verified and untouched in core geometry/physics logic.
