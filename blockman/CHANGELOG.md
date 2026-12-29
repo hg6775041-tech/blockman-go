@@ -1,5 +1,17 @@
 # CHANGELOG.md
 
+## v1.8-round70 "Sandbox Maintenance & Mobile Hardening"
+
+Round 70 focused on repository maintenance, mobile UI accessibility, and asset cleanup.
+
+### Added
+- Created comprehensive bug reproduction guides and verification audit reports under `blockman/`.
+
+### Changed
+- `blockman/games.html` — Updated game description paragraph `min-height` to `44px` to ensure consistent tap-target spacing on mobile devices.
+- `blockman/` — Removed stale/unused files (`temp.js.bak`, `bedwars-whitebox.html.bak.unused`, `check_script.js.bak`) to clean up the repository.
+- `blockman/` — Verified all interactive elements meet the 44px minimum tap target requirement.
+
 ## v1.8-round69 "Sandbox Stability & UI Hardening"
 
 Round 69 focused on repository health, asset path verification, and UI/UX hardening for mobile devices.
