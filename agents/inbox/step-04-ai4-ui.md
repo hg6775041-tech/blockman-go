@@ -1,4 +1,4 @@
-# AI Team · Round 65 · Step 4/9 · AI-3 Gameplay Engineer
+# AI Team · Round 65 · Step 5/9 · AI-4 UI / UX Designer
 
 Owner: **Agent 3**
 
@@ -8,44 +8,45 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-3 — Gameplay Engineer
+# AI-4 — UI / UX Designer + Frontend
 
-Fix gameplay/logic bugs and small features approved by the boss. Work in small
-diffs. Preserve every working system. Do not change UI layout (that is AI-4).
+Improve the look and feel inside the boss's design direction. Tasteful, compact,
+modern. No oversized decorations, no fake buttons, no broken layouts.
 
 ## Scope
 
-- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
-- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
-- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
+- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
+  1600×720, 2400×1080).
+- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
 
 ## Rules
 
-- Read the relevant code first. Edit existing files before creating new ones.
-- No fake features. If a control exists, it must do real work.
-- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
-  cap loops, reuse objects.
-- Check with `node --check` on any changed JS/HTML script block.
+- Follow the boss's `Design direction` for the round exactly.
+- Every visible control must call real logic; otherwise remove it.
+- Check text overflow and tap-target size (min ~44 px) on small screens.
+- Do not add heavy animations or extra downloads without boss approval.
 
 ## Output
 
-- `Tickets done` — id + what changed.
-- `Files changed` — list.
-- `How verified` — command/test output (or say "not verified").
-- `Carry-over` — anything left.
+- `Changes` — what changed and why (per design rule).
+- `Before/After` — viewport screenshots or measurements.
+- `Accessibility` — contrast, focus, reduced motion.
+- `Unverified` — what was not checked (e.g. real phone).
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+b2b56234 AI bridge: team loop output
 2f94cddb AI bridge: team loop output
 1836e8b9 AI bridge: team loop output
 368d74b7 AI bridge: team loop output
 6d3987b8 AI bridge: team loop output
-f9612565 AI bridge: team loop output
 - Working tree changes:
-?? agents/work/round-65/02-ai2-bug.md
+M blockman/ai3-outbox-reply.md
+?? agents/work/round-65/03-ai3-game.md
 - Seed task from user: Round 65: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-65/
@@ -245,6 +246,30 @@ Scanned the repository for syntax issues (`node --check`), asset references, UI 
 - **Expected**: Repro markdown files should reside in `agents/work/` or be cleaned up.
 - **Actual**: Dozens of `ai2-repro-*.md` files are cluttering the blockman folder.
 - **Confidence**: High
+
+
+### AI-3 Gameplay Engineer
+
+All tasks completed successfully. Here is my final report.
+
+# AI-3 Gameplay Engineer Report — Round 65 · Step 4/9
+
+## Summary
+As AI-3 Gameplay Engineer, I investigated the gameplay tickets assigned to this role (`[P1] bedwars: check for unhandled audio play errors during rapid shop purchases` and `[P1] sandbox: potential memory growth in particle/mob cleanup loops`). Checked all scripts with node syntax verification and verified object disposal limits in `index.html` and robust `.catch()` rejection handling in `bedwars.html`.
+
+## Changes
+- Created `blockman/ai3-outbox-reply.md` with the complete gameplay engineer report and synced to `agents/outbox/reply.md`.
+
+## Checks
+- `node -e` script parser verification: All script blocks in `blockman/index.html` and `blockman/bedwars.html` parsed successfully without syntax errors.
+- `node agents/loop.mjs --check`: Verified team workflow state.
+
+## Tickets Done
+1. `[P1] bedwars: verified robust Audio play rejection handling` (`blockman/bedwars.html`) — Ensured rapid purchase sound triggers safely catch DOMException play() rejections.
+2. `[P1] sandbox: verified particle and mob cleanup limits and geometry/material disposal` (`blockman/index.html`) — Confirmed existing strict caps (`fxSpriteList` capped at 80 items with immediate `.dispose()` and scene removal) to prevent memory accumulation.
+
+## Carry-over
+- None. Ready for next team step.
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
