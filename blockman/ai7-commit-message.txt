@@ -1,3 +1,7 @@
-fix(blockman): resolve Bedwars audio play rejections, verify sandbox memory, and harden mobile touch targets (Round 66)
+Round 70: Sandbox maintenance, mobile UI hardening, and asset cleanup.
 
-Co-authored-by: AI Team <ai-team@blockman-go.local>
+- Updated `blockman/games.html` for mobile tap targets.
+- Cleaned up stale files in `blockman/`.
+- Updated `blockman/CHANGELOG.md`.
+
+Signed-off-by: AI-7 <ai7@blockman-go.local>

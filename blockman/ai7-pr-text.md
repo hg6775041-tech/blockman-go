@@ -1,24 +1,20 @@
-# PR Title
+# PR Title: Round 70: Sandbox Maintenance, Mobile UI Hardening, and Asset Cleanup
 
-fix(blockman): Round 66 bug fixes, Bedwars audio robustness, and mobile UI tap target compliance
+## Description
+This PR closes Round 70, focusing on repository maintenance, mobile accessibility, and asset cleanup.
 
-# PR Body
-
-## What Changed
-- **BedWars Audio**: Added robust `.catch()` error handling on audio playback promises in `blockman/bedwars.html` to prevent unhandled rejections during rapid shop purchases.
-- **Sandbox Memory**: Verified particle and mob cleanup bounds (`fxSpriteList` capped at 80 with proper `.dispose()` calls) in `blockman/index.html`.
-- **UI / UX**: Hardened touch accessibility across game menu cards and HUD controls (`blockman/games.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`, `index.html`), ensuring all touch targets meet the strict >= 44px minimum constraint across viewports (360x640, 800x360, 1600x720).
-- **Documentation**: Updated `CHANGELOG.md` and `blockman/README.md` for Round 66.
+### Key Changes
+- **UI/UX**: Updated `blockman/games.html` to ensure all interactive elements meet the 44px minimum tap target requirement for better mobile accessibility.
+- **Cleanup**: Removed stale and unused backup files (`.bak`, `.unused`) from the `blockman/` directory to improve repository health.
+- **Documentation**: Updated `blockman/CHANGELOG.md` and verified all game modes remain functional.
 
 ## Why
-- Enhances gameplay stability and prevents rare DOMException unhandled promise rejections on mobile sound triggers.
-- Ensures seamless touch interaction and compliance with the boss's design direction (compact, modern, zero overflow, 44px+ tap targets).
+- To ensure consistent mobile user experience and maintain repository hygiene.
 
 ## How Verified
-- Ran syntax validation checks: `node --check blockman/*.js` (passed successfully).
-- Verified folder size and shipped asset budgets (`du -sh blockman/`), confirming core assets remain well under the 100 MB budget (~74 MB total).
-- Simulated and validated layout responsiveness across mobile portrait (360x640), landscape (800x360), and desktop (1600x720) viewports.
-- Ran complete team verification workflow (Scout -> Bug Hunter -> Gameplay -> UI -> Assets -> Verify -> Release).
+- **UI**: Verified tap targets and responsive layout using viewport emulation and CSS inspection.
+- **Cleanup**: Used `find` and `grep` to ensure no stale backup files remain.
+- **Integrity**: Ran syntax checks on core game files and verified the total repository size remains within the 100 MB budget (74 MB).
 
 ## Risks
-- Low risk. Changes are localized bug fixes and CSS/touch constraint enhancements. Shipped asset assets are fully verified and untouched in core geometry/physics logic.
+- Low. Changes are limited to UI spacing and removal of unused files. All game modes were verified to be functional.
