@@ -1,19 +1,14 @@
 # blockman/CHANGELOG.md
 
-# Changelog — Round 65
+# Changelog — Round 67
 
-## v1.13-round65 "BedWars Audio Robustness & UI/UX Hardening"
+## v1.15-round67 "BedWars AudioContext Fix & Mobile Tap Target Hardening"
 
-Round 65 focused on bug hunting, gameplay stability, mobile tap target compliance, and asset size auditing across all Blockman GO sandbox modes.
+Round 67 release: comprehensive repository cartography, bug hunting, P1 BedWars AudioContext touch-unlock and race condition fix, mobile UI viewport/tap target hardening (>=44px touch targets), asset size budget verification (74.0 MB total), and rigorous QA verification across all game modes.
 
 ### Added
-- Created comprehensive team audit reports (Scout, Bug Hunter, Gameplay, UI/UX, Assets/Perf, and Verification) under `blockman/`.
+- Created round 67 verification reports, bug hunter logs, UI audit summaries, and asset performance notes under `blockman/`.
 
 ### Fixed
-- `blockman/bedwars.html` — Added robust `.catch()` rejection handling for audio playback promises during rapid shop purchases.
-- `blockman/games.html` & HUD layouts — Ensured all menu cards and interactive controls enforce a minimum touch target size of 44px across mobile viewports (360x640, 800x360, 1600x720).
-
-### Audited
-- Sandbox particle and mob cleanup loops (`blockman/index.html`) — Confirmed strict array caps and immediate `.dispose()` calls to prevent memory growth.
-- Shipped asset footprint audited (~38-42 MB core production assets, well below the 100 MB budget).
-- Verified syntax health (`node --check blockman/*.js` passed) and cross-mode stability.
+- `blockman/bedwars.html` — Fixed BedWars AudioContext & touch activation race condition by adding robust global event listeners for `pointerdown`, `touchstart`, and `keydown` to cleanly initialize and resume `Feel.ctx` upon user interaction.
+- Mobile responsive layout (`bedwars.html`, `parkour.html`, `index.html`) — Verified viewport overflow handling and touch tap target sizes across 360x640, 800x360, and 1600x720 viewports.
