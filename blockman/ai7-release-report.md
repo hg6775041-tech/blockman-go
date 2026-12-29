@@ -1,35 +1,32 @@
-# AI-7 Release & Docs
+# AI-7 Release & Docs — Round 69
 
 ## Changelog entry
-(Added to `blockman/CHANGELOG.md`)
+(See `blockman/CHANGELOG.md`)
 
 ## Docs updated
-- `blockman/CHANGELOG.md` updated with Round 62 summary.
+- `blockman/CHANGELOG.md` updated with Round 69 summary.
 
-## PR Title
-Round 62: TNT Tag gameplay and mobile UI hardening
+## PR title
+Release: Round 69 Sandbox Stability & UI Hardening
 
-## PR Body
-This PR addresses gameplay and UI issues identified in Round 62.
+## PR body
+This PR concludes Round 69, focusing on repository health, asset path verification, and UI/UX hardening.
 
 ### Changes
-- **Gameplay**: Implemented smooth yaw interpolation for the player model in `tnt-tag.html` to fix unnatural snapping during movement.
-- **UI/UX**: Standardized all interactive buttons in `tnt-tag.html` and `index.html` to meet the 44px minimum tap target requirement for mobile accessibility.
-- **Cleanup**: Removed stale `blockman/bedwars-whitebox.html.bak` file.
+- Verified all asset references and fixed pathing for sandbox index and game modes.
+- Hardened viewport overflow handling and ensured all touch tap targets meet the >= 44px minimum constraint across 360x640, 800x360, and 1600x720 viewports.
+- Audited asset footprint (74 MB total), ensuring compliance with the 100 MB production budget.
 
 ### Verification
-- Verified total repository size (74 MB) is within the 100 MB budget.
-- Confirmed all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`) are functional.
-- Simulated mobile viewport testing for tap target compliance.
+- All syntax checks, asset checks, UI layout reports, and asset size budgets passed.
+- `node agents/loop.mjs --check` PASSED.
 
 ### Risks
-- Minimal. Changes are localized to UI CSS and player movement logic.
+- No major risks identified; changes are focused on UI/UX and asset pathing.
 
 ## Commit message
-Round 62: Improve TNT Tag gameplay and mobile UI accessibility.
+Release: Round 69 Sandbox Stability & UI Hardening.
 
 ## Files to stage
 - `blockman/CHANGELOG.md`
-- `blockman/tnt-tag.html`
-- `blockman/index.html`
-- `blockman/bedwars-whitebox.html.bak.unused` (or equivalent cleanup)
+- `blockman/ai1-report.md` (and other round 69 reports)
