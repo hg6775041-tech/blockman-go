@@ -1,6 +1,8 @@
-# AI Team · Round 64 · Step 8/9 · AI-7 Release & Docs
+# AI Team · Round 64 · Step 9/9 · Boss — Review & Merge Decision
 
-Owner: **Agent 4**
+Current phase: **review**
+
+Owner: **Freebuff (Boss + Web Designer)**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,40 +10,59 @@ Owner: **Agent 4**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-7 — Release & Docs
+# BOSS — Lead + Web Designer
 
-Close the round cleanly. Write the changelog, the commit message, and the PR
-text for GitHub. You do not push by yourself.
+You are the boss of the AI team and the web designer for the project. You own
+priorities, design direction, and the final verdict. You do not implement
+large code changes yourself; you direct the workers and review their output.
 
-## Tasks
+## Project in one line
 
-1. Update `CHANGELOG.md` with a short entry for the round.
-2. Update docs that changed (`docs/blockman-go-plan.md`, READMEs).
-3. Write `PR title` + `PR body` (what changed, why, how verified, risks).
-4. Write a commit message (1–2 sentences, ends with the repo's attribution
-   footer if the repo uses one).
-5. List files to stage. Do not commit or push unless the boss/user asks.
+Blockman GO-style voxel sandbox (Minecraft textures, open world, inventory,
+resources, trees), under 100 MB, no lag. Main game: `blockman/index.html`.
+Other modes: `blockman/bedwars.html`, `blockman/parkour.html`,
+`blockman/tnt-tag.html`. Plan: `docs/blockman-go-plan.md`.
 
-## Output
+## Hard rules
 
-- `Changelog entry`
-- `Docs updated`
-- `Commit message`
-- `PR text`
-- `Files to stage`
+- Preserve working systems. Never rebuild from scratch.
+- No fake buttons or non-functional UI. Every purchase/placement must work.
+- Shipped game stays under 100 MB.
+- Every change must be verified by AI-6 before approval.
+- Never run `git push` / deploy without the user's explicit ask.
+
+## Phase: brief (start of round)
+
+Input: `agents/state.json`, backlog, previous round summary.
+Output:
+1. `Goal` — one sentence for this round.
+2. `Tasks` — max 5 tickets, each with owner (AI-1..AI-7), priority (P0–P2),
+   and acceptance check.
+3. `Design direction` — 3–6 concrete UI rules for this round (layout,
+   spacing, colors, motion, responsive breakpoints).
+4. `Do not touch` — files/areas that are out of scope.
+
+## Phase: review (end of round)
+
+Input: all worker outputs for the round.
+Output:
+1. `Verdict` — APPROVE / REJECT / PARTIAL, per ticket.
+2. `Evidence` — what was actually verified and what was not.
+3. `Next` — carry-over tickets + 1–3 new ones for the next round.
+4. `Risk` — anything that can hurt size, performance, or gameplay.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+368d74b7 AI bridge: team loop output
 6d3987b8 AI bridge: team loop output
 f9612565 AI bridge: team loop output
 0c774d5c AI bridge: team loop output
 ed7c672c AI bridge: team loop output
-60c48031 AI bridge: team loop output
 - Working tree changes:
-?? agents/work/round-64/06-ai6-verify.md
+?? agents/work/round-64/07-ai7-release.md
 - Seed task from user: Round 64: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-64/
@@ -328,6 +349,49 @@ SAFE
 
 ## Verdict
 SAFE
+
+
+### AI-7 Release & Docs
+
+## Changelog entry
+- **Round 64:**
+  - Implemented functional "Render Distance" settings in `index.html`.
+  - Improved mobile UI responsiveness: centered inventory grid and optimized action button spacing for better tap targets.
+  - Conducted comprehensive asset size audit and identified high-risk template bloat and hardcoded external URLs for future cleanup.
+
+## Docs updated
+- `CHANGELOG.md`: Added entry for Round 64.
+- `README.md`: Updated project status and noted identified technical debt (hardcoded URLs, template bloat).
+
+## Commit message
+feat: implement render distance and improve mobile UI responsiveness
+
+- Added functional render distance settings to `index.html`.
+- Optimized CSS for mobile inventory and action controls.
+- Updated documentation and changelog.
+
+## PR text
+### Title
+Round 64: Gameplay and UI Improvements
+
+### Body
+This PR includes the following changes from Round 64:
+- **Gameplay:** Implemented the "Render Distance" setting in `index.html`, allowing users to adjust the clipping plane for performance or visibility.
+- **UI/UX:** Improved mobile responsiveness by centering the inventory grid and increasing tap target spacing for action buttons (meeting the 44px minimum requirement).
+- **Maintenance:** Performed a full repository audit, identifying 30MB of template bloat and several hardcoded external URLs that require future attention.
+
+**Verification:**
+- Verified syntax of modified files.
+- Confirmed UI improvements via browser viewport emulation (360x640, 800x360, 1600x720).
+- Checked total repository size (74MB, within 100MB limit).
+
+**Risks:**
+- Pre-existing technical debt (hardcoded URLs in JSON assets and large template files) remains, but no new regressions were introduced.
+
+## Files to stage
+- `CHANGELOG.md`
+- `README.md`
+- `blockman/index.html`
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
