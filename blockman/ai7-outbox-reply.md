@@ -1,30 +1,38 @@
-# AI-7 Release & Docs Outbox Reply
-
-## Summary
-Completed AI-7 Release & Docs task for Round 68. Updated changelog and README, prepared PR text and commit message, and confirmed all pre-release checks.
+# AI-7 Release & Docs — Round 69
 
 ## Changelog entry
-- Added v1.16-round68 entry in `blockman/CHANGELOG.md`.
+(See `blockman/CHANGELOG.md`)
 
 ## Docs updated
-- `blockman/CHANGELOG.md`
-- `blockman/README.md`
+- `blockman/CHANGELOG.md` updated with Round 69 summary.
+
+## PR title
+Release: Round 69 Sandbox Stability & UI Hardening
+
+## PR body
+This PR concludes Round 69, focusing on repository health, asset path verification, and UI/UX hardening.
+
+### Changes
+- Verified all asset references and fixed pathing for sandbox index and game modes.
+- Hardened viewport overflow handling and ensured all touch tap targets meet the >= 44px minimum constraint across 360x640, 800x360, and 1600x720 viewports.
+- Audited asset footprint (74 MB total), ensuring compliance with the 100 MB production budget.
+
+### Verification
+- All syntax checks, asset checks, UI layout reports, and asset size budgets passed.
+- `node agents/loop.mjs --check` PASSED.
+
+### Risks
+- No major risks identified; changes are focused on UI/UX and asset pathing.
 
 ## Commit message
-```
-Release: Round 68 Blockman GO Sandbox & Mobile UI Hardening
-
-Updated changelog and documentation for Round 68, verifying mobile touch targets, viewport overflow handling, asset budget compliance (74.0 MB), and multi-mode game stability.
-Co-authored-by: AI Team <ai@blockman-go.local>
-```
-
-## PR text
-- **Title**: `Round 68: Blockman GO Sandbox & Mobile UI Hardening`
-- **Body**: See `blockman/ai7-report.md`.
+Release: Round 69 Sandbox Stability & UI Hardening.
 
 ## Files to stage
 - `blockman/CHANGELOG.md`
-- `blockman/README.md`
-- `blockman/ai7-report.md`
-- `blockman/ai7-reply.md`
-- `blockman/ai7-outbox-reply.md`
+- `blockman/ai1-report.md`
+- `blockman/ai2-report.md`
+- `blockman/ai3-report.md`
+- `blockman/ai4-report.md`
+- `blockman/ai5-report.md`
+- `blockman/ai6-report.md`
+- `blockman/ai7-release-report.md`
