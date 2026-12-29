@@ -1,39 +1,47 @@
-# AI-1 Scout Report — Round 60
+# AI-1 Scout Report — Round 65
 
 ## Repo map
 
-- `blockman/index.html` — Main sandbox game entry point (creative building, hotbar, world saving).
-- `blockman/games.html` — Game hub menu linking to all game modes.
-- `blockman/parkour.html` — Parkour game mode with obstacle course and scoring.
-- `blockman/bedwars.html` — BedWars tactical combat mode with shop, team bases, and items.
-- `blockman/tnt-tag.html` — TNT Tag mini-game with running, timer, and elimination.
-- `blockman/gui/` — GUI assets, icons, buttons, overlays.
-- `blockman/textures/` — Block and item textures (Minecraft style).
-- `blockman/items/` — Item definitions and inventory icon assets.
-- `blockman/sky/` — Skybox and environment textures.
-- `blockman/sounds/` — Audio effects for actions and game events.
-- `blockman/engine/` — Core game engine and utilities.
+- `./blockman/games.html` — Central game mode launcher / menu.
+- `./blockman/index.html` — Sandbox Voxel World (survival/creative, crafting, multiplayer, inventory, chat).
+- `./blockman/bedwars.html` — BedWars 4v4 minigame (Elves War map, shop, team bots, bed defense).
+- `./blockman/parkour.html` — Parkour minigame (100 levels, leaderboard/times, custom skin/cube map).
+- `./blockman/tnt-tag.html` — TNT Tag minigame (fast-paced tag arena, bomb pass, timer).
+- `./blockman/engine/` — Core game engine and math libraries.
+- `./blockman/gui/` — GUI assets, icons, hud elements (23MB).
+- `./blockman/textures/`, `./blockman/textures-bg/` — Block and environment textures (6.0MB total).
+- `./blockman/items/`, `./blockman/recipes/` — Item icons and crafting recipes.
+- `./blockman/sky/`, `./blockman/sounds/` — Skyboxes and sound effects.
+- `./blockman/blockman-go-map-template/` — Map assets and templates (30MB).
+- `./agents/` — AI team loop controller, roles, and round artifacts.
 
 ## Hotspots
 
-1. `blockman/bedwars/` — Complex shop, team, and item mechanics; prone to audio/shop asset state issues.
-2. `blockman/index.html` — Large sandbox script bundle with touch controls, mobile layout scaling, and state persistence.
-3. `blockman/gui/` — Large GUI asset folder (21.59 MB) containing numerous overlays and icons that need responsive validation.
+1. `./blockman/index.html` (~196KB single file) — Complex monolithic sandbox logic combining rendering, physics, UI, and networking. Highly prone to regressions or mobile overflow.
+2. `./blockman/bedwars.html` (~120KB single file) — Complex game loop with bot AI, shop UI, and combat state management.
+3. `./blockman/blockman-go-map-template/` (30MB) — Large folder asset store that can quickly inflate bundle size if not monitored.
 
 ## Tickets
 
-- [P0] `bedwars`: Ensure all shop audio and button interactions have fallback handlers to prevent unhandled rejections or silent failures → `blockman/bedwars.html` → owner AI-3
-- [P1] `gui`: Mobile viewport overflow and tap target sizing (<44px) on small screens (360x640) → `blockman/index.html` → owner AI-4
-- [P1] `assets`: Unused asset cleanup and verification across large GUI folders to keep repo lightweight → `blockman/gui/` → owner AI-5
-- [P2] `games`: Add quick breadcrumb / navigation bar consistency across secondary game modes → `blockman/tnt-tag.html` → owner AI-3
+1. [P0] ui: mobile tap target size on game menu cards → `blockman/games.html:36` → owner AI-4
+2. [P1] bedwars: check for unhandled audio play errors during rapid shop purchases → `blockman/bedwars.html` → owner AI-3
+3. [P1] sandbox: potential memory growth in particle/mob cleanup loops → `blockman/index.html` → owner AI-3
+4. [P2] docs: clean up orphaned ai2-repro markdown files in blockman root → `blockman/ai2-repro-*` → owner AI-7
 
 ## Size snapshot
 
-Top folders by size under `blockman/`:
-1. `gui/`: 21.59 MB
-2. `blockman-go-map-template/`: 8.24 MB
-3. `textures/`: 3.57 MB
-4. `sky/`: 4.15 MB
-5. `sounds/`: 1.24 MB
-6. `bedwars/`: 1.19 MB
-7. `engine/`: 1.87 MB
+- `blockman/blockman-go-map-template`: 30M
+- `blockman/gui`: 23M
+- `agents/work`: 9.4M
+- `blockman/textures`: 5.5M
+- `blockman/sky`: 4.2M
+- `blockman/engine`: 2.1M
+- `blockman/recipes`: 1.8M
+- `blockman/bedwars`: 1.3M
+- `blockman/items`: 1.5M
+- `blockman/sounds`: 1.5M
+- `blockman/lang`: 656K
+- `blockman/textures-bg`: 520K
+- `blockman/settings`: 352K
+- `blockman/models`: 144K
+- `blockman/parkour`: 84K
