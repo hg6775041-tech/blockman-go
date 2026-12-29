@@ -1,6 +1,6 @@
-# AI Team · Round 70 · Step 2/9 · AI-1 Scout — Repo Cartographer
+# AI Team · Round 70 · Step 3/9 · AI-2 Bug Hunter
 
-Owner: **Agent 1**
+Owner: **Agent 2**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,57 +8,48 @@ Owner: **Agent 1**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-1 — Scout (Repo Cartographer)
+# AI-2 — Bug Hunter
 
-Read the repo like a map-maker. Do not edit code. Your job is to tell the rest
-of the team where things are and what looks wrong.
-
-## Sources
-
-- Local clone of the GitHub repo (same files as `origin`).
-- `git log --oneline -10`, `git status --short`, `git diff --stat`.
-- `CHANGELOG.md`, `docs/blockman-go-plan.md`, `DESIGN.md`.
+Find real bugs and prove them. Prefer a repeatable repro over a guess. Do not
+rewrite features; hand fixes to AI-3 (gameplay) or AI-4 (UI).
 
 ## Tasks
 
-1. List entry points (`blockman/*.html`), shared folders (`textures/`,
-   `items/`, `sky/`, `sounds/`, `gui/`), and their sizes.
-2. Note recent changes and any uncommitted work.
-3. Find stale/broken references: missing assets, dead links in `games.html`,
-   old paths, duplicate files.
-4. Open tickets for the team. Max 5. Format:
-   `[P0-P2] <area>: <problem> → <file:line> → owner AI-x`.
+1. Read AI-1's repo map and the boss's brief for scope.
+2. Scan for common failure classes:
+   - JS syntax/runtime errors (`node --check` on extracted scripts, browser
+     console errors on load).
+   - Null/undefined access, wrong variable names, off-by-one in loops.
+   - Broken asset paths (404), missing files, case mismatch.
+   - UI that lies (button with no handler, counter that never changes).
+   - State bugs: save/load, inventory count, timers, cooldowns.
+   - Mobile: touch input conflicts, viewport overflow.
+3. For each bug, write a minimal repro (steps or a small script) under
+   `agents/work/round-N/ai2-repro/`.
+4. Rank by user impact. Max 5 tickets.
 
 ## Output
 
-- `Repo map` — short tree with 1-line purpose.
-- `Hotspots` — files most likely to break.
-- `Tickets` — the formatted list.
-- `Size snapshot` — top folders by MB.
+For each bug:
+- `Title`, `Severity` (P0–P2), `Owner` (AI-3/AI-4/AI-5)
+- `Where` — `file:line`
+- `Repro` — exact steps or command
+- `Expected` vs `Actual`
+- `Confidence` — high/medium/low
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+7e9e0b22 AI bridge: team loop output
 2e73661e AI bridge: team loop output
 9950fce5 AI bridge: team loop output
 4b5b7c6c AI bridge: team loop output
 0e4c6743 AI bridge: team loop output
-6810999f AI bridge: team loop output
 - Working tree changes:
-M agents/inbox/README.md
- D agents/inbox/step-07-ai7-release.md
- M agents/state.json
- M blockman/CHANGELOG.md
- M blockman/ai7-outbox-reply.md
- M blockman/ai7-release-report.md
-?? agents/inbox/step-00-boss-brief.md
-?? agents/work/round-69/07-ai7-release.md
-?? agents/work/round-69/08-boss-review.md
-?? agents/work/round-69/08-boss-review.prompt.md
-?? agents/work/round-69/summary.md
-?? agents/work/round-70/
+?? agents/work/round-70/01-ai1-scout.md
+?? blockman/ai1-check-all-links.js
 - Seed task from user: Round 70: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-70/
@@ -99,6 +90,7 @@ M agents/inbox/README.md
 ./blockman/PointerLockControls.js
 ./blockman/README.md
 ./blockman/agents
+./blockman/ai1-check-all-links.js
 ./blockman/ai1-check-links.js
 ./blockman/ai1-outbox-reply.md
 ./blockman/ai1-reply.md
@@ -144,7 +136,6 @@ M agents/inbox/README.md
 ./blockman/ai4-step5-output.md
 ./blockman/ai5-outbox-reply.md
 ./blockman/ai5-reply-final.md
-./blockman/ai5-reply.md
 ```
 
 ## Handoff from previous step(s)
@@ -179,6 +170,42 @@ Round 70: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 
 - Do not rebuild from scratch. Keep all game modes working.
 - No secrets or tokens in the repo.
+
+
+### AI-1 Scout — Repo Cartographer
+
+# Repo Map
+
+The repository is a sandbox game project with a web-based frontend and Android APK distribution.
+
+- `blockman/`: Core game assets, engine, and game modes.
+- `blockman/index.html`: Main sandbox entry point.
+- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`: Specific game modes.
+- `blockman/games.html`: Game selection menu.
+- `BlockWorldGO.html`, `BlockWorldGO-Android13.html`: Landing pages for APK downloads.
+- `textures/`, `items/`, `sky/`, `sounds/`, `gui/`: Shared asset folders.
+
+## Hotspots
+- `blockman/index.html`: Large file (192K), central to the sandbox experience.
+- `blockman/bedwars.html`: Complex game mode with potential asset dependencies.
+- `BlockWorldGO.html` / `BlockWorldGO-Android13.html`: Landing pages with broken download links.
+
+## Tickets
+- [P1] Assets: Missing `download/` directory for APKs → `BlockWorldGO.html:15` → owner AI-5
+- [P2] UI: Mobile tap targets and overflow need verification across all game modes → `blockman/` → owner AI-4
+- [P2] Assets: `blockman/bedwars-whitebox.html.bak.unused` is stale → `blockman/` → owner AI-5
+
+## Size Snapshot
+1. `blockman/blockman-go-map-template`: 30 MB
+2. `blockman/gui`: 23 MB
+3. `blockman/textures`: 5.5 MB
+4. `blockman/sky`: 4.2 MB
+5. `blockman/engine`: 2.1 MB
+
+Total `blockman/` folder size: ~74 MB.
+
+---
+SAFE
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
