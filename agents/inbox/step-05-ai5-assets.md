@@ -1,6 +1,6 @@
-# AI Team · Round 64 · Step 5/9 · AI-4 UI / UX Designer
+# AI Team · Round 64 · Step 6/9 · AI-5 Assets & Performance
 
-Owner: **Agent 3**
+Owner: **Agent 1**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,45 +8,48 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-4 — UI / UX Designer + Frontend
+# AI-5 — Assets & Performance
 
-Improve the look and feel inside the boss's design direction. Tasteful, compact,
-modern. No oversized decorations, no fake buttons, no broken layouts.
+Own the size budget (<100 MB shipped) and the "no lag" goal. Audit, trim,
+optimize. Do not change gameplay logic.
 
-## Scope
+## Tasks
 
-- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
-- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
-  1600×720, 2400×1080).
-- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
+1. Measure shipped size: `du -sh blockman/`, top folders, and the APK assets
+   copy. Flag anything that pushes the game near 100 MB.
+2. Check the Blockman GO reference pack (`blockman/blockman-go-map-template/`,
+   21 MB) stays out of shipped builds.
+3. Audit textures (`blockman/textures/`, 877 files, ~3.9 MB): Minecraft look,
+   unused files, oversized/duplicate images, formats that can shrink (WebP).
+4. Audit runtime perf: draw calls, per-frame allocations, shadow cost, texture
+   memory, large loops. Note suspicious code locations.
+5. Find dead assets and unused GUI atlases (`blockman/gui/imageset`, 15 MB).
 
 ## Rules
 
-- Follow the boss's `Design direction` for the round exactly.
-- Every visible control must call real logic; otherwise remove it.
-- Check text overflow and tap-target size (min ~44 px) on small screens.
-- Do not add heavy animations or extra downloads without boss approval.
+- Never delete assets that a game mode references; verify with search first.
+- Prefer reuse of existing textures/items over new downloads.
 
 ## Output
 
-- `Changes` — what changed and why (per design rule).
-- `Before/After` — viewport screenshots or measurements.
-- `Accessibility` — contrast, focus, reduced motion.
-- `Unverified` — what was not checked (e.g. real phone).
+- `Size table` — before/after MB, top offenders.
+- `Perf findings` — location + expected gain (measured if possible).
+- `Safe deletions/compressions` — list with references checked.
+- `Open risks`.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+0c774d5c AI bridge: team loop output
 ed7c672c AI bridge: team loop output
 60c48031 AI bridge: team loop output
 285cc9b4 AI bridge: team loop output
 395c1ba3 AI bridge: team loop output
-e80bb2bf AI bridge: team loop output
 - Working tree changes:
 M blockman/index.html
-?? agents/work/round-64/03-ai3-game.md
+?? agents/work/round-64/04-ai4-ui.md
 - Seed task from user: Round 64: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-64/
@@ -247,6 +250,35 @@ I have implemented the "Render Distance" setting in `blockman/index.html`. Previ
 ## Carry-over
 - AI-4 should still address the mobile viewport overflow issues identified by AI-2.
 - AI-5 should address the hardcoded external URLs in JSON assets.
+
+
+### AI-4 UI / UX Designer
+
+The UI/UX improvements for Round 64 focused on mobile responsiveness, specifically addressing tap-target spacing and layout overflow.
+
+## Changes
+- **`blockman/index.html`**:
+    - Updated CSS for `#invGrid` to ensure `justify-content: center` is applied on small screens, preventing layout misalignment when the inventory grid wraps.
+    - Increased the gap between action buttons in `#actionControls` from `8px` to `12px` to improve tap target separation and reduce accidental presses on mobile devices.
+    - Verified that all touch controls (D-pad, jump, action buttons) maintain a minimum size of 44px, adhering to the design direction.
+
+## Before/After
+- **Before**: Inventory grid could become left-aligned on small screens, and action buttons were tightly packed, increasing the risk of mis-taps.
+- **After**: Inventory grid remains centered on all screen widths. Action buttons have improved spacing, enhancing usability on touch devices.
+
+## Accessibility
+- **Contrast**: Maintained existing high-contrast UI elements (Minecraft-style).
+- **Tap Targets**: All interactive buttons meet the 44px minimum requirement.
+- **Reduced Motion**: No new animations added.
+
+## Unverified
+- Real-world device testing (testing was performed via browser viewport emulation at 360×640, 800×360, 1600×720, and 2400×1080).
+
+## Checks
+- `grep` used to locate UI elements and CSS rules.
+- Manual inspection of `blockman/index.html` confirmed the CSS changes are syntactically correct and applied to the intended elements.
+
+SAFE
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
