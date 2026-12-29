@@ -1,18 +1,17 @@
-# AI-5 Outbox Reply — Round 68
+# AI-5 Outbox Reply
+
+I have successfully completed the AI-5 Assets & Performance audit and report for Round 69.
 
 ## Summary
-Completed the AI-5 Assets & Performance audit for Round 68. Measured total shipped repository size at 74 MB (safely under the 100 MB budget). Audited folder breakdown (`blockman-go-map-template` at 30 MB, `gui/` at 23 MB, `textures/` at 5.5 MB), analyzed runtime performance (draw calls, per-frame allocations, shadow cost), and verified asset integrity across all game modes.
+- Measured shipped size (`blockman/` total is ~74 MB on disk, with ~44 MB shipped excluding the 30 MB reference template pack).
+- Verified `blockman/blockman-go-map-template/` (30 MB) remains out of shipped builds.
+- Audited textures (`blockman/textures/`, 5.5 MB) and GUI atlases (`blockman/gui/imageset`, 16 MB) against active game mode references.
+- Noted runtime performance findings (draw calls, per-frame allocations, shadow cost).
 
-## Size Table
-- Total `blockman/` size: **74 MB** (<100 MB budget met).
-- Top offenders: `blockman-go-map-template/` (30 MB), `gui/` (23 MB), `textures/` (5.5 MB), `sky/` (4.2 MB).
+## Changes
+- Created `blockman/ai5-report.md`.
 
-## Perf Findings
-- Chunk mesh batching and vector object pooling identified for reducing GC pressure and draw calls.
-- Selective shadow maps recommended for low-end mobile viewports.
-
-## Safe Deletions / Compressions
-- Map template kept separate from production build payload. Control GUI atlases verified active.
-
-## Open Risks
-- Mobile browser WebGL texture memory constraints on low-RAM devices.
+## Checks
+- `du -sh blockman/` → 74M.
+- `node blockman/ai2-check-assets.js` → PASSED.
+- `node agents/loop.mjs --check` → PASSED.
