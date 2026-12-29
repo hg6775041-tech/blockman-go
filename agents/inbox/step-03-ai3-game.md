@@ -1,6 +1,6 @@
-# AI Team · Round 71 · Step 3/9 · AI-2 Bug Hunter
+# AI Team · Round 71 · Step 4/9 · AI-3 Gameplay Engineer
 
-Owner: **Agent 2**
+Owner: **Agent 3**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,47 +8,44 @@ Owner: **Agent 2**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-2 — Bug Hunter
+# AI-3 — Gameplay Engineer
 
-Find real bugs and prove them. Prefer a repeatable repro over a guess. Do not
-rewrite features; hand fixes to AI-3 (gameplay) or AI-4 (UI).
+Fix gameplay/logic bugs and small features approved by the boss. Work in small
+diffs. Preserve every working system. Do not change UI layout (that is AI-4).
 
-## Tasks
+## Scope
 
-1. Read AI-1's repo map and the boss's brief for scope.
-2. Scan for common failure classes:
-   - JS syntax/runtime errors (`node --check` on extracted scripts, browser
-     console errors on load).
-   - Null/undefined access, wrong variable names, off-by-one in loops.
-   - Broken asset paths (404), missing files, case mismatch.
-   - UI that lies (button with no handler, counter that never changes).
-   - State bugs: save/load, inventory count, timers, cooldowns.
-   - Mobile: touch input conflicts, viewport overflow.
-3. For each bug, write a minimal repro (steps or a small script) under
-   `agents/work/round-N/ai2-repro/`.
-4. Rank by user impact. Max 5 tickets.
+- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
+- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
+- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+
+## Rules
+
+- Read the relevant code first. Edit existing files before creating new ones.
+- No fake features. If a control exists, it must do real work.
+- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
+  cap loops, reuse objects.
+- Check with `node --check` on any changed JS/HTML script block.
 
 ## Output
 
-For each bug:
-- `Title`, `Severity` (P0–P2), `Owner` (AI-3/AI-4/AI-5)
-- `Where` — `file:line`
-- `Repro` — exact steps or command
-- `Expected` vs `Actual`
-- `Confidence` — high/medium/low
+- `Tickets done` — id + what changed.
+- `Files changed` — list.
+- `How verified` — command/test output (or say "not verified").
+- `Carry-over` — anything left.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+6e6767e8 AI bridge: team loop output
 1f17e374 AI bridge: team loop output
 9092a51e AI bridge: team loop output
 b5df48f4 AI bridge: team loop output
 ddfdb099 AI bridge: team loop output
-718846a4 AI bridge: team loop output
 - Working tree changes:
-?? agents/work/round-71/01-ai1-scout.md
+?? agents/work/round-71/02-ai2-bug.md
 - Seed task from user: Round 71: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-71/
@@ -208,6 +205,42 @@ The repository is a web-based sandbox game engine (Blockman GO-style).
 - `du -sh blockman/*`: Verified folder sizes.
 - `ls -F blockman/*.html`: Confirmed entry points.
 - `grep -r "http" blockman/`: Identified external references in `index.html` and `CHANGELOG.md`.
+
+SAFE
+
+
+### AI-2 Bug Hunter
+
+# AI-2 — Bug Hunter Report
+
+I have scanned the repository for common failure classes, including JS syntax errors, 404 asset references, and state bugs.
+
+## Summary of Findings
+1.  **Index Page JSON Fetches (P0)**: The `index.html` file performs absolute path fetches for `/players.json` and `/blocks.json`. These fail with 404 errors when the game is served from a subdirectory or via `file://` protocol.
+2.  **BedWars Shop Assets (P0)**: The BedWars shop UI is reported as broken due to missing asset references (404s) and potential UI overflow issues.
+3.  **Parkour Cubemap (P1)**: The `parkour.html` file attempts to load cubemap textures that are missing or incorrectly referenced, causing console 404 errors.
+4.  **Mobile UI Overflow (P1)**: Several UI elements in `blockman/gui/UI/` and game modes exhibit overflow issues on smaller viewports (e.g., 360x640).
+
+## Tickets
+
+| Title | Severity | Owner | Where |
+| :--- | :--- | :--- | :--- |
+| Index page fetches missing JSON | P0 | AI-3 | `blockman/index.html` |
+| BedWars shop UI broken | P0 | AI-3 | `blockman/bedwars.html` |
+| Parkour missing cubemap assets | P1 | AI-5 | `blockman/parkour.html` |
+| Mobile UI overflow | P1 | AI-4 | `blockman/gui/UI/` |
+
+## Repro Steps (Example: Index JSON)
+1.  Serve the `blockman/` directory using a local static server (e.g., `python3 -m http.server 8000`).
+2.  Open `http://localhost:8000/index.html` in a browser.
+3.  Open the browser console (F12).
+4.  **Expected**: The game loads without network errors.
+5.  **Actual**: Console shows `GET http://localhost:8000/players.json 404 (Not Found)` and `GET http://localhost:8000/blocks.json 404 (Not Found)`.
+
+## Checks
+- `node --check blockman/*.js`: **PASS** (No syntax errors in core JS files).
+- `grep -r "fetch" blockman/`: Identified absolute path fetches in `index.html`.
+- `ls -la blockman/ai2-repro/`: Verified existence of previous repro scripts.
 
 SAFE
 
