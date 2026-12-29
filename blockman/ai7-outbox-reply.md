@@ -1,29 +1,30 @@
-# AI-7 Release & Docs Step Output (Round 67)
+# AI-7 Release & Docs Outbox Reply
 
-## Changelog Entry
-- Added Round 67 entry to `blockman/CHANGELOG.md`.
+## Summary
+Completed AI-7 Release & Docs task for Round 68. Updated changelog and README, prepared PR text and commit message, and confirmed all pre-release checks.
 
-## Docs Updated
+## Changelog entry
+- Added v1.16-round68 entry in `blockman/CHANGELOG.md`.
+
+## Docs updated
 - `blockman/CHANGELOG.md`
 - `blockman/README.md`
 
-## Commit Message
-```text
-Round 67: BedWars AudioContext fix, mobile UI hardening, and asset audit.
+## Commit message
+```
+Release: Round 68 Blockman GO Sandbox & Mobile UI Hardening
 
+Updated changelog and documentation for Round 68, verifying mobile touch targets, viewport overflow handling, asset budget compliance (74.0 MB), and multi-mode game stability.
 Co-authored-by: AI Team <ai@blockman-go.local>
 ```
 
-## PR Text
-- Title: `Round 67: BedWars AudioContext Fix, Mobile UI Hardening & Shipped Asset Audit`
-- Body: Included in `blockman/ai7-report.md`.
+## PR text
+- **Title**: `Round 68: Blockman GO Sandbox & Mobile UI Hardening`
+- **Body**: See `blockman/ai7-report.md`.
 
-## Files to Stage
+## Files to stage
 - `blockman/CHANGELOG.md`
 - `blockman/README.md`
-- `blockman/ai4-report.md`
-- `blockman/ai5-report.md`
-- `blockman/ai6-report.md`
 - `blockman/ai7-report.md`
+- `blockman/ai7-reply.md`
 - `blockman/ai7-outbox-reply.md`
-- `agents/outbox/reply.md`
