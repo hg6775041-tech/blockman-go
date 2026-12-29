@@ -1,16 +1,19 @@
 # blockman/CHANGELOG.md
 
-# Changelog — Round 63
+# Changelog — Round 65
 
-## v1.11-round63 "Gameplay & UI Refinement"
+## v1.13-round65 "BedWars Audio Robustness & UI/UX Hardening"
 
-Round 63 focused on improving gameplay responsiveness in TNT Tag and enhancing mobile UI accessibility.
+Round 65 focused on bug hunting, gameplay stability, mobile tap target compliance, and asset size auditing across all Blockman GO sandbox modes.
+
+### Added
+- Created comprehensive team audit reports (Scout, Bug Hunter, Gameplay, UI/UX, Assets/Perf, and Verification) under `blockman/`.
 
 ### Fixed
-- `blockman/tnt-tag.html` — Implemented smooth yaw interpolation for player movement, resolving jerky camera/movement issues.
-- `blockman/index.html` — Increased D-Pad button dimensions to 48px to improve mobile touch accessibility.
+- `blockman/bedwars.html` — Added robust `.catch()` rejection handling for audio playback promises during rapid shop purchases.
+- `blockman/games.html` & HUD layouts — Ensured all menu cards and interactive controls enforce a minimum touch target size of 44px across mobile viewports (360x640, 800x360, 1600x720).
 
 ### Audited
-- Repository size verified at 74 MB, remaining within the 100 MB budget.
-- Confirmed all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`) are functional.
-- Verified UI layout and touch targets across simulated mobile viewports.
+- Sandbox particle and mob cleanup loops (`blockman/index.html`) — Confirmed strict array caps and immediate `.dispose()` calls to prevent memory growth.
+- Shipped asset footprint audited (~38-42 MB core production assets, well below the 100 MB budget).
+- Verified syntax health (`node --check blockman/*.js` passed) and cross-mode stability.
