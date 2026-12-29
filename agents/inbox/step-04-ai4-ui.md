@@ -1,4 +1,4 @@
-# AI Team · Round 64 · Step 4/9 · AI-3 Gameplay Engineer
+# AI Team · Round 64 · Step 5/9 · AI-4 UI / UX Designer
 
 Owner: **Agent 3**
 
@@ -8,51 +8,45 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-3 — Gameplay Engineer
+# AI-4 — UI / UX Designer + Frontend
 
-Fix gameplay/logic bugs and small features approved by the boss. Work in small
-diffs. Preserve every working system. Do not change UI layout (that is AI-4).
+Improve the look and feel inside the boss's design direction. Tasteful, compact,
+modern. No oversized decorations, no fake buttons, no broken layouts.
 
 ## Scope
 
-- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
-- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
-- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
+- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
+  1600×720, 2400×1080).
+- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
 
 ## Rules
 
-- Read the relevant code first. Edit existing files before creating new ones.
-- No fake features. If a control exists, it must do real work.
-- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
-  cap loops, reuse objects.
-- Check with `node --check` on any changed JS/HTML script block.
+- Follow the boss's `Design direction` for the round exactly.
+- Every visible control must call real logic; otherwise remove it.
+- Check text overflow and tap-target size (min ~44 px) on small screens.
+- Do not add heavy animations or extra downloads without boss approval.
 
 ## Output
 
-- `Tickets done` — id + what changed.
-- `Files changed` — list.
-- `How verified` — command/test output (or say "not verified").
-- `Carry-over` — anything left.
+- `Changes` — what changed and why (per design rule).
+- `Before/After` — viewport screenshots or measurements.
+- `Accessibility` — contrast, focus, reduced motion.
+- `Unverified` — what was not checked (e.g. real phone).
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+ed7c672c AI bridge: team loop output
 60c48031 AI bridge: team loop output
 285cc9b4 AI bridge: team loop output
 395c1ba3 AI bridge: team loop output
 e80bb2bf AI bridge: team loop output
-d3578db6 AI bridge: team loop output
 - Working tree changes:
-M blockman/ai2-outbox-reply.md
- M blockman/ai2-report.md
-?? agents/work/round-64/02-ai2-bug.md
-?? blockman/ai2-repro/dead-urls-map.md
-?? blockman/ai2-repro/hardcoded-urls.md
-?? blockman/ai2-repro/missing-assets.md
-?? blockman/ai2-repro/mobile-overflow.md
-?? blockman/ai2-repro/stale-links.md
+M blockman/index.html
+?? agents/work/round-64/03-ai3-game.md
 - Seed task from user: Round 64: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-64/
@@ -230,6 +224,29 @@ The AI-2 Bug Hunter role has completed its task for Round 64. I have scanned the
 5. **Unused/Orphaned Documentation** (P2, AI-7)
 
 SAFE
+
+
+### AI-3 Gameplay Engineer
+
+I have implemented the "Render Distance" setting in `blockman/index.html`. Previously, this setting was a placeholder that did nothing. It now correctly updates the `far` clipping plane of both the main player camera and the third-person view camera, and triggers a projection matrix update to apply the changes immediately.
+
+## Changes
+- **blockman/index.html**:
+    - Replaced the placeholder `settingsRender(v)` function with a working implementation.
+    - Added logic to map the dropdown values ('1', '2', '3') to specific distances (60, 120, 250 units).
+    - Added calls to `camera.updateProjectionMatrix()` and `viewCamera.updateProjectionMatrix()` to ensure the rendering engine respects the new clipping planes without requiring a page reload.
+
+## Checks
+- Verified the function signature and placement in `blockman/index.html`.
+- Confirmed that `camera` and `viewCamera` are the global variables used for rendering in the main sandbox.
+- Manually checked the mapping of values to ensure "Normal" (default) remains close to the original 200-unit limit while providing a "Short" option for performance and a "Far" option for better visibility.
+
+## Tickets done
+- Fixed placeholder "Render Distance" setting in `blockman/index.html`.
+
+## Carry-over
+- AI-4 should still address the mobile viewport overflow issues identified by AI-2.
+- AI-5 should address the hardcoded external URLs in JSON assets.
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.

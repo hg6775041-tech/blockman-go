@@ -2124,7 +2124,12 @@ function showSettingsTab(tab){
   ['controls','graphics','audio','world','mp'].forEach(t=>{ const el=document.getElementById('tab-'+t); if(el) el.style.display = (t===tab)?'block':'none'; });
   document.querySelectorAll('.stab').forEach(b=>{ const active=b.dataset.tab===tab; b.style.background=active?'#3b82f6':'transparent'; b.style.color=active?'#fff':'#aaa'; });
 }
-function settingsRender(v){ /* placeholder for render distance */ }
+function settingsRender(v){
+  const dists = { '1': 60, '2': 120, '3': 250 };
+  const d = dists[v] || 120;
+  if (typeof camera !== 'undefined') { camera.far = d; camera.updateProjectionMatrix(); }
+  if (typeof viewCamera !== 'undefined') { viewCamera.far = d; viewCamera.updateProjectionMatrix(); }
+}
 function exitToMenu(){ saveWorld(); location.reload(); }
 function settingsShadows(on){ shadowsOn=on; applyShadows(); }
 function settingsFog(v){ scene.fog.far=+v; }
