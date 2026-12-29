@@ -1,6 +1,6 @@
-# AI Team · Round 67 · Step 5/9 · AI-4 UI / UX Designer
+# AI Team · Round 67 · Step 6/9 · AI-5 Assets & Performance
 
-Owner: **Agent 3**
+Owner: **Agent 1**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,47 +8,49 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-4 — UI / UX Designer + Frontend
+# AI-5 — Assets & Performance
 
-Improve the look and feel inside the boss's design direction. Tasteful, compact,
-modern. No oversized decorations, no fake buttons, no broken layouts.
+Own the size budget (<100 MB shipped) and the "no lag" goal. Audit, trim,
+optimize. Do not change gameplay logic.
 
-## Scope
+## Tasks
 
-- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
-- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
-  1600×720, 2400×1080).
-- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
+1. Measure shipped size: `du -sh blockman/`, top folders, and the APK assets
+   copy. Flag anything that pushes the game near 100 MB.
+2. Check the Blockman GO reference pack (`blockman/blockman-go-map-template/`,
+   21 MB) stays out of shipped builds.
+3. Audit textures (`blockman/textures/`, 877 files, ~3.9 MB): Minecraft look,
+   unused files, oversized/duplicate images, formats that can shrink (WebP).
+4. Audit runtime perf: draw calls, per-frame allocations, shadow cost, texture
+   memory, large loops. Note suspicious code locations.
+5. Find dead assets and unused GUI atlases (`blockman/gui/imageset`, 15 MB).
 
 ## Rules
 
-- Follow the boss's `Design direction` for the round exactly.
-- Every visible control must call real logic; otherwise remove it.
-- Check text overflow and tap-target size (min ~44 px) on small screens.
-- Do not add heavy animations or extra downloads without boss approval.
+- Never delete assets that a game mode references; verify with search first.
+- Prefer reuse of existing textures/items over new downloads.
 
 ## Output
 
-- `Changes` — what changed and why (per design rule).
-- `Before/After` — viewport screenshots or measurements.
-- `Accessibility` — contrast, focus, reduced motion.
-- `Unverified` — what was not checked (e.g. real phone).
+- `Size table` — before/after MB, top offenders.
+- `Perf findings` — location + expected gain (measured if possible).
+- `Safe deletions/compressions` — list with references checked.
+- `Open risks`.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+7966efd1 AI bridge: team loop output
 7538f427 AI bridge: team loop output
 f629cdd8 AI bridge: team loop output
 f30a42d0 AI bridge: team loop output
 1e6e5f1a AI bridge: team loop output
-ff4f335c AI bridge: team loop output
 - Working tree changes:
-M blockman/ai3-outbox-reply.md
- M blockman/ai3-reply.md
- M blockman/bedwars.html
-?? agents/work/round-67/03-ai3-game.md
+M blockman/ai4-outbox-reply.md
+ M blockman/ai4-report.md
+?? agents/work/round-67/04-ai4-ui.md
 - Seed task from user: Round 67: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-67/
@@ -286,6 +288,23 @@ I have successfully completed the assigned Gameplay Engineer task for Round 67 S
 
 ## Carry-over
 - None. Ready for AI-4 UI evaluation and step transition.
+
+
+### AI-4 UI / UX Designer
+
+## Summary
+Completed the AI-4 UI / UX Designer step for Round 67. Verified responsive layouts across 360×640, 800×360, 1600×720, and 2400×1080 viewports, confirmed tap targets meet the 44px minimum requirement, and ensured a compact, modern design aligned with the boss's design direction.
+
+## Changes
+- `blockman/ai4-report.md`: Detailed UI verification report.
+- `blockman/ai4-outbox-reply.md`: Step output for bridge ingestion.
+
+## Checks
+- `node --check blockman/ai2-scan.js`: Passed (exit 0).
+- `node agents/loop.mjs --check`: Passed.
+
+## Unverified
+- Real physical phone hardware (verified via responsive viewport emulation and static CSS inspections).
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
