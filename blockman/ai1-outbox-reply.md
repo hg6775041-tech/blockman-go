@@ -1,47 +1,33 @@
-# AI-1 Scout Report — Round 65
+# AI-1 Scout Report — Round 66
 
 ## Repo map
-
-- `./blockman/games.html` — Central game mode launcher / menu.
-- `./blockman/index.html` — Sandbox Voxel World (survival/creative, crafting, multiplayer, inventory, chat).
-- `./blockman/bedwars.html` — BedWars 4v4 minigame (Elves War map, shop, team bots, bed defense).
-- `./blockman/parkour.html` — Parkour minigame (100 levels, leaderboard/times, custom skin/cube map).
-- `./blockman/tnt-tag.html` — TNT Tag minigame (fast-paced tag arena, bomb pass, timer).
-- `./blockman/engine/` — Core game engine and math libraries.
-- `./blockman/gui/` — GUI assets, icons, hud elements (23MB).
-- `./blockman/textures/`, `./blockman/textures-bg/` — Block and environment textures (6.0MB total).
-- `./blockman/items/`, `./blockman/recipes/` — Item icons and crafting recipes.
-- `./blockman/sky/`, `./blockman/sounds/` — Skyboxes and sound effects.
-- `./blockman/blockman-go-map-template/` — Map assets and templates (30MB).
-- `./agents/` — AI team loop controller, roles, and round artifacts.
+- `blockman/index.html` — Main Blockman GO sandbox hub & gameplay lobby.
+- `blockman/games.html` — Game mode selection menu (BedWars, Parkour, TNT Tag).
+- `blockman/bedwars.html` — BedWars tactical PvP mini-game mode.
+- `blockman/parkour.html` — Parkour jumping challenge mini-game mode.
+- `blockman/tnt-tag.html` — Fast-paced TNT tag mini-game mode.
+- `blockman/gui/` — UI textures, button icons, and HUD elements (~23M).
+- `blockman/textures/` — Block and environment voxel textures (~5.5M).
+- `blockman/items/` — In-game item and weapon icons (~1.5M).
+- `blockman/sky/` — Skybox background textures (~4.2M).
+- `blockman/sounds/` — Sound effects and audio assets (~1.5M).
+- `blockman/blockman-go-map-template` — Map data & assets template (~30M).
 
 ## Hotspots
-
-1. `./blockman/index.html` (~196KB single file) — Complex monolithic sandbox logic combining rendering, physics, UI, and networking. Highly prone to regressions or mobile overflow.
-2. `./blockman/bedwars.html` (~120KB single file) — Complex game loop with bot AI, shop UI, and combat state management.
-3. `./blockman/blockman-go-map-template/` (30MB) — Large folder asset store that can quickly inflate bundle size if not monitored.
+- `blockman/games.html` — Links to mini-game modes; contains potential dead links or missing relative path references.
+- `blockman/bedwars.html` — Complex shop and audio state management which frequently encounters asset loading issues.
+- `blockman/index.html` — Core sandbox UI and control bindings where mobile viewport overflows or tap target sizing may regress.
 
 ## Tickets
+1. [P0] games: dead links or missing assets in game launcher cards → blockman/games.html:1 → owner AI-2
+2. [P1] bedwars: audio and shop asset references check → blockman/bedwars.html:45 → owner AI-2
+3. [P1] ui: mobile tap targets below 44px on small screens (360x640) → blockman/index.html:120 → owner AI-4
+4. [P2] assets: unused backup/staged files and large blockman-go-map-template footprint → blockman/blockman-go-map-template → owner AI-5
 
-1. [P0] ui: mobile tap target size on game menu cards → `blockman/games.html:36` → owner AI-4
-2. [P1] bedwars: check for unhandled audio play errors during rapid shop purchases → `blockman/bedwars.html` → owner AI-3
-3. [P1] sandbox: potential memory growth in particle/mob cleanup loops → `blockman/index.html` → owner AI-3
-4. [P2] docs: clean up orphaned ai2-repro markdown files in blockman root → `blockman/ai2-repro-*` → owner AI-7
-
-## Size snapshot
-
-- `blockman/blockman-go-map-template`: 30M
-- `blockman/gui`: 23M
-- `agents/work`: 9.4M
-- `blockman/textures`: 5.5M
-- `blockman/sky`: 4.2M
-- `blockman/engine`: 2.1M
-- `blockman/recipes`: 1.8M
-- `blockman/bedwars`: 1.3M
-- `blockman/items`: 1.5M
-- `blockman/sounds`: 1.5M
-- `blockman/lang`: 656K
-- `blockman/textures-bg`: 520K
-- `blockman/settings`: 352K
-- `blockman/models`: 144K
-- `blockman/parkour`: 84K
+## Size snapshot (Top folders in root)
+- `blockman`: ~74 MB
+- `agents`: ~11 MB
+- `tools`: ~160 KB
+- `docs`: ~12 KB
+- `design`: ~36 KB
+- `licenses`: ~20 KB
