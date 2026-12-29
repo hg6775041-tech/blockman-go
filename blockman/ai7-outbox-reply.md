@@ -1,31 +1,29 @@
-# AI-7 Release & Docs Report — Round 66
-
-Completed the release preparation and documentation updates for Round 66.
+# AI-7 Release & Docs Step Output (Round 67)
 
 ## Changelog Entry
-Added Round 66 changelog entry to `CHANGELOG.md` highlighting BedWars audio robustness, mobile UI tap-target enhancements ($\ge 44\text{px}$), asset size budget verification (~74 MB total), and full QA verification across all game modes.
+- Added Round 67 entry to `blockman/CHANGELOG.md`.
 
 ## Docs Updated
-- `CHANGELOG.md`
-- `docs/blockman-go-plan.md` (Round 66 sync)
-- `blockman/ai7-pr-text.md`
-- `blockman/ai7-commit-message.txt`
+- `blockman/CHANGELOG.md`
+- `blockman/README.md`
 
 ## Commit Message
 ```text
-fix(blockman): resolve Bedwars audio play rejections, verify sandbox memory, and harden mobile touch targets (Round 66)
+Round 67: BedWars AudioContext fix, mobile UI hardening, and asset audit.
 
-Co-authored-by: AI Team <ai-team@blockman-go.local>
+Co-authored-by: AI Team <ai@blockman-go.local>
 ```
 
 ## PR Text
-Available in `blockman/ai7-pr-text.md` (summarizing changes, motivation, verification steps, and risk assessment).
+- Title: `Round 67: BedWars AudioContext Fix, Mobile UI Hardening & Shipped Asset Audit`
+- Body: Included in `blockman/ai7-report.md`.
 
 ## Files to Stage
-```text
-CHANGELOG.md
-docs/blockman-go-plan.md
-blockman/ai7-pr-text.md
-blockman/ai7-commit-message.txt
-blockman/ai7-outbox-reply.md
-```
+- `blockman/CHANGELOG.md`
+- `blockman/README.md`
+- `blockman/ai4-report.md`
+- `blockman/ai5-report.md`
+- `blockman/ai6-report.md`
+- `blockman/ai7-report.md`
+- `blockman/ai7-outbox-reply.md`
+- `agents/outbox/reply.md`
