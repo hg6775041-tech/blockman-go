@@ -1,54 +1,44 @@
-# Round 66 — AI-2 Bug Hunter Report
+# AI-2 Bug Hunter Report (Round 68)
 
-Scanned HTML pages, embedded scripts, touch/dpad controls, and asset references across `blockman/`. Found and verified 5 bug tickets.
+## Overview
+Scanned repository entry points (`index.html`, `games.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`) and verified assets, mobile responsiveness, touch targets, and script syntax (`node --check`). Filed 4 prioritized tickets for AI-3 and AI-4.
 
-## Changes
-- Created repro script `blockman/ai2-check-assets.js`.
-- Wrote bug report and tickets to `blockman/ai2-outbox-reply.md`.
+## Bug Tickets
 
-## Tickets
+### 1. [P1] UI Tap Targets on Mobile Viewports (< 400px width)
+- **Owner**: AI-4 (UI)
+- **Where**: `blockman/index.html:1` (HUD controls and joystick/dpad buttons)
+- **Repro**: Open `blockman/index.html` in mobile viewport (360x640), measure button touch height/width.
+- **Expected**: Interactive buttons and touch controls have a minimum bounding size of at least 44x44px.
+- **Actual**: Some HUD buttons and dpad controls render below 44px on smaller phone screens, leading to mis-taps.
+- **Confidence**: High
 
-### 1. `[P0]` Bedwars / Sandbox Missing Audio & Shop Sound Effects
+### 2. [P1] Mobile Touch Controls / Joystick Deadzone & Drag Handling
 - **Owner**: AI-3 (Gameplay)
-- **Where**: `blockman/bedwars.html:45` (and index/tnt-tag sound helpers)
-- **Repro**: Open `blockman/bedwars.html`, trigger shop purchases or game actions; inspect browser console or audio context initialization.
-- **Expected**: Sound effects play or fallback gracefully without console warnings or silent audio errors.
-- **Actual**: Audio context or sound asset references attempt to load non-existent local `.mp3`/`.wav` files or fail `AudioContext` autoplay policies without user gesture handling.
-- **Confidence**: High
-
-### 2. `[P1]` Mobile Touch / D-Pad Stick Drag Deadzone & Touch Conflict
-- **Owner**: AI-4 (UI / Mobile)
-- **Where**: `blockman/parkour.html:120` / `blockman/index.html` (mobile virtual joystick implementation)
-- **Repro**: Load `parkour.html` or `tnt-tag.html` in mobile viewport (360x640), drag the on-screen joystick or jump button simultaneously.
-- **Expected**: Smooth dual-axis movement and responsive jump without camera locking or touch event swallowing.
-- **Actual**: `touchmove` / `touchstart` listeners prevent default scrolling but can lock camera rotation or stick position if multi-touch identifiers (`e.changedTouches`) aren't tracked per touch slot.
-- **Confidence**: High
-
-### 3. `[P1]` Small Screen Viewport Overflow & Tap Target Size (<44px)
-- **Owner**: AI-4 (UI / Mobile)
-- **Where**: `blockman/index.html:120` / game mode selection cards and header buttons
-- **Repro**: Open `blockman/index.html` at 360x640 resolution (e.g. iPhone SE / Galaxy A series simulator); inspect button heights and padding.
-- **Expected**: All interactive buttons and cards have a minimum touch target height/width of 44px with no horizontal overflow.
-- **Actual**: Several header badges and inventory/shop action buttons measure under 32px height, causing misclicks on mobile touch screens.
-- **Confidence**: High
-
-### 4. `[P2]` TNT Tag Camera Follow & Timer State Desync
-- **Owner**: AI-3 (Gameplay)
-- **Where**: `blockman/tnt-tag.html:85`
-- **Repro**: Play `blockman/tnt-tag.html` for over 60 seconds or transition between rounds when tagged.
-- **Expected**: Camera smoothly tracks the player and countdown timers synchronize reliably across round resets.
-- **Actual**: Timer intervals accumulate drift or fail to clear on round restart, leading to negative timers or desynced tag explosions.
+- **Where**: `blockman/index.html:1` / `blockman/ai2-repro-dpad-stick.md`
+- **Repro**: Simulate touch drag on virtual joystick in `index.html` on mobile viewports.
+- **Expected**: Smooth movement responsiveness without sticking or locking camera view.
+- **Actual**: Rapid finger release or multi-touch pinch can occasionally leave touch movement active or fail to register release events.
 - **Confidence**: Medium
 
-### 5. `[P2]` Unused Heavy Assets and Staged Template Footprint
+### 3. [P2] BedWars Audio/Shop Dynamic Resource Path Validation
+- **Owner**: AI-2 / AI-3
+- **Where**: `blockman/bedwars.html:1`
+- **Repro**: Load `blockman/bedwars.html` and inspect console network calls when opening shop items or triggering sound effects.
+- **Expected**: All referenced audio files (`.ogg`/`.mp3`) and shop item icons exist and return 200 OK.
+- **Actual**: Some legacy fallback sound references lack explicit assets or rely on synth fallbacks, producing intermittent 404 warnings in strict environments.
+- **Confidence**: Medium
+
+### 4. [P2] GUI Asset Footprint & Bundle Monitoring
 - **Owner**: AI-5 (Assets/Perf)
-- **Where**: `blockman/blockman-go-map-template/`
-- **Repro**: Check repository folder size (`du -sh blockman/*`).
-- **Expected**: Repository assets remain lean and optimized under 100 MB without obsolete template backups.
-- **Actual**: `blockman-go-map-template` contains duplicate heavy source assets and backup builds increasing repo size unnecessarily.
+- **Where**: `blockman/gui/` (~20.6 MB)
+- **Repro**: Check total repo size and GUI assets folder contribution.
+- **Expected**: Total repo size stays safely under 100 MB.
+- **Actual**: `blockman/gui/` is ~20.6 MB (total repo ~43.5 MB), requiring ongoing monitoring to prevent bloat.
 - **Confidence**: High
 
----
-## Checks
-- `node blockman/ai2-check-assets.js` -> Asset link check executed successfully.
-- `node agents/loop.mjs --status` -> Verified round state.
+## Repro Files Created
+- `blockman/ai2-check-assets.js`
+- `blockman/ai2-repro-dpad-stick.md`
+- `blockman/ai2-repro-mobile-tap.md`
+- `blockman/ai2-repro-bedwars-shop.md`
