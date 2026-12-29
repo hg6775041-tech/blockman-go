@@ -1652,7 +1652,7 @@ function endGame(win){
   $('endSub').textContent=(win?'All three teams are out. ':'Your bed broke and you went down. ')+'Time '+mm+':'+String(ss).padStart(2,'0')+' · Beds broken '+S.bedsBroken+' · Bots defeated '+S.kills;
   Feel.sfx(win?'clear':'splash');
 }
-/* Audio fix: ensure Feel is initialized */
+/* Audio fix: ensure Feel is initialized & resume audio on any user touch/click */
 (function(){
   const F = (typeof Feel !== 'undefined') ? Feel : (typeof window !== 'undefined' && window.Feel);
   if (F && F.ctx) return;
@@ -1665,13 +1665,24 @@ function endGame(win){
       a.play().catch(e=>{}); 
     },
     unlock:()=>{
-      if (typeof window !== 'undefined' && window.AudioContext && !obj.ctx) {
-        obj.ctx = new (window.AudioContext || window.webkitAudioContext)();
+      if (typeof window !== 'undefined' && (window.AudioContext || window.webkitAudioContext) && !obj.ctx) {
+        try { obj.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){}
       }
       if (obj.ctx && obj.ctx.state === 'suspended') obj.ctx.resume();
     }
   };
-  if (typeof window !== 'undefined') window.Feel = obj;
+  if (typeof window !== 'undefined') {
+    window.Feel = obj;
+    const unlockAudio = () => {
+      obj.unlock();
+      window.removeEventListener('pointerdown', unlockAudio);
+      window.removeEventListener('touchstart', unlockAudio);
+      window.removeEventListener('keydown', unlockAudio);
+    };
+    window.addEventListener('pointerdown', unlockAudio, { passive: true });
+    window.addEventListener('touchstart', unlockAudio, { passive: true });
+    window.addEventListener('keydown', unlockAudio, { passive: true });
+  }
 })();
 
 /* ---------- World boot ---------- */
