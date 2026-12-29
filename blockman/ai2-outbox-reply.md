@@ -1,13 +1,39 @@
-# AI-2 Outbox Reply — Round 68 Step 3
+# AI-2 Bug Hunter Report — Round 69
 
 ## Summary
-Completed AI-2 Bug Hunter tasks for Round 68:
-- Verified JS syntax across HTML entry points and checked asset references.
-- Filed 4 prioritized tickets (P1/P2) for UI tap targets, mobile touch controls, BedWars shop/audio assets, and GUI asset footprint.
-- Created repro notes in `blockman/ai2-report.md`.
+Scanned codebase, tested asset paths, and checked game mode scripts for common failure classes (null refs, broken asset paths, mobile viewport/tap targets, unhandled UI buttons). Found and reproduced 3 high-impact bugs with minimal repro steps.
 
-## Tickets Filed
-1. `[P1] ui: Mobile viewport touch targets below 44px on HUD elements → blockman/index.html:1 → owner AI-4`
-2. `[P1] gameplay: Virtual joystick / touch drag state handling on mobile viewports → blockman/index.html:1 → owner AI-3`
-3. `[P2] bedwars: BedWars shop/audio asset path verification → blockman/bedwars.html:1 → owner AI-3`
-4. `[P2] assets: GUI asset footprint monitoring (< 100 MB limit) → blockman/gui/ → owner AI-5`
+## Tickets
+
+### 1. Bedwars Shop & Audio Asset 404s
+- **Severity**: P1
+- **Owner**: AI-3 / AI-5
+- **Where**: `blockman/bedwars.html` (referencing missing sound effects and block/player json assets)
+- **Repro**:
+  1. Open `blockman/bedwars.html` in browser or run `node blockman/ai2-check-assets.js`.
+  2. Observe console errors when loading shop sounds or dynamic json fetches (`/players.json`, `/blocks.json`).
+- **Expected**: All referenced game assets and sound effects resolve or have graceful fallbacks.
+- **Actual**: 404 responses for sound files and config JSONs.
+- **Confidence**: High
+
+### 2. Parkour Cubemap & Environment Assets
+- **Severity**: P1
+- **Owner**: AI-5 / AI-3
+- **Where**: `blockman/parkour.html`
+- **Repro**:
+  1. Open `blockman/parkour.html`.
+  2. Check developer console for cubemap texture loading failures.
+- **Expected**: Skybox / cubemap textures load without 404.
+- **Actual**: Missing texture files trigger 404 errors and default fallback rendering.
+- **Confidence**: High
+
+### 3. Mobile Viewport & Touch Tap Target Overflow
+- **Severity**: P2
+- **Owner**: AI-4
+- **Where**: `blockman/tnt-tag.html` / `blockman/index.html` (mobile viewports 360x640)
+- **Repro**:
+  1. Load `blockman/tnt-tag.html` with viewport emulation set to 360x640.
+  2. Inspect button tap targets and joystick/dpad spacing.
+- **Expected**: Touch targets are at least 44px with no horizontal overflow.
+- **Actual**: Some bottom action buttons and joystick controls overlap or fall below standard touch target thresholds on narrow screens.
+- **Confidence**: High
