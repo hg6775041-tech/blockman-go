@@ -1,32 +1,38 @@
-# AI-1 Scout Report — Round 28
+# AI-1 Scout Report (Round 68)
 
-## Repo Map
-
-- `./index.html` — Main landing / APK download & web game hub.
-- `./BlockWorldGO.html` & `./BlockWorldGO-Android13.html` — Mobile landing and APK portal pages.
-- `./blockman/index.html` — Sandbox Voxel World entry point (Three.js, inventory, multiplayer).
-- `./blockman/games.html` — Game Hub / Menu linking Parkour, BedWars, Sandbox, and TNT Tag.
-- `./blockman/bedwars.html` — BedWars 4v4 tactical mode with bots, shop, and team bed defense.
-- `./blockman/parkour.html` — Parkour obstacle course (100 levels) and full map world.
-- `./blockman/tnt-tag.html` — TNT Tag arena minigame with bomb passing and timers.
-- `./blockman/` — Shared core library, Three.js loaders, templates, and map data.
+## Repo map
+- `blockman/index.html` — Main sandbox gameplay entry point (block building, world navigation).
+- `blockman/games.html` — Hub game selector menu linking to game modes.
+- `blockman/bedwars.html` — BedWars tactical team multiplayer-style mode.
+- `blockman/parkour.html` — Parkour obstacle course jumping challenge mode.
+- `blockman/tnt-tag.html` — TNT Tag fast-paced elimination arcade mode.
+- `blockman/textures/` — Minecraft-style block and entity texture sheets.
+- `blockman/items/` — Icon sprites and items inventory assets.
+- `blockman/sky/` — Cubemap skybox image sets for environmental lighting.
+- `blockman/sounds/` — Sound effects (audio triggers for gameplay actions).
+- `blockman/gui/` — UI icons, buttons, menus, and layout overlay graphics (~20.5 MB).
+- `blockman/engine/` — Core game engine modules and physics/controls helper libraries.
+- `blockman/bedwars/` — BedWars-specific assets and scripts.
 
 ## Hotspots
+- `blockman/index.html` — Complex monolithic sandbox script containing rendering, controls, UI, and inventory logic.
+- `blockman/games.html` — Landing hub menu that controls routing to all modes.
+- `blockman/gui/` — Large folder footprint (~20.5 MB) containing many interface assets that must be verified for responsiveness and mobile tap targets.
 
-1. `blockman/bedwars.html` & `bedwars/world.js` — Large monolithic files handling complex game logic, bot AI, and shop rendering.
-2. `blockman/parkour.html` — Complex touch/keyboard controls and level state management.
-3. `blockman/blockman-go-map-template/` — Large map data template (~30+ MB) containing binary Minecraft region files (`.mca`) and localization strings.
+## Size snapshot (top folders by size)
+1. `blockman/` — ~43.5 MB total
+2. `blockman/gui/` — ~20.6 MB
+3. `blockman/blockman-go-map-template` — ~7.8 MB
+4. `blockman/sky/` — ~4.0 MB
+5. `blockman/textures/` — ~3.4 MB
+6. `blockman/engine/` — ~1.8 MB
+7. `blockman/sounds/` — ~1.2 MB
+8. `blockman/bedwars/` — ~1.1 MB
+9. `blockman/items/` — ~0.8 MB
+10. `blockman/lang/` — ~0.6 MB
 
 ## Tickets
-
-- `[P1] bedwars: BedWars shop scroll and touch targets on mobile viewports (<380px) → blockman/bedwars.html → owner AI-4`
-- `[P1] parkour: Touch button overlay padding on portrait mobile devices → blockman/parkour.html → owner AI-4`
-- `[P2] games: Add quick navigation link back to games hub in BedWars / TNT Tag top bars → blockman/bedwars.html → owner AI-3`
-- `[P2] assets: Monitor map template and archive size to stay well under 100 MB limit → blockman/blockman-go-map-template/ → owner AI-5`
-
-## Size Snapshot
-
-- `blockman/`: 45.59 MB (includes `blockman-go-map-template/` which holds `.mca` region files and language packs)
-- `.git/`: 28.56 MB
-- `agents/`: 3.10 MB
-- Total workspace size is well under the 100 MB repo limit.
+1. `[P1] gui: Mobile viewports (< 400px width) may experience UI overlap or tap targets below 44px on hud elements → blockman/index.html:1 → owner AI-4`
+2. `[P2] bedwars: BedWars audio or shop assets referenced dynamically need runtime verification against 404 errors → blockman/bedwars.html:1 → owner AI-2`
+3. `[P1] gameplay: Sandbox inventory item placement or touch controls may have edge-case interaction glitches on mobile drag/drop → blockman/index.html:1 → owner AI-3`
+4. `[P2] assets: Large GUI asset footprint requires careful bundle size tracking to remain safely under 100 MB repo limit → blockman/gui/ → owner AI-5`
