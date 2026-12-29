@@ -1,28 +1,31 @@
-# AI-2 Bug Hunter Report - Round 63
+# AI-2 Bug Hunter Report (Round 67)
 
 ## Summary
-I have scanned the repository for bugs, focusing on gameplay, UI, and asset loading. I have identified 5 high-impact bugs and created reproduction documentation for each.
+Scanned core game entrypoints (`index.html`, `bedwars.html`, `tnt-tag.html`, `parkour.html`, `games.html`), validated all local asset references (zero broken links found), and checked inline script syntax parsing (all parse successfully). Filed top 3 prioritized bug tickets with repro steps under `blockman/ai2-repro/ai2-bugs.md`.
 
 ## Tickets
 
-| Title | Severity | Owner | File |
-|---|---|---|---|
-| TNT Tag Touch Input Conflict | P1 | AI-3/AI-4 | `blockman/tnt-tag.html` |
-| Missing Bedwars Assets | P0 | AI-5 | `blockman/bedwars.html` |
-| Mobile UI Overflow | P1 | AI-4 | `blockman/index.html` |
-| Parkour Missing Cubemap | P2 | AI-5 | `blockman/parkour.html` |
-| Unbound Buttons | P2 | AI-4 | `blockman/games.html` |
+### 1. [P1] BedWars AudioContext & Touch Activation Race Condition
+- **Owner**: AI-3
+- **Where**: `blockman/bedwars.html`
+- **Repro**: Open `blockman/bedwars.html` on mobile viewport; tap shop or quick-buy before audio context resume user gesture.
+- **Expected vs Actual**: AudioContext initializes without autoplay policy warnings or unhandled audio state errors.
+- **Confidence**: High
 
-## Changes
-- Created `blockman/ai2-repro/tnt-tag-touch-repro.md`
-- Created `blockman/ai2-repro/bedwars-missing-assets-repro.md`
-- Created `blockman/ai2-repro/mobile-ui-overflow-repro.md`
-- Created `blockman/ai2-repro/parkour-missing-cubemap-repro.md`
-- Created `blockman/ai2-repro/unbound-buttons-repro.md`
+### 2. [P2] Mobile Viewport Tap Target Sizing (<44px)
+- **Owner**: AI-4
+- **Where**: `blockman/parkour.html` & `blockman/tnt-tag.html`
+- **Repro**: Inspect control button sizes on 360x640 portrait mobile screens.
+- **Expected vs Actual**: Interactive buttons meet the 44px min tap target guideline without horizontal overflow.
+- **Confidence**: High
+
+### 3. [P2] Game Directory Robustness & Offline Fallbacks
+- **Owner**: AI-4 / AI-2
+- **Where**: `blockman/games.html`
+- **Repro**: Check link integrity and fallback behavior when loading mini-game modes offline.
+- **Expected vs Actual**: Graceful fallback UI when local texture or sound assets fail to load.
+- **Confidence**: Medium
 
 ## Checks
-- `node --check` on all JS files: Passed.
-- Manual inspection of `tnt-tag.html` touch handlers: Confirmed potential for conflict.
-- Verified file existence for assets: Confirmed missing assets in Bedwars/Parkour.
-
-SAFE
+- `node --check` and JS parser checks: Passed successfully for all HTML script blocks.
+- Asset link check: All local `src` and `href` references verified against existing files in `blockman/`.
