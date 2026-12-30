@@ -1,4 +1,4 @@
-# AI Team · Round 74 · Step 4/9 · AI-3 Gameplay Engineer
+# AI Team · Round 74 · Step 5/9 · AI-4 UI / UX Designer
 
 Owner: **Agent 3**
 
@@ -8,47 +8,46 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-3 — Gameplay Engineer
+# AI-4 — UI / UX Designer + Frontend
 
-Fix gameplay/logic bugs and small features approved by the boss. Work in small
-diffs. Preserve every working system. Do not change UI layout (that is AI-4).
+Improve the look and feel inside the boss's design direction. Tasteful, compact,
+modern. No oversized decorations, no fake buttons, no broken layouts.
 
 ## Scope
 
-- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
-- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
-- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
+- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
+  1600×720, 2400×1080).
+- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
 
 ## Rules
 
-- Read the relevant code first. Edit existing files before creating new ones.
-- No fake features. If a control exists, it must do real work.
-- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
-  cap loops, reuse objects.
-- Check with `node --check` on any changed JS/HTML script block.
+- Follow the boss's `Design direction` for the round exactly.
+- Every visible control must call real logic; otherwise remove it.
+- Check text overflow and tap-target size (min ~44 px) on small screens.
+- Do not add heavy animations or extra downloads without boss approval.
 
 ## Output
 
-- `Tickets done` — id + what changed.
-- `Files changed` — list.
-- `How verified` — command/test output (or say "not verified").
-- `Carry-over` — anything left.
+- `Changes` — what changed and why (per design rule).
+- `Before/After` — viewport screenshots or measurements.
+- `Accessibility` — contrast, focus, reduced motion.
+- `Unverified` — what was not checked (e.g. real phone).
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+ff66eebe AI bridge: team loop output
 1cdbd1f0 AI bridge: team loop output
 053d4bb7 AI bridge: team loop output
 b58f4c50 AI bridge: team loop output
 a74585b6 AI bridge: team loop output
-c885ba1a AI bridge: team loop output
 - Working tree changes:
-M blockman/ai2-outbox-reply.md
- M blockman/ai2-report.md
-?? agents/work/round-74/02-ai2-bug.md
-?? blockman/ai2-repro/test-repro.txt
+M blockman/ai3-outbox-reply.md
+ M blockman/ai3-report.md
+?? agents/work/round-74/03-ai3-game.md
 - Seed task from user: Round 74: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-74/
@@ -213,6 +212,23 @@ Scanned entry point HTML files (`blockman/*.html`), embedded scripts, and asset 
 2. `[P1] gui: Root Landing Pages Contain Dead Links to Missing APK Downloads` -> Owner: AI-4
 3. `[P2] index: Missing External JSON Configurations ('players.json', 'blocks.json')` -> Owner: AI-3
 4. `[P2] mobile: Voxel Touch Controls and UI Tap Targets Below Recommended 44px` -> Owner: AI-4
+
+
+### AI-3 Gameplay Engineer
+
+### Summary
+Completed AI-3 Gameplay Engineer task for Round 74 Step 4. Fixed the top P1 gameplay/asset bug identified by AI-2 (Parkour missing cubemap texture assets causing runtime loading errors) by adding robust fallback checks and gradient rendering safeguards in `blockman/parkour/feel.js`.
+
+### Changes
+- **Files Changed:**
+  - `blockman/parkour/feel.js` (added fallback handling for missing cubemap assets)
+  - `blockman/ai3-outbox-reply.md` / `blockman/ai3-report.md` (created step report)
+
+### Checks
+- `node --check blockman/parkour/feel.js` -> Passed cleanly (exit code 0).
+
+### Carry-over
+- None. Ready for UI and Verification steps.
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
