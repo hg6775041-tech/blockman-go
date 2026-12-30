@@ -1,6 +1,6 @@
-# AI Team · Round 74 · Step 3/9 · AI-2 Bug Hunter
+# AI Team · Round 74 · Step 4/9 · AI-3 Gameplay Engineer
 
-Owner: **Agent 2**
+Owner: **Agent 3**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,48 +8,47 @@ Owner: **Agent 2**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-2 — Bug Hunter
+# AI-3 — Gameplay Engineer
 
-Find real bugs and prove them. Prefer a repeatable repro over a guess. Do not
-rewrite features; hand fixes to AI-3 (gameplay) or AI-4 (UI).
+Fix gameplay/logic bugs and small features approved by the boss. Work in small
+diffs. Preserve every working system. Do not change UI layout (that is AI-4).
 
-## Tasks
+## Scope
 
-1. Read AI-1's repo map and the boss's brief for scope.
-2. Scan for common failure classes:
-   - JS syntax/runtime errors (`node --check` on extracted scripts, browser
-     console errors on load).
-   - Null/undefined access, wrong variable names, off-by-one in loops.
-   - Broken asset paths (404), missing files, case mismatch.
-   - UI that lies (button with no handler, counter that never changes).
-   - State bugs: save/load, inventory count, timers, cooldowns.
-   - Mobile: touch input conflicts, viewport overflow.
-3. For each bug, write a minimal repro (steps or a small script) under
-   `agents/work/round-N/ai2-repro/`.
-4. Rank by user impact. Max 5 tickets.
+- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
+- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
+- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+
+## Rules
+
+- Read the relevant code first. Edit existing files before creating new ones.
+- No fake features. If a control exists, it must do real work.
+- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
+  cap loops, reuse objects.
+- Check with `node --check` on any changed JS/HTML script block.
 
 ## Output
 
-For each bug:
-- `Title`, `Severity` (P0–P2), `Owner` (AI-3/AI-4/AI-5)
-- `Where` — `file:line`
-- `Repro` — exact steps or command
-- `Expected` vs `Actual`
-- `Confidence` — high/medium/low
+- `Tickets done` — id + what changed.
+- `Files changed` — list.
+- `How verified` — command/test output (or say "not verified").
+- `Carry-over` — anything left.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+1cdbd1f0 AI bridge: team loop output
 053d4bb7 AI bridge: team loop output
 b58f4c50 AI bridge: team loop output
 a74585b6 AI bridge: team loop output
 c885ba1a AI bridge: team loop output
-5e09ceae AI bridge: team loop output
 - Working tree changes:
-M blockman/ai1-outbox-reply.md
-?? agents/work/round-74/01-ai1-scout.md
+M blockman/ai2-outbox-reply.md
+ M blockman/ai2-report.md
+?? agents/work/round-74/02-ai2-bug.md
+?? blockman/ai2-repro/test-repro.txt
 - Seed task from user: Round 74: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-74/
@@ -193,6 +192,27 @@ Mapped the repository structure, entry points (`blockman/*.html`), shared asset 
 2. `[P2] bedwars: BedWars shop audio or asset fallback checks needed for mobile viewport -> blockman/bedwars.html:150 -> owner AI-3`
 3. `[P2] index: Voxel touch controls padding and tap targets under 44px on compact mobile viewports -> blockman/index.html:85 -> owner AI-4`
 4. `[P1] repo: Stale/duplicate diagnostic scripts in blockman/ root folder -> blockman/ai1-check-all-links.js -> owner AI-5`
+
+
+### AI-2 Bug Hunter
+
+An AI-2 Bug Hunter step was successfully completed for Round 74.
+
+## Summary
+Scanned entry point HTML files (`blockman/*.html`), embedded scripts, and asset references (`fetch`, image cubemaps, JSON configs) for runtime and asset loading issues. Verified script syntax using Node.js `vm` and identified 4 high-impact bugs.
+
+## Changes
+- Created `blockman/ai2-report.md` and `blockman/ai2-outbox-reply.md` with detailed bug tickets, repro steps, and ownership mapping.
+
+## Checks
+- `node blockman/ai2-scan.js`: Scanned repository assets and checked for missing 404 references (cubemap textures, JSON configs).
+- `node -e "..."`: Tested JavaScript syntax validity across all embedded scripts in HTML entry points.
+
+## Tickets / Notes for Next Step
+1. `[P1] parkour: Missing Cubemap Texture Assets Causing 404 Errors on Parkour Load` -> Owner: AI-3
+2. `[P1] gui: Root Landing Pages Contain Dead Links to Missing APK Downloads` -> Owner: AI-4
+3. `[P2] index: Missing External JSON Configurations ('players.json', 'blocks.json')` -> Owner: AI-3
+4. `[P2] mobile: Voxel Touch Controls and UI Tap Targets Below Recommended 44px` -> Owner: AI-4
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
