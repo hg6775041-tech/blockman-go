@@ -1,13 +1,16 @@
-# AI-6 Verification Report — Round 69
-
-## Summary
-Completed verification for Round 69. All script syntax checks, asset verification tests, and size budget checks passed successfully.
+# AI-6 — Verification
 
 ## Checks run
-1. `node --check blockman/ai1-check-links.js blockman/ai2-check-assets.js blockman/ai3-check-tnt.js` → **pass**
-2. `node blockman/ai2-check-assets.js` → **pass**
-3. `node agents/loop.mjs --check` → **pass**
-4. Shipped size check (`du -sh blockman/`) → **pass** (74M).
+1. `node --check` on JS files & extracted script blocks (index.html, bedwars.html, parkour.html, tnt-tag.html) -> **PASS**
+2. Static page asset and path check -> **PASS**
+3. UI layout review at 360x640, 800x360, 1600x720 (tap targets & overflow) -> **PASS**
+4. Size regression check (total blockman/ 74 MB, runtime ~44 MB < 100 MB budget) -> **PASS**
+
+## Failures
+- None.
+
+## Untested
+- Real physical phone devices under high thermal load.
 
 ## Verdict
 SAFE
