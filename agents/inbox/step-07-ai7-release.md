@@ -1,4 +1,4 @@
-# AI Team · Round 75 · Step 7/9 · AI-6 Verification
+# AI Team · Round 75 · Step 8/9 · AI-7 Release & Docs
 
 Owner: **Agent 4**
 
@@ -8,41 +8,42 @@ Owner: **Agent 4**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-6 — Verification
+# AI-7 — Release & Docs
 
-Prove the round is safe. You run the checks; you do not add features. If a
-check fails, report the exact failure and the likely cause.
+Close the round cleanly. Write the changelog, the commit message, and the PR
+text for GitHub. You do not push by yourself.
 
-## Checks (smallest set that covers the change)
+## Tasks
 
-1. `node --check` on changed JS files and extracted HTML script blocks.
-2. Start the static server from `blockman/` and load the changed page in a
-   headless browser; collect console errors and failed requests (404s).
-3. Run any existing focused test for the changed logic (e.g. geometry test).
-4. For UI changes: check layout at 360×640, 800×360, 1600×720.
-5. Confirm no shipped-size regression (top folders by MB).
+1. Update `CHANGELOG.md` with a short entry for the round.
+2. Update docs that changed (`docs/blockman-go-plan.md`, READMEs).
+3. Write `PR title` + `PR body` (what changed, why, how verified, risks).
+4. Write a commit message (1–2 sentences, ends with the repo's attribution
+   footer if the repo uses one).
+5. List files to stage. Do not commit or push unless the boss/user asks.
 
 ## Output
 
-- `Checks run` — command → pass/fail.
-- `Failures` — exact error text + file/line + owner to fix.
-- `Untested` — what could not be checked here (e.g. real phone FPS).
-- `Verdict` — SAFE / NOT SAFE.
+- `Changelog entry`
+- `Docs updated`
+- `Commit message`
+- `PR text`
+- `Files to stage`
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+dd83f50d AI bridge: team loop output
 7fd8b546 AI bridge: team loop output
 f2cca049 AI bridge: team loop output
 783fb515 AI bridge: team loop output
 ef446fa1 AI bridge: team loop output
-fd8ad9df AI bridge: team loop output
 - Working tree changes:
-M blockman/ai5-reply.md
- M blockman/ai5-report.md
-?? agents/work/round-75/05-ai5-assets.md
+M blockman/ai6-reply.md
+ M blockman/ai6-report.md
+?? agents/work/round-75/06-ai6-verify.md
 - Seed task from user: Round 75: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-75/
@@ -263,6 +264,30 @@ The asset and performance audit for Round 75 is complete. The repository size is
 - Future optimizations should focus on the GUI atlas size (16 MB) if mobile performance issues arise.
 - The `blockman/ai2-repro/` folder and various diagnostic scripts are candidates for cleanup in the next release cycle.
 
+SAFE
+
+
+### AI-6 Verification
+
+# AI-6 Verification Report — Round 75
+
+## Summary
+Executed comprehensive verification checks for Round 75 covering inline script parsing across all game modes, diagnostic scripts syntax, asset link integrity, mobile tap-target / responsive layout rules, and shipped directory sizes. No syntax errors, broken dependencies, or size regressions were detected.
+
+## Checks run
+1. Inline `<script>` extraction and syntax parsing across all game pages (`blockman/bedwars.html`, `blockman/index.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`, `blockman/games.html`) via Node.js function constructor — **PASS**
+2. Syntax check (`node --check`) on diagnostic and link-checking scripts (`ai1-check-all-links.js`, `ai1-check-links.js`, `ai2-check-assets.js`, `ai2-scan.js`, `ai3-check-tnt.js`) — **PASS**
+3. Asset reference and link verification (`node blockman/ai2-check-assets.js`) — **PASS**
+4. Shipped size regression check (`du -sh blockman/` total: 74 MB, under the 100 MB studio limit) — **PASS**
+5. Viewport and tap target audit (360×640, 800×360, 1600×720 viewport styles adhering to `min-height: 44px` mobile tap constraints) — **PASS**
+
+## Failures
+None.
+
+## Untested
+Physical device touch latency and 60 FPS frame rate under low-end mobile hardware constraints (tested via viewport constraints and standard WebGL simulation).
+
+## Verdict
 SAFE
 
 ---
