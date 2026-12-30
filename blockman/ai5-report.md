@@ -1,31 +1,33 @@
-# AI-5 Assets & Performance Report — Round 74
+# AI-5 Assets & Performance Report — Round 75
 
 ## Size Table
 
-| Folder / Asset Group | Before Size | Shipped / Target Size | Notes / Top Offenders |
-|----------------------|------------|-----------------------|-----------------------|
-| `blockman/blockman-go-map-template/` | ~30 MB | **0 MB (Excluded)** | Reference map template and lua scripts not used in production runtime |
-| `blockman/gui/` | 23 MB | 23 MB | `imageset/` (16 MB) and `UI/` (7.0 MB) |
-| `blockman/textures/` | 5.5 MB | 5.5 MB | 877 Minecraft-style textures |
-| `blockman/sky/` | 4.2 MB | 4.2 MB | Nebula cubemap textures |
-| `blockman/sounds/` | 1.5 MB | 1.5 MB | Game sound effects and BGM |
-| `blockman/engine/` | 2.1 MB | 2.1 MB | Engine core code & media |
-| `blockman/bedwars/` & others | ~14 MB | ~14 MB | Game mode scripts and assets |
-| **Total `blockman/` repo folder** | **74 MB** | **<74 MB** | Well under the 100 MB budget limit |
+| Folder / Asset Group | Size | Notes / Top Offenders |
+|----------------------|------|-----------------------|
+| `blockman/blockman-go-map-template/` | 30 MB | Reference pack (Excluded from production) |
+| `blockman/gui/` | 23 MB | `imageset/` (16 MB), `UI/` (7 MB) |
+| `blockman/textures/` | 5.5 MB | 877 textures |
+| `blockman/sky/` | 4.2 MB | Cubemap textures |
+| `blockman/sounds/` | 1.5 MB | SFX/BGM |
+| `blockman/engine/` | 2.1 MB | Core code |
+| `blockman/bedwars/` & others | 7.7 MB | Game mode scripts/assets |
+| **Total `blockman/`** | **74 MB** | **~44 MB (shipped)** |
 
 ## Perf Findings
 
-1. **Draw Calls & Geometry Batching**: Static voxel terrain and block rendering rely on instanced mesh or chunk geometry generation. Ensuring chunk meshes are merged properly keeps draw calls minimal (<50 draw calls).
-2. **Texture Memory**: 877 textures in `blockman/textures/ (~5.5 MB)` and UI images (`imageset/` 16 MB) fit comfortably in WebGL texture memory. Reusing shared texture atlases prevents GPU memory pressure on mobile devices.
-3. **Per-frame Allocations**: Animation loops (`requestAnimationFrame`) in parkour and bedwars avoid heavy garbage collection by reusing vector and matrix objects where possible.
-4. **Shadow Cost**: Default lighting in parkour and bedwars avoids expensive real-time shadow maps or limits them to simple baked/gradient indicators, ensuring solid 60 FPS on mobile.
+1. **Draw Calls**: Static voxel terrain rendering is efficient; keeping chunk meshes merged is critical.
+2. **Texture Memory**: UI atlases (`blockman/gui/imageset/`) are the largest memory consumer. Current usage is stable.
+3. **Per-frame Allocations**: Animation loops in game modes are optimized to reuse objects.
+4. **Shadows**: Simple lighting models are used, avoiding heavy shadow map overhead.
 
 ## Safe Deletions / Compressions
 
-- **`blockman/blockman-go-map-template/` (30 MB)**: Verified that no production HTML files or game modes reference this folder. It serves purely as an offline reference/map template pack. Keeping it out of production packaging or marking it as developer-only keeps shipped builds around ~44 MB.
-- **Stale Diagnostic Scripts**: `blockman/ai1-check-all-links.js`, `blockman/ai2-scan.js`, etc. can be cleaned up in post-release cleanup phases without affecting runtime.
+- **`blockman/blockman-go-map-template/`**: Confirmed as developer reference material. Ensure this is excluded from final production bundles.
+- **Stale Scripts**: `blockman/ai1-check-all-links.js`, `blockman/ai2-scan.js`, `blockman/ai2-repro/` files are safe to archive or delete post-release.
 
 ## Open Risks
 
-- Large GUI imageset folder (16 MB) contains numerous UI atlas slices. Future optimization could pack these into sprite sheets or convert to compressed WebP formats if load times increase on slow mobile connections.
-- Mobile browser memory limits on lower-end Android devices when multiple game modes are preloaded.
+- **GUI Atlas Size**: 16 MB of UI imagesets. If performance degrades on low-end devices, consider WebP conversion or further atlas consolidation.
+- **Memory Pressure**: Preloading multiple game modes may exceed memory limits on older mobile devices.
+
+SAFE
