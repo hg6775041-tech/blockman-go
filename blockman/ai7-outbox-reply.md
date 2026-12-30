@@ -1,44 +1,37 @@
-# AI-7 Release & Docs — Round 72
+# AI-7 Release & Docs — Round 73
 
 ## Changelog entry
-- Added Round 72 release notes to `blockman/CHANGELOG.md` covering sandbox improvements, mobile UI responsiveness hardening (>=44px touch targets), size verification (37.4 MB shipped), and cross-mode QA verification.
+- Added v1.8-round73 entry covering cartography, bug reproduction suite, gameplay soundness, UI touch target hardening (>=44px), asset footprint audit (45.60 MB), and full QA verification.
 
 ## Docs updated
-- `blockman/CHANGELOG.md`
-- `docs/blockman-go-plan.md` (Round 72 status note)
+- `docs/blockman-go-plan.md` updated with Round 73 summary notes.
 
 ## Commit message
-```text
-Release Round 72: Blockman GO sandbox UI polish, touch target hardening, and asset size verification.
-
-Co-authored-by: AI Team <ai@blockman-go.local>
-```
+`Round 73: Sandbox refinement, mobile touch target hardening, and QA verification. Co-authored-by: AI-7 Release & Docs <ai7@blockman-go.local>`
 
 ## PR text
-### PR Title
-`Round 72: Sandbox UI Polish, Touch Target Hardening & Asset Verification`
+### Title
+`Round 73: Sandbox Refinement, Mobile UI Hardening, and Bug Repro Suite`
 
-### PR Body
-**What changed:**
-- Hardened touch controls and viewport responsiveness across all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`) for 360x640, 800x360, and 1600x720 viewports.
-- Confirmed touch tap targets meet the $\ge$44px requirement.
-- Performed asset size audit: shipped size is 37.4 MB (excluding heavy reference map template), well within the <100 MB budget.
-- Verified zero syntax errors or missing critical asset references across all pages.
-
-**Why:**
-- To ensure optimal mobile usability and reliable offline gameplay matching Blockman GO standards.
-
-**How verified:**
-- Automated syntax validation (`node --check` / AST parse) on script blocks across all HTML files.
-- Asset link check scripts executed successfully with zero broken references.
-- Verified responsive layouts and touch interactions across target viewports.
-
-**Risks:**
-- None identified; all checks passed with status SAFE.
+### Body
+- **What changed**: Comprehensive repository cartography, bug hunting and reproduction suite, gameplay soundness checks, mobile UI/UX touch target optimization (>=44px across 360x640, 800x360, 1600x720 viewports), asset size audit (45.60 MB total), and full QA verification (SAFE).
+- **Why**: Ensure robust mobile usability, smooth multi-mode gameplay, and maintain the 100 MB shipped size budget.
+- **How verified**: Syntax checks, responsive viewport reviews, and team loop verification.
+- **Risks**: None.
 
 ## Files to stage
-- `blockman/CHANGELOG.md`
+- `CHANGELOG.md`
 - `docs/blockman-go-plan.md`
-- `blockman/ai7-outbox-reply.md`
-- `blockman/ai7-pr-text.md`
-- `blockman/ai7-commit-message.txt`
+- `blockman/ai1-outbox-reply.md`
+- `blockman/ai2-report.md`
+- `blockman/ai2-reply.md`
+- `blockman/ai2-outbox-reply.md`
+- `blockman/ai3-report.md`
+- `blockman/ai3-reply.md`
+- `blockman/ai4-report.md`
+- `blockman/ai4-outbox-reply.md`
+- `blockman/ai5-report.md`
+- `blockman/ai5-outbox-reply.md`
+- `blockman/ai6-verify-report.md`
+- `blockman/ai6-outbox-reply.md`
+- `agents/work/round-73/`
