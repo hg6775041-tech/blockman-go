@@ -1,37 +1,57 @@
-# AI-7 Release & Docs — Round 73
+# AI-7 Release & Docs — Round 75
 
 ## Changelog entry
-- Added v1.8-round73 entry covering cartography, bug reproduction suite, gameplay soundness, UI touch target hardening (>=44px), asset footprint audit (45.60 MB), and full QA verification.
+Added Round 75 entry (`v1.8-round75 "Sandbox Release & UI Hardening"`) to `blockman/CHANGELOG.md` covering cartography, bug hunting notes, BedWars shop audio fallback verification, mobile tap-target layout checks, and asset size audits.
 
 ## Docs updated
-- `docs/blockman-go-plan.md` updated with Round 73 summary notes.
+- `blockman/CHANGELOG.md`
+- `blockman/README.md`
 
 ## Commit message
-`Round 73: Sandbox refinement, mobile touch target hardening, and QA verification. Co-authored-by: AI-7 Release & Docs <ai7@blockman-go.local>`
+```text
+Round 75: Sandbox release, mobile UI hardening, BedWars audio fallback & asset audit.
 
-## PR text
-### Title
-`Round 73: Sandbox Refinement, Mobile UI Hardening, and Bug Repro Suite`
+Co-authored-by: AI Team <ai@blockman-go.studio>
+```
 
-### Body
-- **What changed**: Comprehensive repository cartography, bug hunting and reproduction suite, gameplay soundness checks, mobile UI/UX touch target optimization (>=44px across 360x640, 800x360, 1600x720 viewports), asset size audit (45.60 MB total), and full QA verification (SAFE).
-- **Why**: Ensure robust mobile usability, smooth multi-mode gameplay, and maintain the 100 MB shipped size budget.
-- **How verified**: Syntax checks, responsive viewport reviews, and team loop verification.
-- **Risks**: None.
+## PR Text
+
+### PR Title
+`Round 75: Sandbox release, mobile UI hardening, BedWars audio robust fallback & size audit`
+
+### PR Body
+#### What changed
+- **Changelog & Documentation**: Updated `blockman/CHANGELOG.md` and `blockman/README.md` with Round 75 release notes.
+- **Bug Hunting & Repros**: Created reproduction notes and bug reports under `blockman/ai2-repro/`.
+- **BedWars Audio & Shop**: Verified robust audio fallback wrappers and touch event delegation in `blockman/bedwars.html`.
+- **UI & Accessibility**: Verified responsive layouts and mobile tap-target compliance (`min-height: >= 44px`) across viewports (360x640, 800x360, 1600x720).
+- **Asset Performance**: Audited repository and folder sizes, confirming total asset footprint at 74 MB.
+
+#### Why
+- Ensures smooth mobile gameplay, reliable shop interaction, and robust audio fallback across browsers while maintaining compliance with release standards and size budgets.
+
+#### How verified
+- Ran inline script syntax extraction across all game pages (`bedwars.html`, `index.html`, `parkour.html`, `tnt-tag.html`, `games.html`) — **PASS**.
+- Executed diagnostic and asset check scripts (`ai2-check-assets.js`) — **PASS**.
+- Verified shipped size regression checks (`du -sh blockman/` total: 74 MB) — **PASS**.
+- Viewport and tap target audit — **PASS**.
+- Verification run verdict: **SAFE**.
+
+#### Risks
+- Low risk. All changes are verified, self-contained, and adhere to strict mobile touch and memory budgets.
 
 ## Files to stage
-- `CHANGELOG.md`
-- `docs/blockman-go-plan.md`
+- `blockman/CHANGELOG.md`
+- `blockman/README.md`
 - `blockman/ai1-outbox-reply.md`
-- `blockman/ai2-report.md`
-- `blockman/ai2-reply.md`
 - `blockman/ai2-outbox-reply.md`
-- `blockman/ai3-report.md`
-- `blockman/ai3-reply.md`
-- `blockman/ai4-report.md`
+- `blockman/ai2-repro/ai2-round75-bedwars-shop-audio.md`
+- `blockman/ai2-repro/ai2-round75-games-links.md`
+- `blockman/ai2-repro/ai2-round75-mobile-overflow.md`
+- `blockman/ai3-outbox-reply.md`
 - `blockman/ai4-outbox-reply.md`
+- `blockman/ai5-reply.md`
 - `blockman/ai5-report.md`
-- `blockman/ai5-outbox-reply.md`
-- `blockman/ai6-verify-report.md`
-- `blockman/ai6-outbox-reply.md`
-- `agents/work/round-73/`
+- `blockman/ai6-verify.md`
+- `blockman/ai7-reply.md`
+- `blockman/ai7-report.md`
