@@ -1,3 +1,3 @@
-# AI-5 Reply — Round 68
+# AI-5 Reply
 
-Completed AI-5 Assets & Performance audit. Shipped size is 74 MB (under 100 MB budget). Detailed report written to `blockman/ai5-report.md`.
+Shipped size verified at 37.4 MB (well under 100 MB budget). Full report generated at `blockman/ai5-report.md`.
