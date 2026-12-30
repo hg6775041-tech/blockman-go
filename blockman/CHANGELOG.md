@@ -1,5 +1,17 @@
 # blockman/CHANGELOG.md
 
+## v1.8-round75 "Sandbox Release & UI Hardening"
+
+Round 75 focused on repository cartography, bug hunting and reproduction guides, BedWars audio and shop fallback hardening, mobile UI and tap-target verification, asset footprint audit (74 MB total), and rigorous QA verification across all game modes.
+
+### Added
+- Created round 75 verification reports, bug hunter reproduction notes (`blockman/ai2-repro/`), UI audit summaries, and asset performance notes under `blockman/`.
+
+### Changed
+- `blockman/bedwars.html` — Inspected and verified robust audio fallback wrappers and touch/click event handlers for shop purchases.
+- Responsive mobile layout (`bedwars.html`, `parkour.html`, `index.html`, `games.html`) — Verified viewport overflow handling and touch tap target sizes (>=44px) across 360x640, 800x360, and 1600x720 viewports.
+- Performance — Verified asset footprint (74 MB total), well under the 100 MB budget.
+
 ## v1.8-round74 "Parkour Asset Fallback & Mobile Hardening"
 
 Round 74 focused on fixing parkour cubemap asset loading errors, mobile UI hardening, asset size verification, and comprehensive game mode QA.
