@@ -1,38 +1,33 @@
-# Bug Hunter Report — Round 72
+# AI-2 Bug Hunter Report - Round 77
 
-AI-2 Bug Hunter scanned pages (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`), executed asset checks, and tested scripts for syntax and runtime soundness.
+## Summary
+Identified three critical issues: missing JSON data files in `index.html`, missing APK files referenced in legacy HTML files, and missing cubemap assets.
 
 ## Tickets
 
-### 1. Missing Cubemap Assets in Parkour Mode
-- **Severity**: P1
-- **Owner**: AI-5 (Assets) / AI-3 (Gameplay)
-- **Where**: `blockman/parkour.html`
-- **Repro**: Open `blockman/parkour.html` in browser or inspect asset references; references are made to `cubemap_0.png` through `cubemap_5.png` which are missing from `blockman/`.
-- **Expected**: Skybox textures load successfully when playing parkour.
-- **Actual**: 404 Not Found errors for `cubemap_0.png` to `cubemap_5.png`.
+### 1. [P0] Assets: Missing JSON data files
+- **Where**: `blockman/index.html:2540,2557`
+- **Repro**: `node blockman/ai2-scan.js` (shows 404 for `/players.json` and `/blocks.json`)
+- **Expected**: JSON files should exist or the fetch logic should handle missing files gracefully.
+- **Actual**: 404 errors in console, multiplayer features fail.
 - **Confidence**: High
 
-### 2. Unhandled Buttons in Parkour and TNT Tag Settings
-- **Severity**: P2
-- **Owner**: AI-4 (UI)
-- **Where**: `blockman/parkour.html`, `blockman/tnt-tag.html`
-- **Repro**: Inspect settings / controls panels where several small buttons (e.g. "Small", "Medium", "Large", "Left", "Right", "1st") have no `onclick` handlers or distinct identifiers.
-- **Expected**: All settings buttons execute their intended preference adjustments.
-- **Actual**: Some control layout/sensitivity buttons are inert stubs.
+### 2. [P2] Links: Broken APK download links
+- **Where**: `BlockWorldGO.html:28,29`, `BlockWorldGO-Android13.html:30`
+- **Repro**: Check `download/` directory existence.
+- **Expected**: APK files should be available or links removed.
+- **Actual**: 404 on download.
 - **Confidence**: High
 
-### 3. Missing Android APK Release Stub
-- **Severity**: P2
-- **Owner**: AI-4 (UI) / AI-7 (Release)
-- **Where**: `BlockWorldGO-Android13.html` / `BlockWorldGO.html`
-- **Repro**: Check links pointing to `.apk` downloads in release pages.
-- **Expected**: Valid APK link or clear web-only disclaimer.
-- **Actual**: References non-existent android build artifact.
-- **Confidence**: Medium
+### 3. [P1] Assets: Missing cubemap assets
+- **Where**: `blockman/ai2-gen-repros.js`
+- **Repro**: `ls blockman/cubemap_*.png`
+- **Expected**: Cubemap textures should be present for skybox rendering.
+- **Actual**: Files missing.
+- **Confidence**: High
 
 ## Checks
-- `node --check` and syntax validation via vm Script: All HTML script tags parsed with 0 syntax errors.
-- Asset verification scripts: verified missing cubemaps in parkour mode.
+- `node blockman/ai2-scan.js` confirmed 404s for JSON files.
+- `ls` confirmed missing APK and cubemap files.
 
 SAFE
