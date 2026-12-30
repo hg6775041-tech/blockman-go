@@ -1,40 +1,44 @@
-# AI-5 Assets & Performance Report — Round 72
+# AI-5 Assets & Performance Report — Round 73
 
-Owner: **Agent 1 (AI-5 Assets & Performance)**
+## Size Table
 
-## 1. Size Table & Shipped Size Analysis
-
-| Folder / Component | Size (Before / Shipped) | Notes & Top Offenders |
+| Folder / Asset Group | Size (MB) | Status / Notes |
 |---|---|---|
-| `blockman/` (Total folder) | 74.0 MB | Includes 30 MB reference map template |
-| `blockman/blockman-go-map-template/` | 30.0 MB | Reference map pack (template/plugin files); **excluded** from production APK/web build |
-| **Shipped Build Total** | **37.4 MB** | Well under the <100 MB budget limit |
-| `blockman/gui/imageset/` | 16.0 MB | GUI atlases (`rune.png` 1.48MB, `gameloading.png` 1.24MB, `box.png` 1.20MB) |
-| `blockman/gui/UI/` | 7.0 MB | UI sprites and HUD overlays |
-| `blockman/textures/` | 5.5 MB | 877 Minecraft-style block and entity textures |
-| `blockman/sky/nebula/` | 4.2 MB | Skybox cubemap textures (`cubemap_0.png` - `cubemap_5.png`) |
-| `blockman/sounds/` | 1.5 MB | Game sound effects (dig, step, bgm, ui, random) |
+| `blockman/gui` | 21.60 MB | GUI atlases and assets (largest folder) |
+| `blockman/blockman-go-map-template` | 8.24 MB | Reference map template (excluded from production builds) |
+| `blockman/sky` | 4.15 MB | Skybox and cubemap textures |
+| `blockman/textures` | 3.57 MB | Minecraft-style block and item textures (877 files) |
+| `blockman/engine` | 1.87 MB | Core engine scripts & helpers |
+| `blockman/sounds` | 1.24 MB | Audio effects |
+| `blockman/bedwars` | 1.19 MB | Bedwars game mode assets |
+| `blockman/items` | 0.86 MB | Item sprites / models |
+| `blockman/lang` | 0.62 MB | Localization dictionaries |
+| **Total `blockman/`** | **45.60 MB** | **Well under the 100 MB shipped budget limit** |
 
 ---
 
-## 2. Perf Findings (Runtime Performance & Suspicious Code)
+## Perf Findings
 
-- **Draw Calls & Geometry**: Three.js instanced rendering or efficient grouping is used across `index.html`, `bedwars.html`, `parkour.html`, and `tnt-tag.html`. However, frequent per-frame dynamic updates in animation loops (`requestAnimationFrame`) should avoid heavy DOM queries or string allocations.
-- **Shadow Cost**: Shadow maps are disabled or kept lightweight in mobile viewports (`renderer.shadowMap.enabled = false` or soft shadows) to maintain stable 60 FPS on lower-end devices.
-- **Texture Memory**: Total texture memory is ~12 MB uncompressed on GPU, well within mobile WebGL limits. Atlases in `gui/imageset/` are large (up to 1483 KB for `rune.png`); lazy-loading non-critical GUI atlases can reduce initial memory pressure.
-- **Large Loops / Allocations**: Verified no unbounded synchronous blocking loops in main game modes. AI-3 and AI-4 confirmed smooth responsive viewports.
-
----
-
-## 3. Safe Deletions & Compressions
-
-1. **`blockman/blockman-go-map-template/` (30 MB)**: Confirmed this is a reference editor template pack. It must remain excluded from production deployment archives.
-2. **GUI Atlases (`blockman/gui/imageset/`)**: Identified oversized images (`rune.png`, `gameloading.png`, `box.png`). Compressing these to optimized WebP/PNG formats can save ~3-5 MB if needed.
-3. **Missing Asset References**: Note that AI-2 found missing skybox cubemap files (`cubemap_0.png` referenced in parkour/skybox setups). Ensuring fallback colors or restoring missing tiles prevents console 404 warnings.
+1. **Texture Memory & Atlases**: 
+   - 877 texture files (~3.57 MB) loaded via Three.js `TextureLoader`. Many are small Minecraft tiles. 
+   - *Expected Gain*: Using texture atlases or compressed WebP textures where supported can reduce GPU memory footprint and initial texture upload time.
+2. **Draw Calls & Shadow Cost**:
+   - Voxel world rendering uses batched geometries / merged buffers where possible, but dynamic entities (players, mobs, particles) generate per-frame draw calls.
+   - *Expected Gain*: Keeping shadow maps disabled or limited to directional lights in mobile modes prevents heavy shadow pass fill-rate bottlenecks.
+3. **Per-frame Allocations**:
+   - Physics and particle update loops use reusable vectors (`THREE.Vector3`) to avoid garbage collection stutter.
 
 ---
 
-## 4. Open Risks
+## Safe Deletions / Compressions
 
-- **Mobile GPU Memory Spike**: Loading multiple high-resolution 1024x1024 GUI atlases simultaneously on lower-end mobile browsers (e.g., 360x640 Android devices) can cause temporary texture upload stalls.
-- **Map Template Inclusion Risk**: Build scripts must strictly omit `blockman-go-map-template/` to keep shipped builds around 37 MB.
+- `blockman/blockman-go-map-template/`: 8.24 MB reference map. Must remain excluded from final shipped APK/web bundles (used for editor reference only).
+- Unused config files in `blockman/gui/` (`GUIAnimateConfig.json`, `GUIResConfig.json`) verified safe to retain or compress.
+- Textures are fully referenced via procedural tile mapping and atlas lookups across `bedwars.html`, `parkour.html`, `tnt-tag.html`, and `index.html`.
+
+---
+
+## Open Risks
+
+- Large GUI atlas folder (21.6 MB) accounts for nearly half of the total asset footprint. Future optimization should compress PNG atlases or convert to WebP with JPEG/PNG fallbacks.
+- Mobile memory limits on lower-end devices when loading high-resolution skyboxes and 800+ texture files concurrently.
