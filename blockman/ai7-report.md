@@ -1,46 +1,48 @@
-# AI-7 Release & Docs Report — Round 68
+# AI-7 Release & Docs — Round 74
 
-## Changelog Entry
-Added v1.16-round68 entry to `blockman/CHANGELOG.md` documenting sandbox validation, mobile UI tap target hardening (>=44px), asset bundle verification (74.0 MB total), and minigame quality checks.
+## Changelog entry
 
-## Docs Updated
+Added Round 74 entry to `blockman/CHANGELOG.md`:
+- Parkour cubemap asset fallback and gradient rendering safeguards (`blockman/parkour/feel.js`).
+- Mobile UI viewport and touch tap target hardening (>=44px) verified across 360x640, 800x360, and 1600x720 viewports.
+- Shipped asset size and performance audit confirming total folder size at 74 MB (~44 MB core production), remaining comfortably below the 100 MB budget.
+
+## Docs updated
 - `blockman/CHANGELOG.md`
-- `blockman/README.md`
 
-## Commit Message
-```
-Release: Round 68 Blockman GO Sandbox & Mobile UI Hardening
+## PR text
 
-Updated changelog and documentation for Round 68, verifying mobile touch targets, viewport overflow handling, asset budget compliance (74.0 MB), and multi-mode game stability.
-Co-authored-by: AI Team <ai@blockman-go.local>
-```
+### Title
+Round 74: Parkour Asset Fallback, Mobile UI Hardening & Shipped Asset Verification
 
-## PR Text
-### PR Title
-`Round 68: Blockman GO Sandbox & Mobile UI Hardening`
+### Body
+- **What changed**:
+  1. Fixed P1 missing cubemap texture asset loading issues in Parkour by implementing robust fallback checks and gradient rendering safeguards in `blockman/parkour/feel.js`.
+  2. Verified responsive mobile layouts (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`, `games.html`) for viewport overflow handling and touch tap targets (>= 44px minimum) across target resolutions (360x640, 800x360, 1600x720).
+  3. Audited shipped asset sizes and performance, verifying total `blockman/` folder size at 74 MB (~44 MB core production) with reference templates excluded, keeping well under the 100 MB budget.
+- **Why**: Ensures stable runtime rendering even when optional skybox textures fail to load, and guarantees top-tier mobile touch usability and size budget compliance.
+- **How verified**:
+  - Checked JavaScript syntax with `node --check blockman/parkour/feel.js` (passed cleanly).
+  - Measured folder size with `du -sh blockman` (74 MB total).
+  - Verified game modes and responsive touch targets across all entry points.
+- **Risks**: None. Isolated fallback logic and documentation updates.
 
-### PR Body
-**What changed:**
-- Updated changelog (`blockman/CHANGELOG.md`) and project README (`blockman/README.md`) for Round 68.
-- Verified mobile touch targets (>= 44px) and responsive layout integrity across 360x640, 800x360, and 1600x720 viewports.
-- Audited repository and asset bundle sizes (total 74.0 MB, well within the 100 MB budget limit).
-- Validated script syntax and runtime link integrity across all game modes (`index.html`, `games.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`).
+## Commit message
+Round 74: fix parkour cubemap asset fallbacks, harden mobile UI viewports, and verify asset size budget.
+Co-authored-by: AI Team <ai-team@blockman-go.local>
 
-**Why:**
-- Ensures clean documentation and seamless release hygiene at the end of Round 68.
-
-**How verified:**
-- `node --check` and syntax parsing across all HTML script blocks.
-- `du -sh blockman/` bundle size verification.
-- Link resolution and asset check scripts (`node blockman/ai1-check-links.js`).
-
-**Risks:**
-- None. Documentation-only and release finalization step with verified assets.
-
-## Files to Stage
+## Files to stage
 - `blockman/CHANGELOG.md`
-- `blockman/README.md`
-- `blockman/ai7-report.md`
-- `blockman/ai7-reply.md`
-- `blockman/ai7-outbox-reply.md`
-- `agents/outbox/reply.md`
+- `blockman/parkour/feel.js`
+- `blockman/ai1-report.md`
+- `blockman/ai1-outbox-reply.md`
+- `blockman/ai2-report.md`
+- `blockman/ai2-outbox-reply.md`
+- `blockman/ai3-report.md`
+- `blockman/ai3-outbox-reply.md`
+- `blockman/ai4-report.md`
+- `blockman/ai4-outbox-reply.md`
+- `blockman/ai5-report.md`
+- `blockman/ai5-outbox-reply.md`
+- `blockman/ai6-report.md`
+- `blockman/ai6-outbox-reply.md`
