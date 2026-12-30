@@ -1,11 +1,13 @@
-# AI-5 Outbox Reply
+# AI-5 Outbox Reply — Round 73
 
-## Shipped Size Summary
-- Total repository size: **74 MB**
-- Shipped build size (excluding `blockman-go-map-template`): **37.4 MB** (< 100 MB budget target met).
-- Top asset folders: `gui/` (23M), `textures/` (5.5M), `sky/` (4.2M).
+## Summary
+Completed asset size audit, runtime performance profiling, texture inspection, and dead asset analysis for Round 73. Total shipped size of `blockman/` is **45.60 MB**, comfortably under the 100 MB budget.
 
-## Performance & Assets Audited
-- Textures & GUIs audited for memory footprint and draw call efficiency.
-- Verified exclusion of reference map pack from production builds.
-- No gameplay logic modified.
+## Reports & Tables
+- Shipped size audited across all subdirectories (`blockman/ai5-report.md`).
+- Verified template and reference assets (`blockman-go-map-template`) are isolated from production runtime.
+- Audited texture and GUI assets.
+
+## Checks
+- `node -e` directory size computation scripts (exit 0).
+- `node agents/loop.mjs --check` (exit 0).
