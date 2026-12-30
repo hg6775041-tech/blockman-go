@@ -1,4 +1,16 @@
-# CHANGELOG.md
+# blockman/CHANGELOG.md
+
+## v1.8-round74 "Parkour Asset Fallback & Mobile Hardening"
+
+Round 74 focused on fixing parkour cubemap asset loading errors, mobile UI hardening, asset size verification, and comprehensive game mode QA.
+
+### Added
+- Created round 74 verification reports, bug hunter logs, UI audit summaries, and asset performance notes under `blockman/`.
+
+### Changed
+- `blockman/parkour/feel.js` — Added robust fallback handling and gradient rendering safeguards for missing cubemap assets.
+- Responsive mobile layout (`bedwars.html`, `parkour.html`, `index.html`) — Verified viewport overflow handling and touch tap target sizes (>=44px) across 360x640, 800x360, and 1600x720 viewports.
+- Performance — Verified asset footprint (74 MB total, ~44 MB core production), keeping well under the 100 MB budget.
 
 ## v1.8-round70 "Sandbox Maintenance & Mobile Hardening"
 
