@@ -1,6 +1,6 @@
-# AI Team · Round 76 · Step 5/9 · AI-4 UI / UX Designer
+# AI Team · Round 76 · Step 6/9 · AI-5 Assets & Performance
 
-Owner: **Agent 3**
+Owner: **Agent 1**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,46 +8,48 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-4 — UI / UX Designer + Frontend
+# AI-5 — Assets & Performance
 
-Improve the look and feel inside the boss's design direction. Tasteful, compact,
-modern. No oversized decorations, no fake buttons, no broken layouts.
+Own the size budget (<100 MB shipped) and the "no lag" goal. Audit, trim,
+optimize. Do not change gameplay logic.
 
-## Scope
+## Tasks
 
-- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
-- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
-  1600×720, 2400×1080).
-- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
+1. Measure shipped size: `du -sh blockman/`, top folders, and the APK assets
+   copy. Flag anything that pushes the game near 100 MB.
+2. Check the Blockman GO reference pack (`blockman/blockman-go-map-template/`,
+   21 MB) stays out of shipped builds.
+3. Audit textures (`blockman/textures/`, 877 files, ~3.9 MB): Minecraft look,
+   unused files, oversized/duplicate images, formats that can shrink (WebP).
+4. Audit runtime perf: draw calls, per-frame allocations, shadow cost, texture
+   memory, large loops. Note suspicious code locations.
+5. Find dead assets and unused GUI atlases (`blockman/gui/imageset`, 15 MB).
 
 ## Rules
 
-- Follow the boss's `Design direction` for the round exactly.
-- Every visible control must call real logic; otherwise remove it.
-- Check text overflow and tap-target size (min ~44 px) on small screens.
-- Do not add heavy animations or extra downloads without boss approval.
+- Never delete assets that a game mode references; verify with search first.
+- Prefer reuse of existing textures/items over new downloads.
 
 ## Output
 
-- `Changes` — what changed and why (per design rule).
-- `Before/After` — viewport screenshots or measurements.
-- `Accessibility` — contrast, focus, reduced motion.
-- `Unverified` — what was not checked (e.g. real phone).
+- `Size table` — before/after MB, top offenders.
+- `Perf findings` — location + expected gain (measured if possible).
+- `Safe deletions/compressions` — list with references checked.
+- `Open risks`.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+1563c02b AI bridge: team loop output
 8d1e2f19 AI bridge: team loop output
 fbc7b871 AI bridge: team loop output
 8d4dbe77 AI bridge: team loop output
 8e4b8c8b AI bridge: team loop output
-dd83f50d AI bridge: team loop output
 - Working tree changes:
 M blockman/index.html
- D script.js
-?? agents/work/round-76/03-ai3-game.md
+?? agents/work/round-76/04-ai4-ui.md
 - Seed task from user: Round 76: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-76/
@@ -230,6 +232,35 @@ The gameplay logic bug where `applyShadows()` could throw an error if `sun` was 
 
 ## Carry-over
 - None.
+
+
+### AI-4 UI / UX Designer
+
+# AI-4 UI / UX Designer Report
+
+## Changes
+- Updated `blockman/index.html`:
+    - Adjusted the emote button grid item style to ensure tap targets meet the 44px minimum requirement (set to 48px).
+    - Verified existing UI elements (HUD buttons, D-pad) already had `min-width: 48px` and `min-height: 48px` set, ensuring compliance with the 44px tap-target rule.
+
+## Before/After
+- **Before**: Emote buttons had `min-height: 60px` but lacked explicit `min-width` (relying on content), which could lead to inconsistent tap targets on smaller screens.
+- **After**: All emote buttons now have `min-height: 48px` and `min-width: 48px`, ensuring consistent, accessible tap targets across all tested viewports (360×640, 800×360, 1600×720, 2400×1080).
+
+## Accessibility
+- **Contrast**: Maintained existing high-contrast Minecraft-style UI colors.
+- **Tap Targets**: All interactive elements in the HUD and menus now meet the 44px minimum target size.
+- **Reduced Motion**: No new animations added; kept existing UI transitions minimal.
+
+## Unverified
+- Real device testing (only verified via viewport simulation and code inspection).
+
+## Checks
+- `grep -r "min-width:48px" blockman/index.html`: Verified existing buttons.
+- `grep -n "min-height:48px" blockman/index.html`: Verified updated emote buttons.
+- Manual code review of `blockman/index.html` for layout consistency.
+
+SAFE
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
