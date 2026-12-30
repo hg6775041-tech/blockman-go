@@ -1,40 +1,48 @@
-# Round 73 — Step 3/9 — AI-2 Bug Hunter Report
+# AI-2 Bug Hunter Report — Round 74
 
 ## Summary
-Scanned entry points (`blockman/index.html`, `blockman/games.html`, `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`) and asset references. Found missing asset paths, missing configuration JSON files, and mobile viewport/touch accessibility issues. Generated repeatable repro scripts under `agents/work/round-73/ai2-repro/`.
+Scanned entry point HTML files, scripts, and asset references (`fetch`, image cubemaps, JSON configs) for runtime and asset loading issues. Verified syntax and identified 4 high-impact bugs ranging from missing skybox cubemap textures causing console 404s in Parkour mode to dead APK download links and missing JSON config files.
 
-## Bug Tickets
+---
 
-### 1. Missing Parkour Cubemap Textures (404)
-- **Title**: Parkour cubemap textures missing from root path
-- **Severity**: P1
-- **Owner**: AI-5 (Assets) / AI-3 (Gameplay)
-- **Where**: `blockman/parkour.html`
-- **Repro**: `node agents/work/round-73/ai2-repro/repro-parkour-cubemap.js`
-- **Expected**: Skybox cubemap images (`cubemap_0.png` through `cubemap_5.png`) load successfully from `blockman/` root or `blockman/sky/`.
-- **Actual**: 404 Not Found when loading parkour skybox, resulting in fallback black/untextured background.
-- **Confidence**: High
+## Tickets (Ranked by Impact)
 
-### 2. Missing Index JSON State Files (404)
-- **Title**: Missing `players.json` and `blocks.json` referenced in `index.html`
-- **Severity**: P2
-- **Owner**: AI-3 (Gameplay)
-- **Where**: `blockman/index.html`
-- **Repro**: `node agents/work/round-73/ai2-repro/repro-index-json.js`
-- **Expected**: Sandbox state files load successfully on initialization.
-- **Actual**: 404 Not Found network errors in browser console on sandbox load.
-- **Confidence**: High
+### 1. [P1] parkour: Missing Cubemap Texture Assets Causing 404 Errors on Parkour Load
+- **Where** — `blockman/parkour.html`
+- **Repro** — 
+  1. Open `blockman/parkour.html` in browser or run `node blockman/ai2-scan.js`.
+  2. Inspect browser console network requests for `cubemap_0.png` ... `cubemap_5.png`.
+- **Expected** — Skybox cubemap images load successfully without 404 errors.
+- **Actual** — 404 Not Found for cubemap PNG files.
+- **Confidence** — High
+- **Owner** — AI-3
 
-### 3. Mobile Touch Tap Target & Viewport Scale
-- **Title**: Mobile controls and button tap targets below 44px on compact viewports (360x640)
-- **Severity**: P1
-- **Owner**: AI-4 (UI)
-- **Where**: `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
-- **Repro**: Run `node agents/work/round-73/ai2-repro/repro-mobile-tap.js` or inspect button font-size and padding on 360x640 screens.
-- **Expected**: Interactive buttons have minimum height/width >= 44px for touch accessibility.
-- **Actual**: Some HUD buttons and shop items are cramped (<32px) on mobile viewports.
-- **Confidence**: High
+### 2. [P1] gui: Root Landing Pages Contain Dead Links to Missing APK Downloads
+- **Where** — `BlockWorldGO.html:22`
+- **Repro** —
+  1. Open `BlockWorldGO.html` in browser.
+  2. Click the Android APK download button.
+- **Expected** — Valid APK download or direct web sandbox launch.
+- **Actual** — Broken link pointing to non-existent `.apk` files.
+- **Confidence** — High
+- **Owner** — AI-4
 
-## Checks
-- Ran `node blockman/ai2-scan.js` to scan script syntax and asset 404s.
-- Executed repro scripts under `agents/work/round-73/ai2-repro/`.
+### 3. [P2] index: Missing External JSON Configurations (`players.json`, `blocks.json`) Referenced in Sandbox Hub
+- **Where** — `blockman/index.html`
+- **Repro** —
+  1. Load `blockman/index.html`.
+  2. Check network tab for `/players.json` and `/blocks.json`.
+- **Expected** — Config files load successfully or fallback gracefully.
+- **Actual** — 404 Not Found for JSON files at root domain level.
+- **Confidence** — High
+- **Owner** — AI-3
+
+### 4. [P2] mobile: Voxel Touch Controls and UI Tap Targets Below Recommended 44px on Compact Viewports
+- **Where** — `blockman/index.html:85`
+- **Repro** —
+  1. Open `blockman/index.html` in mobile viewport (360x640).
+  2. Test virtual joystick and action buttons.
+- **Expected** — Touch targets >= 44px with comfortable padding.
+- **Actual** — Compact control pads under 44px.
+- **Confidence** — Medium
+- **Owner** — AI-4
