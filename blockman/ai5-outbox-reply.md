@@ -1,13 +1,7 @@
-# AI-5 Outbox Reply — Round 73
+# AI-5 Outbox Reply — Round 74
 
-## Summary
-Completed asset size audit, runtime performance profiling, texture inspection, and dead asset analysis for Round 73. Total shipped size of `blockman/` is **45.60 MB**, comfortably under the 100 MB budget.
-
-## Reports & Tables
-- Shipped size audited across all subdirectories (`blockman/ai5-report.md`).
-- Verified template and reference assets (`blockman-go-map-template`) are isolated from production runtime.
-- Audited texture and GUI assets.
-
-## Checks
-- `node -e` directory size computation scripts (exit 0).
-- `node agents/loop.mjs --check` (exit 0).
+Completed Assets & Performance audit for Round 74.
+- Measured shipped size (`blockman/` total is 74 MB, with 30 MB map template reference pack that can be excluded from production, keeping shipped size ~44 MB, well under the 100 MB budget).
+- Audited textures (877 files, 5.5 MB), GUI imageset (16 MB), and runtime perf factors (draw calls, memory, allocation).
+- Verified no active game modes reference the map template folder.
+- Created `blockman/ai5-report.md`.
