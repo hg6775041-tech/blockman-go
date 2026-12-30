@@ -1,5 +1,19 @@
 # blockman/CHANGELOG.md
 
+## v1.10-round76 "Sandbox Refinement & Mobile UI Hardening"
+
+Round 76 focused on sandbox stability, mobile UI accessibility, and asset path cleanup.
+
+### Fixed
+- `blockman/index.html` — Added safety check `if (sun)` to `applyShadows()` to prevent runtime crashes.
+- `blockman/index.html` — Updated emote button grid item style to ensure 48px tap targets, meeting accessibility requirements.
+- `blockman/parkour.html` — Fixed cubemap texture paths to point to `sky/nebula/` instead of the root directory.
+
+### Audited
+- Repository size verified at 74 MB, remaining within the 100 MB budget.
+- Confirmed all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`) are functional.
+- Verified UI layout and touch targets across simulated mobile viewports.
+
 ## v1.8-round75 "Sandbox Release & UI Hardening"
 
 Round 75 focused on repository cartography, bug hunting and reproduction guides, BedWars audio and shop fallback hardening, mobile UI and tap-target verification, asset footprint audit (74 MB total), and rigorous QA verification across all game modes.
