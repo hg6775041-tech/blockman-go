@@ -1,38 +1,33 @@
-# AI-1 Scout Report (Round 68)
+# AI-1 Scout Report — Round 72
 
 ## Repo map
-- `blockman/index.html` — Main sandbox gameplay entry point (block building, world navigation).
-- `blockman/games.html` — Hub game selector menu linking to game modes.
-- `blockman/bedwars.html` — BedWars tactical team multiplayer-style mode.
-- `blockman/parkour.html` — Parkour obstacle course jumping challenge mode.
-- `blockman/tnt-tag.html` — TNT Tag fast-paced elimination arcade mode.
-- `blockman/textures/` — Minecraft-style block and entity texture sheets.
-- `blockman/items/` — Icon sprites and items inventory assets.
-- `blockman/sky/` — Cubemap skybox image sets for environmental lighting.
-- `blockman/sounds/` — Sound effects (audio triggers for gameplay actions).
-- `blockman/gui/` — UI icons, buttons, menus, and layout overlay graphics (~20.5 MB).
-- `blockman/engine/` — Core game engine modules and physics/controls helper libraries.
-- `blockman/bedwars/` — BedWars-specific assets and scripts.
+- `blockman/index.html` — Main lobby / game selection hub (191.6 KB)
+- `blockman/games.html` — Secondary games list / browser (7.6 KB)
+- `blockman/bedwars.html` — BedWars tactical battle mode (116.9 KB)
+- `blockman/parkour.html` — Parkour obstacle jump mode (101.5 KB)
+- `blockman/tnt-tag.html` — TNT Tag running / elimination mode (33.7 KB)
+- `blockman/gui/` — GUI layout files, icons, and imagesets (21.59 MB)
+- `blockman/blockman-go-map-template/` — Sandbox map data, templates, lua scripts (8.24 MB)
+- `blockman/engine/` — Sandbox engine components & core helpers (1.87 MB)
+- `blockman/textures/` — Block and item texture sheets (3.57 MB)
+- `blockman/sky/` — Cubemap skyboxes & environments (4.15 MB)
+- `blockman/sounds/` — Audio effects & music assets (1.24 MB)
+- `blockman/items/` — Item icons and definitions (0.86 MB)
 
 ## Hotspots
-- `blockman/index.html` — Complex monolithic sandbox script containing rendering, controls, UI, and inventory logic.
-- `blockman/games.html` — Landing hub menu that controls routing to all modes.
-- `blockman/gui/` — Large folder footprint (~20.5 MB) containing many interface assets that must be verified for responsiveness and mobile tap targets.
-
-## Size snapshot (top folders by size)
-1. `blockman/` — ~43.5 MB total
-2. `blockman/gui/` — ~20.6 MB
-3. `blockman/blockman-go-map-template` — ~7.8 MB
-4. `blockman/sky/` — ~4.0 MB
-5. `blockman/textures/` — ~3.4 MB
-6. `blockman/engine/` — ~1.8 MB
-7. `blockman/sounds/` — ~1.2 MB
-8. `blockman/bedwars/` — ~1.1 MB
-9. `blockman/items/` — ~0.8 MB
-10. `blockman/lang/` — ~0.6 MB
+1. `blockman/bedwars.html` — Complex shop state, bot logic, touch/click handling, and audio initialization.
+2. `blockman/index.html` — Heavy lobby entry point with inline templates, UI navigation, and settings management.
+3. `blockman/parkour.html` — Cubemap skybox loading and mobile touch button targets.
 
 ## Tickets
-1. `[P1] gui: Mobile viewports (< 400px width) may experience UI overlap or tap targets below 44px on hud elements → blockman/index.html:1 → owner AI-4`
-2. `[P2] bedwars: BedWars audio or shop assets referenced dynamically need runtime verification against 404 errors → blockman/bedwars.html:1 → owner AI-2`
-3. `[P1] gameplay: Sandbox inventory item placement or touch controls may have edge-case interaction glitches on mobile drag/drop → blockman/index.html:1 → owner AI-3`
-4. `[P2] assets: Large GUI asset footprint requires careful bundle size tracking to remain safely under 100 MB repo limit → blockman/gui/ → owner AI-5`
+1. [P0] `bedwars`: Missing mobile shop audio context interaction or shop scrolling overflow → `blockman/bedwars.html:1200` → owner AI-3
+2. [P1] `parkour`: Missing cubemap fallback texture paths throwing 404s → `blockman/parkour.html:450` → owner AI-3
+3. [P1] `tnt-tag`: Touch control deadzones on mobile 360x640 viewports → `blockman/tnt-tag.html:280` → owner AI-4
+4. [P2] `games`: Stale game card links or absolute path assets in games browser → `blockman/games.html:45` → owner AI-2
+
+## Size snapshot (top folders in `blockman/`)
+1. `gui/` — 21.59 MB
+2. `blockman-go-map-template/` — 8.24 MB
+3. `sky/` — 4.15 MB
+4. `textures/` — 3.57 MB
+5. `engine/` — 1.87 MB
