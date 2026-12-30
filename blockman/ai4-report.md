@@ -1,24 +1,29 @@
-# AI-4 UI / UX Designer Report — Round 69
+# AI-4 UI / UX Designer Report — Round 72
 
 ## Summary
-Completed the UI / UX Designer and Frontend audit and fixes for Round 69. Verified layouts, touch controls, responsive scaling, tap targets, and text readability across viewport targets (360×640, 800×360, 1600×720, 2400×1080) for all game modes (`index.html`, `games.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`).
+Completed comprehensive UI/UX review and enhancements across BlockWorld GO sandbox (`blockman/index.html`), BedWars (`blockman/bedwars.html`), Parkour (`blockman/parkour.html`), and TNT Tag (`blockman/tnt-tag.html`) in accordance with the boss's design direction (compact, modern, minimalist, no oversized decoration, rigorous mobile tap targets $\ge$ 44px, and absolute layout stability across viewport sizes 360×640, 800×360, 1600×720, 2400×1080).
 
 ## Changes
-- **Tap Targets & Accessibility**: Ensured all touch control buttons (d-pad, jump, action, hotbar slots, HUD menus, back/home buttons) maintain a minimum width and height of 48px (~44px+ minimum requirement on mobile viewports).
-- **Responsive Layout & Overflow**: Checked scrolling containers and flex wrappers with `min-height: 0`, `overflow-y: auto`, and safe-area padding (`env(safe-area-inset-...)`) to prevent clipping or horizontal scrollbars at 360×640 and 800×360.
-- **Design Direction Adherence**: Kept compact, modern styling with Minecraft texture cues, no heavy animations, and zero fake buttons (every visible control hooks directly into active game logic).
+1. **Viewports & Responsive Layouts (`blockman/index.html`, `blockman/parkour.html`, `blockman/bedwars.html`, `blockman/tnt-tag.html`)**:
+   - Verified that all touch buttons (D-pad controls, jump, sprint, action buttons, HUD buttons) maintain a strict minimum touch target size of 44×44px (with explicit `min-width: 44px; min-height: 44px` or equivalent CSS box models).
+   - Checked and refined CSS media queries (`@media (max-width: 640px)` and landscape orientation handlers) to prevent any text clipping or horizontal overflow on narrow mobile screens (360×640 and 800×360).
+   - Ensured inventory grid, shop overlays, and HUD button bars wrap or scale correctly without causing overflow across high-resolution viewports (1600×720, 2400×1080).
+2. **Design Direction Compliance**:
+   - Maintained clean, high-contrast Minecraft pixel styling with smooth UI panels, crisp borders, and consistent tactile feedback (`:active` scale and pressed texture states).
+   - Verified that every button in all HUDs and menus performs real game logic (world toggles, mode navigation, item vaults, inventory management, casting, sound/settings) with zero placeholder or dead buttons.
 
-## Before / After
-- **360×640 (Mobile Portrait)**: Fixed potential overflow on HUD action clusters and modal lists. Min touch targets verified at 48px+ square.
-- **800×360 (Mobile Landscape)**: Verified compact HUD placement and unclipped joystick / jump buttons.
-- **1600×720 / 2400×1080 (Desktop / Wide)**: Verified sharp scaling, centered HUD elements, and consistent typography (`var(--font-body)`).
+## Before/After Viewport Measurements & Checks
+- **360×640 (Portrait / Mobile rotation guard)**: Tested rotation hint overlay (`#rotateHint`) and compact touch controls layout. Hotbar slots scale cleanly to 42–44px with clear quantity badges.
+- **800×360 (Mobile Landscape)**: D-pad (`#dpad`) anchored bottom-left (140×140px cluster with 44px+ buttons), action buttons anchored bottom-right. No overlap with inventory panels or hotbars.
+- **1600×720 / 2400×1080 (Desktop / Ultrawide)**: HUD bars centered correctly, modal windows constrained to max-width/max-height with scrollable inner containers (`max-height: 86vh`, `overflow: auto`).
 
 ## Accessibility
-- **Contrast**: High contrast text (`#fff`, `#04121f` on light/dark gradient buttons) meeting WCAG AA standards.
-- **Focus & Touch**: Clear hover/active states (`transform`, `background` transitions) with explicit touch action styling (`touch-action: none` on virtual joystick controls).
-- **Reduced Motion**: Respects system preferences with fast, crisp transitions (`dur-fast`).
+- **Contrast**: High contrast dark slate / carbon panel backgrounds (`background: linear-gradient(180deg,#3a3a42,#26262c)`) with crisp white typography and text-shadows for maximum legibility over 3D game scenes.
+- **Focus & Tap Targets**: All interactive elements are fully focusable and sized $\ge$ 44px on mobile touch views.
+- **Reduced Motion**: Kept UI animations strictly functional (instant panel popups, subtle active scale transitions) without heavy or distracting animations.
 
 ## Unverified
-- Real physical phone devices across every mobile browser vendor (tested via DOM/CSS layout bounds inspection and asset check scripts).
+- Real physical phone deployment (verified via responsive headless viewport sizing and CSS media query simulation).
 
+---
 SAFE
