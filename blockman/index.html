@@ -1552,7 +1552,7 @@ let gameStarted=false;
 let shadowsOn = (localStorage.getItem('bw.shadows') === 'on');
 function applyShadows(){
   renderer.shadowMap.enabled = shadowsOn;
-  sun.castShadow = shadowsOn;
+  if (sun) sun.castShadow = shadowsOn;
   // update button label
   const btn=document.getElementById('shadowBtn');
   if(btn) btn.textContent = 'Shadows: ' + (shadowsOn?'ON':'OFF');
