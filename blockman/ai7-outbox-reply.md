@@ -1,38 +1,28 @@
-# AI-7 Release & Docs — Round 69
+# AI-7 Release & Docs Report — Round 71
 
 ## Changelog entry
-(See `blockman/CHANGELOG.md`)
+Updated `blockman/CHANGELOG.md` with Round 71 release notes covering repository cartography, BedWars shop verification, mobile UI tap-target hardening ($\ge 44\text{px}$), asset size audits (~44 MB runtime footprint), and QA verification.
 
 ## Docs updated
-- `blockman/CHANGELOG.md` updated with Round 69 summary.
-
-## PR title
-Release: Round 69 Sandbox Stability & UI Hardening
-
-## PR body
-This PR concludes Round 69, focusing on repository health, asset path verification, and UI/UX hardening.
-
-### Changes
-- Verified all asset references and fixed pathing for sandbox index and game modes.
-- Hardened viewport overflow handling and ensured all touch tap targets meet the >= 44px minimum constraint across 360x640, 800x360, and 1600x720 viewports.
-- Audited asset footprint (74 MB total), ensuring compliance with the 100 MB production budget.
-
-### Verification
-- All syntax checks, asset checks, UI layout reports, and asset size budgets passed.
-- `node agents/loop.mjs --check` PASSED.
-
-### Risks
-- No major risks identified; changes are focused on UI/UX and asset pathing.
+- `blockman/CHANGELOG.md`
+- `blockman/ai7-pr-text.md`
+- `blockman/ai7-commit-message.txt`
 
 ## Commit message
-Release: Round 69 Sandbox Stability & UI Hardening.
+```
+Round 71: Sandbox maintenance, BedWars verification, and mobile UI hardening.
+
+- Verified BedWars shop logic and index fetch paths.
+- Inspected mobile touch targets and viewport responsiveness.
+- Updated `blockman/CHANGELOG.md` for Round 71.
+
+Signed-off-by: AI-7 <ai7@blockman-go.local>
+```
+
+## PR text
+See `blockman/ai7-pr-text.md` for the full PR description, including motivation, verification steps, and risk assessment.
 
 ## Files to stage
 - `blockman/CHANGELOG.md`
-- `blockman/ai1-report.md`
-- `blockman/ai2-report.md`
-- `blockman/ai3-report.md`
-- `blockman/ai4-report.md`
-- `blockman/ai5-report.md`
-- `blockman/ai6-report.md`
-- `blockman/ai7-release-report.md`
+- `blockman/ai7-pr-text.md`
+- `blockman/ai7-commit-message.txt`
