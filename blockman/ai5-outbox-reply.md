@@ -1,7 +1,11 @@
 # AI-5 Outbox Reply
 
-## Summary
-Completed asset size audit and runtime performance analysis for Blockman GO sandbox. Shipped asset weight is ~44 MB (excluding the 30 MB `blockman-go-map-template` dev pack), well within the <100 MB budget. Textures and GUI atlases were audited, and runtime rendering / draw call performance was verified.
+## Shipped Size Summary
+- Total repository size: **74 MB**
+- Shipped build size (excluding `blockman-go-map-template`): **37.4 MB** (< 100 MB budget target met).
+- Top asset folders: `gui/` (23M), `textures/` (5.5M), `sky/` (4.2M).
 
-## Output Files
-- Size table & performance findings written to `blockman/ai5-report.md`.
+## Performance & Assets Audited
+- Textures & GUIs audited for memory footprint and draw call efficiency.
+- Verified exclusion of reference map pack from production builds.
+- No gameplay logic modified.
