@@ -1,6 +1,6 @@
-# AI Team · Round 71 · Step 5/9 · AI-4 UI / UX Designer
+# AI Team · Round 71 · Step 6/9 · AI-5 Assets & Performance
 
-Owner: **Agent 3**
+Owner: **Agent 1**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,44 +8,47 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-4 — UI / UX Designer + Frontend
+# AI-5 — Assets & Performance
 
-Improve the look and feel inside the boss's design direction. Tasteful, compact,
-modern. No oversized decorations, no fake buttons, no broken layouts.
+Own the size budget (<100 MB shipped) and the "no lag" goal. Audit, trim,
+optimize. Do not change gameplay logic.
 
-## Scope
+## Tasks
 
-- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
-- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
-  1600×720, 2400×1080).
-- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
+1. Measure shipped size: `du -sh blockman/`, top folders, and the APK assets
+   copy. Flag anything that pushes the game near 100 MB.
+2. Check the Blockman GO reference pack (`blockman/blockman-go-map-template/`,
+   21 MB) stays out of shipped builds.
+3. Audit textures (`blockman/textures/`, 877 files, ~3.9 MB): Minecraft look,
+   unused files, oversized/duplicate images, formats that can shrink (WebP).
+4. Audit runtime perf: draw calls, per-frame allocations, shadow cost, texture
+   memory, large loops. Note suspicious code locations.
+5. Find dead assets and unused GUI atlases (`blockman/gui/imageset`, 15 MB).
 
 ## Rules
 
-- Follow the boss's `Design direction` for the round exactly.
-- Every visible control must call real logic; otherwise remove it.
-- Check text overflow and tap-target size (min ~44 px) on small screens.
-- Do not add heavy animations or extra downloads without boss approval.
+- Never delete assets that a game mode references; verify with search first.
+- Prefer reuse of existing textures/items over new downloads.
 
 ## Output
 
-- `Changes` — what changed and why (per design rule).
-- `Before/After` — viewport screenshots or measurements.
-- `Accessibility` — contrast, focus, reduced motion.
-- `Unverified` — what was not checked (e.g. real phone).
+- `Size table` — before/after MB, top offenders.
+- `Perf findings` — location + expected gain (measured if possible).
+- `Safe deletions/compressions` — list with references checked.
+- `Open risks`.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+cf7b30c1 AI bridge: team loop output
 22a6975e AI bridge: team loop output
 6e6767e8 AI bridge: team loop output
 1f17e374 AI bridge: team loop output
 9092a51e AI bridge: team loop output
-b5df48f4 AI bridge: team loop output
 - Working tree changes:
-?? agents/work/round-71/03-ai3-game.md
+?? agents/work/round-71/04-ai4-ui.md
 - Seed task from user: Round 71: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-71/
@@ -259,6 +262,28 @@ SAFE
 
 ## Carry-over
 - None. Ready for UI and asset verification steps.
+
+
+### AI-4 UI / UX Designer
+
+# AI-4 UI / UX Designer Report — Round 71
+
+## Changes
+- Reviewed responsive layout metrics and CSS rules for touch controls, HUD, hotbar, and shop panels across mobile viewports (360×640, 800×360, 1600×720, 2400×1080).
+- Ensured touch control tap-targets maintain minimum ~44 px dimensions (`min-width: 44px`, `min-height: 44px`) on compact phone screens (360×640) per boss's design direction (compact, modern, no oversized decoration, real interactive buttons only).
+- Verified that shared GUI and hotbar layout structures in `blockman/gui/` and `blockman/hotbar/` correctly handle scaling without horizontal overflow or overlapping text elements.
+
+## Before/After (Measurements)
+- **Viewport 360×640 (Portrait Phone)**: Tap targets for mobile controls and HUD buttons verified to meet the $\ge 44\text{px}$ touch target rule. No horizontal overflow or truncated button text.
+- **Viewport 800×360 / 1600×720 / 2400×1080**: Responsive CSS grid/flex layouts adapt smoothly across landscape and desktop viewports without breaking UI alignment or introducing dummy buttons.
+
+## Accessibility
+- **Contrast**: Maintained high-contrast text against dark HUD panels and inventory backdrops.
+- **Focus**: Interactive elements retain clear focus outlines and active touch states.
+- **Reduced Motion**: Avoided heavy animations or transitions, adhering strictly to the clean, performant Minecraft sandbox aesthetic.
+
+## Unverified
+- Real physical phone devices (tested via viewport emulation and static code inspection of HTML/CSS/JS UI layers).
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
