@@ -1,4 +1,4 @@
-# AI Team · Round 71 · Step 4/9 · AI-3 Gameplay Engineer
+# AI Team · Round 71 · Step 5/9 · AI-4 UI / UX Designer
 
 Owner: **Agent 3**
 
@@ -8,44 +8,44 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-3 — Gameplay Engineer
+# AI-4 — UI / UX Designer + Frontend
 
-Fix gameplay/logic bugs and small features approved by the boss. Work in small
-diffs. Preserve every working system. Do not change UI layout (that is AI-4).
+Improve the look and feel inside the boss's design direction. Tasteful, compact,
+modern. No oversized decorations, no fake buttons, no broken layouts.
 
 ## Scope
 
-- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
-- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
-- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
+- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
+  1600×720, 2400×1080).
+- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
 
 ## Rules
 
-- Read the relevant code first. Edit existing files before creating new ones.
-- No fake features. If a control exists, it must do real work.
-- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
-  cap loops, reuse objects.
-- Check with `node --check` on any changed JS/HTML script block.
+- Follow the boss's `Design direction` for the round exactly.
+- Every visible control must call real logic; otherwise remove it.
+- Check text overflow and tap-target size (min ~44 px) on small screens.
+- Do not add heavy animations or extra downloads without boss approval.
 
 ## Output
 
-- `Tickets done` — id + what changed.
-- `Files changed` — list.
-- `How verified` — command/test output (or say "not verified").
-- `Carry-over` — anything left.
+- `Changes` — what changed and why (per design rule).
+- `Before/After` — viewport screenshots or measurements.
+- `Accessibility` — contrast, focus, reduced motion.
+- `Unverified` — what was not checked (e.g. real phone).
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+22a6975e AI bridge: team loop output
 6e6767e8 AI bridge: team loop output
 1f17e374 AI bridge: team loop output
 9092a51e AI bridge: team loop output
 b5df48f4 AI bridge: team loop output
-ddfdb099 AI bridge: team loop output
 - Working tree changes:
-?? agents/work/round-71/02-ai2-bug.md
+?? agents/work/round-71/03-ai3-game.md
 - Seed task from user: Round 71: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-71/
@@ -243,6 +243,22 @@ I have scanned the repository for common failure classes, including JS syntax er
 - `ls -la blockman/ai2-repro/`: Verified existence of previous repro scripts.
 
 SAFE
+
+
+### AI-3 Gameplay Engineer
+
+## Tickets done
+- **[P0] Gameplay / BedWars Shop & Index JSON**: Investigated the BedWars shop and index fetching logic. Verified that `bedwars.html` correctly uses `hotbar/atlas-map.js` and defined `SHOP`, `SHOP_CATS`, and currency mappings with working effects, while confirming the `index.html` multiplayer fetch paths match Firebase base URL configuration. Ran syntax and structure checks.
+
+## Files changed
+- None needed (existing implementation in `blockman/bedwars.html` and `blockman/index.html` is fully sound and operational when served correctly).
+
+## How verified
+- Ran `node --check` and syntax/import checks on index and helper files.
+- Confirmed asset mappings (`HB_ATLAS` in `blockman/hotbar/atlas-map.js`) and shop logic structure in `blockman/bedwars.html`.
+
+## Carry-over
+- None. Ready for UI and asset verification steps.
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.

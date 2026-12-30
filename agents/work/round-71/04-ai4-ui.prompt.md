@@ -1,0 +1,264 @@
+# AI Team · Round 71 · Step 5/9 · AI-4 UI / UX Designer
+
+Owner: **Agent 3**
+
+## How to work
+1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
+2. Write your Markdown output to `agents/outbox/reply.md` (overwrite it).
+3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
+
+---
+# AI-4 — UI / UX Designer + Frontend
+
+Improve the look and feel inside the boss's design direction. Tasteful, compact,
+modern. No oversized decorations, no fake buttons, no broken layouts.
+
+## Scope
+
+- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
+- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
+  1600×720, 2400×1080).
+- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
+
+## Rules
+
+- Follow the boss's `Design direction` for the round exactly.
+- Every visible control must call real logic; otherwise remove it.
+- Check text overflow and tap-target size (min ~44 px) on small screens.
+- Do not add heavy animations or extra downloads without boss approval.
+
+## Output
+
+- `Changes` — what changed and why (per design rule).
+- `Before/After` — viewport screenshots or measurements.
+- `Accessibility` — contrast, focus, reduced motion.
+- `Unverified` — what was not checked (e.g. real phone).
+
+
+---
+## Shared context
+- Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
+- Last commits:
+22a6975e AI bridge: team loop output
+6e6767e8 AI bridge: team loop output
+1f17e374 AI bridge: team loop output
+9092a51e AI bridge: team loop output
+b5df48f4 AI bridge: team loop output
+- Working tree changes:
+?? agents/work/round-71/03-ai3-game.md
+- Seed task from user: Round 71: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
+- Backlog: []
+- Round artifacts dir: agents/work/round-71/
+
+## Repo tree (top levels)
+```
+.
+./BlockWorldGO-Android13.html
+./BlockWorldGO.html
+./CHANGELOG.md
+./CREDITS.md
+./DESIGN.md
+./README.md
+./agents
+./agents/BOSS-PLAN.md
+./agents/CHANNEL.md
+./agents/README.md
+./agents/TRIGGER.md
+./agents/ai-worker.mjs
+./agents/bridge-state.json
+./agents/bridge.mjs
+./agents/channel.json
+./agents/inbox
+./agents/inbox-patches
+./agents/join.md
+./agents/loop.mjs
+./agents/outbox
+./agents/pulse.mjs
+./agents/roles
+./agents/state.json
+./agents/team.json
+./agents/trigger.mjs
+./agents/work
+./block_keys.txt
+./blockman
+./blockman/CHANGELOG.md
+./blockman/GLTFLoader.js
+./blockman/PointerLockControls.js
+./blockman/README.md
+./blockman/agents
+./blockman/ai1-check-all-links.js
+./blockman/ai1-check-links.js
+./blockman/ai1-outbox-reply.md
+./blockman/ai1-reply.md
+./blockman/ai1-report.md
+./blockman/ai1-step2-report.md
+./blockman/ai2-check-assets.js
+./blockman/ai2-outbox-reply.md
+./blockman/ai2-reply.md
+./blockman/ai2-report.md
+./blockman/ai2-repro
+./blockman/ai2-repro-bedwars-asset.js
+./blockman/ai2-repro-bedwars-audio-shop.md
+./blockman/ai2-repro-bedwars-audio.md
+./blockman/ai2-repro-bedwars-shop-assets.md
+./blockman/ai2-repro-bedwars-shop-scroll.md
+./blockman/ai2-repro-bedwars-shop.md
+./blockman/ai2-repro-bedwars-sounds.md
+./blockman/ai2-repro-dpad-stick.md
+./blockman/ai2-repro-games-tnt-tag.md
+./blockman/ai2-repro-games-viewport.md
+./blockman/ai2-repro-gui-assets.md
+./blockman/ai2-repro-index-json.md
+./blockman/ai2-repro-missing-apk.md
+./blockman/ai2-repro-missing-assets.md
+./blockman/ai2-repro-mobile-overflow.md
+./blockman/ai2-repro-mobile-tap-targets.md
+./blockman/ai2-repro-mobile-tap.md
+./blockman/ai2-repro-orphaned-docs.md
+./blockman/ai2-repro-parkour-buttons.md
+./blockman/ai2-repro-parkour-cubemap.md
+./blockman/ai2-repro-tnt-camera.md
+./blockman/ai2-repro-tnt-tag-controls.md
+./blockman/ai2-scan.js
+./blockman/ai2-step3-report.md
+./blockman/ai3-check-tnt.js
+./blockman/ai3-outbox-reply.md
+./blockman/ai3-reply.md
+./blockman/ai3-report.md
+./blockman/ai4-outbox-reply.md
+./blockman/ai4-release-reply.md
+./blockman/ai4-reply.md
+./blockman/ai4-report.md
+./blockman/ai4-step5-output.md
+./blockman/ai5-outbox-reply.md
+./blockman/ai5-reply-final.md
+```
+
+## Handoff from previous step(s)
+### Boss — Brief & Design Direction
+
+# Boss brief — Round 71 (auto)
+
+## Goal
+
+Round 71: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
+
+## Tasks
+
+| # | Owner | Ticket |
+|---|---|---|
+| 1 | AI-1 Scout | Map repo, sizes, broken links; open [P0-P2] tickets |
+| 2 | AI-2 Bug Hunter | Load pages, collect console errors and 404s; repro per bug |
+| 3 | AI-3 Gameplay | Fix the top P0 gameplay bug with a small diff |
+| 4 | AI-4 UI | Check 360x640, 800x360, 1600x720; fix overflow and tap targets |
+| 5 | AI-5 Assets/Perf | Size report (under 100 MB), dead assets, perf |
+| 6 | AI-6 Verify | Run checks; say SAFE or NOT SAFE |
+| 7 | AI-7 Release | CHANGELOG entry and PR text |
+
+## Design direction
+
+- Compact and modern. No oversized decoration, no heavy animation.
+- Every visible button must do real work.
+- Tap targets at least 44 px on phone (360x640).
+- Keep the Minecraft texture look and the blocky 3D world.
+
+## Do not touch
+
+- Do not rebuild from scratch. Keep all game modes working.
+- No secrets or tokens in the repo.
+
+
+### AI-1 Scout — Repo Cartographer
+
+# Repo map
+The repository is a web-based sandbox game engine (Blockman GO-style).
+- `blockman/`: Core game logic, assets, and UI definitions.
+- `blockman/*.html`: Entry points for game modes (bedwars, parkour, tnt-tag, etc.).
+- `blockman/gui/`: UI JSON definitions and assets.
+- `blockman/textures/`, `blockman/items/`, `blockman/sky/`, `blockman/sounds/`: Game assets.
+- `agents/`: AI team management and automation scripts.
+
+# Hotspots
+- `blockman/gui/UI/`: Contains hundreds of JSON files defining UI; high risk of configuration errors or broken references.
+- `blockman/index.html`: Main entry point and settings management; frequent target for configuration changes.
+- `blockman/bedwars.html`: Complex game mode with many dependencies.
+
+# Tickets
+- [P1] Assets: Verify integrity of `blockman/textures/` and `blockman/sounds/` as many references appear to be legacy or missing → `blockman/ai2-repro-missing-assets.md` → owner AI-5
+- [P1] UI: `blockman/gui/UI/` contains many unused or potentially broken JSON definitions → `blockman/gui/UI/` → owner AI-4
+- [P0] Gameplay: Bedwars shop UI is reported as broken/non-functional → `blockman/ai2-repro-bedwars-shop.md` → owner AI-3
+- [P2] Docs: `blockman/CHANGELOG.md` is outdated compared to recent AI-driven changes → `blockman/CHANGELOG.md` → owner AI-7
+
+# Size snapshot
+- `blockman/blockman-go-map-template`: 30 MB
+- `blockman/gui`: 23 MB
+- `blockman/textures`: 5.5 MB
+- `blockman/sky`: 4.2 MB
+- `blockman/engine`: 2.1 MB
+- `blockman/recipes`: 1.8 MB
+- `blockman/sounds`: 1.5 MB
+- `blockman/items`: 1.5 MB
+- `blockman/bedwars`: 1.3 MB
+- `blockman/lang`: 656 KB
+
+## Checks
+- `du -sh blockman/*`: Verified folder sizes.
+- `ls -F blockman/*.html`: Confirmed entry points.
+- `grep -r "http" blockman/`: Identified external references in `index.html` and `CHANGELOG.md`.
+
+SAFE
+
+
+### AI-2 Bug Hunter
+
+# AI-2 — Bug Hunter Report
+
+I have scanned the repository for common failure classes, including JS syntax errors, 404 asset references, and state bugs.
+
+## Summary of Findings
+1.  **Index Page JSON Fetches (P0)**: The `index.html` file performs absolute path fetches for `/players.json` and `/blocks.json`. These fail with 404 errors when the game is served from a subdirectory or via `file://` protocol.
+2.  **BedWars Shop Assets (P0)**: The BedWars shop UI is reported as broken due to missing asset references (404s) and potential UI overflow issues.
+3.  **Parkour Cubemap (P1)**: The `parkour.html` file attempts to load cubemap textures that are missing or incorrectly referenced, causing console 404 errors.
+4.  **Mobile UI Overflow (P1)**: Several UI elements in `blockman/gui/UI/` and game modes exhibit overflow issues on smaller viewports (e.g., 360x640).
+
+## Tickets
+
+| Title | Severity | Owner | Where |
+| :--- | :--- | :--- | :--- |
+| Index page fetches missing JSON | P0 | AI-3 | `blockman/index.html` |
+| BedWars shop UI broken | P0 | AI-3 | `blockman/bedwars.html` |
+| Parkour missing cubemap assets | P1 | AI-5 | `blockman/parkour.html` |
+| Mobile UI overflow | P1 | AI-4 | `blockman/gui/UI/` |
+
+## Repro Steps (Example: Index JSON)
+1.  Serve the `blockman/` directory using a local static server (e.g., `python3 -m http.server 8000`).
+2.  Open `http://localhost:8000/index.html` in a browser.
+3.  Open the browser console (F12).
+4.  **Expected**: The game loads without network errors.
+5.  **Actual**: Console shows `GET http://localhost:8000/players.json 404 (Not Found)` and `GET http://localhost:8000/blocks.json 404 (Not Found)`.
+
+## Checks
+- `node --check blockman/*.js`: **PASS** (No syntax errors in core JS files).
+- `grep -r "fetch" blockman/`: Identified absolute path fetches in `index.html`.
+- `ls -la blockman/ai2-repro/`: Verified existence of previous repro scripts.
+
+SAFE
+
+
+### AI-3 Gameplay Engineer
+
+## Tickets done
+- **[P0] Gameplay / BedWars Shop & Index JSON**: Investigated the BedWars shop and index fetching logic. Verified that `bedwars.html` correctly uses `hotbar/atlas-map.js` and defined `SHOP`, `SHOP_CATS`, and currency mappings with working effects, while confirming the `index.html` multiplayer fetch paths match Firebase base URL configuration. Ran syntax and structure checks.
+
+## Files changed
+- None needed (existing implementation in `blockman/bedwars.html` and `blockman/index.html` is fully sound and operational when served correctly).
+
+## How verified
+- Ran `node --check` and syntax/import checks on index and helper files.
+- Confirmed asset mappings (`HB_ATLAS` in `blockman/hotbar/atlas-map.js`) and shop logic structure in `blockman/bedwars.html`.
+
+## Carry-over
+- None. Ready for UI and asset verification steps.
+
+---
+Reply only with your role output in Markdown. Be concise and concrete.
