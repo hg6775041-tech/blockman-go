@@ -1,6 +1,6 @@
-# AI Team · Round 75 · Step 6/9 · AI-5 Assets & Performance
+# AI Team · Round 75 · Step 7/9 · AI-6 Verification
 
-Owner: **Agent 1**
+Owner: **Agent 4**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,49 +8,41 @@ Owner: **Agent 1**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-5 — Assets & Performance
+# AI-6 — Verification
 
-Own the size budget (<100 MB shipped) and the "no lag" goal. Audit, trim,
-optimize. Do not change gameplay logic.
+Prove the round is safe. You run the checks; you do not add features. If a
+check fails, report the exact failure and the likely cause.
 
-## Tasks
+## Checks (smallest set that covers the change)
 
-1. Measure shipped size: `du -sh blockman/`, top folders, and the APK assets
-   copy. Flag anything that pushes the game near 100 MB.
-2. Check the Blockman GO reference pack (`blockman/blockman-go-map-template/`,
-   21 MB) stays out of shipped builds.
-3. Audit textures (`blockman/textures/`, 877 files, ~3.9 MB): Minecraft look,
-   unused files, oversized/duplicate images, formats that can shrink (WebP).
-4. Audit runtime perf: draw calls, per-frame allocations, shadow cost, texture
-   memory, large loops. Note suspicious code locations.
-5. Find dead assets and unused GUI atlases (`blockman/gui/imageset`, 15 MB).
-
-## Rules
-
-- Never delete assets that a game mode references; verify with search first.
-- Prefer reuse of existing textures/items over new downloads.
+1. `node --check` on changed JS files and extracted HTML script blocks.
+2. Start the static server from `blockman/` and load the changed page in a
+   headless browser; collect console errors and failed requests (404s).
+3. Run any existing focused test for the changed logic (e.g. geometry test).
+4. For UI changes: check layout at 360×640, 800×360, 1600×720.
+5. Confirm no shipped-size regression (top folders by MB).
 
 ## Output
 
-- `Size table` — before/after MB, top offenders.
-- `Perf findings` — location + expected gain (measured if possible).
-- `Safe deletions/compressions` — list with references checked.
-- `Open risks`.
+- `Checks run` — command → pass/fail.
+- `Failures` — exact error text + file/line + owner to fix.
+- `Untested` — what could not be checked here (e.g. real phone FPS).
+- `Verdict` — SAFE / NOT SAFE.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+7fd8b546 AI bridge: team loop output
 f2cca049 AI bridge: team loop output
 783fb515 AI bridge: team loop output
 ef446fa1 AI bridge: team loop output
 fd8ad9df AI bridge: team loop output
-df6c9f78 AI bridge: team loop output
 - Working tree changes:
-M blockman/ai4-outbox-reply.md
- M blockman/ai4-report.md
-?? agents/work/round-75/04-ai4-ui.md
+M blockman/ai5-reply.md
+ M blockman/ai5-report.md
+?? agents/work/round-75/05-ai5-assets.md
 - Seed task from user: Round 75: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-75/
@@ -250,6 +242,26 @@ The UI/UX design review for Round 75 is complete. I have verified the responsive
 
 ## Unverified
 - Real-world device testing on physical hardware (tested via browser viewport simulation).
+
+SAFE
+
+
+### AI-5 Assets & Performance
+
+The asset and performance audit for Round 75 is complete. The repository size is 74 MB, with approximately 44 MB of essential runtime assets once the developer-only reference pack (`blockman/blockman-go-map-template/`) is excluded.
+
+## Changes
+- Created `blockman/ai5-report.md` and `blockman/ai5-reply.md` with the updated size analysis and performance findings.
+
+## Checks
+- `du -sh blockman/`: 74 MB.
+- `du -sh blockman/* | sort -rh`: Identified `blockman/blockman-go-map-template/` (30 MB) and `blockman/gui/` (23 MB) as the largest folders.
+- Verified `blockman/blockman-go-map-template/` is not referenced by production game modes.
+
+## Notes
+- The game remains well within the 100 MB shipped budget.
+- Future optimizations should focus on the GUI atlas size (16 MB) if mobile performance issues arise.
+- The `blockman/ai2-repro/` folder and various diagnostic scripts are candidates for cleanup in the next release cycle.
 
 SAFE
 
