@@ -1,26 +1,34 @@
-# Repo map
-- `blockman/`: Main game directory containing HTML entry points and assets.
-- `blockman/gui/`: UI assets and imagesets.
-- `blockman/textures/` & `blockman/textures-bg/`: Game block and environment textures.
-- `blockman/sky/`: Skybox assets.
-- `blockman/sounds/`: Audio files.
-- `blockman/items/`: Item definitions and assets.
-- `agents/`: AI team management and automation scripts.
+# AI-1 Scout Report — Round 76
+
+## Repo Map
+- `blockman/index.html` (191.6 KB) — Main sandbox lobby / editor / voxel world explorer.
+- `blockman/bedwars.html` (116.9 KB) — BedWars mini-game mode with shops, generators, and teams.
+- `blockman/parkour.html` (101.5 KB) — Parkour obstacle course level with timer and checkpoint logic.
+- `blockman/tnt-tag.html` (33.7 KB) — TNT Tag multiplayer/mini-game tag mode.
+- `blockman/games.html` (7.6 KB) — Game selection portal hub linking to all modes.
+- `blockman/textures/` (3.57 MB) — Voxel textures and block face images.
+- `blockman/sounds/` (1.24 MB) — Sound effects for blocks, combat, and UI clicks.
+- `blockman/items/` (0.86 MB) — Item icons and weapon sprites.
+- `blockman/sky/` (4.15 MB) — Skybox textures and panoramic cubemaps.
+- `blockman/gui/` (21.59 MB) — GUI overlays, touch controls, menus, and HUD elements.
+- `blockman/bedwars/`, `blockman/parkour/`, `blockman/tnt-tag/` — Mode-specific assets and scripts.
 
 ## Hotspots
-- `blockman/index.html`: Main entry point, likely handles settings and game initialization.
-- `blockman/GLTFLoader.js`: Core 3D model loading logic, complex and prone to breaking with new models.
-- `blockman/bedwars/`: Contains game-specific logic and assets, high churn area.
+1. `blockman/gui/` — Accounts for ~21.6 MB (nearly half of `blockman/`), prone to bloating or duplicate asset references if new UI elements are added without consolidation.
+2. `blockman/index.html` — Large single-file sandbox controller containing extensive inline/script game logic.
+3. `blockman/` root folder clutter — Accumulation of over 60 past AI report, reply, and log markdown files that should be cleaned up or ignored.
 
 ## Tickets
-- [P1] Assets: Many hardcoded external URLs in `blockman/engine/Media/Setting/words.txt` and `blockman/bedwars/CREDITS.md` are potentially dead or insecure. → `blockman/engine/Media/Setting/words.txt` → AI-5
-- [P2] UI: `blockman/index.html` has a Firebase URL input that might be insecure or unused. → `blockman/index.html` → AI-4
-- [P1] Assets: `blockman/bedwars-whitebox.html.bak` is a stale backup file that should be removed or cleaned up. → `blockman/bedwars-whitebox.html.bak` → AI-5
-- [P2] Docs: `blockman/bedwars/CHANGELOG.md` contains outdated APK download links. → `blockman/bedwars/CHANGELOG.md` → AI-7
+- `[P1] gui: Excessive clutter of generated AI report/reply markdown files in blockman/ root → blockman/*.md → owner AI-5`
+- `[P1] gameplay: BedWars shop or mobile touch controls need tap-target & overflow verification across small viewports → blockman/bedwars.html → owner AI-2 / AI-3 / AI-4`
+- `[P2] docs: games.html link references and asset paths need verification against renamed or moved HTML entry points → blockman/games.html → owner AI-3`
 
-## Size snapshot
-1. `blockman/blockman-go-map-template`: 30 MB
-2. `blockman/gui`: 23 MB
-3. `blockman/textures`: 5.5 MB
-4. `blockman/sky`: 4.2 MB
-5. `blockman/engine`: 2.1 MB
+## Size Snapshot (Top Folders)
+- `blockman/gui`: 21.59 MB
+- `blockman/sky`: 4.15 MB
+- `blockman/textures`: 3.57 MB
+- `blockman/sounds`: 1.24 MB
+- `blockman/bedwars`: 1.19 MB
+- `blockman/items`: 0.86 MB
+- `blockman/parkour`: 0.07 MB
+- `blockman`: 45.61 MB total
