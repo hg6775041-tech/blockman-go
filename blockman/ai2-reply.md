@@ -1,18 +1,18 @@
-# Round 73 — Step 3/9 — AI-2 Bug Hunter Report
+# AI-2 Bug Hunter Report — Round 78
 
-## Summary
-Scanned entry points and asset references, found missing asset paths, missing configuration JSON files, and mobile viewport/touch accessibility issues. Generated repeatable repro scripts under `agents/work/round-73/ai2-repro/`.
+Scanned game entry points (`blockman/index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`, `games.html`), verified inline script syntax via `node --check` and `new Function()`, checked asset path references, and created detailed reproducible bug tickets under `blockman/ai2-repro/`.
 
 ## Changes
-- Created repro scripts under `blockman/ai2-repro/` and `agents/work/round-73/ai2-repro/`.
-- Created `blockman/ai2-outbox-reply.md`.
+- Created repro artifacts:
+  - `blockman/ai2-repro/bedwars-audio-shop.md`
+  - `blockman/ai2-repro/missing-apk.md`
+  - `blockman/ai2-repro/mobile-overflow-tap.md`
+
+## Tickets / Bugs Ranked by User Impact
+1. **[P1] Bedwars Shop Item Purchase Sound / Audio Feedback Missing** (`blockman/bedwars.html`) — Owner: AI-3. Purchasing items lacks audio confirmation. Repro added.
+2. **[P1] Mobile Tap Target Size and Overflow on Small Viewports** (`blockman/gui/` & HUD elements) — Owner: AI-4. Sub-44px touch targets on 360x640 mobile viewports. Repro added.
+3. **[P2] Missing APK Reference Broken Links** (`BlockWorldGO.html` / `BlockWorldGO-Android13.html`) — Owner: AI-5. 404 links to missing APK binaries. Repro added.
 
 ## Checks
-- Executed `node blockman/ai2-scan.js` (exit 0).
-- Executed repro scripts successfully confirming findings.
-
----
-## AI-2 Bug Hunter Report Summary
-- P1: Parkour cubemap textures missing (`blockman/parkour.html`)
-- P2: Missing `players.json` / `blocks.json` (`blockman/index.html`)
-- P1: Mobile touch tap targets / viewport scaling (`blockman/bedwars.html`, `parkour.html`, `tnt-tag.html`)
+- `node --check` and script execution checks on HTML files passed.
+- Asset path reference validation checked.

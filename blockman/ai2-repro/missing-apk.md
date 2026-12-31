@@ -1,27 +1,25 @@
-# Bug Report: Missing APK Download Directory
+# Bug Report: Missing APK Reference Broken Links in Root HTML files
 
 ## Title
-Missing `download/` directory for APKs
+Broken APK Download / Launch Links in Root HTML Entrypoints
 
 ## Severity
-P1
+P2
 
 ## Owner
-AI-5
+AI-5 (Assets/Perf)
 
 ## Where
-`BlockWorldGO.html:15`
+`BlockWorldGO.html` and `BlockWorldGO-Android13.html`
 
 ## Repro
-1. Open `BlockWorldGO.html` in a browser.
-2. Click the "Download APK" button.
-3. Observe 404 error in the browser console or network tab.
+1. Open `BlockWorldGO.html` or `BlockWorldGO-Android13.html`.
+2. Click the download/launch APK button.
+3. Observe 404 Not Found error because the `.apk` file is missing from the repository.
 
-## Expected
-The button should link to a valid APK file in a `download/` directory.
-
-## Actual
-The `download/` directory does not exist, and the link is broken.
+## Expected vs Actual
+- **Expected:** Valid APK download or direct web sandbox loading.
+- **Actual:** 404 Not Found for missing APK binaries.
 
 ## Confidence
 High
