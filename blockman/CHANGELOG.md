@@ -1,19 +1,19 @@
 # blockman/CHANGELOG.md
 
-## v1.15-round83 "AI-7 Release & Docs — Sandbox Refinement & UI Polish"
+## v1.16-round84 "AI-7 Release & Docs — Sandbox Stability & Mobile UI"
 
-Round 83 focused on refining the sandbox experience, fixing critical UI bugs in BedWars, and ensuring consistent mobile accessibility across all game modes.
+Round 84 focused on fixing persistent 404 errors in the sandbox environment and hardening mobile UI accessibility for TNT Tag.
 
 ### Fixed
-- `blockman/bedwars.html` — Fixed shop button visibility logic by replacing the `hidden` attribute with `style.display` manipulation, ensuring the button correctly appears and disappears based on player proximity.
-- `blockman/games.html` — Renamed "Sandbox Voxel World" to "Sandbox" to improve UI compactness and ensure naming consistency with `index.html`.
+- `blockman/index.html` — Added graceful error handling to `players.json` and `blocks.json` fetch requests to eliminate console 404 warnings.
+- `blockman/tnt-tag.html` — Updated mobile CSS to ensure all D-pad and action buttons meet the 44px minimum tap-target requirement, improving touch ergonomics on small screens.
 
 ### Audited
 - Repository size verified at 74 MB, remaining within the 100 MB budget.
 - Confirmed all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`) are functional.
 - Verified UI layout and touch targets across simulated mobile viewports.
 
-## v1.14-round82 "AI-7 Release & Docs — Download Landing Page & Mobile Hardening"
+## v1.15-round83 "AI-7 Release & Docs — Sandbox Refinement & UI Polish"
 
 Round 82 focused on repository cartography, bug hunting and reproduction guides (`blockman/ai2-repro/`), fixing APK download link 404 errors by introducing `blockman/download/index.html`, mobile UI and tap-target verification (>=44px), asset footprint audit (~74 MB total), and rigorous QA verification across all game modes (SAFE).
 
