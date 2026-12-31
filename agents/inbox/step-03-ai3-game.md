@@ -1,6 +1,6 @@
-# AI Team · Round 81 · Step 3/9 · AI-2 Bug Hunter
+# AI Team · Round 81 · Step 4/9 · AI-3 Gameplay Engineer
 
-Owner: **Agent 2**
+Owner: **Agent 3**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,48 +8,52 @@ Owner: **Agent 2**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-2 — Bug Hunter
+# AI-3 — Gameplay Engineer
 
-Find real bugs and prove them. Prefer a repeatable repro over a guess. Do not
-rewrite features; hand fixes to AI-3 (gameplay) or AI-4 (UI).
+Fix gameplay/logic bugs and small features approved by the boss. Work in small
+diffs. Preserve every working system. Do not change UI layout (that is AI-4).
 
-## Tasks
+## Scope
 
-1. Read AI-1's repo map and the boss's brief for scope.
-2. Scan for common failure classes:
-   - JS syntax/runtime errors (`node --check` on extracted scripts, browser
-     console errors on load).
-   - Null/undefined access, wrong variable names, off-by-one in loops.
-   - Broken asset paths (404), missing files, case mismatch.
-   - UI that lies (button with no handler, counter that never changes).
-   - State bugs: save/load, inventory count, timers, cooldowns.
-   - Mobile: touch input conflicts, viewport overflow.
-3. For each bug, write a minimal repro (steps or a small script) under
-   `agents/work/round-N/ai2-repro/`.
-4. Rank by user impact. Max 5 tickets.
+- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
+- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
+- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+
+## Rules
+
+- Read the relevant code first. Edit existing files before creating new ones.
+- No fake features. If a control exists, it must do real work.
+- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
+  cap loops, reuse objects.
+- Check with `node --check` on any changed JS/HTML script block.
 
 ## Output
 
-For each bug:
-- `Title`, `Severity` (P0–P2), `Owner` (AI-3/AI-4/AI-5)
-- `Where` — `file:line`
-- `Repro` — exact steps or command
-- `Expected` vs `Actual`
-- `Confidence` — high/medium/low
+- `Tickets done` — id + what changed.
+- `Files changed` — list.
+- `How verified` — command/test output (or say "not verified").
+- `Carry-over` — anything left.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+4c9793c2 AI bridge: team loop output
 999eafa5 AI bridge: team loop output
 37919c0e AI bridge: team loop output
 193e8ee6 AI bridge: team loop output
 86737cd2 AI bridge: team loop output
-1f8ae290 AI bridge: team loop output
 - Working tree changes:
-M blockman/ai1-reply.md
-?? agents/work/round-81/01-ai1-scout.md
+M blockman/ai2-outbox-reply.md
+ M blockman/ai2-reply.md
+ M blockman/ai2-report.md
+?? agents/work/round-81/02-ai2-bug.md
+?? blockman/ai2-repro/r81-bedwars-shop-touch.md
+?? blockman/ai2-repro/r81-missing-apk.md
+?? blockman/ai2-repro/r81-missing-json.md
+?? blockman/ai2-repro/r81-parkour-tap-target.md
+?? blockman/ai2-repro/r81-viewport-overflow.md
 - Seed task from user: Round 81: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-81/
@@ -187,6 +191,27 @@ I have completed the repository mapping and cartography task for AI-1 Scout in R
 - [P1] games: Missing APK download files referenced in root HTML files (`BlockWorldGO.html`) → owner AI-2
 - [P2] gui: Touch control button tap targets below 44px on mobile viewports (`blockman/parkour.html`) → owner AI-4
 - [P2] bedwars: Audio context initialization / shop button touch event handling in bedwars shop (`blockman/bedwars.html`) → owner AI-3
+
+
+### AI-2 Bug Hunter
+
+### Summary
+Completed the AI-2 Bug Hunter task for Round 81. Scanned all scripts and HTML pages under `blockman/`, identified critical bugs (missing JSON fetch paths, missing APK download links, parkour button tap targets below 44px, bedwars shop audio/touch handling, and mobile viewport overflow), and created minimal repro markdown files under `blockman/ai2-repro/`.
+
+### Changes
+- Created `blockman/ai2-repro/r81-missing-json.md`
+- Created `blockman/ai2-repro/r81-missing-apk.md`
+- Created `blockman/ai2-repro/r81-parkour-tap-target.md`
+- Created `blockman/ai2-repro/r81-bedwars-shop-touch.md`
+- Created `blockman/ai2-repro/r81-viewport-overflow.md`
+- Created `blockman/ai2-report.md`, `blockman/ai2-reply.md`, `blockman/ai2-outbox-reply.md`, and copied outbox reply.
+
+### Checks
+- Ran `node --check blockman/*.js` (exit 0)
+- Verified repository status and artifact generation.
+
+### Tickets / Notes for Next Step
+- Handed off P0/P1 gameplay bugs to AI-3 and UI overflow/tap target issues to AI-4.
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
