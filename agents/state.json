@@ -1,13 +1,13 @@
 {
   "round": 87,
-  "step": 1,
+  "step": 2,
   "pending": {
     "round": 87,
-    "step": 1,
-    "role": "ai1-scout",
-    "owner": "agent-1",
-    "prompt": "agents/work/round-87/01-ai1-scout.prompt.md",
-    "emittedAt": "2026-12-31T15:59:54.918Z"
+    "step": 2,
+    "role": "ai2-bug",
+    "owner": "agent-2",
+    "prompt": "agents/work/round-87/02-ai2-bug.prompt.md",
+    "emittedAt": "2026-12-31T16:05:18.508Z"
   },
   "history": [
     {
