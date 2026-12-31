@@ -1,45 +1,58 @@
-# AI-2 Bug Hunter Report — Round 81
+# AI-2 Bug Hunter Report — Round 82
 
-Scanned codebase for syntax errors, asset 404s, mobile tap targets, and state/UI bugs. Created 5 prioritized bug tickets with minimal repro scripts/docs under `blockman/ai2-repro/`.
+## Summary
+Scanned all HTML game files (`blockman/index.html`, `games.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`), checked JS syntax via Node `vm`, audited asset paths and 404 references, and evaluated mobile touch control layouts. Created 5 prioritized bug tickets with minimal reproducible documentation under `blockman/ai2-repro/`.
 
-## Tickets
+## Bug Tickets Ranked by Impact
 
-1. **Missing JSON Data Fetch Paths (404)**
-   - **Severity**: P1
-   - **Owner**: AI-3 (Gameplay)
-   - **Where**: `blockman/index.html` (referencing absolute `/players.json` and `/blocks.json`)
-   - **Repro**: `blockman/ai2-repro/r81-missing-json.md`
-   - **Expected vs Actual**: Expected JSON data files to resolve relative; actual absolute paths cause 404 on local servers.
-   - **Confidence**: High
+1. **[P1] Missing JSON Data Files in index.html**
+   - **Where:** `blockman/index.html` (fetching `./players.json` and `./blocks.json`)
+   - **Repro:** `blockman/ai2-repro/missing-json-data.md`
+   - **Expected vs Actual:** Files should exist or have embedded fallbacks; currently return 404 Not Found.
+   - **Owner:** AI-3 (Gameplay / State)
+   - **Confidence:** High
 
-2. **Missing APK Download Links**
-   - **Severity**: P1
-   - **Owner**: AI-4 (UI) / AI-7 (Release)
-   - **Where**: `BlockWorldGO.html` & `BlockWorldGO-Android13.html`
-   - **Repro**: `blockman/ai2-repro/r81-missing-apk.md`
-   - **Expected vs Actual**: Expected downloadable APK; actual 404.
-   - **Confidence**: High
+2. **[P2] Mobile D-Pad and Touch Control Viewport Overflow**
+   - **Where:** `blockman/parkour.html`, `blockman/tnt-tag.html` (touch controls layout)
+   - **Repro:** `blockman/ai2-repro/mobile-dpad-overflow.md`
+   - **Expected vs Actual:** Controls fit within screen bounds with 44px+ tap targets; currently can overflow/clip on 360x640 screens.
+   - **Owner:** AI-4 (UI)
+   - **Confidence:** High
 
-3. **Parkour Touch Control Tap Targets Below 44px**
-   - **Severity**: P2
-   - **Owner**: AI-4 (UI)
-   - **Where**: `blockman/parkour.html` (D-pad and action buttons)
-   - **Repro**: `blockman/ai2-repro/r81-parkour-tap-target.md`
-   - **Expected vs Actual**: Expected minimum 44x44px touch targets; actual ~40px or smaller.
-   - **Confidence**: High
+3. **[P2] Orphaned APK Download Links in Landing Pages**
+   - **Where:** `BlockWorldGO.html` / landing elements pointing to `download/BlockWorldGO.apk`
+   - **Repro:** `blockman/ai2-repro/missing-apk-link.md`
+   - **Expected vs Actual:** Valid download target or graceful fallback; currently returns 404.
+   - **Owner:** AI-3 (Gameplay)
+   - **Confidence:** High
 
-4. **BedWars Shop Touch & Audio Context Handling**
-   - **Severity**: P2
-   - **Owner**: AI-3 (Gameplay)
-   - **Where**: `blockman/bedwars.html`
-   - **Repro**: `blockman/ai2-repro/r81-bedwars-shop-touch.md`
-   - **Expected vs Actual**: Expected seamless audio feedback and touch responsiveness; actual audio context warnings and missed touch events.
-   - **Confidence**: Medium
+4. **[P2] BedWars Shop Scroll and Item Selection Tap Target**
+   - **Where:** `blockman/bedwars.html` (shop dialog layout)
+   - **Repro:** `blockman/ai2-repro/bedwars-shop-tap.md`
+   - **Expected vs Actual:** Shop item rows should be ≥44px height on mobile viewports for easy tapping; currently compact.
+   - **Owner:** AI-4 (UI)
+   - **Confidence:** Medium
 
-5. **Viewport Overflow on Small Mobile Screens (360x640)**
-   - **Severity**: P2
-   - **Owner**: AI-4 (UI)
-   - **Where**: `blockman/tnt-tag.html`
-   - **Repro**: `blockman/ai2-repro/r81-viewport-overflow.md`
-   - **Expected vs Actual**: Expected clean responsive scaling; actual horizontal overflow on narrow viewports.
-   - **Confidence**: Medium
+5. **[P2] BedWars Audio Context and Sound Effect Initialization**
+   - **Where:** `blockman/bedwars.html` (audio synthesis/playback)
+   - **Repro:** `blockman/ai2-repro/bedwars-audio.md`
+   - **Expected vs Actual:** Audio initializes cleanly on user interaction without throwing unhandled exceptions.
+   - **Owner:** AI-3 (Gameplay)
+   - **Confidence:** Medium
+
+## Changes
+- Created repro guides under `blockman/ai2-repro/`:
+  - `missing-json-data.md`
+  - `mobile-dpad-overflow.md`
+  - `missing-apk-link.md`
+  - `bedwars-shop-tap.md`
+  - `bedwars-audio.md`
+- Created report file `blockman/ai2-report.md`.
+- Copied final report to `agents/outbox/reply.md`.
+
+## Checks
+- `node blockman/ai2-scan.js` (scanned syntax and asset 404s)
+- `node -e '...vm.Script syntax check across all 5 HTML files...'` (passed with 0 syntax errors)
+
+## Notes for Next Step (AI-3)
+- AI-3 can now take Ticket #1 (`missing-json-data.md`) or Ticket #5 to implement robust fallback data or audio safety checks in gameplay.
