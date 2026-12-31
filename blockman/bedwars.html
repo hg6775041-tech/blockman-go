@@ -1585,7 +1585,11 @@ function updateHud(){
   const nm=(player.alive&&!S.over)?nearestMerchant():null;
   const nearMerchant=!!nm && nm.d<=MERCHANT_R;
   S.nearMerchant=nearMerchant;
-  $('shopBtn').hidden=!(nearMerchant&&!S.over);
+  if (nearMerchant && !S.shopOpen && !S.over) {
+    $('shopBtn').style.display = 'flex';
+  } else {
+    $('shopBtn').style.display = 'none';
+  }
   const pr=$('prompt');
   if(nearMerchant&&!S.shopOpen&&!S.over){ pr.hidden=false; pr.innerHTML=atHTML('ui_bag',20)+'<span>Open shop</span><kbd>E</kbd>'; } else pr.hidden=true;
   let hint='Destroy all 3 enemy beds, then beat their bots.';
