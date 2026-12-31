@@ -1,5 +1,18 @@
 # blockman/CHANGELOG.md
 
+## v1.14-round82 "AI-7 Release & Docs — Download Landing Page & Mobile Hardening"
+
+Round 82 focused on repository cartography, bug hunting and reproduction guides (`blockman/ai2-repro/`), fixing APK download link 404 errors by introducing `blockman/download/index.html`, mobile UI and tap-target verification (>=44px), asset footprint audit (~74 MB total), and rigorous QA verification across all game modes (SAFE).
+
+### Added
+- Created `blockman/download/index.html` as a robust fallback download landing page for APK download links referenced in entry points.
+- Created round 82 verification reports, bug hunter reproduction notes (`blockman/ai2-repro/`), UI audit summaries, and asset performance notes under `blockman/`.
+
+### Changed
+- `blockman/download/index.html` & landing entry points — Fixed download routing for missing APK assets.
+- Responsive mobile layout (`bedwars.html`, `parkour.html`, `index.html`, `games.html`) — Verified viewport overflow handling and touch tap target sizes (>=44px) across 360x640, 800x360, and 1600x720 viewports.
+- Performance — Verified asset footprint (~74 MB total), well under the 100 MB budget.
+
 ## v1.13-round81 "AI-7 Release & Docs — BedWars Stability & Mobile Hardening"
 
 Round 81 focused on repository cartography, bug hunting and reproduction guides, BedWars shop purchase event handling fixes (`bedwars.html`), mobile UI and tap-target verification (>=44px), asset footprint audit (45.62 MB total), and rigorous QA verification across all game modes.
