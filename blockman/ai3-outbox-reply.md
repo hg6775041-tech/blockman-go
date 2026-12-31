@@ -1,16 +1,13 @@
-# AI-3 Gameplay Engineer Report — Round 80
+# AI-3 Gameplay Engineer Report — Round 81
 
 ## Tickets done
-- **BEDWARS-P0**: Fixed BedWars shop item purchase tap targets and touch interactions on mobile screens (ensured touch events and click events properly trigger item purchases without coordinate offset issues).
-- **TNT-TAG-P1**: Improved mobile d-stick / touch movement handling in `tnt-tag.html` and verified smooth responsive controls.
+- **bedwars shop touch/click robustness**: Fixed missing/unresponsive item purchase clicks in `blockman/bedwars.html` shop list by attaching a robust delegated click listener (`shopList.addEventListener('click', ...)`), ensuring players can successfully buy items and upgrades during matches.
 
 ## Files changed
-- `blockman/bedwars.html` (enhanced shop touch/click event listeners and tap targets)
-- `blockman/tnt-tag.html` (robustified touch movement stick handling)
+- `blockman/bedwars.html`
 
 ## How verified
-- `node -e` inline script syntax check across `bedwars.html`, `index.html`, `parkour.html`, `tnt-tag.html`: **PASSED**.
-- Repro test script for BedWars shop and touch interactions: **PASSED**.
+- Ran custom Python syntax parser checking all `<script>` blocks in `bedwars.html`, `index.html`, `parkour.html`, and `tnt-tag.html` via `node --check` (exit 0).
 
 ## Carry-over
-- None. Ready for UI and Verification steps.
+- None.
