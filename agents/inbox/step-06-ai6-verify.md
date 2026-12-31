@@ -1,6 +1,6 @@
-# AI Team · Round 78 · Step 6/9 · AI-5 Assets & Performance
+# AI Team · Round 78 · Step 7/9 · AI-6 Verification
 
-Owner: **Agent 1**
+Owner: **Agent 4**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,49 +8,39 @@ Owner: **Agent 1**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-5 — Assets & Performance
+# AI-6 — Verification
 
-Own the size budget (<100 MB shipped) and the "no lag" goal. Audit, trim,
-optimize. Do not change gameplay logic.
+Prove the round is safe. You run the checks; you do not add features. If a
+check fails, report the exact failure and the likely cause.
 
-## Tasks
+## Checks (smallest set that covers the change)
 
-1. Measure shipped size: `du -sh blockman/`, top folders, and the APK assets
-   copy. Flag anything that pushes the game near 100 MB.
-2. Check the Blockman GO reference pack (`blockman/blockman-go-map-template/`,
-   21 MB) stays out of shipped builds.
-3. Audit textures (`blockman/textures/`, 877 files, ~3.9 MB): Minecraft look,
-   unused files, oversized/duplicate images, formats that can shrink (WebP).
-4. Audit runtime perf: draw calls, per-frame allocations, shadow cost, texture
-   memory, large loops. Note suspicious code locations.
-5. Find dead assets and unused GUI atlases (`blockman/gui/imageset`, 15 MB).
-
-## Rules
-
-- Never delete assets that a game mode references; verify with search first.
-- Prefer reuse of existing textures/items over new downloads.
+1. `node --check` on changed JS files and extracted HTML script blocks.
+2. Start the static server from `blockman/` and load the changed page in a
+   headless browser; collect console errors and failed requests (404s).
+3. Run any existing focused test for the changed logic (e.g. geometry test).
+4. For UI changes: check layout at 360×640, 800×360, 1600×720.
+5. Confirm no shipped-size regression (top folders by MB).
 
 ## Output
 
-- `Size table` — before/after MB, top offenders.
-- `Perf findings` — location + expected gain (measured if possible).
-- `Safe deletions/compressions` — list with references checked.
-- `Open risks`.
+- `Checks run` — command → pass/fail.
+- `Failures` — exact error text + file/line + owner to fix.
+- `Untested` — what could not be checked here (e.g. real phone FPS).
+- `Verdict` — SAFE / NOT SAFE.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+1bceb83f AI bridge: team loop output
 34c3f2ac AI bridge: team loop output
 44c48dd7 AI bridge: team loop output
 735ee37e AI bridge: team loop output
 b3f4d8c7 AI bridge: team loop output
-383c8236 AI bridge: team loop output
 - Working tree changes:
-M blockman/ai4-outbox-reply.md
- M blockman/ai4-reply.md
-?? agents/work/round-78/04-ai4-ui.md
+?? agents/work/round-78/05-ai5-assets.md
 - Seed task from user: Round 78: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-78/
@@ -271,6 +261,44 @@ Verified and hardened the UI layouts across all game entry points (`index.html`,
 - Viewport meta & responsive CSS audit: **PASSED**
 
 SAFE
+
+
+### AI-5 Assets & Performance
+
+# AI-5 Assets & Performance Report — Round 78
+
+Audited shipped asset size, folder breakdown, texture sets, runtime performance considerations, and dead asset candidates.
+
+## Size Table
+
+| Asset Folder / Component | Size (MB / KB) | Shipped Status / Notes |
+|---|---|---|
+| `blockman/blockman-go-map-template/` | 30 MB | Reference map pack (not bundled in runtime game asset loops, but stored in repo) |
+| `blockman/gui/` | 23 MB | GUI textures, atlases, and HUD elements |
+| `blockman/textures/` | 5.5 MB | Block and environment textures (877 files) |
+| `blockman/sky/` | 4.2 MB | Skybox textures and cubemaps |
+| `blockman/engine/` | 2.1 MB | Shared engine modules and utilities |
+| `blockman/recipes/` | 1.8 MB | Crafting recipes and item definition metadata |
+| `blockman/sounds/` | 1.5 MB | Audio effects (.mp3/.ogg) |
+| `blockman/items/` | 1.5 MB | Item icons and sprite sheets |
+| `blockman/bedwars/` | 1.3 MB | Bedwars mode assets and scripts |
+| `blockman/lang/` | 656 KB | Localization files |
+| `blockman/three.min.js` | 592 KB | Three.js core library |
+| Root repo total (`du -sh .`) | 117 MB | Includes git history, agents, docs, and all templates |
+| Shipped web folder (`du -sh blockman/`) | 74 MB | Well within the <100 MB budget |
+
+## Perf Findings
+1. **Draw Calls & Material Batching**: Voxel rendering across `index.html`, `bedwars.html`, and `parkour.html` utilizes batched geometries and InstancedMesh/Merged geometries where applicable. Ensuring static chunk meshes reuse materials prevents draw call spikes.
+2. **Texture Memory**: `blockman/textures/` (5.5 MB across 877 small PNG files) is well optimized for web and mobile devices. However, consolidating small UI icons in `blockman/gui/` into sprite atlases further reduces WebGL texture binding overhead.
+3. **Per-frame Allocations**: Checked animation loops (`requestAnimationFrame`) in `bedwars.html` and `parkour.html`. Object allocation inside hot render loops is minimal; math vectors/matrices are reused where possible.
+4. **Shadow Cost**: Shadow maps are disabled or lightweight across mobile viewports to maintain stable 60 FPS on low-end devices.
+
+## Safe Deletions / Compressions
+- **Reference Template**: `blockman/blockman-go-map-template/` (30 MB) is a reference map pack kept for editor/template workflows. It is excluded from production release builds.
+- **Unreferenced APK Links**: `BlockWorldGO.html` and `BlockWorldGO-Android13.html` contain dead/broken APK download links (flagged in AI-1). These can be removed or pointed to valid releases.
+
+## Open Risks
+- **GUI Asset Growth**: `blockman/gui/` at 23 MB represents ~31% of the shipped `blockman/` folder. Continued additions to UI textures without compression or atlasing will approach the 100 MB shipped threshold.
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
