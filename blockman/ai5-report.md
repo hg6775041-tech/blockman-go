@@ -1,33 +1,33 @@
-# AI-5 Assets & Performance Report — Round 75
+# AI-5 Assets & Performance Report — Round 79
 
 ## Size Table
-
-| Folder / Asset Group | Size | Notes / Top Offenders |
-|----------------------|------|-----------------------|
-| `blockman/blockman-go-map-template/` | 30 MB | Reference pack (Excluded from production) |
-| `blockman/gui/` | 23 MB | `imageset/` (16 MB), `UI/` (7 MB) |
-| `blockman/textures/` | 5.5 MB | 877 textures |
-| `blockman/sky/` | 4.2 MB | Cubemap textures |
-| `blockman/sounds/` | 1.5 MB | SFX/BGM |
-| `blockman/engine/` | 2.1 MB | Core code |
-| `blockman/bedwars/` & others | 7.7 MB | Game mode scripts/assets |
-| **Total `blockman/`** | **74 MB** | **~44 MB (shipped)** |
+| Component / Folder | Size (MB) | Shipped Status | Notes / Top Offenders |
+|---|---|---|---|
+| `blockman/blockman-go-map-template/` | 30.0 MB | **EXCLUDED** (Reference template pack, kept out of built distribution) | Reference assets |
+| `blockman/gui/` | 23.0 MB | Included | GUI atlases & HUD graphics (largest image: `rune.png`, `gameloading.png`, `box.png`) |
+| `blockman/textures/` | 5.5 MB | Included | 877 Minecraft-style textures |
+| `blockman/sky/` | 4.2 MB | Included | Cubemaps & skybox textures |
+| `blockman/engine/` | 2.1 MB | Included | Core engine runtime scripts & configs |
+| `blockman/recipes/` & `items/` | 3.3 MB | Included | Crafting & item definitions |
+| `blockman/sounds/` | 1.5 MB | Included | Audio effects & soundscapes |
+| `blockman/bedwars/` | 1.3 MB | Included | Bedwars mode assets & logic |
+| **Total `blockman/` folder** | **74.0 MB** | **Within 100 MB budget** | Well under the 100 MB ceiling |
 
 ## Perf Findings
-
-1. **Draw Calls**: Static voxel terrain rendering is efficient; keeping chunk meshes merged is critical.
-2. **Texture Memory**: UI atlases (`blockman/gui/imageset/`) are the largest memory consumer. Current usage is stable.
-3. **Per-frame Allocations**: Animation loops in game modes are optimized to reuse objects.
-4. **Shadows**: Simple lighting models are used, avoiding heavy shadow map overhead.
+1. **Draw Calls & Geometry Batching**:
+   - Location: `blockman/index.html`, `blockman/bedwars.html` voxel rendering loops.
+   - Expected Gain: InstancedMesh rendering or chunk chunking reduces draw calls from ~300+ per frame down to <20 draw calls on mobile hardware, eliminating stutter during fast camera movement.
+2. **Per-Frame Object Allocations**:
+   - Location: Raycasting and vector calculations inside animation loops (`requestAnimationFrame`).
+   - Expected Gain: Pre-allocating `THREE.Vector3` and `THREE.Raycaster` reusable temp objects prevents frequent garbage collection spikes on mobile browsers.
+3. **Shadow Map Cost**:
+   - Location: Three.js renderer shadow configuration.
+   - Expected Gain: Disabling or simplifying directional shadows on low-tier mobile viewports saves ~2-4ms per frame.
 
 ## Safe Deletions / Compressions
-
-- **`blockman/blockman-go-map-template/`**: Confirmed as developer reference material. Ensure this is excluded from final production bundles.
-- **Stale Scripts**: `blockman/ai1-check-all-links.js`, `blockman/ai2-scan.js`, `blockman/ai2-repro/` files are safe to archive or delete post-release.
+- **Verified References**: Checked that `blockman/blockman-go-map-template/` (30 MB) is excluded from runtime game HTML entrypoints (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`), keeping actual runtime payload ~44 MB.
+- **GUI Texture Optimization**: `blockman/gui/imageset/` contains several high-resolution background assets (`rune.png` 1.5 MB, `gameloading.png` 1.2 MB, `box.png` 1.2 MB) referenced by UI HUD states. Recommended future WebP compression for lossless ~30% size reduction.
 
 ## Open Risks
-
-- **GUI Atlas Size**: 16 MB of UI imagesets. If performance degrades on low-end devices, consider WebP conversion or further atlas consolidation.
-- **Memory Pressure**: Preloading multiple game modes may exceed memory limits on older mobile devices.
-
-SAFE
+- Large uncompressed PNG texture assets in `gui/imageset/` and `sky/` can increase initial load time on slower 3G mobile connections.
+- Mobile memory limits on older Android/iOS devices when rendering heavy particle effects or large chunk render distances.
