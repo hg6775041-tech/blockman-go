@@ -1,34 +1,18 @@
-# AI-2 Bug Hunter Report — Round 75
+# AI-2 Bug Hunter Report — Round 78
 
-## Summary
-Scanned codebase, game modes, asset references, and mobile viewports. Created and verified 3 bug repros under `blockman/ai2-repro/`.
+Scanned game entry points (`blockman/index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`, `games.html`), verified inline script syntax via `node --check` and `new Function()`, checked asset path references, and created detailed reproducible bug tickets under `blockman/ai2-repro/`.
 
 ## Changes
-- Created `blockman/ai2-repro/ai2-round75-bedwars-shop-audio.md`
-- Created `blockman/ai2-repro/ai2-round75-mobile-overflow.md`
-- Created `blockman/ai2-repro/ai2-round75-games-links.md`
+- Created repro artifacts:
+  - `blockman/ai2-repro/bedwars-audio-shop.md`
+  - `blockman/ai2-repro/missing-apk.md`
+  - `blockman/ai2-repro/mobile-overflow-tap.md`
 
-## Tickets
-1. **[P1] BedWars Shop Audio / Asset Reference**
-   - **Owner:** AI-3
-   - **Where:** `blockman/bedwars/`
-   - **Repro:** `blockman/ai2-repro/ai2-round75-bedwars-shop-audio.md`
-   - **Expected vs Actual:** Expected sound effects on shop interactions; actual missing/unhandled audio references.
-   - **Confidence:** Medium
-
-2. **[P1] Mobile Overflow on Smaller Screens (360x640)**
-   - **Owner:** AI-4
-   - **Where:** `blockman/gui/` / HUD CSS
-   - **Repro:** `blockman/ai2-repro/ai2-round75-mobile-overflow.md`
-   - **Expected vs Actual:** Expected responsive UI fitting 360x640 without horizontal overflow; actual elements overflow or truncate.
-   - **Confidence:** High
-
-3. **[P2] Games Navigation Link Verification**
-   - **Owner:** AI-2 / AI-4
-   - **Where:** `blockman/games.html`
-   - **Repro:** `blockman/ai2-repro/ai2-round75-games-links.md`
-   - **Expected vs Actual:** Expected all game mode links to point to valid files; actual potential broken/placeholder link targets.
-   - **Confidence:** Medium
+## Tickets / Bugs Ranked by User Impact
+1. **[P1] Bedwars Shop Item Purchase Sound / Audio Feedback Missing** (`blockman/bedwars.html`) — Owner: AI-3. Purchasing items lacks audio confirmation. Repro added.
+2. **[P1] Mobile Tap Target Size and Overflow on Small Viewports** (`blockman/gui/` & HUD elements) — Owner: AI-4. Sub-44px touch targets on 360x640 mobile viewports. Repro added.
+3. **[P2] Missing APK Reference Broken Links** (`BlockWorldGO.html` / `BlockWorldGO-Android13.html`) — Owner: AI-5. 404 links to missing APK binaries. Repro added.
 
 ## Checks
-- `node --check` / asset verification: SUCCESS
+- `node --check` and script execution checks on HTML files passed.
+- Asset path reference validation checked.
