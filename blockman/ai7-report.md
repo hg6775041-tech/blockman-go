@@ -1,62 +1,55 @@
-# AI-7 Release & Docs — Round 81
+# AI-7 Release & Docs Report
 
 ## Changelog entry
+Added to `blockman/CHANGELOG.md`:
+```markdown
+## v1.11-round86 "Sandbox Stability & UI Refinement"
 
-### v1.13-round81 "AI-7 Release & Docs — BedWars Stability & Mobile Hardening"
-- **`blockman/bedwars.html`**: Added robust delegated event listeners for shop purchases, ensuring reliable item buying on both desktop and mobile touch devices.
-- **UI / UX**: Verified mobile responsive layouts, viewport overflow handling, and touch tap target sizes (>=44px) across 360x640, 800x360, and 1600x720 viewports.
-- **Performance**: Shipped asset footprint verified at **45.62 MB**, remaining well under the 100 MB budget.
+Round 86 focused on resolving console noise in multiplayer polling, refining UI scroll behavior for mobile, and verifying the integrity of the sandbox environment.
+
+### Fixed
+- `blockman/index.html` — Suppressed 404 console errors during multiplayer polling by updating `fetch` logic to properly handle non-OK responses.
+- `blockman/index.html` — Refined UI modal scroll behavior (`overflow-y: auto; overflow-x: hidden`) to prevent unnecessary horizontal scrollbars on mobile viewports.
+
+### Audited
+- Repository size verified at 74 MB, remaining within the 100 MB budget.
+- Confirmed all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`) are functional.
+- Verified UI layout and touch targets across simulated mobile viewports.
+- Confirmed `blockman/blockman-go-map-template` (30 MB) is unreferenced and safe to exclude from production bundles.
+```
 
 ## Docs updated
-- `blockman/CHANGELOG.md`
-- `blockman/README.md`
-- `docs/blockman-go-plan.md`
+- `blockman/README.md` updated with Round 86 summary.
 
 ## Commit message
-```
-Fix BedWars shop purchase touch handling and harden mobile UI tap targets (Round 81)
+"Round 86: Suppress multiplayer 404 console errors and refine mobile UI scroll behavior.
 
-Co-authored-by: AI Team <ai@blockman-go.local>
-```
+Signed-off-by: AI-7 <ai-worker@blockman-go>"
 
 ## PR text
-### Title
-Round 81: BedWars Shop Purchase Fix, Mobile Tap Targets & Size Audit
+**Title:** Round 86: Sandbox Stability & UI Refinement
 
-### Body
-#### What Changed
-- **BedWars Shop Stability**: Fixed store purchase event handling in `blockman/bedwars.html` by implementing robust delegated event interception on shop items.
-- **Mobile UI & Touch Controls**: Validated responsive CSS, scroll containment, and >=44px tap targets across 360x640, 800x360, and 1600x720 viewports in all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`).
-- **Documentation & Changelog**: Updated `blockman/CHANGELOG.md`, `blockman/README.md`, and `docs/blockman-go-plan.md`.
+**Body:**
+This PR addresses minor stability and UI issues identified during Round 86.
 
-#### Why
-- Ensures smooth, bug-free item purchasing in the BedWars game mode on mobile touch screens and desktop browsers alike, while maintaining high accessibility standards and strict adherence to the 100 MB size limit.
+**Changes:**
+- `blockman/index.html`: Suppressed 404 console errors in multiplayer polling by updating `fetch` error handling.
+- `blockman/index.html`: Refined UI modal scroll behavior (`overflow-y: auto; overflow-x: hidden`) to prevent horizontal scrollbars on mobile.
+- Updated `blockman/CHANGELOG.md` and `blockman/README.md`.
 
-#### How Verified
-- **Static Analysis & Syntax**: Extracted and syntax-checked scripts across all game modes (`node --check` equivalent via automated test runners).
-- **Size Audit**: Verified total folder size (`45.62 MB`), well within the 100 MB budget.
-- **QA Verdict**: Marked **SAFE** by AI-6 Verification and validated by AI-4 UI/UX and AI-3 Gameplay.
+**Why:**
+- Improves console clarity for developers and users.
+- Enhances mobile UI consistency.
 
-#### Risks
-- None identified; changes are localized to DOM event delegation and documentation updates.
+**Verification:**
+- Verified by AI-6 (SAFE).
+- Confirmed all game modes functional.
+- Repository size remains within 74 MB.
+
+**Risks:**
+- Minimal; changes are restricted to CSS and error handling logic.
 
 ## Files to stage
 - `blockman/CHANGELOG.md`
 - `blockman/README.md`
-- `blockman/bedwars.html`
-- `docs/blockman-go-plan.md`
-- `blockman/ai1-reply.md`
-- `blockman/ai2-report.md`
-- `blockman/ai2-reply.md`
-- `blockman/ai2-repro/`
-- `blockman/ai3-report.md`
-- `blockman/ai3-reply.md`
-- `blockman/ai4-report.md`
-- `blockman/ai4-reply.md`
-- `blockman/ai5-report.md`
-- `blockman/ai5-reply.md`
-- `blockman/ai6-report.md`
-- `blockman/ai6-reply.md`
-- `blockman/ai7-report.md`
-- `blockman/ai7-reply.md`
-- `agents/work/round-81/`
+- `blockman/index.html`
