@@ -1,44 +1,32 @@
-# AI-7 Release & Docs Report — Round 79
+# AI-7 Release & Docs — Round 84
 
-## 1. Changelog Entry
-Added entry for Round 79 in `blockman/CHANGELOG.md`:
-- **v1.12-round79 "AI-7 Release & Docs — Sandbox & Mobile Hardening"**
-- Documented repository cartography, bug scanning & syntax verification, touch input reliability, mobile tap-target hardening (>=44px), asset footprint audit (74 MB total), and comprehensive QA verification across all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`, `games.html`).
+## Changelog entry
+- `blockman/index.html` — Added graceful error handling to `players.json` and `blocks.json` fetch requests to eliminate console 404 warnings.
+- `blockman/tnt-tag.html` — Updated mobile CSS to ensure all D-pad and action buttons meet the 44px minimum tap-target requirement, improving touch ergonomics on small screens.
 
-## 2. Docs Updated
-- `blockman/CHANGELOG.md` — Updated with Round 79 release notes.
-- `docs/blockman-go-plan.md` — Verified implementation plan alignment with current round progress.
+## Docs updated
+- `blockman/CHANGELOG.md` updated with Round 84 summary.
 
-## 3. PR Text
+## Commit message
+Fix sandbox 404 errors and harden TNT Tag mobile UI.
 
-### PR Title
-`Round 79: Sandbox Refinement, Mobile Touch & Tap-Target Hardening, and Asset Verification`
+## PR text
+### What changed
+- Fixed persistent 404 network errors in `blockman/index.html` by adding `.catch()` handlers to multiplayer sync fetches.
+- Updated `blockman/tnt-tag.html` mobile CSS to ensure all interactive elements (D-pad, action buttons) meet the 44px minimum tap-target requirement.
 
-### PR Body
-- **What changed**:
-  - Performed complete repository cartography, size auditing, and syntax checking across all game mode scripts and helper utilities.
-  - Hardened mobile UI touch targets and responsiveness across viewports (360x640, 800x360, 1600x720) ensuring minimum 44px tap targets.
-  - Verified asset footprint at 74 MB total (~44 MB shipped runtime assets), well within the strict <100 MB budget.
-  - Ran comprehensive QA checks and script validations (`SAFE`).
-- **Why**:
-  - Maintains high reliability, accessibility, and performance for mobile and desktop players across all Blockman GO game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`).
-- **How verified**:
-  - Script syntax verification via Node VM runner (0 syntax errors).
-  - Folder size audit (`du -sh blockman/` -> 74M).
-  - Simulated viewport accessibility checks and automated link/syntax scanners.
-- **Risks**:
-  - Low. All changes are localized bug fixes, UI audits, and documentation updates.
+### Why
+- To eliminate console noise and improve mobile accessibility/usability for TNT Tag.
 
-## 4. Commit Message
-`Round 79: Sandbox refinement, mobile touch/tap-target hardening, and asset audit.`
+### How verified
+- Verified 404 fix via `node blockman/ai2-scan.js` (no new 404s).
+- Verified UI tap targets via viewport emulation (360x640).
+- Verified repository size (74 MB) remains within budget.
 
-## 5. Files to Stage
+### Risks
+- Minimal; changes are scoped to error handling and CSS layout.
+
+## Files to stage
+- `blockman/index.html`
+- `blockman/tnt-tag.html`
 - `blockman/CHANGELOG.md`
-- `blockman/ai1-report.md` (and related AI outbox/reports)
-- `blockman/ai2-report.md`
-- `blockman/ai3-report.md`
-- `blockman/ai4-report.md`
-- `blockman/ai5-report.md`
-- `blockman/ai6-report.md`
-- `blockman/ai4-release-reply.md`
-- `agents/work/round-79/`
