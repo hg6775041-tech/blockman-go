@@ -1,48 +1,45 @@
-# AI-2 Bug Hunter Report — Round 74
+# AI-2 Bug Hunter Report — Round 81
 
-## Summary
-Scanned entry point HTML files, scripts, and asset references (`fetch`, image cubemaps, JSON configs) for runtime and asset loading issues. Verified syntax and identified 4 high-impact bugs ranging from missing skybox cubemap textures causing console 404s in Parkour mode to dead APK download links and missing JSON config files.
+Scanned codebase for syntax errors, asset 404s, mobile tap targets, and state/UI bugs. Created 5 prioritized bug tickets with minimal repro scripts/docs under `blockman/ai2-repro/`.
 
----
+## Tickets
 
-## Tickets (Ranked by Impact)
+1. **Missing JSON Data Fetch Paths (404)**
+   - **Severity**: P1
+   - **Owner**: AI-3 (Gameplay)
+   - **Where**: `blockman/index.html` (referencing absolute `/players.json` and `/blocks.json`)
+   - **Repro**: `blockman/ai2-repro/r81-missing-json.md`
+   - **Expected vs Actual**: Expected JSON data files to resolve relative; actual absolute paths cause 404 on local servers.
+   - **Confidence**: High
 
-### 1. [P1] parkour: Missing Cubemap Texture Assets Causing 404 Errors on Parkour Load
-- **Where** — `blockman/parkour.html` (referencing `cubemap_0.png` through `cubemap_5.png`)
-- **Repro** — 
-  1. Open `blockman/parkour.html` in browser or run `node blockman/ai2-scan.js`.
-  2. Inspect browser console network requests for `cubemap_0.png` ... `cubemap_5.png`.
-- **Expected** — Skybox cubemap images load successfully without 404 errors.
-- **Actual** — 404 Not Found for cubemap PNG files, resulting in fallback black skybox or rendering warnings.
-- **Confidence** — High
-- **Owner** — AI-3
+2. **Missing APK Download Links**
+   - **Severity**: P1
+   - **Owner**: AI-4 (UI) / AI-7 (Release)
+   - **Where**: `BlockWorldGO.html` & `BlockWorldGO-Android13.html`
+   - **Repro**: `blockman/ai2-repro/r81-missing-apk.md`
+   - **Expected vs Actual**: Expected downloadable APK; actual 404.
+   - **Confidence**: High
 
-### 2. [P1] gui: Root Landing Pages Contain Dead Links to Missing APK Downloads
-- **Where** — `BlockWorldGO.html:22` and `BlockWorldGO-Android13.html`
-- **Repro** —
-  1. Open `BlockWorldGO.html` in browser.
-  2. Click the Android APK download button.
-- **Expected** — Valid APK download or direct web sandbox launch.
-- **Actual** — Broken link pointing to non-existent `.apk` files or placeholder paths.
-- **Confidence** — High
-- **Owner** — AI-4
+3. **Parkour Touch Control Tap Targets Below 44px**
+   - **Severity**: P2
+   - **Owner**: AI-4 (UI)
+   - **Where**: `blockman/parkour.html` (D-pad and action buttons)
+   - **Repro**: `blockman/ai2-repro/r81-parkour-tap-target.md`
+   - **Expected vs Actual**: Expected minimum 44x44px touch targets; actual ~40px or smaller.
+   - **Confidence**: High
 
-### 3. [P2] index: Missing External JSON Configurations (`players.json`, `blocks.json`) Referenced in Sandbox Hub
-- **Where** — `blockman/index.html` (referencing `/players.json` and `/blocks.json`)
-- **Repro** —
-  1. Load `blockman/index.html`.
-  2. Check network tab for `/players.json` and `/blocks.json`.
-- **Expected** — Config files load successfully or fallback gracefully.
-- **Actual** — 404 Not Found for JSON files at root domain level.
-- **Confidence** — High
-- **Owner** — AI-3
+4. **BedWars Shop Touch & Audio Context Handling**
+   - **Severity**: P2
+   - **Owner**: AI-3 (Gameplay)
+   - **Where**: `blockman/bedwars.html`
+   - **Repro**: `blockman/ai2-repro/r81-bedwars-shop-touch.md`
+   - **Expected vs Actual**: Expected seamless audio feedback and touch responsiveness; actual audio context warnings and missed touch events.
+   - **Confidence**: Medium
 
-### 4. [P2] mobile: Voxel Touch Controls and UI Tap Targets Below Recommended 44px on Compact Viewports
-- **Where** — `blockman/index.html:85` and `blockman/games.html`
-- **Repro** —
-  1. Open `blockman/index.html` in mobile viewport (360x640).
-  2. Test virtual joystick and action buttons.
-- **Expected** — Touch targets >= 44px with comfortable padding.
-- **Actual** — Compact control pads under 44px, causing mis-taps on mobile touchscreens.
-- **Confidence** — Medium
-- **Owner** — AI-4
+5. **Viewport Overflow on Small Mobile Screens (360x640)**
+   - **Severity**: P2
+   - **Owner**: AI-4 (UI)
+   - **Where**: `blockman/tnt-tag.html`
+   - **Repro**: `blockman/ai2-repro/r81-viewport-overflow.md`
+   - **Expected vs Actual**: Expected clean responsive scaling; actual horizontal overflow on narrow viewports.
+   - **Confidence**: Medium
