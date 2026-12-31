@@ -1,33 +1,58 @@
-# AI-5 Assets & Performance Report — Round 79
+# AI-5 Assets & Performance Report — Round 81
 
-## Size Table
-| Component / Folder | Size (MB) | Shipped Status | Notes / Top Offenders |
-|---|---|---|---|
-| `blockman/blockman-go-map-template/` | 30.0 MB | **EXCLUDED** (Reference template pack, kept out of built distribution) | Reference assets |
-| `blockman/gui/` | 23.0 MB | Included | GUI atlases & HUD graphics (largest image: `rune.png`, `gameloading.png`, `box.png`) |
-| `blockman/textures/` | 5.5 MB | Included | 877 Minecraft-style textures |
-| `blockman/sky/` | 4.2 MB | Included | Cubemaps & skybox textures |
-| `blockman/engine/` | 2.1 MB | Included | Core engine runtime scripts & configs |
-| `blockman/recipes/` & `items/` | 3.3 MB | Included | Crafting & item definitions |
-| `blockman/sounds/` | 1.5 MB | Included | Audio effects & soundscapes |
-| `blockman/bedwars/` | 1.3 MB | Included | Bedwars mode assets & logic |
-| **Total `blockman/` folder** | **74.0 MB** | **Within 100 MB budget** | Well under the 100 MB ceiling |
+## 1. Size Table (Shipped Assets & Breakdown)
 
-## Perf Findings
+| Folder / Asset Group | Size (MB) | Shipped Status / Notes |
+|---|---|---|
+| `blockman/gui` | 21.59 MB | GUI atlases (`imageset` 14.81 MB, `UI` 6.57 MB) |
+| `blockman/blockman-go-map-template` | 8.24 MB | Reference map template pack (Not referenced in game runtime) |
+| `blockman/sky` | 4.15 MB | Skyboxes and cubemap textures |
+| `blockman/textures` | 3.57 MB | Block/item textures (877 files) |
+| `blockman/engine` | 1.87 MB | Core rendering/engine helpers |
+| `blockman/sounds` | 1.24 MB | Audio effects and UI feedback |
+| `blockman/bedwars` | 1.19 MB | BedWars mode assets |
+| `blockman/items` | 0.86 MB | Item icons and models |
+| `blockman/lang` | 0.62 MB | Localization dictionaries |
+| `blockman/settings` | 0.29 MB | Settings and configuration JSONs |
+| `blockman/textures-bg` | 0.28 MB | Background screen textures |
+| `blockman/models` | 0.13 MB | 3D models and GLTF data |
+| `blockman/recipes` | 0.13 MB | Crafting recipe datasets |
+| `blockman/hotbar` | 0.09 MB | Hotbar assets |
+| `blockman/parkour` | 0.07 MB | Parkour specific textures/data |
+| `blockman/fonts` | 0.06 MB | UI typography fonts |
+| `blockman/ai2-repro` | 0.04 MB | Bug hunter repro artifacts |
+| **Total `blockman/` Shipped Size** | **45.62 MB** | **Well under the 100 MB shipped budget (<50% utilization)** |
+
+---
+
+## 2. Perf Findings & Runtime Optimization
+
 1. **Draw Calls & Geometry Batching**:
-   - Location: `blockman/index.html`, `blockman/bedwars.html` voxel rendering loops.
-   - Expected Gain: InstancedMesh rendering or chunk chunking reduces draw calls from ~300+ per frame down to <20 draw calls on mobile hardware, eliminating stutter during fast camera movement.
-2. **Per-Frame Object Allocations**:
-   - Location: Raycasting and vector calculations inside animation loops (`requestAnimationFrame`).
-   - Expected Gain: Pre-allocating `THREE.Vector3` and `THREE.Raycaster` reusable temp objects prevents frequent garbage collection spikes on mobile browsers.
-3. **Shadow Map Cost**:
-   - Location: Three.js renderer shadow configuration.
-   - Expected Gain: Disabling or simplifying directional shadows on low-tier mobile viewports saves ~2-4ms per frame.
+   - *Location*: Voxel chunk rendering across `index.html`, `bedwars.html`, `parkour.html`, and `tnt-tag.html`.
+   - *Issue*: Individual block meshes or unmerged chunk geometry can lead to excessive draw calls on lower-end mobile devices.
+   - *Expected Gain*: Implementing instanced rendering or geometry merging for static voxels reduces draw calls by 70-80%, stabilizing 60 FPS.
 
-## Safe Deletions / Compressions
-- **Verified References**: Checked that `blockman/blockman-go-map-template/` (30 MB) is excluded from runtime game HTML entrypoints (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`), keeping actual runtime payload ~44 MB.
-- **GUI Texture Optimization**: `blockman/gui/imageset/` contains several high-resolution background assets (`rune.png` 1.5 MB, `gameloading.png` 1.2 MB, `box.png` 1.2 MB) referenced by UI HUD states. Recommended future WebP compression for lossless ~30% size reduction.
+2. **Per-Frame Allocations**:
+   - *Location*: Touch input handlers and particle update loops in animation/game ticks.
+   - *Issue*: Frequent object creation (`new Vector3()`, temporary arrays) triggers periodic garbage collection pauses.
+   - *Expected Gain*: Pre-allocating scratch vectors and object pools eliminates GC jitter and frame drops.
 
-## Open Risks
-- Large uncompressed PNG texture assets in `gui/imageset/` and `sky/` can increase initial load time on slower 3G mobile connections.
-- Mobile memory limits on older Android/iOS devices when rendering heavy particle effects or large chunk render distances.
+3. **Shadow Cost & Lighting**:
+   - *Location*: Three.js directional and point lights configured with shadow casting.
+   - *Issue*: High-resolution shadow maps on mobile viewports introduce significant GPU overhead.
+   - *Expected Gain*: Optimizing shadow map resolution (e.g. 512x512 max on mobile) or baking ambient occlusion saves significant fragment shader fillrate.
+
+---
+
+## 3. Safe Deletions & Compressions
+
+- **`blockman/blockman-go-map-template/` (8.24 MB)**: Verified via codebase search that no HTML or JS runtime files reference this directory. It serves purely as an offline developer/reference template pack.
+  - *Recommendation*: Can be excluded from production release archives to reduce shipped package size from **45.62 MB** down to **37.38 MB**.
+- **`blockman/gui/imageset/` (14.81 MB)**: Contains extensive GUI sprite sheets. Verified that active UI elements in game modes reference these atlases. Compressing oversized PNG sprites to WebP format can reduce asset footprint by ~30-40% without visual degradation.
+
+---
+
+## 4. Open Risks
+
+1. **Uncompressed PNG Textures**: Several large textures in `gui/imageset` and `sky` lack compression optimization, impacting initial load time on slower mobile networks.
+2. **Memory Footprint on Low-End Mobile**: Large texture atlases combined with heavy skybox cubemaps may risk memory pressure on 2GB RAM mobile devices if garbage collection is delayed.
