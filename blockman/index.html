@@ -32,7 +32,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#87ceeb;font-family:
 #scrollHint{position:absolute;right:-14px;top:50%;transform:translateY(-50%);font-size:10px;color:#ddd;opacity:.7}
 /* inventory */
 #inventory{display:none;position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:55;align-items:center;justify-content:center;pointer-events:auto}
-#inventory .panel{background:linear-gradient(180deg,#3a3a42,#26262c);border:2px solid #0d0d10;border-radius:6px;box-shadow:0 12px 40px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.1);padding:10px;max-width:94vw;max-height:86vh;overflow:auto}
+#inventory .panel{background:linear-gradient(180deg,#3a3a42,#26262c);border:2px solid #0d0d10;border-radius:6px;box-shadow:0 12px 40px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.1);padding:10px;max-width:94vw;max-height:86vh;overflow-y:auto;overflow-x:hidden}
 #inventory h3{margin:0 0 8px;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:16px}
 #inventory .closeBtn{background:#4a4a54;border:1px solid #000;color:#fff;width:26px;height:26px;border-radius:3px;cursor:pointer}
 #invGrid{display:grid;grid-template-columns:repeat(9,44px);gap:2px;justify-content:center}
@@ -133,7 +133,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#87ceeb;font-family:
 </div>
 <!-- Emotes overlay -->
 <div id="emotes" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);backdrop-filter:blur(4px);z-index:50;align-items:center;justify-content:center;flex-direction:column;gap:12px;pointer-events:auto" onmousedown="event.stopPropagation()">
-  <div style="background:#1e1e2e;padding:16px;border-radius:16px;max-width:92vw;max-height:80vh;overflow:auto;color:#fff;font-family:sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.6)">
+  <div style="background:#1e1e2e;padding:16px;border-radius:16px;max-width:92vw;max-height:80vh;overflow-y:auto;overflow-x:hidden;color:#fff;font-family:sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.6)">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
       <h3 style="margin:0;font-size:16px">Emotes (40+)</h3>
       <button onclick="toggleEmotes()" style="background:rgba(255,255,255,.1);border:none;color:#fff;width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:13px">✕</button>
@@ -155,7 +155,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#87ceeb;font-family:
       <button class="stab" data-tab="world" onclick="showSettingsTab('world')" style="padding:6px 12px;border:none;border-radius:8px 8px 0 0;background:transparent;color:#aaa;cursor:pointer;font-size:12px;font-weight:600">World</button>
       <button class="stab" data-tab="mp" onclick="showSettingsTab('mp')" style="padding:6px 12px;border:none;border-radius:8px 8px 0 0;background:transparent;color:#aaa;cursor:pointer;font-size:12px;font-weight:600">Multiplayer</button>
     </div>
-    <div style="padding:14px 16px;max-height:50vh;overflow:auto">
+    <div style="padding:14px 16px;max-height:50vh;overflow-y:auto;overflow-x:hidden">
       <div id="tab-controls">
         <label style="display:flex;justify-content:space-between;margin:8px 0;align-items:center"><span>Controls</span><select id="sCtrl" onchange="settingsCtrl(this.value)" style="background:#222;color:#fff;border:1px solid #555;border-radius:4px;padding:2px"><option value="dpad">D-Pad</option><option value="joystick">Joystick</option></select></label>
         <label style="display:flex;justify-content:space-between;margin:8px 0;align-items:center"><span>Button Scale</span><input type="range" id="sScale" min="75" max="130" value="100" onchange="settingsScale(this.value)"></label>
