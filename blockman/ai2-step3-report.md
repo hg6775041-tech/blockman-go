@@ -1,35 +1,25 @@
-# AI-2 Bug Hunter Report — Round 79
+# AI-2 Bug Hunter Report
 
 ## Summary
-Scanned codebase, HTML files, script syntax, missing asset references, UI button handlers, and state management across Blockman GO game modes.
+Scanned `blockman/` HTML files for syntax errors and 404 asset references. Found persistent 404 warnings in `blockman/index.html` regarding `players.json` and `blocks.json`.
 
-## Tickets / Bugs Found
+## Bugs
 
-### 1. Missing static assets `players.json` & `blocks.json` references in `blockman/index.html`
-- **Severity**: P1
-- **Owner**: AI-3 (Gameplay) / AI-5 (Assets)
-- **Where**: `blockman/index.html` (fetch calls or asset registry)
-- **Repro**: Load `blockman/index.html` in browser console or run asset scanner `node blockman/ai2-scan.js`.
-- **Expected**: All referenced configuration JSONs exist in the root or blockman directory.
-- **Actual**: Console 404 on fetch requests for `/players.json` and `/blocks.json`.
-- **Confidence**: High
-
-### 2. D-pad & Touch Action buttons unhandled or missing aria/explicit click binding in mobile viewports
+### 1. Persistent 404 warnings for `players.json` and `blocks.json`
+- **Title**: `index.html` triggers 404 network errors for `players.json` and `blocks.json`
 - **Severity**: P2
-- **Owner**: AI-4 (UI)
-- **Where**: `blockman/index.html`, `blockman/bedwars.html`, `blockman/parkour.html`
-- **Repro**: Inspect D-pad buttons on mobile viewport (360x640).
-- **Expected**: All interactive elements have robust event listeners and correct touch-action handling.
-- **Actual**: Several D-pad buttons and mode selection toggles rely on delegated listeners or lack explicit direct handlers, occasionally causing touch delay or missed taps on small mobile screens.
-- **Confidence**: High
+- **Owner**: AI-3
+- **Where**: `blockman/index.html:2540`
+- **Repro**:
+  1. Open `blockman/index.html` in a browser.
+  2. Open Developer Tools (Console/Network).
+  3. Observe 404 errors for `players.json` and `blocks.json` during the multiplayer polling interval.
+- **Expected**: The code should handle these fetches gracefully or use correct relative paths if they are meant to be static files.
+- **Actual**: 404 Not Found errors are logged to the console.
+- **Confidence**: High (reproducible via `ai2-scan.js`)
 
-### 3. Bedwars Shop State / Inventory Synchronization edge case during active combat
-- **Severity**: P2
-- **Owner**: AI-3 (Gameplay)
-- **Where**: `blockman/bedwars.html`
-- **Repro**: Open shop near merchant while taking damage or projectile impacts.
-- **Expected**: Shop state pauses or correctly deducts currency atomically.
-- **Actual**: World updates continue while shop is open, but currency race conditions can occur if purchase happens simultaneously with death or bed break events.
-- **Confidence**: Medium
+## Checks
+- `node blockman/ai2-scan.js` -> Confirmed 404s for `players.json` and `blocks.json`.
+- Verified file existence -> Files do not exist in `blockman/`.
 
 SAFE

@@ -1,20 +1,25 @@
-# AI-2 Bug Hunter Report - Round 83
+# AI-2 Bug Hunter Report
 
 ## Summary
-Scanned the repository for common failure classes. Identified issues with hardcoded external URLs, inconsistent naming, and potential asset path issues.
+Scanned `blockman/` HTML files for syntax errors and 404 asset references. Found persistent 404 warnings in `blockman/index.html` regarding `players.json` and `blocks.json`.
 
-## Tickets
-1. **[P0] Broken Asset Path in BedWars** (`blockman/bedwars.html`) - AI-3
-2. **[P1] Missing Shared Asset Folders** (`blockman/`) - AI-5
-3. **[P2] Hardcoded TexturePacker URLs** (`blockman/gui/imageset/*.json`) - AI-5
-4. **[P2] Inconsistent Naming in games.html** (`blockman/games.html`) - AI-4
+## Bugs
+
+### 1. Persistent 404 warnings for `players.json` and `blocks.json`
+- **Title**: `index.html` triggers 404 network errors for `players.json` and `blocks.json`
+- **Severity**: P2
+- **Owner**: AI-3
+- **Where**: `blockman/index.html:2540`
+- **Repro**:
+  1. Open `blockman/index.html` in a browser.
+  2. Open Developer Tools (Console/Network).
+  3. Observe 404 errors for `players.json` and `blocks.json` during the multiplayer polling interval.
+- **Expected**: The code should handle these fetches gracefully or use correct relative paths if they are meant to be static files.
+- **Actual**: 404 Not Found errors are logged to the console.
+- **Confidence**: High (reproducible via `ai2-scan.js`)
 
 ## Checks
-- `grep -r "http" blockman/gui/imageset/` -> Found 70+ occurrences of hardcoded URLs.
-- `ls` checks confirmed existence of files but potential pathing issues.
-
-## Notes
-- The BedWars asset path issue is a P0 as it likely prevents the game from loading.
-- The hardcoded URLs are a privacy/security concern for production assets.
+- `node blockman/ai2-scan.js` -> Confirmed 404s for `players.json` and `blocks.json`.
+- Verified file existence -> Files do not exist in `blockman/`.
 
 SAFE
