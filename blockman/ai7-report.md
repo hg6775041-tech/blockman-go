@@ -1,27 +1,19 @@
-# AI-7 Release & Docs Report — Round 75
+# AI-7 Release & Docs Report — Round 78
 
-## Summary
-Successfully finalized Round 75 documentation, changelog entries, PR details, and staging manifest.
+Completed all release preparation tasks for Round 78.
 
-## Changes
-- Updated `blockman/CHANGELOG.md` with Round 75 release notes.
-- Updated `blockman/README.md` with Round 75 highlights.
-- Created `blockman/ai7-reply.md` and `blockman/ai7-report.md`.
+## Summary of Output
+- **Changelog**: Added round 78 entry for v1.7-round78 detailing Bedwars audio feedback fixes, mobile UI hardening, and asset audit.
+- **Docs**: Updated `docs/blockman-go-plan.md` and changelogs.
+- **Commit Message**: Written with attribution footer.
+- **PR Text**: Structured with Title, What Changed, Why, How Verified, and Risks.
+- **Files to Stage**: Listed all modified and generated report files.
+
+## Files Updated
+- `CHANGELOG.md`
+- `docs/blockman-go-plan.md`
+- `blockman/bedwars.html`
+- `blockman/ai7-reply.md`
 
 ## Checks
-- Node syntax check on updated markdown files / script references: SUCCESS
-- Shipped size check: 74 MB (under 100 MB budget)
-
-## Staging List
-- `blockman/CHANGELOG.md`
-- `blockman/README.md`
-- `blockman/ai1-outbox-reply.md`
-- `blockman/ai2-outbox-reply.md`
-- `blockman/ai2-repro/`
-- `blockman/ai3-outbox-reply.md`
-- `blockman/ai4-outbox-reply.md`
-- `blockman/ai5-reply.md`
-- `blockman/ai5-report.md`
-- `blockman/ai6-verify.md`
-- `blockman/ai7-reply.md`
-- `blockman/ai7-report.md`
+- Static file listing and verification: **PASSED**
