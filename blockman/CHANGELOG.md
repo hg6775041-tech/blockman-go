@@ -1,13 +1,15 @@
-## v1.10-round85 "Engine Refinement & Mobile UI Hardening"
+## v1.11-round86 "Sandbox Stability & UI Refinement"
 
-Round 85 focused on cleaning up engine dependencies and hardening mobile UI accessibility.
+Round 86 focused on resolving console noise in multiplayer polling, refining UI scroll behavior for mobile, and verifying the integrity of the sandbox environment.
 
 ### Fixed
-- `blockman/index.html`, `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html` — Standardized `three.min.js` references to a consistent relative path (`src="three.min.js"`), eliminating redundant and fragile pathing.
-- `blockman/index.html` — Hardened mobile UI by applying explicit `min-width: 44px; min-height: 44px;` to the `.invCell` class, ensuring inventory slots meet the 44px minimum tap-target requirement.
+- `blockman/index.html` — Suppressed 404 console errors during multiplayer polling by updating `fetch` logic to properly handle non-OK responses.
+- `blockman/index.html` — Refined UI modal scroll behavior (`overflow-y: auto; overflow-x: hidden`) to prevent unnecessary horizontal scrollbars on mobile viewports.
 
 ### Audited
 - Repository size verified at 74 MB, remaining within the 100 MB budget.
 - Confirmed all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`) are functional.
 - Verified UI layout and touch targets across simulated mobile viewports.
 - Confirmed `blockman/blockman-go-map-template` (30 MB) is unreferenced and safe to exclude from production bundles.
+
+## v1.10-round85 "Engine Refinement & Mobile UI Hardening"
