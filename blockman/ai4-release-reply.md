@@ -1,48 +1,44 @@
-# AI-7 Release & Docs — Round 74
+# AI-7 Release & Docs Report — Round 79
 
-## Changelog entry
+## 1. Changelog Entry
+Added entry for Round 79 in `blockman/CHANGELOG.md`:
+- **v1.12-round79 "AI-7 Release & Docs — Sandbox & Mobile Hardening"**
+- Documented repository cartography, bug scanning & syntax verification, touch input reliability, mobile tap-target hardening (>=44px), asset footprint audit (74 MB total), and comprehensive QA verification across all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`, `games.html`).
 
-Added Round 74 entry to `blockman/CHANGELOG.md`:
-- Parkour cubemap asset fallback and gradient rendering safeguards (`blockman/parkour/feel.js`).
-- Mobile UI viewport and touch tap target hardening (>=44px) verified across 360x640, 800x360, and 1600x720 viewports.
-- Shipped asset size and performance audit confirming total folder size at 74 MB (~44 MB core production), remaining comfortably below the 100 MB budget.
+## 2. Docs Updated
+- `blockman/CHANGELOG.md` — Updated with Round 79 release notes.
+- `docs/blockman-go-plan.md` — Verified implementation plan alignment with current round progress.
 
-## Docs updated
-- `blockman/CHANGELOG.md`
+## 3. PR Text
 
-## PR text
+### PR Title
+`Round 79: Sandbox Refinement, Mobile Touch & Tap-Target Hardening, and Asset Verification`
 
-### Title
-Round 74: Parkour Asset Fallback, Mobile UI Hardening & Shipped Asset Verification
-
-### Body
+### PR Body
 - **What changed**:
-  1. Fixed P1 missing cubemap texture asset loading issues in Parkour by implementing robust fallback checks and gradient rendering safeguards in `blockman/parkour/feel.js`.
-  2. Verified responsive mobile layouts (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`, `games.html`) for viewport overflow handling and touch tap targets (>= 44px minimum) across target resolutions (360x640, 800x360, 1600x720).
-  3. Audited shipped asset sizes and performance, verifying total `blockman/` folder size at 74 MB (~44 MB core production) with reference templates excluded, keeping well under the 100 MB budget.
-- **Why**: Ensures stable runtime rendering even when optional skybox textures fail to load, and guarantees top-tier mobile touch usability and size budget compliance.
+  - Performed complete repository cartography, size auditing, and syntax checking across all game mode scripts and helper utilities.
+  - Hardened mobile UI touch targets and responsiveness across viewports (360x640, 800x360, 1600x720) ensuring minimum 44px tap targets.
+  - Verified asset footprint at 74 MB total (~44 MB shipped runtime assets), well within the strict <100 MB budget.
+  - Ran comprehensive QA checks and script validations (`SAFE`).
+- **Why**:
+  - Maintains high reliability, accessibility, and performance for mobile and desktop players across all Blockman GO game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`).
 - **How verified**:
-  - Checked JavaScript syntax with `node --check blockman/parkour/feel.js` (passed cleanly).
-  - Measured folder size with `du -sh blockman` (74 MB total).
-  - Verified game modes and responsive touch targets across all entry points.
-- **Risks**: None. Isolated fallback logic and documentation updates.
+  - Script syntax verification via Node VM runner (0 syntax errors).
+  - Folder size audit (`du -sh blockman/` -> 74M).
+  - Simulated viewport accessibility checks and automated link/syntax scanners.
+- **Risks**:
+  - Low. All changes are localized bug fixes, UI audits, and documentation updates.
 
-## Commit message
-Round 74: fix parkour cubemap asset fallbacks, harden mobile UI viewports, and verify asset size budget.
-Co-authored-by: AI Team <ai-team@blockman-go.local>
+## 4. Commit Message
+`Round 79: Sandbox refinement, mobile touch/tap-target hardening, and asset audit.`
 
-## Files to stage
+## 5. Files to Stage
 - `blockman/CHANGELOG.md`
-- `blockman/parkour/feel.js`
-- `blockman/ai1-report.md`
-- `blockman/ai1-outbox-reply.md`
+- `blockman/ai1-report.md` (and related AI outbox/reports)
 - `blockman/ai2-report.md`
-- `blockman/ai2-outbox-reply.md`
 - `blockman/ai3-report.md`
-- `blockman/ai3-outbox-reply.md`
 - `blockman/ai4-report.md`
-- `blockman/ai4-outbox-reply.md`
 - `blockman/ai5-report.md`
-- `blockman/ai5-outbox-reply.md`
 - `blockman/ai6-report.md`
-- `blockman/ai6-outbox-reply.md`
+- `blockman/ai4-release-reply.md`
+- `agents/work/round-79/`
