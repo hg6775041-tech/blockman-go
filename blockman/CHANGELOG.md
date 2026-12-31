@@ -1,5 +1,16 @@
 # blockman/CHANGELOG.md
 
+## v1.12-round79 "AI-7 Release & Docs — Sandbox & Mobile Hardening"
+
+Round 79 focused on repository cartography, bug scanning and syntax checks, touch input reliability fixes in sandbox and tnt-tag, mobile viewport/tap target hardening (>=44px), asset size budget verification (74 MB total, well below 100 MB ceiling), and rigorous QA verification across all game modes (index, bedwars, parkour, tnt-tag, games).
+
+### Added
+- Created round 79 verification reports, bug hunter logs, UI audit summaries, and asset performance notes under `blockman/`.
+
+### Changed
+- `blockman/index.html` — Fixed absolute fetch paths for block and player configurations to robust relative paths (`./blocks.json`, etc.).
+- Mobile responsive layout (`bedwars.html`, `parkour.html`, `index.html`) — Verified viewport overflow handling and touch tap target sizes across 360x640, 800x360, and 1600x720 viewports.
+
 ## v1.11-round77 "Gameplay Robustness & Mobile UI Hardening"
 
 Round 77 focused on fixing critical gameplay bugs in the multiplayer system and hardening mobile UI accessibility across all game modes.
