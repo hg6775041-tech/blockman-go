@@ -1,35 +1,37 @@
-# AI-1 Scout Report — Round 81
+# AI-1 Scout Report — Round 82
 
 ## Repo map
-- `blockman/index.html` — Main landing / hub / room browser & 3D sandbox preview (191.5 KB)
-- `blockman/games.html` — Arcade games lobby list & launcher (7.6 KB)
-- `blockman/bedwars.html` — BedWars minigame mode (116.9 KB)
-- `blockman/parkour.html` — Parkour minigame mode (101.5 KB)
-- `blockman/tnt-tag.html` — TNT Tag minigame mode (33.7 KB)
-- `blockman/engine/` — Core game engines, physics, rendering, audio helper (1.87 MB)
-- `blockman/gui/` — GUI layouts, textures, icons, mobile controls (21.59 MB)
-- `blockman/textures/` — Minecraft voxel textures, terrain atlas, blocks (3.57 MB)
-- `blockman/sky/` — Skybox and environment cubemaps (4.15 MB)
-- `blockman/sounds/` — Sound effects and audio assets (1.24 MB)
-- `blockman/items/` & `blockman/hotbar/` — Item icons and inventory hud (0.95 MB)
-- `blockman/blockman-go-map-template/` — Map template and world data (8.24 MB)
+- `BlockWorldGO.html` — Main landing / hub page for BlockWorld GO sandbox.
+- `BlockWorldGO-Android13.html` — Android 13 specific entry point / launcher.
+- `games.html` — Game mode selection portal (links to BedWars, Parkour, TNT Tag, Sandbox).
+- `blockman/index.html` — Full Blockman GO sandbox gameplay mode.
+- `blockman/bedwars.html` — BedWars minigame mode.
+- `blockman/parkour.html` — Parkour challenge minigame mode.
+- `blockman/tnt-tag.html` — TNT Tag minigame mode.
+- `blockman/engine/` — Core game engine, rendering, networking, physics modules.
+- `blockman/gui/` — GUI assets, HUD overlays, mobile dpad/buttons.
+- `blockman/textures/`, `blockman/sky/`, `blockman/sounds/`, `blockman/items/` — Game media assets.
 
 ## Hotspots
-1. `blockman/bedwars.html` — Complex shop state, multi-player simulation logic, canvas/UI overlays.
-2. `blockman/gui/` — Large folder containing mobile d-pads, joystick controls, and UI assets (21.59 MB).
-3. `blockman/index.html` — Large monolithic entry point handling auth, room list, settings, profile, and 3D preview.
+- `BlockWorldGO.html` & `BlockWorldGO-Android13.html`: references to missing `download/BlockWorldGO.apk` and `download/Luanti.apk`.
+- `blockman/games.html`: links to minigames need periodic verification for missing relative paths or parameters.
+- `blockman/bedwars.html` & `blockman/parkour.html`: complex Three.js render loops and mobile touch controls prone to touch overlap or UI overflow on small viewports.
 
 ## Tickets
-1. [P1] games: Missing APK download files referenced in root HTML files → BlockWorldGO.html:120 → owner AI-2
-2. [P2] gui: Touch control button tap targets below 44px on mobile viewports → blockman/parkour.html → owner AI-4
-3. [P2] bedwars: Audio context initialization / shop button touch event handling in bedwars shop → blockman/bedwars.html → owner AI-3
+1. [P1] `landing`: Missing APK download links (`download/BlockWorldGO.apk`, `download/Luanti.apk`) → `BlockWorldGO.html` → owner AI-3 Gameplay
+2. [P2] `gui`: Mobile dpad and touch controls layout overflow on 360x640 screens → `blockman/gui/` & game HTML files → owner AI-4 UI
+3. [P2] `assets`: Unused duplicate asset folders and report files in root blockman directory cluttering maintenance → `blockman/` → owner AI-5 Assets/Perf
 
-## Size snapshot (Top folders in blockman/)
-1. `gui/`: 21.59 MB
-2. `blockman-go-map-template/`: 8.24 MB
-3. `sky/`: 4.15 MB
-4. `textures/`: 3.57 MB
-5. `engine/`: 1.87 MB
-6. `sounds/`: 1.24 MB
-7. `bedwars/`: 1.19 MB
-Total blockman folder size is well under 100 MB.
+## Size snapshot
+- `blockman/`: 45.62 MB
+  - `gui/`: 21.59 MB
+  - `blockman-go-map-template/`: 8.24 MB
+  - `sky/`: 4.15 MB
+  - `textures/`: 3.57 MB
+  - `engine/`: 1.87 MB
+  - `sounds/`: 1.24 MB
+  - `bedwars/`: 1.19 MB
+  - `items/`: 0.86 MB
+  - `lang/`: 0.62 MB
+- `.git/`: 30.37 MB
+- `agents/`: 8.16 MB
