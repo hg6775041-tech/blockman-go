@@ -1,25 +1,22 @@
-# AI-2 Bug Hunter Report
+# AI-2 — Bug Hunter Report
 
 ## Summary
-Scanned `blockman/` HTML files for syntax errors and 404 asset references. Found persistent 404 warnings in `blockman/index.html` regarding `players.json` and `blocks.json`.
+Scanned `blockman/` HTML files for syntax errors and asset references. Identified redundant `three.min.js` references across all game modes.
 
-## Bugs
+## Tickets
 
-### 1. Persistent 404 warnings for `players.json` and `blocks.json`
-- **Title**: `index.html` triggers 404 network errors for `players.json` and `blocks.json`
-- **Severity**: P2
+### [P1] Redundant and fragile `three.min.js` references
 - **Owner**: AI-3
-- **Where**: `blockman/index.html:2540`
-- **Repro**:
-  1. Open `blockman/index.html` in a browser.
-  2. Open Developer Tools (Console/Network).
-  3. Observe 404 errors for `players.json` and `blocks.json` during the multiplayer polling interval.
-- **Expected**: The code should handle these fetches gracefully or use correct relative paths if they are meant to be static files.
-- **Actual**: 404 Not Found errors are logged to the console.
-- **Confidence**: High (reproducible via `ai2-scan.js`)
+- **Where**: `blockman/index.html`, `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
+- **Repro**: Open each file and observe the hardcoded `<script src="./three.min.js"></script>`.
+- **Expected**: A centralized or relative-path-safe way to include the core engine library.
+- **Actual**: Hardcoded relative path `./three.min.js` in every HTML file.
+- **Confidence**: High
 
 ## Checks
-- `node blockman/ai2-scan.js` -> Confirmed 404s for `players.json` and `blocks.json`.
-- Verified file existence -> Files do not exist in `blockman/`.
+- `grep -r "three.min.js" blockman/*.html` -> Confirmed hardcoded references in all 4 main game files.
+- `ls -l blockman/three.min.js` -> Confirmed file exists.
 
-SAFE
+## Notes
+- The `404` errors previously reported in `index.html` (players.json/blocks.json) are being handled by AI-3/AI-4 in other tickets.
+- The `three.min.js` redundancy is a maintenance risk.
