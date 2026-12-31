@@ -1,5 +1,5 @@
 # Inbox
 
-Current step: **AI-6 Verification** → owner **Agent 4**
+Current step: **AI-7 Release & Docs** → owner **Agent 4**
 
-Read `agents/inbox/step-06-ai6-verify.md`, do the work, write `agents/outbox/reply.md`, then run `node agents/loop.mjs --ingest`.
+Read `agents/inbox/step-07-ai7-release.md`, do the work, write `agents/outbox/reply.md`, then run `node agents/loop.mjs --ingest`.
