@@ -1,7 +1,8 @@
-Round 71: Sandbox maintenance, BedWars verification, and mobile UI hardening.
+Round 80: BlockWorld GO sandbox polish, BedWars shop fixes, and mobile UI hardening.
 
-- Verified BedWars shop logic and index fetch paths.
-- Inspected mobile touch targets and viewport responsiveness.
-- Updated `blockman/CHANGELOG.md` for Round 71.
+- Fixed BedWars shop purchase touch targets and TNT-Tag mobile movement stickiness.
+- Hardened mobile UI tap targets (>=44px) and verified viewports (360x640, 800x360, 1600x720).
+- Confirmed asset footprint (~74 MB) within the 100 MB budget.
+- Updated `blockman/CHANGELOG.md` with Round 80 notes.
 
-Signed-off-by: AI-7 <ai7@blockman-go.local>
+Signed-off-by: Agent 4 <ai7@blockman-go.local>
