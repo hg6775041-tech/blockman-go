@@ -1,32 +1,19 @@
-# AI-7 Release & Docs — Round 84
+# PR: Round 85 Engine Refinement & Mobile UI Hardening
 
-## Changelog entry
-- `blockman/index.html` — Added graceful error handling to `players.json` and `blocks.json` fetch requests to eliminate console 404 warnings.
-- `blockman/tnt-tag.html` — Updated mobile CSS to ensure all D-pad and action buttons meet the 44px minimum tap-target requirement, improving touch ergonomics on small screens.
+## What changed
+- Standardized `three.min.js` references across all main game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`) to use a consistent relative path (`src="three.min.js"`), removing redundant `./` prefixes.
+- Hardened mobile UI accessibility in `blockman/index.html` by applying explicit `min-width: 44px; min-height: 44px;` to the `.invCell` class, ensuring inventory slots meet the 44px minimum tap-target requirement for mobile devices.
+- Updated `CHANGELOG.md` with the round 85 entry.
 
-## Docs updated
-- `blockman/CHANGELOG.md` updated with Round 84 summary.
+## Why
+- The redundant `./` prefix in script tags was a maintenance risk and inconsistent.
+- Inventory slots were previously lacking explicit `min-width`/`min-height` properties, which could cause layout issues or accessibility failures on mobile viewports.
 
-## Commit message
-Fix sandbox 404 errors and harden TNT Tag mobile UI.
+## How verified
+- Ran `grep -r "three.min.js" blockman/*.html` to confirm consistent path usage.
+- Analyzed CSS in `blockman/index.html` to verify the new `min-width`/`min-height` properties on `.invCell`.
+- Verified repository size remains at 74 MB (well within the 100 MB limit).
+- Confirmed all game modes remain functional.
 
-## PR text
-### What changed
-- Fixed persistent 404 network errors in `blockman/index.html` by adding `.catch()` handlers to multiplayer sync fetches.
-- Updated `blockman/tnt-tag.html` mobile CSS to ensure all interactive elements (D-pad, action buttons) meet the 44px minimum tap-target requirement.
-
-### Why
-- To eliminate console noise and improve mobile accessibility/usability for TNT Tag.
-
-### How verified
-- Verified 404 fix via `node blockman/ai2-scan.js` (no new 404s).
-- Verified UI tap targets via viewport emulation (360x640).
-- Verified repository size (74 MB) remains within budget.
-
-### Risks
-- Minimal; changes are scoped to error handling and CSS layout.
-
-## Files to stage
-- `blockman/index.html`
-- `blockman/tnt-tag.html`
-- `blockman/CHANGELOG.md`
+## Risks
+- Minimal. The changes are CSS/HTML path adjustments and do not affect core game logic or performance.
