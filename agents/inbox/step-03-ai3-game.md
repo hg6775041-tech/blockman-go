@@ -1,6 +1,6 @@
-# AI Team · Round 79 · Step 3/9 · AI-2 Bug Hunter
+# AI Team · Round 79 · Step 4/9 · AI-3 Gameplay Engineer
 
-Owner: **Agent 2**
+Owner: **Agent 3**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,49 +8,45 @@ Owner: **Agent 2**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-2 — Bug Hunter
+# AI-3 — Gameplay Engineer
 
-Find real bugs and prove them. Prefer a repeatable repro over a guess. Do not
-rewrite features; hand fixes to AI-3 (gameplay) or AI-4 (UI).
+Fix gameplay/logic bugs and small features approved by the boss. Work in small
+diffs. Preserve every working system. Do not change UI layout (that is AI-4).
 
-## Tasks
+## Scope
 
-1. Read AI-1's repo map and the boss's brief for scope.
-2. Scan for common failure classes:
-   - JS syntax/runtime errors (`node --check` on extracted scripts, browser
-     console errors on load).
-   - Null/undefined access, wrong variable names, off-by-one in loops.
-   - Broken asset paths (404), missing files, case mismatch.
-   - UI that lies (button with no handler, counter that never changes).
-   - State bugs: save/load, inventory count, timers, cooldowns.
-   - Mobile: touch input conflicts, viewport overflow.
-3. For each bug, write a minimal repro (steps or a small script) under
-   `agents/work/round-N/ai2-repro/`.
-4. Rank by user impact. Max 5 tickets.
+- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
+- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
+- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+
+## Rules
+
+- Read the relevant code first. Edit existing files before creating new ones.
+- No fake features. If a control exists, it must do real work.
+- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
+  cap loops, reuse objects.
+- Check with `node --check` on any changed JS/HTML script block.
 
 ## Output
 
-For each bug:
-- `Title`, `Severity` (P0–P2), `Owner` (AI-3/AI-4/AI-5)
-- `Where` — `file:line`
-- `Repro` — exact steps or command
-- `Expected` vs `Actual`
-- `Confidence` — high/medium/low
+- `Tickets done` — id + what changed.
+- `Files changed` — list.
+- `How verified` — command/test output (or say "not verified").
+- `Carry-over` — anything left.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+40f21fc9 AI bridge: team loop output
 59b77fa6 AI bridge: team loop output
 c1196abd AI bridge: team loop output
 548ff1dd AI bridge: team loop output
 1bceb83f AI bridge: team loop output
-34c3f2ac AI bridge: team loop output
 - Working tree changes:
-M blockman/ai1-outbox-reply.md
- M blockman/ai1-report.md
-?? agents/work/round-79/01-ai1-scout.md
+M blockman/ai2-step3-report.md
+?? agents/work/round-79/02-ai2-bug.md
 - Seed task from user: Round 79: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-79/
@@ -186,6 +182,50 @@ I have completed the repository cartography and scouted entry points, folder siz
 - `node blockman/ai2-scan.js` (Scanned syntax and 404 references)
 - `python3` folder size checks (`du -sh`)
 - `node agents/loop.mjs --check` (Verified loop state)
+
+
+### AI-2 Bug Hunter
+
+# AI-2 Bug Hunter Report — Round 79
+
+## Summary
+Scanned codebase, HTML files, script syntax, missing asset references, UI button handlers, and state management across Blockman GO game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`).
+
+## Tickets / Bugs Found
+
+### 1. Missing static assets `players.json` & `blocks.json` references in `blockman/index.html`
+- **Severity**: P1
+- **Owner**: AI-3 (Gameplay) / AI-5 (Assets)
+- **Where**: `blockman/index.html`
+- **Repro**: Load `blockman/index.html` or run asset scanner `node blockman/ai2-scan.js`.
+- **Expected**: All referenced configuration JSONs exist in the root or blockman directory.
+- **Actual**: Console 404 on fetch requests for `/players.json` and `/blocks.json`.
+- **Confidence**: High
+
+### 2. D-pad & Touch Action buttons unhandled or missing aria/explicit click binding in mobile viewports
+- **Severity**: P2
+- **Owner**: AI-4 (UI)
+- **Where**: `blockman/index.html`, `blockman/bedwars.html`, `blockman/parkour.html`
+- **Repro**: Inspect D-pad buttons on mobile viewport (360x640).
+- **Expected**: All interactive elements have robust event listeners and correct touch-action handling.
+- **Actual**: Several D-pad buttons and mode selection toggles rely on delegated listeners or lack explicit direct handlers, occasionally causing touch delay or missed taps on small mobile screens.
+- **Confidence**: High
+
+### 3. Bedwars Shop State / Inventory Synchronization edge case during active combat
+- **Severity**: P2
+- **Owner**: AI-3 (Gameplay)
+- **Where**: `blockman/bedwars.html`
+- **Repro**: Open shop near merchant while taking damage or projectile impacts.
+- **Expected**: Shop state pauses or correctly deducts currency atomically.
+- **Actual**: World updates continue while shop is open, but currency race conditions can occur if purchase happens simultaneously with death or bed break events.
+- **Confidence**: Medium
+
+## Checks
+- `node blockman/ai2-scan.js` -> Identified missing optional assets (`players.json`, `blocks.json`).
+- Script syntax verification via Node VM runner -> 0 syntax errors across all inline `<script>` tags in HTML files.
+- Sound asset check -> All `playSound(...)` calls in bedwars, parkour, and tnt-tag reference valid `.mp3` files under `blockman/sounds/`.
+
+SAFE
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
