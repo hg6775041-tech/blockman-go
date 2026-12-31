@@ -2537,7 +2537,7 @@ function startMpSync(){
     const payload={x:p.x,y:p.y,z:p.z,yaw:controls.getObject().rotation.y,t:Date.now()};
     fetch(base+'/rooms/'+mpRoom+'/players/'+mpId+'.json', {method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)}).catch(e=>console.error(e));
     // poll players
-    fetch(base+'/rooms/'+mpRoom+'/players.json').then(r=>{ if(!r.ok) return null; return r.json(); }).then(d=>{
+    fetch(base+'/rooms/'+mpRoom+'/players.json').then(r=>{ if(!r.ok) return null; return r.json(); }).catch(e=>null).then(d=>{
       if(!d) return;
       Object.keys(d).forEach(pid=>{
         if(pid===mpId) return;
@@ -2552,9 +2552,9 @@ function startMpSync(){
       });
       // remove stale
       Object.keys(mpRemote).forEach(pid=>{ if(!d[pid]){ scene.remove(mpRemote[pid]); delete mpRemote[pid]; } });
-    }).catch(e=>{});
+    });
     // poll block deltas
-    fetch(base+'/rooms/'+mpRoom+'/blocks.json').then(r=>{ if(!r.ok) return null; return r.json(); }).then(d=>{
+    fetch(base+'/rooms/'+mpRoom+'/blocks.json').then(r=>{ if(!r.ok) return null; return r.json(); }).catch(e=>null).then(d=>{
       if(!d) return;
       mpApplyingRemote=true;
       Object.keys(d).forEach(key=>{
@@ -2565,7 +2565,7 @@ function startMpSync(){
         if(cur!==b.id){ setBlock(x,y,z,b.id); rebuildChunk(Math.floor(x/16), Math.floor(z/16)); }
       });
       mpApplyingRemote=false;
-    }).catch(e=>{ mpApplyingRemote=false; });
+    });
   }, 200);
 }
 // Hook block changes to push deltas
