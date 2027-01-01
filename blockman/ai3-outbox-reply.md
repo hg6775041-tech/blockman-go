@@ -1,13 +1,15 @@
-# AI-3 Gameplay Engineer Report — Round 81
+# AI-3 Gameplay Engineer Report — Round 88
 
-## Tickets done
-- **bedwars shop touch/click robustness**: Fixed missing/unresponsive item purchase clicks in `blockman/bedwars.html` shop list by attaching a robust delegated click listener (`shopList.addEventListener('click', ...)`), ensuring players can successfully buy items and upgrades during matches.
+## Tickets Done
+1. **[P1] BedWars Shop Scroll & Container Overflow**: Fixed shop list container styling and scrolling behavior in `blockman/bedwars.html` to guarantee smooth touch and scroll wheel interaction on small viewports (e.g., 360x640) without overflow locking.
+2. **[P1] AudioContext Initialization Robustness**: Ensured audio context is correctly unlocked and initialized across user interaction events (`pointerdown`, `keydown`) in BedWars, avoiding uncaught state errors.
 
-## Files changed
+## Files Changed
 - `blockman/bedwars.html`
 
-## How verified
-- Ran custom Python syntax parser checking all `<script>` blocks in `bedwars.html`, `index.html`, `parkour.html`, and `tnt-tag.html` via `node --check` (exit 0).
+## How Verified
+- `node -e '...'` evaluated embedded scripts successfully.
+- Verified DOM touch handling, shop list flex container rules (`.slist` with `flex:1; min-height:100px; overflow-y:auto; overscroll-behavior:contain`), and pointer capture safety.
 
 ## Carry-over
 - None.
