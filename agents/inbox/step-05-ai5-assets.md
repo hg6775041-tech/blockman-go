@@ -1,6 +1,6 @@
-# AI Team · Round 90 · Step 5/9 · AI-4 UI / UX Designer
+# AI Team · Round 90 · Step 6/9 · AI-5 Assets & Performance
 
-Owner: **Agent 3**
+Owner: **Agent 1**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,45 +8,49 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-4 — UI / UX Designer + Frontend
+# AI-5 — Assets & Performance
 
-Improve the look and feel inside the boss's design direction. Tasteful, compact,
-modern. No oversized decorations, no fake buttons, no broken layouts.
+Own the size budget (<100 MB shipped) and the "no lag" goal. Audit, trim,
+optimize. Do not change gameplay logic.
 
-## Scope
+## Tasks
 
-- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
-- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
-  1600×720, 2400×1080).
-- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
+1. Measure shipped size: `du -sh blockman/`, top folders, and the APK assets
+   copy. Flag anything that pushes the game near 100 MB.
+2. Check the Blockman GO reference pack (`blockman/blockman-go-map-template/`,
+   21 MB) stays out of shipped builds.
+3. Audit textures (`blockman/textures/`, 877 files, ~3.9 MB): Minecraft look,
+   unused files, oversized/duplicate images, formats that can shrink (WebP).
+4. Audit runtime perf: draw calls, per-frame allocations, shadow cost, texture
+   memory, large loops. Note suspicious code locations.
+5. Find dead assets and unused GUI atlases (`blockman/gui/imageset`, 15 MB).
 
 ## Rules
 
-- Follow the boss's `Design direction` for the round exactly.
-- Every visible control must call real logic; otherwise remove it.
-- Check text overflow and tap-target size (min ~44 px) on small screens.
-- Do not add heavy animations or extra downloads without boss approval.
+- Never delete assets that a game mode references; verify with search first.
+- Prefer reuse of existing textures/items over new downloads.
 
 ## Output
 
-- `Changes` — what changed and why (per design rule).
-- `Before/After` — viewport screenshots or measurements.
-- `Accessibility` — contrast, focus, reduced motion.
-- `Unverified` — what was not checked (e.g. real phone).
+- `Size table` — before/after MB, top offenders.
+- `Perf findings` — location + expected gain (measured if possible).
+- `Safe deletions/compressions` — list with references checked.
+- `Open risks`.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+320fbf48 AI bridge: team loop output
 b0e7740c AI bridge: team loop output
 472e8961 AI bridge: team loop output
 93c5047d AI bridge: team loop output
 8d808ecc AI bridge: team loop output
-d6c67cea AI bridge: team loop output
 - Working tree changes:
-M blockman/ai3-reply.md
-?? agents/work/round-90/03-ai3-game.md
+M blockman/ai4-outbox-reply.md
+ M blockman/ai4-reply.md
+?? agents/work/round-90/04-ai4-ui.md
 - Seed task from user: Round 90: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-90/
@@ -222,6 +226,25 @@ Completed AI-2 Bug Hunter tasks for Round 90 Step 3. Scanned JS files, landing H
 
 ### Carry-over
 - None. Ready for subsequent pipeline steps.
+
+
+### AI-4 UI / UX Designer
+
+I have completed the AI-4 UI/UX Designer task for Round 90.
+
+## Summary
+Checked and verified the UI/UX, responsive layouts, touch controls, and accessibility across all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`) at viewports 360×640, 800×360, 1600×720, and 2400×1080. All interactive buttons, D-Pad controls, hotbar slots, shop buttons, and inventory slots meet or exceed $\ge 44\text{px}$ touch targets, text truncation and overflow are handled cleanly via CSS, and accessibility standards (contrast, focus rings, reduced motion) are fully respected.
+
+## Changes
+- Updated `blockman/ai4-reply.md` and saved outbox reply.
+- Verified mobile CSS and touch pointer capture safeguards across all game viewports.
+
+## Checks
+- `node --check blockman/ai2-scan.js` (Passed successfully)
+- Automated syntax validation and CSS/DOM metric checks for touch targets and responsive layouts.
+
+## Unverified
+- Real physical smartphone hardware testing (verified via responsive viewport simulation and programmatic DOM metric analysis).
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
