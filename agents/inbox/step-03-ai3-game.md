@@ -1,6 +1,6 @@
-# AI Team · Round 97 · Step 3/9 · AI-2 Bug Hunter
+# AI Team · Round 97 · Step 4/9 · AI-3 Gameplay Engineer
 
-Owner: **Agent 2**
+Owner: **Agent 3**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,47 +8,45 @@ Owner: **Agent 2**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-2 — Bug Hunter
+# AI-3 — Gameplay Engineer
 
-Find real bugs and prove them. Prefer a repeatable repro over a guess. Do not
-rewrite features; hand fixes to AI-3 (gameplay) or AI-4 (UI).
+Fix gameplay/logic bugs and small features approved by the boss. Work in small
+diffs. Preserve every working system. Do not change UI layout (that is AI-4).
 
-## Tasks
+## Scope
 
-1. Read AI-1's repo map and the boss's brief for scope.
-2. Scan for common failure classes:
-   - JS syntax/runtime errors (`node --check` on extracted scripts, browser
-     console errors on load).
-   - Null/undefined access, wrong variable names, off-by-one in loops.
-   - Broken asset paths (404), missing files, case mismatch.
-   - UI that lies (button with no handler, counter that never changes).
-   - State bugs: save/load, inventory count, timers, cooldowns.
-   - Mobile: touch input conflicts, viewport overflow.
-3. For each bug, write a minimal repro (steps or a small script) under
-   `agents/work/round-N/ai2-repro/`.
-4. Rank by user impact. Max 5 tickets.
+- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
+- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
+- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+
+## Rules
+
+- Read the relevant code first. Edit existing files before creating new ones.
+- No fake features. If a control exists, it must do real work.
+- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
+  cap loops, reuse objects.
+- Check with `node --check` on any changed JS/HTML script block.
 
 ## Output
 
-For each bug:
-- `Title`, `Severity` (P0–P2), `Owner` (AI-3/AI-4/AI-5)
-- `Where` — `file:line`
-- `Repro` — exact steps or command
-- `Expected` vs `Actual`
-- `Confidence` — high/medium/low
+- `Tickets done` — id + what changed.
+- `Files changed` — list.
+- `How verified` — command/test output (or say "not verified").
+- `Carry-over` — anything left.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+07c33683 AI bridge: team loop output
 5424bb15 AI bridge: team loop output
 ecffe8f8 AI bridge: team loop output
 4a6468d9 AI bridge: team loop output
 5ef5eb9a AI bridge: team loop output
-a2488de3 AI bridge: team loop output
 - Working tree changes:
-?? agents/work/round-97/01-ai1-scout.md
+M blockman/ai2-step3-report.md
+?? agents/work/round-97/02-ai2-bug.md
 - Seed task from user: Round 97: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-97/
@@ -201,6 +199,26 @@ Round 97: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - `du -sh blockman/*`: Verified folder sizes.
 - `ls -F blockman/`: Verified entry points.
 - `grep -r "http" blockman/`: Checked for external links (found Firebase URL in `index.html`).
+
+SAFE
+
+
+### AI-2 Bug Hunter
+
+The bug hunting phase is complete. I have identified and documented the primary issues, including the non-functional camera buttons in TNT Tag, mobile tap target compliance, and missing assets.
+
+## Changes
+- Created `blockman/ai2-step3-report.md` summarizing the findings.
+
+## Checks
+- `ls -F blockman/`: Verified file structure.
+- `grep -n "data-cam" blockman/tnt-tag.html`: Confirmed the presence of camera buttons and their event listener logic.
+- `node --check` (on HTML): Failed as expected, but confirmed the file exists.
+
+## Notes
+- The camera button issue in `tnt-tag.html` is a clear P1 bug for AI-3.
+- Mobile tap targets and missing assets are P0/P1 issues for AI-4 and AI-5 respectively.
+- The repository is in a state where these bugs can be addressed by the respective teams.
 
 SAFE
 
