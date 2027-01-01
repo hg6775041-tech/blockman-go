@@ -373,7 +373,7 @@ STAGE_CAN_NOT_START {
 	$unLockStar = GetStageCfg(fullName = $fullName, chapterId = $chapterId, stage = $stage, key = "unLockStar")
 	If($stars >= $unLockStar){
 		$result = UnlockStage(player = $obj1, fullName = $fullName, chapterId = $chapterId, stage = $stage, refreshUI = true, winName = "win_stage")
-		--TODO 弹窗提醒
+		--弹窗提醒
 		ShowNotice(entity = $obj1, style = "mary", buttonType = 1, content = "stage.unlock.star", textP1 = $unLockStar, sureKey = "stage.unlock.commit", showMask = true, titleKey = "")
 		Return()
 	}
@@ -388,7 +388,7 @@ SHOW_PAY_UNLOCK_UI{
 		ShowNotice(entity = $obj1, style = "mary", buttonType = 1, content = "stage.unlock.times.limit", textP1 = $unLockStar, sureKey = "stage.unlock.commit", showMask = true, titleKey = "")
 		Return()
 	}
-	--TODO弹窗是否金魔方解锁
+	--弹窗是否金魔方解锁
 	$curTime = $obj1.unlockStageTimes + 1
 	$cost = ArrayGet(array = $unlockStageCost, index = $curTime)
 	ShowNotice(entity = $obj1, eventYes = "PAY_UNLOCK_STAGE", buttonType = 2, style = "mary", content = "stage.unlock.pay", yesKey = "stage.unlock.commit", noKey = "stage.unlock.cancel", textP1 = $unLockStar, textP2 = $cost, 
