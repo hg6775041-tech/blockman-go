@@ -1,21 +1,15 @@
 {
-  "round": 92,
-  "step": 7,
+  "round": 93,
+  "step": 1,
   "pending": {
-    "round": 92,
-    "step": 7,
-    "role": "ai7-release",
-    "owner": "agent-4",
-    "prompt": "agents/work/round-92/07-ai7-release.prompt.md",
-    "emittedAt": "2027-01-01T11:24:46.289Z"
+    "round": 93,
+    "step": 1,
+    "role": "ai1-scout",
+    "owner": "agent-1",
+    "prompt": "agents/work/round-93/01-ai1-scout.prompt.md",
+    "emittedAt": "2027-01-01T11:36:58.984Z"
   },
   "history": [
-    {
-      "round": 42,
-      "date": "2026-12-26T14:42:26.010Z",
-      "task": "Round 42: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)",
-      "mode": "file"
-    },
     {
       "round": 43,
       "date": "2026-12-26T16:00:46.812Z",
@@ -309,8 +303,14 @@
       "date": "2027-01-01T10:35:38.202Z",
       "task": "Round 91: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)",
       "mode": "file"
+    },
+    {
+      "round": 92,
+      "date": "2027-01-01T11:36:58.501Z",
+      "task": "Round 92: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)",
+      "mode": "file"
     }
   ],
   "backlog": [],
-  "task": "Round 92: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)"
+  "task": "Round 93: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)"
 }
