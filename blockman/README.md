@@ -6,7 +6,7 @@ A lightweight, browser-based Blockman GO-style sandbox game featuring multiple g
 - **Parkour** (`parkour.html`) — Precision jumping, skyboxes, and level progression.
 - **TNT Tag** (`tnt-tag.html`) — Fast-paced mini-game with timer tag mechanics.
 
-## Round 91 Updates
-- Completed full round 91 bug hunting, BedWars audio context unlocking and shop interaction robustness (`blockman/bedwars.html`), mobile UI viewport/tap target verification ($\ge 44\text{px}$), and asset performance audits.
-- Maintained asset footprint at 37.4 MB shipped (74 MB total workspace), well within the 100 MB budget rule.
+## Round 92 Updates
+- Completed full round 92 bug hunting, BedWars shop audio asset mapping fix (`blockman/bedwars.html`), mobile UI viewport/tap target verification ($\ge 44\text{px}$), and asset performance audits.
+- Maintained asset footprint at 37.49 MB shipped (45.73 MB total workspace), well within the 100 MB budget rule.
 - Confirmed SAFE verification status across all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`) and key mobile viewports (360x640, 800x360, 1600x720).

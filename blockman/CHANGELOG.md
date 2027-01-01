@@ -1,3 +1,15 @@
+# blockman/CHANGELOG.md (lines 1-58 of 58)
+## v1.16-round92 "BedWars Audio Fix, Asset Audit & Release"
+
+Round 92 focused on repository cartography, bug hunting across game modes, fixing BedWars shop audio asset mapping (`blockman/bedwars.html`), mobile UI viewport/tap target verification ($\ge 44\text{px}$), asset performance audits (shipped size 37.49 MB, total workspace 45.73 MB, well under 100 MB), and rigorous QA verification across all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`).
+
+### Added
+- Created round 92 bug reproduction reports, asset size reports, and QA verification logs under `blockman/`.
+
+### Changed
+- `blockman/bedwars.html` — Corrected BedWars shop purchase sound mapping to a valid audio asset (`ui/gold_buy_01.mp3`).
+- Mobile responsive layout (`bedwars.html`, `parkour.html`, `index.html`, `tnt-tag.html`) — Verified viewport overflow handling and touch tap target sizes across 360x640, 800x360, and 1600x720 viewports ($\ge 44\text{px}$ touch targets).
+
 ## v1.15-round91 "BedWars Audio Robustness, Mobile UX & Release"
 
 Round 91 focused on repository cartography, bug hunting across game modes, fixing BedWars audio context unlocking and shop interaction robustness (`blockman/bedwars.html`), mobile UI responsiveness hardening ($\ge 44\text{px}$ touch targets), asset performance audits (shipped size 37.4 MB, total workspace 74 MB, well under 100 MB), and rigorous QA verification across all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`).
