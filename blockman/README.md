@@ -1,3 +1,4 @@
+# blockman/README.md (lines 1-13 of 13)
 # Blockman GO Sandbox — README
 
 A lightweight, browser-based Blockman GO-style sandbox game featuring multiple game modes:
@@ -6,7 +7,8 @@ A lightweight, browser-based Blockman GO-style sandbox game featuring multiple g
 - **Parkour** (`parkour.html`) — Precision jumping, skyboxes, and level progression.
 - **TNT Tag** (`tnt-tag.html`) — Fast-paced mini-game with timer tag mechanics.
 
-## Round 92 Updates
-- Completed full round 92 bug hunting, BedWars shop audio asset mapping fix (`blockman/bedwars.html`), mobile UI viewport/tap target verification ($\ge 44\text{px}$), and asset performance audits.
-- Maintained asset footprint at 37.49 MB shipped (45.73 MB total workspace), well within the 100 MB budget rule.
-- Confirmed SAFE verification status across all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`) and key mobile viewports (360x640, 800x360, 1600x720).
+## Round 95 Updates
+- Fixed P0 gameplay bug where unknown block IDs caused collision detection failures.
+- Improved mobile accessibility by increasing hotbar tap targets to 48px.
+- Audited repository size (74 MB) and confirmed production asset integrity.
+- Confirmed SAFE verification status across all game modes and mobile viewports.

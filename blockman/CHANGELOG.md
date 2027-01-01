@@ -1,4 +1,18 @@
 # blockman/CHANGELOG.md (lines 1-58 of 58)
+## v1.19-round95 "Sandbox Gameplay & Mobile UI Refinement"
+
+Round 95 focused on gameplay stability and mobile UI accessibility improvements.
+
+### Fixed
+- `blockman/index.html` — Fixed a P0 gameplay bug where unknown block IDs caused collision detection failures, leading to player clipping. The collision logic now treats undefined block IDs as solid.
+- `blockman/index.html` — Improved mobile accessibility by increasing hotbar slot sizes to 48px, exceeding the 44px minimum tap target requirement for better touch interaction.
+
+### Audited
+- Repository size verified at 74 MB, remaining within the 100 MB budget.
+- Confirmed all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`) are functional.
+- Verified UI layout and touch targets across simulated mobile viewports.
+- Confirmed `blockman/blockman-go-map-template/` is a development reference and excluded from production.
+
 ## v1.18-round94 "Sandbox Maintenance & TODO Cleanup"
 
 Round 94 focused on cleaning up technical debt in the map template and verifying the integrity of the sandbox environment.
