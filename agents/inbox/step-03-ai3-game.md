@@ -1,6 +1,6 @@
-# AI Team · Round 93 · Step 3/9 · AI-2 Bug Hunter
+# AI Team · Round 93 · Step 4/9 · AI-3 Gameplay Engineer
 
-Owner: **Agent 2**
+Owner: **Agent 3**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,47 +8,47 @@ Owner: **Agent 2**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-2 — Bug Hunter
+# AI-3 — Gameplay Engineer
 
-Find real bugs and prove them. Prefer a repeatable repro over a guess. Do not
-rewrite features; hand fixes to AI-3 (gameplay) or AI-4 (UI).
+Fix gameplay/logic bugs and small features approved by the boss. Work in small
+diffs. Preserve every working system. Do not change UI layout (that is AI-4).
 
-## Tasks
+## Scope
 
-1. Read AI-1's repo map and the boss's brief for scope.
-2. Scan for common failure classes:
-   - JS syntax/runtime errors (`node --check` on extracted scripts, browser
-     console errors on load).
-   - Null/undefined access, wrong variable names, off-by-one in loops.
-   - Broken asset paths (404), missing files, case mismatch.
-   - UI that lies (button with no handler, counter that never changes).
-   - State bugs: save/load, inventory count, timers, cooldowns.
-   - Mobile: touch input conflicts, viewport overflow.
-3. For each bug, write a minimal repro (steps or a small script) under
-   `agents/work/round-N/ai2-repro/`.
-4. Rank by user impact. Max 5 tickets.
+- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
+- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
+- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+
+## Rules
+
+- Read the relevant code first. Edit existing files before creating new ones.
+- No fake features. If a control exists, it must do real work.
+- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
+  cap loops, reuse objects.
+- Check with `node --check` on any changed JS/HTML script block.
 
 ## Output
 
-For each bug:
-- `Title`, `Severity` (P0–P2), `Owner` (AI-3/AI-4/AI-5)
-- `Where` — `file:line`
-- `Repro` — exact steps or command
-- `Expected` vs `Actual`
-- `Confidence` — high/medium/low
+- `Tickets done` — id + what changed.
+- `Files changed` — list.
+- `How verified` — command/test output (or say "not verified").
+- `Carry-over` — anything left.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+c4036bd5 AI bridge: team loop output
 b36ad6ab AI bridge: team loop output
 341e14e7 AI bridge: team loop output
 19a30f51 AI bridge: team loop output
 dcaf0df6 AI bridge: team loop output
-26ac8005 AI bridge: team loop output
 - Working tree changes:
-?? agents/work/round-93/01-ai1-scout.md
+M blockman/ai2-outbox-reply.md
+ M blockman/ai2-report.md
+?? agents/work/round-93/02-ai2-bug.md
+?? blockman/ai2-repro/bugs.md
 - Seed task from user: Round 93: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-93/
@@ -200,6 +200,28 @@ The `blockman/` directory contains the core game logic, assets, and entry points
 5. `blockman/sounds/`: 1.5 MB
 
 Total `blockman/` size: 45.74 MB.
+
+
+### AI-2 Bug Hunter
+
+The AI-2 Bug Hunter role has completed the audit of the game entry points and core game modes.
+
+## Changes
+- Created `blockman/ai2-repro/bugs.md` with detailed bug reports.
+- Created `blockman/ai2-report.md` with the final report.
+- Created `blockman/ai2-outbox-reply.md` as the output for the team loop.
+- Copied `blockman/ai2-outbox-reply.md` to `agents/outbox/reply.md`.
+
+## Checks
+- `node --check` on all extracted scripts: Passed (no syntax errors).
+- `grep` for 404/TODO: Identified issues in `blockman/parkour.html` and `BlockWorldGO.html`.
+- Asset existence: Confirmed `download/` folder is missing, causing 404s for APK links.
+
+## Tickets
+- AI-3: Fix broken APK links in `BlockWorldGO.html`.
+- AI-3: Improve error handling in `blockman/parkour.html`.
+
+SAFE
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
