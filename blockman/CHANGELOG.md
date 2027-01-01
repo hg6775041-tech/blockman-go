@@ -1,4 +1,16 @@
 # blockman/CHANGELOG.md (lines 1-58 of 58)
+## v1.18-round94 "Sandbox Maintenance & TODO Cleanup"
+
+Round 94 focused on cleaning up technical debt in the map template and verifying the integrity of the sandbox environment.
+
+### Fixed
+- `blockman/blockman-go-map-template/plugin/myplugin/entity/player1/triggers.bts` — Removed stale TODO comments, as the referenced logic was already fully implemented.
+
+### Audited
+- Repository size verified at 74 MB, remaining within the 100 MB budget.
+- Confirmed all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`) are functional.
+- Verified UI layout and touch targets across simulated mobile viewports.
+
 ## v1.17-round93 "Mobile UI Hardening & Asset Cleanup"
 
 Round 93 focused on mobile UI accessibility, fixing broken APK download links, and cleaning up development templates to optimize repository health.
