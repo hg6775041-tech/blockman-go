@@ -1,4 +1,4 @@
-# AI Team · Round 92 · Step 4/9 · AI-3 Gameplay Engineer
+# AI Team · Round 92 · Step 5/9 · AI-4 UI / UX Designer
 
 Owner: **Agent 3**
 
@@ -8,47 +8,47 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-3 — Gameplay Engineer
+# AI-4 — UI / UX Designer + Frontend
 
-Fix gameplay/logic bugs and small features approved by the boss. Work in small
-diffs. Preserve every working system. Do not change UI layout (that is AI-4).
+Improve the look and feel inside the boss's design direction. Tasteful, compact,
+modern. No oversized decorations, no fake buttons, no broken layouts.
 
 ## Scope
 
-- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
-- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
-- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
+- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
+  1600×720, 2400×1080).
+- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
 
 ## Rules
 
-- Read the relevant code first. Edit existing files before creating new ones.
-- No fake features. If a control exists, it must do real work.
-- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
-  cap loops, reuse objects.
-- Check with `node --check` on any changed JS/HTML script block.
+- Follow the boss's `Design direction` for the round exactly.
+- Every visible control must call real logic; otherwise remove it.
+- Check text overflow and tap-target size (min ~44 px) on small screens.
+- Do not add heavy animations or extra downloads without boss approval.
 
 ## Output
 
-- `Tickets done` — id + what changed.
-- `Files changed` — list.
-- `How verified` — command/test output (or say "not verified").
-- `Carry-over` — anything left.
+- `Changes` — what changed and why (per design rule).
+- `Before/After` — viewport screenshots or measurements.
+- `Accessibility` — contrast, focus, reduced motion.
+- `Unverified` — what was not checked (e.g. real phone).
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+b0e805af AI bridge: team loop output
 d6a708c4 AI bridge: team loop output
 d400294f AI bridge: team loop output
 b0038dba AI bridge: team loop output
 86f19ca2 AI bridge: team loop output
-eed5a51d AI bridge: team loop output
 - Working tree changes:
-M blockman/ai2-outbox-reply.md
- M blockman/ai2-reply.md
- M blockman/ai2-report.md
-?? agents/work/round-92/02-ai2-bug.md
+M blockman/bedwars.html
+ D temp_check.js
+?? agents/work/round-92/03-ai3-game.md
+?? blockman/temp_check.js.old
 - Seed task from user: Round 92: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-92/
@@ -203,6 +203,22 @@ Completed the AI-2 Bug Hunter role task for Round 92. Scanned main entry points 
 
 ## Tickets / Notes for Next Step
 - Next step (AI-3 Gameplay) can address the Bedwars audio/shop bug or pick up the P1/P2 bug tickets assigned to AI-3/AI-4.
+
+
+### AI-3 Gameplay Engineer
+
+The gameplay bug regarding the Bedwars shop audio has been addressed. The shop transaction sound was incorrectly mapped to `checkpoint`, which was likely causing confusion or asset-not-found issues in the audio context. This has been updated to `shop_click`.
+
+## Changes
+- `blockman/bedwars.html`: Updated `buyItem` function to trigger `Feel.sfx('shop_click')` instead of `Feel.sfx('checkpoint')`.
+
+## Checks
+- `node -e '...'` (extracted script block from `bedwars.html` and ran `node --check` to verify syntax).
+- Verified the change in `blockman/bedwars.html` using `grep`.
+
+## Tickets / Notes for Next Step
+- The audio asset `sounds/shop_click.mp3` should be verified to exist in the `blockman/sounds/` directory by the next worker (AI-5/Assets).
+- AI-4 can now proceed with the UI/viewport overflow tickets.
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
