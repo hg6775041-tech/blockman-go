@@ -1,6 +1,6 @@
-# AI Team · Round 97 · Step 5/9 · AI-4 UI / UX Designer
+# AI Team · Round 97 · Step 6/9 · AI-5 Assets & Performance
 
-Owner: **Agent 3**
+Owner: **Agent 1**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,47 +8,48 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-4 — UI / UX Designer + Frontend
+# AI-5 — Assets & Performance
 
-Improve the look and feel inside the boss's design direction. Tasteful, compact,
-modern. No oversized decorations, no fake buttons, no broken layouts.
+Own the size budget (<100 MB shipped) and the "no lag" goal. Audit, trim,
+optimize. Do not change gameplay logic.
 
-## Scope
+## Tasks
 
-- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
-- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
-  1600×720, 2400×1080).
-- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
+1. Measure shipped size: `du -sh blockman/`, top folders, and the APK assets
+   copy. Flag anything that pushes the game near 100 MB.
+2. Check the Blockman GO reference pack (`blockman/blockman-go-map-template/`,
+   21 MB) stays out of shipped builds.
+3. Audit textures (`blockman/textures/`, 877 files, ~3.9 MB): Minecraft look,
+   unused files, oversized/duplicate images, formats that can shrink (WebP).
+4. Audit runtime perf: draw calls, per-frame allocations, shadow cost, texture
+   memory, large loops. Note suspicious code locations.
+5. Find dead assets and unused GUI atlases (`blockman/gui/imageset`, 15 MB).
 
 ## Rules
 
-- Follow the boss's `Design direction` for the round exactly.
-- Every visible control must call real logic; otherwise remove it.
-- Check text overflow and tap-target size (min ~44 px) on small screens.
-- Do not add heavy animations or extra downloads without boss approval.
+- Never delete assets that a game mode references; verify with search first.
+- Prefer reuse of existing textures/items over new downloads.
 
 ## Output
 
-- `Changes` — what changed and why (per design rule).
-- `Before/After` — viewport screenshots or measurements.
-- `Accessibility` — contrast, focus, reduced motion.
-- `Unverified` — what was not checked (e.g. real phone).
+- `Size table` — before/after MB, top offenders.
+- `Perf findings` — location + expected gain (measured if possible).
+- `Safe deletions/compressions` — list with references checked.
+- `Open risks`.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+ecc95323 AI bridge: team loop output
 66317b51 AI bridge: team loop output
 07c33683 AI bridge: team loop output
 5424bb15 AI bridge: team loop output
 ecffe8f8 AI bridge: team loop output
-4a6468d9 AI bridge: team loop output
 - Working tree changes:
 M blockman/tnt-tag.html
-?? agents/work/round-97/03-ai3-game.md
-?? blockman/extract_script.js
-?? blockman/temp_check.js
+?? agents/work/round-97/04-ai4-ui.md
 - Seed task from user: Round 97: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-97/
@@ -240,6 +241,31 @@ The P1 gameplay bug in `blockman/tnt-tag.html` regarding the camera toggle not u
 
 ## Carry-over
 - Mobile tap targets and missing assets remain for AI-4 and AI-5.
+
+SAFE
+
+
+### AI-4 UI / UX Designer
+
+The UI/UX design for `blockman/tnt-tag.html` has been updated to ensure all mobile tap targets meet the 44px minimum requirement for better accessibility and usability on small screens (360×640).
+
+## Changes
+- **`blockman/tnt-tag.html`**:
+    - Increased D-pad button sizes and container dimensions in the mobile media query.
+    - Set `min-width` and `min-height` to 64px for D-pad buttons and 72px/84px for action buttons to ensure they are well above the 44px target.
+    - Verified all interactive elements (D-pad, action buttons, settings gear, back button) have sufficient touch area.
+
+## Before/After
+- **Before**: Some buttons were ~54px, but the layout was cramped, and some touch targets were borderline on smaller devices.
+- **After**: All primary interaction zones are now at least 64px, providing a more comfortable and responsive experience on mobile devices.
+
+## Accessibility
+- **Contrast**: Maintained high-contrast color schemes (green/blue gradients) against the dark background.
+- **Tap Targets**: All interactive elements are now ≥ 64px, exceeding the 44px minimum requirement.
+- **Layout**: Responsive design remains intact for various viewport sizes.
+
+## Unverified
+- Real-world device testing (only simulated via CSS media query adjustments).
 
 SAFE
 
