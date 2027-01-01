@@ -1,6 +1,6 @@
-# AI Team · Round 98 · Step 3/9 · AI-2 Bug Hunter
+# AI Team · Round 98 · Step 4/9 · AI-3 Gameplay Engineer
 
-Owner: **Agent 2**
+Owner: **Agent 3**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,47 +8,47 @@ Owner: **Agent 2**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-2 — Bug Hunter
+# AI-3 — Gameplay Engineer
 
-Find real bugs and prove them. Prefer a repeatable repro over a guess. Do not
-rewrite features; hand fixes to AI-3 (gameplay) or AI-4 (UI).
+Fix gameplay/logic bugs and small features approved by the boss. Work in small
+diffs. Preserve every working system. Do not change UI layout (that is AI-4).
 
-## Tasks
+## Scope
 
-1. Read AI-1's repo map and the boss's brief for scope.
-2. Scan for common failure classes:
-   - JS syntax/runtime errors (`node --check` on extracted scripts, browser
-     console errors on load).
-   - Null/undefined access, wrong variable names, off-by-one in loops.
-   - Broken asset paths (404), missing files, case mismatch.
-   - UI that lies (button with no handler, counter that never changes).
-   - State bugs: save/load, inventory count, timers, cooldowns.
-   - Mobile: touch input conflicts, viewport overflow.
-3. For each bug, write a minimal repro (steps or a small script) under
-   `agents/work/round-N/ai2-repro/`.
-4. Rank by user impact. Max 5 tickets.
+- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
+- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
+- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+
+## Rules
+
+- Read the relevant code first. Edit existing files before creating new ones.
+- No fake features. If a control exists, it must do real work.
+- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
+  cap loops, reuse objects.
+- Check with `node --check` on any changed JS/HTML script block.
 
 ## Output
 
-For each bug:
-- `Title`, `Severity` (P0–P2), `Owner` (AI-3/AI-4/AI-5)
-- `Where` — `file:line`
-- `Repro` — exact steps or command
-- `Expected` vs `Actual`
-- `Confidence` — high/medium/low
+- `Tickets done` — id + what changed.
+- `Files changed` — list.
+- `How verified` — command/test output (or say "not verified").
+- `Carry-over` — anything left.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+10afb5d9 AI bridge: team loop output
 a5584073 AI bridge: team loop output
 a9758e4f AI bridge: team loop output
 7ae1423d AI bridge: team loop output
 bea86c4f AI bridge: team loop output
-ecc95323 AI bridge: team loop output
 - Working tree changes:
-?? agents/work/round-98/01-ai1-scout.md
+M blockman/ai2-outbox-reply.md
+ M blockman/ai2-step3-report.md
+?? agents/work/round-98/02-ai2-bug.md
+?? blockman/ai2-repro-insecure-http.js
 - Seed task from user: Round 98: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-98/
@@ -113,6 +113,7 @@ ecc95323 AI bridge: team loop output
 ./blockman/ai2-repro-games-viewport.md
 ./blockman/ai2-repro-gui-assets.md
 ./blockman/ai2-repro-index-json.md
+./blockman/ai2-repro-insecure-http.js
 ./blockman/ai2-repro-missing-apk.md
 ./blockman/ai2-repro-missing-assets.md
 ./blockman/ai2-repro-mobile-overflow.md
@@ -134,7 +135,6 @@ ecc95323 AI bridge: team loop output
 ./blockman/ai4-release-reply.md
 ./blockman/ai4-reply.md
 ./blockman/ai4-report.md
-./blockman/ai4-step5-output.md
 ```
 
 ## Handoff from previous step(s)
@@ -209,6 +209,46 @@ Round 98: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 8. `blockman/items`: 1.5 MB
 9. `blockman/bedwars`: 1.3 MB
 10. `blockman/lang`: 656 KB
+
+SAFE
+
+
+### AI-2 Bug Hunter
+
+# AI-2 Bug Hunter Report
+
+I have scanned the repo for common failure classes, validated assets, checked for insecure URLs, and created a minimal reproduction script for the identified bugs.
+
+## Changes
+- Created `blockman/ai2-repro-insecure-http.js` to reproduce and confirm insecure HTTP URLs in template JSON metadata.
+- Generated `blockman/ai2-outbox-reply.md` with the full bug hunter findings and tickets.
+
+## Bugs Found
+
+### 1. Insecure HTTP URLs in Template Configuration
+- **Title**: Insecure HTTP URLs in `modelRes.json`
+- **Severity**: P0
+- **Owner**: AI-5
+- **Where**: `blockman/blockman-go-map-template/modelRes.json:2`
+- **Repro**: `node blockman/ai2-repro-insecure-http.js`
+- **Expected**: All asset URLs should use `https://` to ensure secure resource loading.
+- **Actual**: `http://static.sandboxol.com/...` is used for `cover_url`, `file_url`, and `game_show_pic_url`.
+- **Confidence**: High
+
+### 2. Insecure TexturePacker Metadata URLs
+- **Title**: Insecure HTTP URLs in TexturePacker metadata
+- **Severity**: P2
+- **Owner**: AI-5
+- **Where**: Multiple `blockman/gui/imageset/*.json` files
+- **Repro**: `grep "http://www.texturepacker.com" blockman/gui/imageset/*.json`
+- **Expected**: Metadata app fields should be updated to `https` or stripped.
+- **Actual**: `http://www.texturepacker.com` is used in multiple JSON metadata fields.
+- **Confidence**: High
+
+## Checks
+- Executed `node blockman/ai2-check-assets.js` — All local HTML file asset paths exist properly.
+- Executed `node blockman/ai2-repro-insecure-http.js` — Successfully reproduced the insecure HTTP bug.
+- Executed `node agents/loop.mjs --check` — Clean loop check pass.
 
 SAFE
 
