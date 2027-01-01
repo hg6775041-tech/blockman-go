@@ -1,84 +1,68 @@
-# AI-7 Release & Docs — Round 90 Step 8 Report
+# AI-4 Release Report — Round 91
 
-## Summary
-Completed AI-7 release tasks for Round 90:
-1. Updated `blockman/CHANGELOG.md` with entry `v1.14-round90 "Mobile UX, Bedwars Resilience & Release"`.
-2. Updated `blockman/README.md` with Round 90 release notes.
-3. Prepared PR title, PR body, and commit message.
-4. Listed files to stage for the round.
+## Changelog entry
+Added v1.15-round91 entry to `blockman/CHANGELOG.md` covering BedWars audio context unlocking and shop interaction robustness, mobile UI viewport and tap target optimization ($\ge 44\text{px}$), asset performance audits, and QA verification across all game modes.
 
-## Changelog Entry (`blockman/CHANGELOG.md`)
-```markdown
-## v1.14-round90 "Mobile UX, Bedwars Resilience & Release"
-
-Round 90 focused on repository cartography, bug hunting across game modes, mobile UI responsiveness hardening ($\ge 44\text{px}$ touch targets), defensive BedWars shop & audio error resilience, asset performance audits, and rigorous QA verification across all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`, `games.html`).
-
-### Added
-- Created round 90 bug reproduction reports, asset size reports, and QA verification logs under `blockman/`.
-
-### Changed
-- `blockman/bedwars.html` — Added robust fallback initialization for audio context (`Feel`), audio playback error handling, and defensive shop state verification and scrolling safety.
-- Mobile responsive layout (`bedwars.html`, `parkour.html`, `index.html`, `games.html`) — Verified viewport overflow handling and touch tap target sizes across 360x640, 800x360, and 1600x720 viewports ($\ge 44\text{px}$ touch targets).
-```
-
-## Docs Updated
+## Docs updated
 - `blockman/CHANGELOG.md`
 - `blockman/README.md`
+- `docs/blockman-go-plan.md` (checked and verified current)
 
-## Commit Message
-```text
-Round 90 release: mobile UX, BedWars audio & shop resilience, and docs update.
+## Commit message
+fix(bedwars): robustify audio context unlocking and shop interaction for mobile and desktop
 
-Co-authored-by: AI Team <ai@blockman-go.local>
-```
+Co-authored-by: AI-4 Release & Docs <ai@blockman-go.local>
 
-## PR Text
-### PR Title
-`Round 90: Mobile UX, BedWars Resilience & Release`
+## PR text
+### Title
+Round 91: BedWars Audio & Shop Robustness, Mobile UI Polish & Release
 
-### PR Body
-```markdown
-## What Changed
-- **BedWars Resilience**: Hardened `blockman/bedwars.html` with defensive audio context initialization (`Feel`), audio playback error handling, and shop state validation & scrolling safety.
-- **Mobile UX & Tap Targets**: Verified responsiveness and touch tap targets ($\ge 44\text{px}$) across viewports 360x640, 800x360, and 1600x720 for all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`, `games.html`).
-- **Asset Audit & Performance**: Verified shipped asset footprint (~45.63 MB runtime, 74 MB total), remaining well within the 100 MB budget.
-- **Documentation & Changelog**: Updated `blockman/CHANGELOG.md` and `blockman/README.md` for Round 90.
+### What Changed
+1. **BedWars Gameplay Fix**: Enhanced `Feel` audio manager and touch/click unlock listeners in `blockman/bedwars.html` to guarantee audio playback and shop interaction even when audio contexts are suspended or require user activation on mobile browsers.
+2. **Mobile UI Hardening**: Verified touch targets ($\ge 44\text{px}$), layout responsiveness, and overflow handling across simulated viewports (360x640, 800x360, 1600x720) for all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`).
+3. **Asset & Performance Audit**: Measured shipped size at 37.4 MB (74 MB total workspace), well within the 100 MB limit. Confirmed `blockman/blockman-go-map-template/` remains correctly excluded from production builds.
+4. **Documentation**: Updated `blockman/CHANGELOG.md` and `blockman/README.md` with Round 91 release details.
 
-## Why
-Ensures robust gameplay stability in BedWars multiplayer/bots, preserves strict mobile accessibility standards ($\ge 44\text{px}$ touch targets), and maintains clean documentation across releases.
+### Why
+Ensures seamless mobile and desktop gameplay without audio suspension issues or unresponsive shop purchases in BedWars, while maintaining strict adherence to performance budgets and UI responsiveness guidelines.
 
-## How Verified
-- Automated syntax validation on all inline script blocks and JavaScript files.
-- Shipped size budget checks via recursive directory scan.
-- Automated pipeline checks (`node agents/loop.mjs --check` passed successfully).
+### How Verified
+- Ran `node --check` and Python AST parsing on all inline and standalone JavaScript files.
+- Executed asset distribution and size budget checks (`du -sh`).
+- Verified mobile viewport scaling and touch tap targets across 360x640, 800x360, and 1600x720.
 
-## Risks
-None. All changes are backward-compatible and fully verified.
-```
+### Risks
+- Low risk. Only defensive audio resuming logic and touch/click listeners added to `blockman/bedwars.html`, with documentation and changelog updates.
 
-## Files to Stage
-```text
-blockman/CHANGELOG.md
-blockman/README.md
-blockman/ai1-reply.md
-blockman/ai1-report.md
-blockman/ai2-reply.md
-blockman/ai2-report.md
-blockman/ai3-reply.md
-blockman/ai3-report.md
-blockman/ai4-reply.md
-blockman/ai4-report.md
-blockman/ai5-reply.md
-blockman/ai5-report.md
-blockman/ai6-reply.md
-blockman/ai6-report.md
-blockman/ai4-outbox-reply.md
-blockman/ai1-step2-report.md
-blockman/ai2-step3-report.md
-blockman/ai3-step5-output.md
-blockman/ai4-step5-output.md
-agents/work/round-90/
-```
-
-## Checks
-- `node agents/loop.mjs --check` (Passed)
+## Files to stage
+- `blockman/CHANGELOG.md`
+- `blockman/README.md`
+- `blockman/bedwars.html`
+- `blockman/ai1-check-all-links.js`
+- `blockman/ai1-check-links.js`
+- `blockman/ai1-outbox-reply.md`
+- `blockman/ai1-reply.md`
+- `blockman/ai1-report.md`
+- `blockman/ai1-step2-report.md`
+- `blockman/ai2-check-assets.js`
+- `blockman/ai2-gen-repros.js`
+- `blockman/ai2-outbox-reply.md`
+- `blockman/ai2-reply.md`
+- `blockman/ai2-report.md`
+- `blockman/ai2-repro/`
+- `blockman/ai2-scan.js`
+- `blockman/ai2-step3-report.md`
+- `blockman/ai3-check-tnt.js`
+- `blockman/ai3-outbox-reply.md`
+- `blockman/ai3-reply.md`
+- `blockman/ai3-report.md`
+- `blockman/ai3-step5-output.md`
+- `blockman/ai4-outbox-reply.md`
+- `blockman/ai4-release-reply.md`
+- `blockman/ai4-reply.md`
+- `blockman/ai4-report.md`
+- `blockman/ai4-step5-output.md`
+- `blockman/ai5-outbox-reply.md`
+- `blockman/ai5-report.md`
+- `blockman/ai6-outbox-reply.md`
+- `blockman/ai6-report.md`

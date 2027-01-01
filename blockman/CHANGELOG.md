@@ -1,3 +1,14 @@
+## v1.15-round91 "BedWars Audio Robustness, Mobile UX & Release"
+
+Round 91 focused on repository cartography, bug hunting across game modes, fixing BedWars audio context unlocking and shop interaction robustness (`blockman/bedwars.html`), mobile UI responsiveness hardening ($\ge 44\text{px}$ touch targets), asset performance audits (shipped size 37.4 MB, total workspace 74 MB, well under 100 MB), and rigorous QA verification across all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`).
+
+### Added
+- Created round 91 bug reproduction reports, asset size reports, and QA verification logs under `blockman/`.
+
+### Changed
+- `blockman/bedwars.html` — Enhanced `Feel` audio manager and touch/click unlock listeners to guarantee audio playback and shop interaction even when audio contexts are suspended or require user activation on mobile browsers.
+- Mobile responsive layout (`bedwars.html`, `parkour.html`, `index.html`, `tnt-tag.html`) — Verified viewport overflow handling and touch tap target sizes across 360x640, 800x360, and 1600x720 viewports ($\ge 44\text{px}$ touch targets).
+
 ## v1.14-round90 "Mobile UX, Bedwars Resilience & Release"
 
 Round 90 focused on repository cartography, bug hunting across game modes, mobile UI responsiveness hardening ($\ge 44\text{px}$ touch targets), defensive BedWars shop & audio error resilience, asset performance audits, and rigorous QA verification across all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`, `games.html`).
