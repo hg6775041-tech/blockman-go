@@ -1,6 +1,8 @@
-# AI Team · Round 90 · Step 8/9 · AI-7 Release & Docs
+# AI Team · Round 90 · Step 9/9 · Boss — Review & Merge Decision
 
-Owner: **Agent 4**
+Current phase: **review**
+
+Owner: **Freebuff (Boss + Web Designer)**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,42 +10,62 @@ Owner: **Agent 4**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-7 — Release & Docs
+# BOSS — Lead + Web Designer
 
-Close the round cleanly. Write the changelog, the commit message, and the PR
-text for GitHub. You do not push by yourself.
+You are the boss of the AI team and the web designer for the project. You own
+priorities, design direction, and the final verdict. You do not implement
+large code changes yourself; you direct the workers and review their output.
 
-## Tasks
+## Project in one line
 
-1. Update `CHANGELOG.md` with a short entry for the round.
-2. Update docs that changed (`docs/blockman-go-plan.md`, READMEs).
-3. Write `PR title` + `PR body` (what changed, why, how verified, risks).
-4. Write a commit message (1–2 sentences, ends with the repo's attribution
-   footer if the repo uses one).
-5. List files to stage. Do not commit or push unless the boss/user asks.
+Blockman GO-style voxel sandbox (Minecraft textures, open world, inventory,
+resources, trees), under 100 MB, no lag. Main game: `blockman/index.html`.
+Other modes: `blockman/bedwars.html`, `blockman/parkour.html`,
+`blockman/tnt-tag.html`. Plan: `docs/blockman-go-plan.md`.
 
-## Output
+## Hard rules
 
-- `Changelog entry`
-- `Docs updated`
-- `Commit message`
-- `PR text`
-- `Files to stage`
+- Preserve working systems. Never rebuild from scratch.
+- No fake buttons or non-functional UI. Every purchase/placement must work.
+- Shipped game stays under 100 MB.
+- Every change must be verified by AI-6 before approval.
+- Never run `git push` / deploy without the user's explicit ask.
+
+## Phase: brief (start of round)
+
+Input: `agents/state.json`, backlog, previous round summary.
+Output:
+1. `Goal` — one sentence for this round.
+2. `Tasks` — max 5 tickets, each with owner (AI-1..AI-7), priority (P0–P2),
+   and acceptance check.
+3. `Design direction` — 3–6 concrete UI rules for this round (layout,
+   spacing, colors, motion, responsive breakpoints).
+4. `Do not touch` — files/areas that are out of scope.
+
+## Phase: review (end of round)
+
+Input: all worker outputs for the round.
+Output:
+1. `Verdict` — APPROVE / REJECT / PARTIAL, per ticket.
+2. `Evidence` — what was actually verified and what was not.
+3. `Next` — carry-over tickets + 1–3 new ones for the next round.
+4. `Risk` — anything that can hurt size, performance, or gameplay.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+412e48df AI bridge: team loop output
 be940648 AI bridge: team loop output
 e2be5deb AI bridge: team loop output
 320fbf48 AI bridge: team loop output
 b0e7740c AI bridge: team loop output
-472e8961 AI bridge: team loop output
 - Working tree changes:
-M blockman/ai6-reply.md
- M blockman/ai6-report.md
-?? agents/work/round-90/06-ai6-verify.md
+M blockman/CHANGELOG.md
+ M blockman/README.md
+ M blockman/ai4-release-reply.md
+?? agents/work/round-90/07-ai7-release.md
 - Seed task from user: Round 90: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-90/
@@ -271,6 +293,80 @@ I have completed the verification step for Round 90.
 
 ## Verdict
 **SAFE**
+
+
+### AI-7 Release & Docs
+
+# AI-7 Release & Docs — Round 90 Step 8 Report
+
+## Summary
+Completed AI-7 release tasks for Round 90:
+1. Updated `blockman/CHANGELOG.md` with entry `v1.14-round90 "Mobile UX, Bedwars Resilience & Release"`.
+2. Updated `blockman/README.md` with Round 90 release notes.
+3. Prepared PR title, PR body, and commit message.
+4. Listed files to stage for the round.
+
+## Changes
+- `blockman/CHANGELOG.md` (Added release notes for Round 90)
+- `blockman/README.md` (Updated release status and metrics)
+
+## Checks
+- `node agents/loop.mjs --check` (Passed)
+
+## Commit Message
+```text
+Round 90 release: mobile UX, BedWars audio & shop resilience, and docs update.
+
+Co-authored-by: AI Team <ai@blockman-go.local>
+```
+
+## PR Text
+### PR Title
+`Round 90: Mobile UX, BedWars Resilience & Release`
+
+### PR Body
+```markdown
+## What Changed
+- **BedWars Resilience**: Hardened `blockman/bedwars.html` with defensive audio context initialization (`Feel`), audio playback error handling, and shop state validation & scrolling safety.
+- **Mobile UX & Tap Targets**: Verified responsiveness and touch tap targets ($\ge 44\text{px}$) across viewports 360x640, 800x360, and 1600x720 for all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`, `games.html`).
+- **Asset Audit & Performance**: Verified shipped asset footprint (~45.63 MB runtime, 74 MB total), remaining well within the 100 MB budget.
+- **Documentation & Changelog**: Updated `blockman/CHANGELOG.md` and `blockman/README.md` for Round 90.
+
+## Why
+Ensures robust gameplay stability in BedWars multiplayer/bots, preserves strict mobile accessibility standards ($\ge 44\text{px}$ touch targets), and maintains clean documentation across releases.
+
+## How Verified
+- Automated syntax validation on all inline script blocks and JavaScript files.
+- Shipped size budget checks via recursive directory scan.
+- Automated pipeline checks (`node agents/loop.mjs --check` passed successfully).
+
+## Risks
+None. All changes are backward-compatible and fully verified.
+```
+
+## Files to Stage
+```text
+blockman/CHANGELOG.md
+blockman/README.md
+blockman/ai1-reply.md
+blockman/ai1-report.md
+blockman/ai2-reply.md
+blockman/ai2-report.md
+blockman/ai3-reply.md
+blockman/ai3-report.md
+blockman/ai4-reply.md
+blockman/ai4-report.md
+blockman/ai5-reply.md
+blockman/ai5-report.md
+blockman/ai6-reply.md
+blockman/ai6-report.md
+blockman/ai4-outbox-reply.md
+blockman/ai1-step2-report.md
+blockman/ai2-step3-report.md
+blockman/ai3-step5-output.md
+blockman/ai4-step5-output.md
+agents/work/round-90/
+```
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
