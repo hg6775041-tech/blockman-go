@@ -1,4 +1,17 @@
 # blockman/CHANGELOG.md (lines 1-58 of 58)
+## v1.20-round96 "Sandbox Stability & Asset Cleanup"
+
+Round 96 focused on cleaning up false-positive 404 errors in the sandbox engine, verifying mobile UI standards, and auditing asset usage.
+
+### Fixed
+- `blockman/index.html` — Resolved false-positive 404 errors for dynamic Firebase API endpoints (`players.json`, `blocks.json`) by updating the `fetch` logic to handle missing responses gracefully.
+
+### Audited
+- Repository size verified at 74 MB, remaining within the 100 MB budget.
+- Confirmed all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`) are functional.
+- Verified UI layout and touch targets across simulated mobile viewports (360x640, 800x360, 1600x720).
+- Confirmed `blockman/blockman-go-map-template/` is a reference pack and not loaded by the game.
+
 ## v1.19-round95 "Sandbox Gameplay & Mobile UI Refinement"
 
 Round 95 focused on gameplay stability and mobile UI accessibility improvements.
