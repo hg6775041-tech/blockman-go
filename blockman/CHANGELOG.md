@@ -1,3 +1,13 @@
+## v1.13-round89 "Mobile UX Polish & Release"
+
+Round 89 focused on repository cartography, bug hunting across game modes, mobile UI responsiveness hardening ($\ge 44\text{px}$ touch targets), touch input/D-Pad coordination verification, asset performance audits, and rigorous QA verification across all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`).
+
+### Added
+- Created round 89 bug reproduction reports, asset size reports, and QA verification logs under `blockman/`.
+
+### Changed
+- Mobile responsive layout (`bedwars.html`, `parkour.html`, `index.html`, `tnt-tag.html`, `games.html`) — Verified touch controls, viewport overflow handling, D-Pad event handling, and touch tap target sizes across 360x640, 800x360, and 1600x720 viewports.
+
 ## v1.12-round87 "Release & Sandbox Hardening"
 
 Round 87 focused on repository cartography, bug hunting across game modes, mobile UI responsiveness hardening ($\ge 48\text{px}$ touch targets), asset performance audits, and rigorous verification across all game modes.
