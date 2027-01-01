@@ -350,6 +350,8 @@ function applyCam(){
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
   localStorage.setItem('tnt_cam', is1st ? 'first' : 'third');
+  // Fix: Ensure camera updates immediately when toggled
+  if (state.started) updateCamera(0.1);
 }
 sensEl.addEventListener('input',()=>{ SENS.k=Math.max(0.4,Math.min(2.5,sensEl.value/100)); applySens(); });
 document.querySelectorAll('[data-cam]').forEach(b=>{

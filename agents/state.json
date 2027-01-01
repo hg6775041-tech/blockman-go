@@ -1,13 +1,13 @@
 {
   "round": 97,
-  "step": 3,
+  "step": 4,
   "pending": {
     "round": 97,
-    "step": 3,
-    "role": "ai3-game",
+    "step": 4,
+    "role": "ai4-ui",
     "owner": "agent-3",
-    "prompt": "agents/work/round-97/03-ai3-game.prompt.md",
-    "emittedAt": "2027-01-01T15:49:49.992Z"
+    "prompt": "agents/work/round-97/04-ai4-ui.prompt.md",
+    "emittedAt": "2027-01-01T15:55:25.710Z"
   },
   "history": [
     {
