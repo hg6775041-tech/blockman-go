@@ -1,6 +1,6 @@
-# AI Team · Round 87 · Step 3/9 · AI-2 Bug Hunter
+# AI Team · Round 87 · Step 4/9 · AI-3 Gameplay Engineer
 
-Owner: **Agent 2**
+Owner: **Agent 3**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,47 +8,51 @@ Owner: **Agent 2**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-2 — Bug Hunter
+# AI-3 — Gameplay Engineer
 
-Find real bugs and prove them. Prefer a repeatable repro over a guess. Do not
-rewrite features; hand fixes to AI-3 (gameplay) or AI-4 (UI).
+Fix gameplay/logic bugs and small features approved by the boss. Work in small
+diffs. Preserve every working system. Do not change UI layout (that is AI-4).
 
-## Tasks
+## Scope
 
-1. Read AI-1's repo map and the boss's brief for scope.
-2. Scan for common failure classes:
-   - JS syntax/runtime errors (`node --check` on extracted scripts, browser
-     console errors on load).
-   - Null/undefined access, wrong variable names, off-by-one in loops.
-   - Broken asset paths (404), missing files, case mismatch.
-   - UI that lies (button with no handler, counter that never changes).
-   - State bugs: save/load, inventory count, timers, cooldowns.
-   - Mobile: touch input conflicts, viewport overflow.
-3. For each bug, write a minimal repro (steps or a small script) under
-   `agents/work/round-N/ai2-repro/`.
-4. Rank by user impact. Max 5 tickets.
+- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
+- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
+- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+
+## Rules
+
+- Read the relevant code first. Edit existing files before creating new ones.
+- No fake features. If a control exists, it must do real work.
+- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
+  cap loops, reuse objects.
+- Check with `node --check` on any changed JS/HTML script block.
 
 ## Output
 
-For each bug:
-- `Title`, `Severity` (P0–P2), `Owner` (AI-3/AI-4/AI-5)
-- `Where` — `file:line`
-- `Repro` — exact steps or command
-- `Expected` vs `Actual`
-- `Confidence` — high/medium/low
+- `Tickets done` — id + what changed.
+- `Files changed` — list.
+- `How verified` — command/test output (or say "not verified").
+- `Carry-over` — anything left.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+b72a4688 AI bridge: team loop output
 fbfbd1a0 AI bridge: team loop output
 be06e6fd AI bridge: team loop output
 6e7693f5 AI bridge: team loop output
 1b4018ea AI bridge: team loop output
-47f97cd5 AI bridge: team loop output
 - Working tree changes:
-?? agents/work/round-87/01-ai1-scout.md
+M blockman/ai2-outbox-reply.md
+ M blockman/ai2-reply.md
+?? agents/work/round-87/02-ai2-bug.md
+?? blockman/ai2-repro/ai2-repro-bedwars-audio.md
+?? blockman/ai2-repro/ai2-repro-bedwars-shop-scroll.md
+?? blockman/ai2-repro/ai2-repro-map-template.md
+?? blockman/ai2-repro/ai2-repro-parkour-buttons.md
+?? blockman/ai2-repro/ai2-repro-tnt-camera.md
 - Seed task from user: Round 87: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-87/
@@ -197,6 +201,27 @@ Round 87: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 3. `blockman/textures`: 5.5 MB
 4. `blockman/sky`: 4.2 MB
 5. `blockman/engine`: 2.1 MB
+
+
+### AI-2 Bug Hunter
+
+# AI-2 Bug Hunter Report — Round 87 Step 3
+
+## Summary
+Scanned all HTML entry points, inline scripts, and JS asset references across the repository. Verified that all referenced assets exist (0 404 missing asset errors), and syntax checks passed cleanly across all scripts. Identified and documented 5 prioritized bug tickets with minimal repro scenarios under `blockman/ai2-repro/`.
+
+## Changes
+- Created repro markdown files under `blockman/ai2-repro/`:
+  - `blockman/ai2-repro/ai2-repro-bedwars-shop-scroll.md`
+  - `blockman/ai2-repro/ai2-repro-parkour-buttons.md`
+  - `blockman/ai2-repro/ai2-repro-map-template.md`
+  - `blockman/ai2-repro/ai2-repro-tnt-camera.md`
+  - `blockman/ai2-repro/ai2-repro-bedwars-audio.md`
+
+## Checks
+- Static JS syntax check: `node --check` and AST scan passed with 0 errors.
+- Asset link check: Verified 0 broken asset references in HTML and JS files.
+- Status check: `node agents/loop.mjs --status` ran successfully.
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.

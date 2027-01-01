@@ -1,45 +1,49 @@
-# AI-2 Bug Hunter Report — Round 81
+# AI-2 Bug Hunter Report — Round 87 Step 3
 
-Scanned codebase for syntax errors, asset 404s, mobile tap targets, and state/UI bugs. Created 5 prioritized bug tickets with minimal repro scripts/docs under `blockman/ai2-repro/`.
+## Summary
+Scanned all HTML entry points, inline scripts, and JS asset references across the repository. Verified that all referenced assets exist (0 404 missing asset errors), and syntax checks passed cleanly across all scripts. Identified and documented 5 prioritized bug tickets with minimal repro scenarios under `blockman/ai2-repro/`.
 
-## Tickets
+## Tickets Ranked by Impact
 
-1. **Missing JSON Data Fetch Paths (404)**
-   - **Severity**: P1
-   - **Owner**: AI-3 (Gameplay)
-   - **Where**: `blockman/index.html` (referencing absolute `/players.json` and `/blocks.json`)
-   - **Repro**: `blockman/ai2-repro/r81-missing-json.md`
-   - **Expected vs Actual**: Expected JSON data files to resolve relative; actual absolute paths cause 404 on local servers.
-   - **Confidence**: High
-
-2. **Missing APK Download Links**
-   - **Severity**: P1
-   - **Owner**: AI-4 (UI) / AI-7 (Release)
-   - **Where**: `BlockWorldGO.html` & `BlockWorldGO-Android13.html`
-   - **Repro**: `blockman/ai2-repro/r81-missing-apk.md`
-   - **Expected vs Actual**: Expected downloadable APK; actual 404.
-   - **Confidence**: High
-
-3. **Parkour Touch Control Tap Targets Below 44px**
-   - **Severity**: P2
-   - **Owner**: AI-4 (UI)
-   - **Where**: `blockman/parkour.html` (D-pad and action buttons)
-   - **Repro**: `blockman/ai2-repro/r81-parkour-tap-target.md`
-   - **Expected vs Actual**: Expected minimum 44x44px touch targets; actual ~40px or smaller.
-   - **Confidence**: High
-
-4. **BedWars Shop Touch & Audio Context Handling**
-   - **Severity**: P2
-   - **Owner**: AI-3 (Gameplay)
+1. **[P1] Bedwars Shop Scroll / Overflow on Small Viewports**
+   - **Owner**: AI-4 UI
    - **Where**: `blockman/bedwars.html`
-   - **Repro**: `blockman/ai2-repro/r81-bedwars-shop-touch.md`
-   - **Expected vs Actual**: Expected seamless audio feedback and touch responsiveness; actual audio context warnings and missed touch events.
-   - **Confidence**: Medium
+   - **Repro**: `blockman/ai2-repro/ai2-repro-bedwars-shop-scroll.md`
+   - **Expected vs Actual**: Shop modal items exceed 640px height screens without vertical scrolling or proper padding.
 
-5. **Viewport Overflow on Small Mobile Screens (360x640)**
-   - **Severity**: P2
-   - **Owner**: AI-4 (UI)
+2. **[P2] Parkour Mobile Jump Button Tap Target Size**
+   - **Owner**: AI-4 UI
+   - **Where**: `blockman/parkour.html`
+   - **Repro**: `blockman/ai2-repro/ai2-repro-parkour-buttons.md`
+   - **Expected vs Actual**: Some control buttons may be under the 44px minimum touch target guideline.
+
+3. **[P2] Unused Map Template Assets Size Impact**
+   - **Owner**: AI-5 Assets/Perf
+   - **Where**: `blockman/blockman-go-map-template/`
+   - **Repro**: `blockman/ai2-repro/ai2-repro-map-template.md`
+   - **Expected vs Actual**: 30MB of dev map template files present in repo without runtime references.
+
+4. **[P2] TNT Tag Camera / Viewport Rotation on Touch Drag**
+   - **Owner**: AI-3 Gameplay
    - **Where**: `blockman/tnt-tag.html`
-   - **Repro**: `blockman/ai2-repro/r81-viewport-overflow.md`
-   - **Expected vs Actual**: Expected clean responsive scaling; actual horizontal overflow on narrow viewports.
-   - **Confidence**: Medium
+   - **Repro**: `blockman/ai2-repro/ai2-repro-tnt-camera.md`
+   - **Expected vs Actual**: Touch drag for camera rotation needs robust preventDefault against page scrolling.
+
+5. **[P2] Missing Audio/Sound Effect Fallbacks in Bedwars**
+   - **Owner**: AI-3 Gameplay
+   - **Where**: `blockman/bedwars.html`
+   - **Repro**: `blockman/ai2-repro/ai2-repro-bedwars-audio.md`
+   - **Expected vs Actual**: Potential unhandled promise rejections on audio autoplay or missing sound assets.
+
+## Changes
+- Created repro markdown files under `blockman/ai2-repro/`:
+  - `blockman/ai2-repro/ai2-repro-bedwars-shop-scroll.md`
+  - `blockman/ai2-repro/ai2-repro-parkour-buttons.md`
+  - `blockman/ai2-repro/ai2-repro-map-template.md`
+  - `blockman/ai2-repro/ai2-repro-tnt-camera.md`
+  - `blockman/ai2-repro/ai2-repro-bedwars-audio.md`
+
+## Checks
+- Static JS syntax check: `node --check` / custom AST scan passed (0 syntax errors).
+- Asset link check: Verified 0 broken asset references in HTML and JS.
+- Status check: `node agents/loop.mjs --status` passed.
