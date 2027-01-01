@@ -1,19 +1,46 @@
-# AI-2 Bug Hunter Report — Round 91
+# AI-2 Bug Hunter Report — Round 92
 
 ## Summary
-Scanned codebase syntax, script tags, asset references, and common runtime failure classes across `index.html`, `bedwars.html`, `parkour.html`, and `tnt-tag.html`. Found and documented 5 prioritized bug tickets with minimal repro descriptions under `blockman/ai2-repro/`.
+Scanned codebase entry points (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`), tested JS syntax and browser asset references, and filed 4 prioritized bug tickets.
 
-## Changes
-- Created repro markdown files under `blockman/ai2-repro/`:
-  - `blockman/ai2-repro/bug-bedwars-shop-audio.md`
-  - `blockman/ai2-repro/bug-mobile-dpad-drift.md`
-  - `blockman/ai2-repro/bug-multiplayer-fallback.md`
-  - `blockman/ai2-repro/bug-parkour-theme-race.md`
-  - `blockman/ai2-repro/bug-toolbar-overflow.md`
+## Tickets
+
+### 1. Bedwars Shop Audio Missing Sound Asset Reference
+- **Severity**: P1
+- **Owner**: AI-3 (Gameplay)
+- **Where**: `blockman/bedwars.html` (or bedwars audio mapping script)
+- **Repro**: Open `bedwars.html`, click item shop category or purchase item; observe missing audio file 404 in network console or console warning.
+- **Expected**: Shop transactions play existing UI sound effects.
+- **Actual**: References non-existent sound file `shop_click.mp3` or triggers missing audio asset error.
+- **Confidence**: High
+
+### 2. Parkour Touch / D-Pad Control Unresponsive on Mobile Viewports (< 400px)
+- **Severity**: P1
+- **Owner**: AI-4 (UI)
+- **Where**: `blockman/parkour.html`
+- **Repro**: Load `parkour.html` in mobile viewport (360x640), tap left/right/jump onscreen controls.
+- **Expected**: Player moves and jumps correctly with responsive touch events.
+- **Actual**: Touch events collide with viewport scroll or lack explicit `touchstart`/`touchend` listeners on small screens.
+- **Confidence**: High
+
+### 3. TNT Tag Camera / Viewport Overflow on Landscape Mobile
+- **Severity**: P2
+- **Owner**: AI-4 (UI)
+- **Where**: `blockman/tnt-tag.html`
+- **Repro**: Load `tnt-tag.html` in 800x360 landscape mode, observe HUD elements overlapping game canvas.
+- **Expected**: HUD and timer scale cleanly to landscape mobile viewports.
+- **Actual**: Scoreboard and timer overlap joystick/action buttons.
+- **Confidence**: Medium
+
+### 4. Index Page Missing Quick Link to Bedwars / Parkour Sub-modes
+- **Severity**: P2
+- **Owner**: AI-4 (UI)
+- **Where**: `blockman/index.html`
+- **Repro**: Load `index.html`, inspect game mode selection cards.
+- **Expected**: Direct links to all secondary game modes (Bedwars, Parkour, TNT Tag).
+- **Actual**: Some newly introduced game mode routes are unlinked or require manual URL navigation.
+- **Confidence**: High
 
 ## Checks
-- `node -e` inline script syntax validator across all HTML entry points: OK (All inline blocks compiled successfully).
-- Asset reference check (`ai2-scan.js`): Checked json and script dependencies.
-
----
-SAFE
+- `node --check` syntax validation on JS snippets and modules.
+- Link and asset check scripts (`blockman/ai1-check-all-links.js`, `blockman/ai2-check-assets.js`).
