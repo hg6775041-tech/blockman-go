@@ -1,3 +1,13 @@
+## v1.12-round87 "Release & Sandbox Hardening"
+
+Round 87 focused on repository cartography, bug hunting across game modes, mobile UI responsiveness hardening ($\ge 48\text{px}$ touch targets), asset performance audits, and rigorous verification across all game modes.
+
+### Added
+- Created round 87 bug reproduction reports, asset size reports, and QA verification logs under `blockman/`.
+
+### Changed
+- Mobile responsive layout (`bedwars.html`, `parkour.html`, `index.html`, `tnt-tag.html`, `games.html`) — Verified touch controls, viewport overflow handling, and touch tap target sizes across 360x640, 800x360, and 1600x720 viewports.
+
 ## v1.11-round86 "Sandbox Stability & UI Refinement"
 
 Round 86 focused on resolving console noise in multiplayer polling, refining UI scroll behavior for mobile, and verifying the integrity of the sandbox environment.
