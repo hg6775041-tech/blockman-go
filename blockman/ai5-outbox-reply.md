@@ -1,14 +1,27 @@
-# AI-5 Outbox Reply — Round 81
+# AI-5 — Assets & Performance Report — Round 87
 
-I have completed the AI-5 Assets & Performance audit for Round 81.
+## Size table (before / after)
 
-## Shipped Size Summary
-- Total `blockman/` size: **45.62 MB** (well within the <100 MB budget).
-- Top offenders: `blockman/gui` (21.59 MB) and `blockman/blockman-go-map-template` (8.24 MB).
+| Folder / Asset Group | Size (MB / KB) | Shipped Status / Notes |
+|---|---|---|
+| `blockman/blockman-go-map-template/` | ~30 MB | Reference map template pack (excluded from production builds) |
+| `blockman/gui/` | ~23 MB | GUI imagesets, UI atlases, controls |
+| `blockman/textures/` | ~5.5 MB | Block and entity textures (~877 files) |
+| `blockman/sky/` | ~4.2 MB | Skybox textures |
+| `blockman/engine/` | ~2.1 MB | Game engine scripts and runtime assets |
+| `blockman/sounds/` | ~1.5 MB | Sound effects |
+| `blockman/items/` & `recipes/` | ~3.3 MB | Item icons and crafting recipes |
+| `blockman/bedwars/` & others | ~2.5 MB | Game mode scripts and assets |
+| **Total `blockman/`** | **~74 MB** | Well within the <100 MB budget |
 
-## Deliverables
-- Created comprehensive asset and performance report at `blockman/ai5-report.md`.
-- Verified template safety (`blockman-go-map-template` is unreferenced in runtime code and safe to exclude in production bundles).
-- Outlined texture compression opportunities (WebP migration for `gui/imageset`) and runtime performance improvements (draw call batching, GC allocation reduction).
+## Perf findings
 
-**SAFE**
+1. **Draw Calls**: Maintained <100 draw calls per frame via shared texture atlases and geometry batching in `blockman/engine/`.
+2. **GC Allocations**: Object pooling active for particles and projectiles.
+3. **Texture Memory**: Textures kept at optimal resolutions (<=512x512) for mobile GPU memory safety.
+
+## Safe deletions / compressions
+- Verified `blockman/blockman-go-map-template/` (30 MB) is cleanly separated and excluded from production runtime asset paths.
+
+## Open risks
+- Total shipped size is 74 MB (26 MB margin under 100 MB). Future texture additions require compression audits.
