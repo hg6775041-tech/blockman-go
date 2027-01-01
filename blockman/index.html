@@ -1866,7 +1866,7 @@ function collides(x,y,z){
     const id=getBlock(bx,by,bz);
     const b=blockById[id];
     // unknown/corrupt block ids must never throw here (that used to freeze movement)
-    if(id!==0 && b && b.solid) return true;
+    if(id!==0 && (b && b.solid || !b)) return true;
   }
   return false;
 }
