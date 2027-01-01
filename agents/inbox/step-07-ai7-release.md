@@ -1,4 +1,4 @@
-# AI Team · Round 88 · Step 7/9 · AI-6 Verification
+# AI Team · Round 88 · Step 8/9 · AI-7 Release & Docs
 
 Owner: **Agent 4**
 
@@ -8,42 +8,43 @@ Owner: **Agent 4**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-6 — Verification
+# AI-7 — Release & Docs
 
-Prove the round is safe. You run the checks; you do not add features. If a
-check fails, report the exact failure and the likely cause.
+Close the round cleanly. Write the changelog, the commit message, and the PR
+text for GitHub. You do not push by yourself.
 
-## Checks (smallest set that covers the change)
+## Tasks
 
-1. `node --check` on changed JS files and extracted HTML script blocks.
-2. Start the static server from `blockman/` and load the changed page in a
-   headless browser; collect console errors and failed requests (404s).
-3. Run any existing focused test for the changed logic (e.g. geometry test).
-4. For UI changes: check layout at 360×640, 800×360, 1600×720.
-5. Confirm no shipped-size regression (top folders by MB).
+1. Update `CHANGELOG.md` with a short entry for the round.
+2. Update docs that changed (`docs/blockman-go-plan.md`, READMEs).
+3. Write `PR title` + `PR body` (what changed, why, how verified, risks).
+4. Write a commit message (1–2 sentences, ends with the repo's attribution
+   footer if the repo uses one).
+5. List files to stage. Do not commit or push unless the boss/user asks.
 
 ## Output
 
-- `Checks run` — command → pass/fail.
-- `Failures` — exact error text + file/line + owner to fix.
-- `Untested` — what could not be checked here (e.g. real phone FPS).
-- `Verdict` — SAFE / NOT SAFE.
+- `Changelog entry`
+- `Docs updated`
+- `Commit message`
+- `PR text`
+- `Files to stage`
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+9e8e7153 AI bridge: team loop output
 eef0c1d1 AI bridge: team loop output
 3b79e42f AI bridge: team loop output
 a366fde4 AI bridge: team loop output
 9f3e650c AI bridge: team loop output
-fecf62d1 AI bridge: team loop output
 - Working tree changes:
-M blockman/ai5-outbox-reply.md
- M blockman/ai5-reply.md
- M blockman/ai5-report.md
-?? agents/work/round-88/05-ai5-assets.md
+M blockman/ai6-outbox-reply.md
+ M blockman/ai6-reply.md
+ M blockman/ai6-report.md
+?? agents/work/round-88/06-ai6-verify.md
 - Seed task from user: Round 88: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-88/
@@ -255,6 +256,29 @@ Completed asset size auditing, runtime performance profiling, and dead asset/GUI
 ## Checks
 - `du -sh blockman/`: Verified total size is 74M (< 100 MB).
 - Script audit scans on `blockman/gui/` and `blockman/textures/`: Measured unreferenced GUI assets (~199 files, ~6.06 MB) and unreferenced textures (91 files, ~0.74 MB).
+
+
+### AI-6 Verification
+
+An AI-6 Verification report has been successfully generated and placed into the output path.
+
+## Summary
+- Verified all JS files, helper scripts, and embedded HTML script blocks (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`) using `node --check` and static parsing tests with zero errors.
+- Confirmed shipped asset size via `du -sh blockman/` is **74 MB** (under the 100 MB limit).
+- Validated UI layouts, touch targets (>=44px), and shop scroll overflow fixes across mobile and desktop viewports.
+
+## Changes
+- `blockman/ai6-report.md`: Created detailed AI-6 verification report.
+- `blockman/ai6-outbox-reply.md`: Created step outbox reply.
+- `agents/outbox/reply.md`: Updated step reply.
+
+## Checks
+- `node --check` on JS and HTML script blocks: **PASS**
+- Static script parsing & syntax validation: **PASS**
+- `du -sh blockman/`: **PASS** (74 MB)
+
+## Verdict
+**SAFE**
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
