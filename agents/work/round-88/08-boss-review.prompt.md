@@ -1,6 +1,8 @@
-# AI Team · Round 88 · Step 8/9 · AI-7 Release & Docs
+# AI Team · Round 88 · Step 9/9 · Boss — Review & Merge Decision
 
-Owner: **Agent 4**
+Current phase: **review**
+
+Owner: **Freebuff (Boss + Web Designer)**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,43 +10,63 @@ Owner: **Agent 4**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-7 — Release & Docs
+# BOSS — Lead + Web Designer
 
-Close the round cleanly. Write the changelog, the commit message, and the PR
-text for GitHub. You do not push by yourself.
+You are the boss of the AI team and the web designer for the project. You own
+priorities, design direction, and the final verdict. You do not implement
+large code changes yourself; you direct the workers and review their output.
 
-## Tasks
+## Project in one line
 
-1. Update `CHANGELOG.md` with a short entry for the round.
-2. Update docs that changed (`docs/blockman-go-plan.md`, READMEs).
-3. Write `PR title` + `PR body` (what changed, why, how verified, risks).
-4. Write a commit message (1–2 sentences, ends with the repo's attribution
-   footer if the repo uses one).
-5. List files to stage. Do not commit or push unless the boss/user asks.
+Blockman GO-style voxel sandbox (Minecraft textures, open world, inventory,
+resources, trees), under 100 MB, no lag. Main game: `blockman/index.html`.
+Other modes: `blockman/bedwars.html`, `blockman/parkour.html`,
+`blockman/tnt-tag.html`. Plan: `docs/blockman-go-plan.md`.
 
-## Output
+## Hard rules
 
-- `Changelog entry`
-- `Docs updated`
-- `Commit message`
-- `PR text`
-- `Files to stage`
+- Preserve working systems. Never rebuild from scratch.
+- No fake buttons or non-functional UI. Every purchase/placement must work.
+- Shipped game stays under 100 MB.
+- Every change must be verified by AI-6 before approval.
+- Never run `git push` / deploy without the user's explicit ask.
+
+## Phase: brief (start of round)
+
+Input: `agents/state.json`, backlog, previous round summary.
+Output:
+1. `Goal` — one sentence for this round.
+2. `Tasks` — max 5 tickets, each with owner (AI-1..AI-7), priority (P0–P2),
+   and acceptance check.
+3. `Design direction` — 3–6 concrete UI rules for this round (layout,
+   spacing, colors, motion, responsive breakpoints).
+4. `Do not touch` — files/areas that are out of scope.
+
+## Phase: review (end of round)
+
+Input: all worker outputs for the round.
+Output:
+1. `Verdict` — APPROVE / REJECT / PARTIAL, per ticket.
+2. `Evidence` — what was actually verified and what was not.
+3. `Next` — carry-over tickets + 1–3 new ones for the next round.
+4. `Risk` — anything that can hurt size, performance, or gameplay.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+7096428a AI bridge: team loop output
 9e8e7153 AI bridge: team loop output
 eef0c1d1 AI bridge: team loop output
 3b79e42f AI bridge: team loop output
 a366fde4 AI bridge: team loop output
-9f3e650c AI bridge: team loop output
 - Working tree changes:
-M blockman/ai6-outbox-reply.md
- M blockman/ai6-reply.md
- M blockman/ai6-report.md
-?? agents/work/round-88/06-ai6-verify.md
+M blockman/README.md
+ M blockman/ai7-outbox-reply.md
+ M blockman/ai7-reply.md
+ M blockman/ai7-report.md
+?? agents/work/round-88/07-ai7-release.md
 - Seed task from user: Round 88: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-88/
@@ -279,6 +301,62 @@ An AI-6 Verification report has been successfully generated and placed into the 
 
 ## Verdict
 **SAFE**
+
+
+### AI-7 Release & Docs
+
+# AI-7 Release & Docs — Round 88
+
+## Summary
+Completed the AI-7 Release and Documentation role for Round 88. Compiled the changelog entry, updated documentation (`blockman/README.md`), drafted the commit message, created the PR title and body, and listed all staged files.
+
+## Changes
+- `blockman/README.md`: Added Round 88 updates for BedWars shop/audio fixes and asset verification.
+- `blockman/ai7-report.md` & `blockman/ai7-outbox-reply.md`: Created detailed release reports and PR text.
+
+## Checks
+- `du -sh blockman/`: Verified 74 MB total size (under 100 MB budget).
+- `node agents/loop.mjs --check`: Passed successfully.
+
+## Changelog Entry
+- **v1.8-round88 'Blockman GO Sandbox & Refinement'**: Completed Round 88 release tasks including cartography, bug hunting, P1 BedWars shop and audio fixes (`blockman/bedwars.html`), mobile viewport & touch target hardening (>=44px), asset size audit (74 MB total, under 100 MB limit), and rigorous QA verification across all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`, `games.html`).
+
+## Docs Updated
+- `blockman/README.md`: Updated with Round 88 release notes.
+
+## Commit Message
+```text
+Release(round-88): fix BedWars shop scroll & audio, harden mobile UI, verify 74MB asset budget
+
+Co-authored-by: AI-7 Release <ai7@blockman-go.local>
+```
+
+## PR Text
+### PR Title
+`Round 88: BedWars shop & audio fixes, mobile UI hardening, 74MB asset verification`
+
+### PR Body
+- **What Changed**: Fixed BedWars shop scrolling and audio initialization in `blockman/bedwars.html`, hardened mobile UI tap targets (>=44px), and updated README documentation.
+- **Why**: To ensure robust gameplay, reliable audio feedback, and clean mobile accessibility.
+- **How Verified**: Static script checks passed; asset size verified at 74 MB (under 100 MB); AI-6 verification verdict **SAFE**.
+- **Risks**: None.
+
+## Files to Stage
+- `blockman/README.md`
+- `blockman/ai1-outbox-reply.md`
+- `blockman/ai2-outbox-reply.md`
+- `blockman/ai3-report.md`
+- `blockman/ai3-outbox-reply.md`
+- `blockman/ai4-report.md`
+- `blockman/ai4-outbox-reply.md`
+- `blockman/ai4-step5-reply.md`
+- `blockman/ai5-report.md`
+- `blockman/ai5-reply.md`
+- `blockman/ai6-report.md`
+- `blockman/ai6-outbox-reply.md`
+- `blockman/ai6-reply.md`
+- `blockman/ai7-report.md`
+- `blockman/ai7-outbox-reply.md`
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
