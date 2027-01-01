@@ -1,4 +1,18 @@
 # blockman/CHANGELOG.md (lines 1-58 of 58)
+## v1.17-round93 "Mobile UI Hardening & Asset Cleanup"
+
+Round 93 focused on mobile UI accessibility, fixing broken APK download links, and cleaning up development templates to optimize repository health.
+
+### Fixed
+- `BlockWorldGO.html` — Fixed broken APK download links by redirecting to the official GitHub releases.
+- `blockman/blockman-go-map-template/plugin/myplugin/entity/player1/triggers.bts` — Removed stale TODO comments to clean up the codebase.
+- UI/UX — Audited and verified all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`) for consistent 44px+ tap targets and responsive layout behavior across mobile viewports (360x640, 800x360, 1600x720).
+
+### Audited
+- Repository size verified at 74 MB, remaining within the 100 MB budget.
+- Confirmed all game modes are functional and responsive.
+- Identified `blockman/blockman-go-map-template/` (30 MB) as a candidate for exclusion from future production builds.
+
 ## v1.16-round92 "BedWars Audio Fix, Asset Audit & Release"
 
 Round 92 focused on repository cartography, bug hunting across game modes, fixing BedWars shop audio asset mapping (`blockman/bedwars.html`), mobile UI viewport/tap target verification ($\ge 44\text{px}$), asset performance audits (shipped size 37.49 MB, total workspace 45.73 MB, well under 100 MB), and rigorous QA verification across all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`).
