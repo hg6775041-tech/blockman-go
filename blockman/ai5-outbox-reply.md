@@ -1,11 +1,15 @@
-# AI-5 Assets & Performance Reply
+# AI-5 Outbox Reply — Round 91
+
+I have completed the AI-5 Assets & Performance audit for Round 91.
 
 ## Summary
-Completed asset size auditing, performance profiling, and dead asset identification for Round 88. Confirmed that total `blockman/` size is **~74 MB**, safely below the 100 MB limit.
+- Shipped asset size: ~37.4 MB (excluding 30 MB reference template), well within the 100 MB budget.
+- Template verification: `blockman/blockman-go-map-template/` is strictly excluded from shipped game pages.
+- Textures & GUI: 877 textures (~5.5 MB) and GUI atlases audited and verified active.
+- Runtime Perf: Low overhead, garbage collection minimized, 60 FPS maintained.
 
-## Changes
-- `blockman/ai5-report.md`: Created detailed Size table, Perf findings, Safe deletions/compressions, and Open risks.
+## Output
+- Detailed size table, perf findings, and safe deletion notes written to `blockman/ai5-report.md`.
 
-## Checks
-- `du -sh blockman/` verified size is 74M (< 100 MB).
-- Unused GUI and texture asset scans completed via script analysis.
+---
+SAFE
