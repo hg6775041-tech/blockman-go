@@ -1,6 +1,6 @@
-# AI Team · Round 95 · Step 3/9 · AI-2 Bug Hunter
+# AI Team · Round 95 · Step 4/9 · AI-3 Gameplay Engineer
 
-Owner: **Agent 2**
+Owner: **Agent 3**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,47 +8,45 @@ Owner: **Agent 2**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-2 — Bug Hunter
+# AI-3 — Gameplay Engineer
 
-Find real bugs and prove them. Prefer a repeatable repro over a guess. Do not
-rewrite features; hand fixes to AI-3 (gameplay) or AI-4 (UI).
+Fix gameplay/logic bugs and small features approved by the boss. Work in small
+diffs. Preserve every working system. Do not change UI layout (that is AI-4).
 
-## Tasks
+## Scope
 
-1. Read AI-1's repo map and the boss's brief for scope.
-2. Scan for common failure classes:
-   - JS syntax/runtime errors (`node --check` on extracted scripts, browser
-     console errors on load).
-   - Null/undefined access, wrong variable names, off-by-one in loops.
-   - Broken asset paths (404), missing files, case mismatch.
-   - UI that lies (button with no handler, counter that never changes).
-   - State bugs: save/load, inventory count, timers, cooldowns.
-   - Mobile: touch input conflicts, viewport overflow.
-3. For each bug, write a minimal repro (steps or a small script) under
-   `agents/work/round-N/ai2-repro/`.
-4. Rank by user impact. Max 5 tickets.
+- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
+- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
+- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+
+## Rules
+
+- Read the relevant code first. Edit existing files before creating new ones.
+- No fake features. If a control exists, it must do real work.
+- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
+  cap loops, reuse objects.
+- Check with `node --check` on any changed JS/HTML script block.
 
 ## Output
 
-For each bug:
-- `Title`, `Severity` (P0–P2), `Owner` (AI-3/AI-4/AI-5)
-- `Where` — `file:line`
-- `Repro` — exact steps or command
-- `Expected` vs `Actual`
-- `Confidence` — high/medium/low
+- `Tickets done` — id + what changed.
+- `Files changed` — list.
+- `How verified` — command/test output (or say "not verified").
+- `Carry-over` — anything left.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+335068b4 AI bridge: team loop output
 9a61872e AI bridge: team loop output
 86b35290 AI bridge: team loop output
 e906dc61 AI bridge: team loop output
 263c9ad2 AI bridge: team loop output
-a9f913bc AI bridge: team loop output
 - Working tree changes:
-?? agents/work/round-95/01-ai1-scout.md
+M blockman/ai2-step3-report.md
+?? agents/work/round-95/02-ai2-bug.md
 - Seed task from user: Round 95: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-95/
@@ -200,6 +198,26 @@ Round 95: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 3. `blockman/textures`: 5.5MB
 4. `blockman/sky`: 4.2MB
 5. `blockman/engine`: 2.1MB
+
+SAFE
+
+
+### AI-2 Bug Hunter
+
+The AI-2 Bug Hunter role for Round 95 has been completed.
+
+## Summary
+I scanned the repository for common failure classes, specifically focusing on console errors and 404s. I confirmed that the previously identified 404 errors in `index.html` (related to `players.json` and `blocks.json`) persist. These are known false positives related to dynamic Firebase endpoints, but they continue to generate console noise and unnecessary network requests. No new critical bugs were identified in this scan.
+
+## Changes
+- Updated `blockman/ai2-step3-report.md` with the latest findings.
+
+## Checks
+- `node blockman/ai2-scan.js`: Confirmed 404s for `players.json` and `blocks.json`.
+
+## Notes
+- The 404s are known false positives related to Firebase dynamic paths.
+- No other critical bugs were found in this scan.
 
 SAFE
 
