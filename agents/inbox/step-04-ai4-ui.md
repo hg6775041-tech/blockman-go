@@ -1,4 +1,4 @@
-# AI Team · Round 91 · Step 4/9 · AI-3 Gameplay Engineer
+# AI Team · Round 91 · Step 5/9 · AI-4 UI / UX Designer
 
 Owner: **Agent 3**
 
@@ -8,51 +8,46 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-3 — Gameplay Engineer
+# AI-4 — UI / UX Designer + Frontend
 
-Fix gameplay/logic bugs and small features approved by the boss. Work in small
-diffs. Preserve every working system. Do not change UI layout (that is AI-4).
+Improve the look and feel inside the boss's design direction. Tasteful, compact,
+modern. No oversized decorations, no fake buttons, no broken layouts.
 
 ## Scope
 
-- `blockman/index.html` (main sandbox: world, blocks, inventory, trees, save)
-- `blockman/bedwars.html`, `blockman/parkour.html`, `blockman/tnt-tag.html`
-- Shared data: `blockman/recipes/`, `blockman/settings/`, `blockman/lang/`
+- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
+- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
+  1600×720, 2400×1080).
+- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
 
 ## Rules
 
-- Read the relevant code first. Edit existing files before creating new ones.
-- No fake features. If a control exists, it must do real work.
-- Keep the 100 MB budget and the "no lag" goal: avoid per-frame allocations,
-  cap loops, reuse objects.
-- Check with `node --check` on any changed JS/HTML script block.
+- Follow the boss's `Design direction` for the round exactly.
+- Every visible control must call real logic; otherwise remove it.
+- Check text overflow and tap-target size (min ~44 px) on small screens.
+- Do not add heavy animations or extra downloads without boss approval.
 
 ## Output
 
-- `Tickets done` — id + what changed.
-- `Files changed` — list.
-- `How verified` — command/test output (or say "not verified").
-- `Carry-over` — anything left.
+- `Changes` — what changed and why (per design rule).
+- `Before/After` — viewport screenshots or measurements.
+- `Accessibility` — contrast, focus, reduced motion.
+- `Unverified` — what was not checked (e.g. real phone).
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+2f9369b5 AI bridge: team loop output
 583891a6 AI bridge: team loop output
 6a33839d AI bridge: team loop output
 412e48df AI bridge: team loop output
 be940648 AI bridge: team loop output
-e2be5deb AI bridge: team loop output
 - Working tree changes:
-M blockman/ai2-outbox-reply.md
- M blockman/ai2-report.md
-?? agents/work/round-91/02-ai2-bug.md
-?? blockman/ai2-repro/bug-bedwars-shop-audio.md
-?? blockman/ai2-repro/bug-mobile-dpad-drift.md
-?? blockman/ai2-repro/bug-multiplayer-fallback.md
-?? blockman/ai2-repro/bug-parkour-theme-race.md
-?? blockman/ai2-repro/bug-toolbar-overflow.md
+M blockman/ai3-outbox-reply.md
+ M blockman/ai3-report.md
+?? agents/work/round-91/03-ai3-game.md
 - Seed task from user: Round 91: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-91/
@@ -214,6 +209,31 @@ Completed code inspection, static syntax validation, and asset reference scans a
 
 ---
 SAFE
+
+
+### AI-3 Gameplay Engineer
+
+# AI-3 Gameplay Engineer Report — Round 91
+
+## Summary
+Fixed the top gameplay P1 issue in `blockman/bedwars.html` (BedWars shop audio and interaction unlock robustness):
+- Enhanced `Feel` audio manager and touch/click unlock listeners in `blockman/bedwars.html` to guarantee audio playback and shop interaction even when audio contexts are suspended or require user activation on mobile browsers.
+- Verified syntax integrity of all inline script blocks across all game pages (`bedwars.html`, `parkour.html`, `index.html`, `tnt-tag.html`) via `node --check` and Python AST parsing.
+
+## Tickets Done
+- **BEDWARS-AUDIO-SHOP (P1)**: Robustified audio context resuming and touch/click unlock listeners in `bedwars.html` so sound effects play correctly upon buying shop items or taking actions.
+
+## Files Changed
+- `blockman/bedwars.html`
+- `blockman/ai3-report.md`
+- `blockman/ai3-outbox-reply.md`
+
+## How Verified
+- Ran Python script extracting and validating all inline JavaScript blocks with `node --check`: success (no syntax errors).
+- Clean working tree verification.
+
+## Carry-over
+- None. Ready for next step.
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
