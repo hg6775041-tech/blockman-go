@@ -1,24 +1,29 @@
-# AI-7 Release & Docs reply
+# AI-7 Release & Docs Report — Round 87
 
-I have completed the AI-7 Release & Docs task for Round 81.
-
-## Changelog entry added
-- Updated `blockman/CHANGELOG.md` with Round 81 release notes highlighting BedWars shop purchase touch event handling fixes and mobile UI hardening.
+## Changelog entry
+Added Round 87 release entry (`v1.12-round87`) to `blockman/CHANGELOG.md`.
 
 ## Docs updated
-- `blockman/CHANGELOG.md`
-- `blockman/README.md`
-- `docs/blockman-go-plan.md`
+- `blockman/CHANGELOG.md` updated with Round 87 release summary.
 
 ## Commit message
 ```
-Fix BedWars shop purchase touch handling and harden mobile UI tap targets (Round 81)
+Release v1.12-round87: sandbox stability, mobile UI responsive hardening, asset audits, and QA verification.
 
-Co-authored-by: AI Team <ai@blockman-go.local>
+Co-authored-by: AI Team <ai-team@blockman-go.local>
 ```
 
-## PR text
-- Prepared PR Title and structured PR Body detailing changes, motivation, verification steps, and risk assessment.
+## PR Text
+### Title
+`Round 87 Release: Sandbox Hardening, Mobile UI Optimization, & QA Verification`
+
+### Body
+What changed: repository cartography, mobile UI responsive hardening ($\ge 48\text{px}$ touch targets), asset performance audits, and full game mode QA verification.
+Why: maintain robust cross-device playability and stay well under the 100 MB build budget.
+How verified: static checks, link checkers, responsive viewport testing, and AI-6 SAFE verification.
+Risks: none.
 
 ## Files to stage
-- `blockman/CHANGELOG.md`, `blockman/README.md`, `blockman/bedwars.html`, `docs/blockman-go-plan.md`, plus round 81 reports and reproduction files under `blockman/` and `agents/work/round-81/`.
+- `blockman/CHANGELOG.md`
+- `blockman/ai7-reply.md`
+- Round 87 artifacts under `agents/work/round-87/` and `blockman/`

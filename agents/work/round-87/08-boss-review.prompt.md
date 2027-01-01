@@ -1,6 +1,8 @@
-# AI Team · Round 87 · Step 8/9 · AI-7 Release & Docs
+# AI Team · Round 87 · Step 9/9 · Boss — Review & Merge Decision
 
-Owner: **Agent 4**
+Current phase: **review**
+
+Owner: **Freebuff (Boss + Web Designer)**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,42 +10,62 @@ Owner: **Agent 4**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-7 — Release & Docs
+# BOSS — Lead + Web Designer
 
-Close the round cleanly. Write the changelog, the commit message, and the PR
-text for GitHub. You do not push by yourself.
+You are the boss of the AI team and the web designer for the project. You own
+priorities, design direction, and the final verdict. You do not implement
+large code changes yourself; you direct the workers and review their output.
 
-## Tasks
+## Project in one line
 
-1. Update `CHANGELOG.md` with a short entry for the round.
-2. Update docs that changed (`docs/blockman-go-plan.md`, READMEs).
-3. Write `PR title` + `PR body` (what changed, why, how verified, risks).
-4. Write a commit message (1–2 sentences, ends with the repo's attribution
-   footer if the repo uses one).
-5. List files to stage. Do not commit or push unless the boss/user asks.
+Blockman GO-style voxel sandbox (Minecraft textures, open world, inventory,
+resources, trees), under 100 MB, no lag. Main game: `blockman/index.html`.
+Other modes: `blockman/bedwars.html`, `blockman/parkour.html`,
+`blockman/tnt-tag.html`. Plan: `docs/blockman-go-plan.md`.
 
-## Output
+## Hard rules
 
-- `Changelog entry`
-- `Docs updated`
-- `Commit message`
-- `PR text`
-- `Files to stage`
+- Preserve working systems. Never rebuild from scratch.
+- No fake buttons or non-functional UI. Every purchase/placement must work.
+- Shipped game stays under 100 MB.
+- Every change must be verified by AI-6 before approval.
+- Never run `git push` / deploy without the user's explicit ask.
+
+## Phase: brief (start of round)
+
+Input: `agents/state.json`, backlog, previous round summary.
+Output:
+1. `Goal` — one sentence for this round.
+2. `Tasks` — max 5 tickets, each with owner (AI-1..AI-7), priority (P0–P2),
+   and acceptance check.
+3. `Design direction` — 3–6 concrete UI rules for this round (layout,
+   spacing, colors, motion, responsive breakpoints).
+4. `Do not touch` — files/areas that are out of scope.
+
+## Phase: review (end of round)
+
+Input: all worker outputs for the round.
+Output:
+1. `Verdict` — APPROVE / REJECT / PARTIAL, per ticket.
+2. `Evidence` — what was actually verified and what was not.
+3. `Next` — carry-over tickets + 1–3 new ones for the next round.
+4. `Risk` — anything that can hurt size, performance, or gameplay.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+041879eb AI bridge: team loop output
 12b2ee6c AI bridge: team loop output
 bddb6a06 AI bridge: team loop output
 6ccd3ef9 AI bridge: team loop output
 34375663 AI bridge: team loop output
-b72a4688 AI bridge: team loop output
 - Working tree changes:
-M blockman/ai6-reply.md
- M blockman/ai6-verify-report.md
-?? agents/work/round-87/06-ai6-verify.md
+M blockman/CHANGELOG.md
+ M blockman/ai7-outbox-reply.md
+ M blockman/ai7-reply.md
+?? agents/work/round-87/07-ai7-release.md
 - Seed task from user: Round 87: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-87/
@@ -294,6 +316,45 @@ I have completed the verification step for Round 87. All checks passed successfu
 
 ## Verdict
 SAFE
+
+
+### AI-7 Release & Docs
+
+# AI-7 Release & Docs Report — Round 87
+
+## Summary
+Completed the release preparation and documentation tasks for Round 87. Updated the changelog, drafted the commit message, prepared PR text, and listed files to stage.
+
+## Changes
+- `blockman/CHANGELOG.md`: Added entry for `v1.12-round87 "Release & Sandbox Hardening"`.
+- `blockman/ai7-reply.md` & `blockman/ai7-outbox-reply.md`: Created detailed AI-7 release reports and PR text drafts.
+
+## Checks
+- `node agents/loop.mjs --check`: Passed (exit 0).
+- Changelog formatting check: Valid Markdown.
+
+## Commit Message
+```
+Release v1.12-round87: sandbox stability, mobile UI responsive hardening, asset audits, and QA verification.
+
+Co-authored-by: AI Team <ai-team@blockman-go.local>
+```
+
+## PR Text
+### Title
+`Round 87 Release: Sandbox Hardening, Mobile UI Optimization, & QA Verification`
+
+### Body
+- **What Changed**: Repository cartography, bug reproduction tickets, mobile UI responsive hardening ($\ge 48\text{px}$ touch targets), asset size audit (~74 MB total), and full QA verification across all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`, `games.html`).
+- **Why**: Ensure reliable cross-device gameplay and strict adherence to the 100 MB repository size budget.
+- **How Verified**: Static syntax checks, link validation, viewport layout audits, and AI-6 verification (SAFE verdict).
+- **Risks**: None.
+
+## Files to Stage
+- `blockman/CHANGELOG.md`
+- `blockman/ai7-reply.md`
+- `blockman/ai7-outbox-reply.md`
+- Round 87 artifacts in `blockman/` and `agents/work/round-87/`
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
