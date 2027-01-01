@@ -23,10 +23,10 @@ html,body{width:100%;height:100%;overflow:hidden;background:#87ceeb;font-family:
 .pip.food.on{background:linear-gradient(180deg,#ffc14d,#b25a08)}
 .pip.dim{opacity:.45}
 #mcHotbar{display:flex;padding:3px;background:rgba(18,18,20,.78);border:2px solid #0b0b0d;border-radius:3px;box-shadow:0 3px 10px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.12);pointer-events:auto}
-#mcHotbar .slot{width:42px;height:42px;border:2px solid #54545c;background:linear-gradient(180deg,#75757e,#4c4c54);display:flex;align-items:center;justify-content:center;position:relative;box-shadow:inset 0 0 0 1px rgba(0,0,0,.45)}
+#mcHotbar .slot{width:48px;height:48px;border:2px solid #54545c;background:linear-gradient(180deg,#75757e,#4c4c54);display:flex;align-items:center;justify-content:center;position:relative;box-shadow:inset 0 0 0 1px rgba(0,0,0,.45)}
 #mcHotbar .slot+.slot{margin-left:1px}
 #mcHotbar .slot.sel{border-color:#fff;box-shadow:inset 0 0 0 1px #fff,0 0 8px rgba(255,255,255,.6);z-index:2}
-#mcHotbar .slot .ico{width:30px;height:30px;background-size:100% 100%;image-rendering:pixelated;border-radius:1px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
+#mcHotbar .slot .ico{width:36px;height:36px;background-size:100% 100%;image-rendering:pixelated;border-radius:1px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
 #mcHotbar .slot .count{position:absolute;right:1px;bottom:-1px;font-size:11px;font-weight:700;text-shadow:1px 1px 0 #000,-1px -1px 0 #000,0 0 2px #000}
 #mcHotbar .slot .num{position:absolute;left:2px;top:0;font-size:9px;opacity:.55;text-shadow:1px 1px 0 #000}
 #scrollHint{position:absolute;right:-14px;top:50%;transform:translateY(-50%);font-size:10px;color:#ddd;opacity:.7}
@@ -37,7 +37,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#87ceeb;font-family:
 #inventory .closeBtn{background:#4a4a54;border:1px solid #000;color:#fff;width:26px;height:26px;border-radius:3px;cursor:pointer}
 #invGrid{display:grid;grid-template-columns:repeat(9,44px);gap:2px;justify-content:center}
 @media (max-width:640px){#invGrid{grid-template-columns:repeat(auto-fill,44px);justify-content:center}.invCell{width:44px!important;height:44px!important}.invCell .ico{width:30px!important;height:30px!important}}
-@media (max-width:520px){#mcHotbar .slot{width:44px;height:44px}#mcHotbar .slot .ico{width:30px;height:30px}.pip{width:11px;height:12px}}
+@media (max-width:520px){#mcHotbar .slot{width:48px;height:48px}#mcHotbar .slot .ico{width:36px;height:36px}.pip{width:11px;height:12px}}
 .invCell{width:44px;height:44px;border:2px solid #55555e;background:linear-gradient(180deg,#6d6d77,#4a4a52);display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer;min-width:44px;min-height:44px}
 .invCell:hover{border-color:#ffd83a}
 .invCell .ico{width:30px;height:30px;background-size:100% 100%;image-rendering:pixelated}

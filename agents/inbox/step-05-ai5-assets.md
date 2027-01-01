@@ -1,6 +1,6 @@
-# AI Team · Round 95 · Step 5/9 · AI-4 UI / UX Designer
+# AI Team · Round 95 · Step 6/9 · AI-5 Assets & Performance
 
-Owner: **Agent 3**
+Owner: **Agent 1**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,46 +8,48 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-4 — UI / UX Designer + Frontend
+# AI-5 — Assets & Performance
 
-Improve the look and feel inside the boss's design direction. Tasteful, compact,
-modern. No oversized decorations, no fake buttons, no broken layouts.
+Own the size budget (<100 MB shipped) and the "no lag" goal. Audit, trim,
+optimize. Do not change gameplay logic.
 
-## Scope
+## Tasks
 
-- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
-- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
-  1600×720, 2400×1080).
-- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
+1. Measure shipped size: `du -sh blockman/`, top folders, and the APK assets
+   copy. Flag anything that pushes the game near 100 MB.
+2. Check the Blockman GO reference pack (`blockman/blockman-go-map-template/`,
+   21 MB) stays out of shipped builds.
+3. Audit textures (`blockman/textures/`, 877 files, ~3.9 MB): Minecraft look,
+   unused files, oversized/duplicate images, formats that can shrink (WebP).
+4. Audit runtime perf: draw calls, per-frame allocations, shadow cost, texture
+   memory, large loops. Note suspicious code locations.
+5. Find dead assets and unused GUI atlases (`blockman/gui/imageset`, 15 MB).
 
 ## Rules
 
-- Follow the boss's `Design direction` for the round exactly.
-- Every visible control must call real logic; otherwise remove it.
-- Check text overflow and tap-target size (min ~44 px) on small screens.
-- Do not add heavy animations or extra downloads without boss approval.
+- Never delete assets that a game mode references; verify with search first.
+- Prefer reuse of existing textures/items over new downloads.
 
 ## Output
 
-- `Changes` — what changed and why (per design rule).
-- `Before/After` — viewport screenshots or measurements.
-- `Accessibility` — contrast, focus, reduced motion.
-- `Unverified` — what was not checked (e.g. real phone).
+- `Size table` — before/after MB, top offenders.
+- `Perf findings` — location + expected gain (measured if possible).
+- `Safe deletions/compressions` — list with references checked.
+- `Open risks`.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+b53fa6f8 AI bridge: team loop output
 15f3451c AI bridge: team loop output
 335068b4 AI bridge: team loop output
 9a61872e AI bridge: team loop output
 86b35290 AI bridge: team loop output
-e906dc61 AI bridge: team loop output
 - Working tree changes:
 M blockman/index.html
-?? agents/work/round-95/03-ai3-game.md
-?? blockman/temp_check.js.bak
+?? agents/work/round-95/04-ai4-ui.md
 - Seed task from user: Round 95: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-95/
@@ -239,6 +241,30 @@ The gameplay bug where players could get stuck due to unknown or corrupt block I
 
 ## Carry-over
 - None.
+
+SAFE
+
+
+### AI-4 UI / UX Designer
+
+The UI/UX improvements for the BlockWorld GO interface have been implemented, focusing on increasing tap target sizes to meet the 44px requirement for mobile devices and ensuring a compact, modern look.
+
+## Changes
+- `blockman/index.html`:
+    - Increased hotbar slot size from 42px to 48px.
+    - Increased hotbar icon size from 30px to 36px.
+    - Updated mobile media query for hotbar to maintain 48px slots on small screens.
+
+## Before/After
+- **Before**: Hotbar slots were 42px, which is below the recommended 44px tap target size for mobile.
+- **After**: Hotbar slots are now 48px, providing a more comfortable and accessible tap target for mobile users.
+
+## Accessibility
+- Improved touch accessibility by increasing the size of interactive elements (hotbar slots) to exceed the 44px minimum threshold.
+- Maintained existing contrast and visual style.
+
+## Unverified
+- Real-world testing on physical mobile devices (360x640, etc.) was not performed; changes were verified via code review and CSS logic.
 
 SAFE
 
