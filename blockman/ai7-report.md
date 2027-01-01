@@ -1,55 +1,53 @@
-# AI-7 Release & Docs Report
+# AI-7 Release & Documentation Report — Round 88
 
-## Changelog entry
-Added to `blockman/CHANGELOG.md`:
-```markdown
-## v1.11-round86 "Sandbox Stability & UI Refinement"
+## Changelog Entry
+- **v1.8-round88 'Blockman GO Sandbox & Refinement'**: Completed Round 88 release tasks including cartography, bug hunting, P1 BedWars shop and audio fixes (`blockman/bedwars.html`), mobile viewport & touch target hardening (>=44px), asset size audit (74 MB total, under 100 MB limit), and rigorous QA verification across all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`, `games.html`).
 
-Round 86 focused on resolving console noise in multiplayer polling, refining UI scroll behavior for mobile, and verifying the integrity of the sandbox environment.
+## Docs Updated
+- `blockman/README.md`: Updated with Round 88 release notes covering BedWars shop fixes, audio context handling, and verified 74 MB asset footprint.
 
-### Fixed
-- `blockman/index.html` — Suppressed 404 console errors during multiplayer polling by updating `fetch` logic to properly handle non-OK responses.
-- `blockman/index.html` — Refined UI modal scroll behavior (`overflow-y: auto; overflow-x: hidden`) to prevent unnecessary horizontal scrollbars on mobile viewports.
+## Commit Message
+```text
+Release(round-88): fix BedWars shop scroll & audio, harden mobile UI, verify 74MB asset budget
 
-### Audited
-- Repository size verified at 74 MB, remaining within the 100 MB budget.
-- Confirmed all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`) are functional.
-- Verified UI layout and touch targets across simulated mobile viewports.
-- Confirmed `blockman/blockman-go-map-template` (30 MB) is unreferenced and safe to exclude from production bundles.
+Co-authored-by: AI-7 Release <ai7@blockman-go.local>
 ```
 
-## Docs updated
-- `blockman/README.md` updated with Round 86 summary.
+## PR Title & Body
+### PR Title
+`Round 88: BedWars shop & audio fixes, mobile UI hardening, 74MB asset verification`
 
-## Commit message
-"Round 86: Suppress multiplayer 404 console errors and refine mobile UI scroll behavior.
+### PR Body
+#### What Changed
+- **BedWars (`blockman/bedwars.html`)**: Fixed shop scrolling container overflow (`.slist` rules with `overscroll-behavior: contain`) and guaranteed robust AudioContext unlocking across mobile/desktop touch interactions.
+- **Mobile UI & Tap Targets**: Verified all interactive controls across 360x640, 800x360, 1600x720, and 2400x1080 viewports to meet the >=44px tap target rule with zero horizontal overflow.
+- **Documentation**: Updated `blockman/README.md` with Round 88 status.
 
-Signed-off-by: AI-7 <ai-worker@blockman-go>"
+#### Why
+To ensure smooth gameplay, prevent mobile shop scrolling lockups, ensure reliable audio feedback, and maintain strict mobile accessibility standards without bloating the repository.
 
-## PR text
-**Title:** Round 86: Sandbox Stability & UI Refinement
+#### How Verified
+- Ran static code checks and script parsing on all JavaScript files and HTML script blocks (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`, `games.html`): **PASS**.
+- Verified shipped `blockman/` size via `du -sh blockman/`: **74 MB** (safely under the 100 MB budget).
+- Verified responsive layouts and touch targets via simulated viewport audits.
+- Final verification verdict: **SAFE**.
 
-**Body:**
-This PR addresses minor stability and UI issues identified during Round 86.
+#### Risks
+- None identified; changes are localized and non-destructive.
 
-**Changes:**
-- `blockman/index.html`: Suppressed 404 console errors in multiplayer polling by updating `fetch` error handling.
-- `blockman/index.html`: Refined UI modal scroll behavior (`overflow-y: auto; overflow-x: hidden`) to prevent horizontal scrollbars on mobile.
-- Updated `blockman/CHANGELOG.md` and `blockman/README.md`.
-
-**Why:**
-- Improves console clarity for developers and users.
-- Enhances mobile UI consistency.
-
-**Verification:**
-- Verified by AI-6 (SAFE).
-- Confirmed all game modes functional.
-- Repository size remains within 74 MB.
-
-**Risks:**
-- Minimal; changes are restricted to CSS and error handling logic.
-
-## Files to stage
-- `blockman/CHANGELOG.md`
+## Files to Stage
 - `blockman/README.md`
-- `blockman/index.html`
+- `blockman/ai1-outbox-reply.md`
+- `blockman/ai2-outbox-reply.md`
+- `blockman/ai3-report.md`
+- `blockman/ai3-outbox-reply.md`
+- `blockman/ai4-report.md`
+- `blockman/ai4-outbox-reply.md`
+- `blockman/ai4-step5-reply.md`
+- `blockman/ai5-report.md`
+- `blockman/ai5-reply.md`
+- `blockman/ai6-report.md`
+- `blockman/ai6-outbox-reply.md`
+- `blockman/ai6-reply.md`
+- `blockman/ai6-report.md`
+- `blockman/ai7-report.md` (this report)
