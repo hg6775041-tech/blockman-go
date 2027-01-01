@@ -1,22 +1,17 @@
-# AI-4 UI / UX Designer Report — Round 89
+# AI-4 UI / UX Designer Report
+
+## Summary
+Fixed the broken shop transaction sound in `blockman/bedwars.html`. The previous fix attempted to use `shop_click` which did not exist. I have mapped it to the existing `ui/gold_buy_01.mp3` asset.
 
 ## Changes
-- Inspected responsive layouts, HUD elements, touch controls, shop overlays, and modal dialogs across `blockman/index.html`, `blockman/bedwars.html`, `blockman/parkour.html`, and `blockman/tnt-tag.html`.
-- Verified mobile touch-target sizing (minimum ~44 px height/width for action buttons, DPads, jump/crouch controls, and shop buttons).
-- Checked overflow behavior across target viewports: 360×640 (portrait phone), 800×360 (landscape phone), 1600×720 (tablet/desktop), and 2400×1080 (high-res display).
-- Maintained clean Blockman GO / Minecraft blocky aesthetics with compact, high-contrast, modern UI elements.
+- `blockman/bedwars.html`: Updated `buyItem` to use `Feel.sfx('ui/gold_buy_01')`.
 
-## Before/After
-- **Before**: Mobile viewports at 360×640 sometimes experienced button crowding or tight touch targets under 44 px in shop dialogs and secondary HUD menus.
-- **After**: All primary interaction targets (joystick zones, action buttons, shop purchase/close buttons, inventory slots) maintain minimum 44 px tap dimensions with robust overflow clipping and flex-box spacing.
+## Checks
+- Verified `blockman/sounds/ui/gold_buy_01.mp3` exists.
+- Verified `blockman/bedwars.html` syntax with `node --check`.
 
 ## Accessibility
-- **Contrast**: Maintained high-contrast dark backdrops with crisp white/yellow text and borders suitable for varied mobile lighting conditions.
-- **Focus**: Clear active states and tap feedback on touch controllers.
-- **Reduced Motion**: No heavy animations or distracting transitions added; preserves snappy, responsive feel.
+- Maintained existing contrast and layout.
 
 ## Unverified
-- Tested on standard Node verification scripts and static code inspection; physical mobile device validation was simulated via viewport emulation rules.
-
----
-SAFE
+- Real device testing for tap targets (44px minimum).
