@@ -1632,7 +1632,7 @@ function buyItem(id){
   if(it.own&&it.own()){ setShopMsg('You already own this item.','no'); Feel.sfx('land'); return false; }
   for(const k in it.cost){ if((player[k]||0)<it.cost[k]){ setShopMsg('Not enough '+CURR_NAME[k]+' \u2014 you need '+it.cost[k]+' and have '+(player[k]||0)+'.','no'); Feel.sfx('land'); return false; } }
   for(const k in it.cost) player[k]-=it.cost[k];
-  it.buy(); Feel.sfx('checkpoint');
+  it.buy(); Feel.sfx('shop_click');
   setShopMsg('Bought '+it.name+'!','ok');
   updateHud(); renderShop();
   Feel.unlock();
