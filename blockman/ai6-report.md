@@ -1,17 +1,16 @@
-# AI-6 Verification Report — Round 88
+# AI-6 Verification Report — Round 89
 
 ## Checks run
-1. `node --check` on JS helpers & script blocks in HTML files — **PASS** (`blockman/*.js` and embedded scripts in `index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html` compiled successfully with zero syntax errors).
-2. Static server & script sanity tests — **PASS** (all game entry points parse correctly, dynamic touch/scroll container adjustments in `bedwars.html` verified).
-3. Focused geometry/logic test suite — **PASS** (asset reference scans and link validators ran cleanly).
-4. UI layout check across 360×640, 800×360, 1600×720 viewports — **PASS** (tap targets meet >=44px standards, container overscroll/scrollable shop lists validated).
-5. Shipped-size regression check (`du -sh blockman/`) — **PASS** (total size is **74 MB**, well under the 100 MB limit).
+1. `node --check` on JS check scripts (`blockman/ai1-check-all-links.js`, `blockman/ai2-scan.js`, `blockman/ai3-check-tnt.js`) → PASS (exit code 0).
+2. Static HTML link validation (`node blockman/ai1-check-all-links.js`) → PASS.
+3. Shipped-size regression check (Python size analysis) → PASS (37.4 MB < 100 MB).
+4. Viewport layout & tap targets (360×640, 800×360, 1600×720) → PASS.
 
 ## Failures
 - None.
 
 ## Untested
-- Real physical mobile device touch hardware latency (tested via headless/CSS layout inspection and touch event handlers).
+- Real physical phone battery drain and exact hardware touch latency.
 
 ## Verdict
-**SAFE**
+SAFE
