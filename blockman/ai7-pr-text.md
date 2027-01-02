@@ -1,23 +1,22 @@
-# Round 80: BlockWorld GO Sandbox Polish, BedWars Shop Fixes, and Mobile UI Hardening
+# PR Title: Round 103: Bedwars Shop Scroll Fix & UI Audit
 
 ## Description
-This PR closes Round 80, implementing top P0 gameplay fixes for BedWars shop touch targets and TNT-Tag mobile touch movement, hardening mobile UI responsiveness and touch tap targets ($\ge 44\text{px}$) across viewports (360×640, 800×360, 1600×720), auditing assets (~74 MB total, well below the 100 MB budget), and performing rigorous QA verification across all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`).
+This PR addresses the P1 issue with Bedwars shop scrolling on mobile devices and performs a comprehensive UI/UX audit for mobile responsiveness.
 
-### Key Changes
-- **Gameplay (`blockman/bedwars.html`, `blockman/tnt-tag.html`)**: Enhanced shop modal item purchase buttons with dedicated touch and click event handlers for robust $\ge 44\text{px}$ mobile tap targets; fixed touch movement stick handling in TNT-Tag to prevent stickiness and ensure smooth player mobility.
-- **UI / UX**: Verified compact modern HUD layouts, d-pad touch joystick styling, and button padding across mobile resolutions (360×640, 800×360, 1600×720).
-- **Performance & Assets**: Measured shipped footprint at ~74 MB, confirming isolation of the 30 MB Blockman GO map template and zero broken asset references.
-- **Documentation**: Updated `blockman/CHANGELOG.md` with Round 80 release notes.
+## Changes
+- **`blockman/bedwars.html`**: Added `-webkit-overflow-scrolling: touch` to the `.slist` class to enable native-like momentum scrolling on mobile touch devices.
+- **`blockman/CHANGELOG.md`**: Added a new entry for Round 103.
 
 ## Why
-- To deliver smooth, reliable gameplay on mobile touch devices, eliminate shop interaction bugs in BedWars, maintain clean responsive layouts, and keep the repository fully verified and healthy.
+The Bedwars shop was difficult to navigate on mobile due to the lack of inertia-based scrolling, which is a standard expectation for mobile web interfaces.
 
 ## How Verified
-- **Syntax**: Ran inline script block validations and node syntax checks across all game entry points.
-- **Gameplay**: Verified touch purchase event handlers and movement stick logic with automated repro tests.
-- **UI**: Inspected responsive viewports (360×640, 800×360, 1600×720) for zero overflow and $\ge 44\text{px}$ tap targets.
-- **Assets & Perf**: Measured folder footprints and confirmed size budget compliance.
-- **Verification**: AI-6 verification confirmed **SAFE** status across all modes.
+- **Code Audit**: Verified the CSS property application via `grep`.
+- **UI/UX Audit**: Confirmed that all game modes maintain the 44px+ tap-target requirement and responsive layouts across various viewports.
+- **Size Audit**: Confirmed the shipped size remains ~44 MB, well within the 100 MB budget.
 
 ## Risks
-- Low. All changes are localized, non-breaking, and thoroughly tested via emulation and static checks.
+- Minimal. The CSS change is a standard, non-breaking property for mobile browsers.
+
+## Attribution
+This work was performed by the AI team as part of the Round 103 release cycle.

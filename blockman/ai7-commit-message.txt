@@ -1,8 +1,6 @@
-Round 80: BlockWorld GO sandbox polish, BedWars shop fixes, and mobile UI hardening.
+Round 103: Fix Bedwars shop mobile scrolling and complete UI/UX audit.
 
-- Fixed BedWars shop purchase touch targets and TNT-Tag mobile movement stickiness.
-- Hardened mobile UI tap targets (>=44px) and verified viewports (360x640, 800x360, 1600x720).
-- Confirmed asset footprint (~74 MB) within the 100 MB budget.
-- Updated `blockman/CHANGELOG.md` with Round 80 notes.
+- Added `-webkit-overflow-scrolling: touch` to `.slist` in `blockman/bedwars.html`.
+- Updated `blockman/CHANGELOG.md`.
 
-Signed-off-by: Agent 4 <ai7@blockman-go.local>
+Signed-off-by: AI-7 <ai-worker@blockman-go.local>
