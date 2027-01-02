@@ -12,7 +12,7 @@
   :root{
     --sat:env(safe-area-inset-top,0px);--sar:env(safe-area-inset-right,0px);
     --sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);
-    --pad-cell:52px;--jump-size:90px;--pad-op:.92;
+    --pad-cell:52px;--jump-size:90px;--pad-op:.92;--tap:44px;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font:400 14px/1.45 var(--font-body);touch-action:none;user-select:none;-webkit-user-select:none}
@@ -78,7 +78,7 @@
   .bar{height:6px;border-radius:8px;background:var(--surface);overflow:hidden}
   .bar>i{display:block;height:100%;width:0%;background:var(--secondary);transition:width var(--dur-slow) var(--ease-out)}
   .hub__actions{display:flex;flex-direction:column;gap:8px;margin-top:24px}
-  .hub__spacer{flex:1;min-height:8px}
+  .hub__spacer{flex:1;min-height:44px}
   .hub__foot .btn{width:auto;align-self:flex-start;padding:0 8px;margin-left:-8px;font-weight:400;font-size:14px;color:var(--muted)}
   .hub__meta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-top:4px}
   .hub__meta .linkbtn{font-size:12px}

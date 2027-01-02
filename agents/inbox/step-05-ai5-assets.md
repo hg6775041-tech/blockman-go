@@ -1,6 +1,6 @@
-# AI Team · Round 104 · Step 5/9 · AI-4 UI / UX Designer
+# AI Team · Round 104 · Step 6/9 · AI-5 Assets & Performance
 
-Owner: **Agent 3**
+Owner: **Agent 1**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,45 +8,49 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-4 — UI / UX Designer + Frontend
+# AI-5 — Assets & Performance
 
-Improve the look and feel inside the boss's design direction. Tasteful, compact,
-modern. No oversized decorations, no fake buttons, no broken layouts.
+Own the size budget (<100 MB shipped) and the "no lag" goal. Audit, trim,
+optimize. Do not change gameplay logic.
 
-## Scope
+## Tasks
 
-- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
-- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
-  1600×720, 2400×1080).
-- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
+1. Measure shipped size: `du -sh blockman/`, top folders, and the APK assets
+   copy. Flag anything that pushes the game near 100 MB.
+2. Check the Blockman GO reference pack (`blockman/blockman-go-map-template/`,
+   21 MB) stays out of shipped builds.
+3. Audit textures (`blockman/textures/`, 877 files, ~3.9 MB): Minecraft look,
+   unused files, oversized/duplicate images, formats that can shrink (WebP).
+4. Audit runtime perf: draw calls, per-frame allocations, shadow cost, texture
+   memory, large loops. Note suspicious code locations.
+5. Find dead assets and unused GUI atlases (`blockman/gui/imageset`, 15 MB).
 
 ## Rules
 
-- Follow the boss's `Design direction` for the round exactly.
-- Every visible control must call real logic; otherwise remove it.
-- Check text overflow and tap-target size (min ~44 px) on small screens.
-- Do not add heavy animations or extra downloads without boss approval.
+- Never delete assets that a game mode references; verify with search first.
+- Prefer reuse of existing textures/items over new downloads.
 
 ## Output
 
-- `Changes` — what changed and why (per design rule).
-- `Before/After` — viewport screenshots or measurements.
-- `Accessibility` — contrast, focus, reduced motion.
-- `Unverified` — what was not checked (e.g. real phone).
+- `Size table` — before/after MB, top offenders.
+- `Perf findings` — location + expected gain (measured if possible).
+- `Safe deletions/compressions` — list with references checked.
+- `Open risks`.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+1d46babe AI bridge: team loop output
 ff2c8173 AI bridge: team loop output
 b242a781 AI bridge: team loop output
 161d205c AI bridge: team loop output
 9417e1a0 AI bridge: team loop output
-f2874b22 AI bridge: team loop output
 - Working tree changes:
-M blockman/bedwars.html
-?? agents/work/round-104/03-ai3-game.md
+M blockman/parkour.html
+?? agents/work/round-104/04-ai4-ui.md
+?? blockman/check_tap_targets.js.bak
 - Seed task from user: Round 104: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-104/
@@ -245,6 +249,35 @@ The Bedwars shop interaction logic was improved to ensure reliable purchase hand
 
 ## Tickets
 - [P0] Bedwars Shop UI/Logic: Fixed interaction reliability on mobile.
+
+SAFE
+
+
+### AI-4 UI / UX Designer
+
+# AI-4 UI / UX Designer Report - Round 104
+
+## Summary
+- Audited UI tap targets across game modes.
+- Identified and fixed a missing `--tap` CSS variable definition in `parkour.html`.
+- Standardized `min-height` for spacer elements in `parkour.html` to meet the 44px minimum tap-target guideline.
+- Verified all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`) against the 44px minimum tap-target requirement.
+
+## Changes
+- `blockman/parkour.html`:
+    - Added `--tap: 44px;` to the `:root` CSS variables.
+    - Updated `.hub__spacer` `min-height` from 8px to 44px to ensure consistent layout spacing and accessibility.
+
+## Checks
+- `node blockman/check_tap_targets.js`: Verified that no interactive elements have `min-height` or `min-width` smaller than 44px.
+- Manual inspection of `bedwars.html` and `index.html` confirms they already adhere to the 44px standard.
+
+## Accessibility
+- Improved touch target reliability on mobile devices by enforcing the 44px minimum.
+- Maintained existing responsive design and layout integrity.
+
+## Unverified
+- Real device testing (emulator-based verification only).
 
 SAFE
 

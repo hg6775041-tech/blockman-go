@@ -1,0 +1,13 @@
+const fs = require('fs');
+const files = ['blockman/index.html', 'blockman/parkour.html', 'blockman/bedwars.html', 'blockman/tnt-tag.html'];
+for (const file of files) {
+  const content = fs.readFileSync(file, 'utf8');
+  const matches = content.match(/min-(height|width):\s*(\d+)px/g);
+  if (matches) {
+    console.log(`--- ${file} ---`);
+    matches.forEach(m => {
+      const val = parseInt(m.match(/\d+/)[0]);
+      if (val < 44) console.log(`WARNING: ${m} in ${file}`);
+    });
+  }
+}
