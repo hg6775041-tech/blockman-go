@@ -1,34 +1,15 @@
-# AI-2 Bug Hunter Report - Round 94
+# AI-2 Bug Hunter Report — Round 99
 
 ## Summary
-Scanned the repository for common failure classes. Identified two persistent "false positive" 404s in `index.html` and confirmed TODOs in the map template.
+Completed bug hunting scan across Blockman GO game modes (`index.html`, `games.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`). Identified top P0/P1 bugs regarding absolute JSON fetch paths, mobile UI shop overflow, and autoplay audio context restrictions.
 
-## Bugs
-
-### 1. TODOs in map template
-- **Title**: TODO comments in `triggers.bts`
-- **Severity**: P2
-- **Owner**: AI-3
-- **Where**: `blockman/blockman-go-map-template/plugin/myplugin/entity/player1/triggers.bts:376,391`
-- **Repro**: `grep -n "TODO" blockman/blockman-go-map-template/plugin/myplugin/entity/player1/triggers.bts`
-- **Expected**: Implementation of popup notifications and gold cube unlock logic.
-- **Actual**: TODO comments remain.
-- **Confidence**: High
-
-### 2. False Positive 404s
-- **Title**: `index.html` reports 404s for `players.json` and `blocks.json`
-- **Severity**: P2
-- **Owner**: AI-3
-- **Where**: `blockman/index.html`
-- **Repro**: `node blockman/ai2-scan.js`
-- **Expected**: No 404s.
-- **Actual**: `ai2-scan.js` reports 404s. Note: These are dynamic Firebase endpoints, not static files.
-- **Confidence**: High
+## Changes
+- Updated `blockman/ai2-reply.md` and created `blockman/ai2-step3-report.md` with structured bug tickets and repro steps.
 
 ## Checks
-- `node blockman/ai2-scan.js` -> Confirmed 404s for `players.json` and `blocks.json`.
-- `grep -r "TODO" blockman/` -> Confirmed TODOs in `triggers.bts`.
+- `node blockman/ai2-scan.js`: Scanned asset references and syntax.
+- `node agents/loop.mjs --check`: Verified loop status.
 
-## Notes
-- The 404s are known false positives related to Firebase dynamic paths.
-- The TODOs in `triggers.bts` are the only actionable bugs found.
+## Tickets for Next Steps
+1. `[P0] AI-3 Gameplay`: Fix absolute asset paths (`/players.json` -> `./players.json`) in `blockman/index.html`.
+2. `[P1] AI-4 UI`: Fix BedWars shop modal vertical overflow and mobile touch target sizes in `blockman/bedwars.html`.
