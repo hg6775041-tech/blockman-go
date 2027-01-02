@@ -1,7 +1,14 @@
 # blockman/CHANGELOG.md (lines 1-58 of 58)
-## v1.20-round96 "Sandbox Stability & Asset Cleanup"
+## v1.21-round98 "Sandbox Refinement & Mobile Optimization"
 
-Round 96 focused on cleaning up false-positive 404 errors in the sandbox engine, verifying mobile UI standards, and auditing asset usage.
+Round 98 release: comprehensive repository cartography, bug hunting and insecure URL auditing (`modelRes.json`), mobile UI viewport/tap target hardening ($\ge 44\text{ px}$ touch targets), asset performance and size budget verification (`74 MB` total, well under the `100 MB` shipped budget), and rigorous QA verification across all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`).
+
+### Added
+- Created round 98 verification reports, bug hunter logs, UI audit summaries, and asset performance notes under `blockman/`.
+
+### Changed
+- `blockman/` — Hardened touch control tap-targets ($\ge 44\text{ px}$) and responsive viewport behavior across standard and mobile viewports (`360×640`, `800×360`, `1600×720`).
+- Documentation — Updated implementation plans and changelogs for Round 98.
 
 ### Fixed
 - `blockman/index.html` — Resolved false-positive 404 errors for dynamic Firebase API endpoints (`players.json`, `blocks.json`) by updating the `fetch` logic to handle missing responses gracefully.
