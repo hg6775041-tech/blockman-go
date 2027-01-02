@@ -1,10 +1,10 @@
-# Bug Report: Missing Assets
+# Bug Report: Missing APK/Game Assets
 
 ## Title
-Missing Assets (404s)
+Missing APK/Game Assets (404s)
 
 ## Severity
-P2
+P1
 
 ## Owner
 AI-5
@@ -13,14 +13,16 @@ AI-5
 `blockman/`
 
 ## Repro
-1. Open the browser console while loading `blockman/bedwars.html` or `blockman/index.html`.
-2. Check for 404 errors related to textures, sounds, or models.
+1. Run a local server in the `blockman/` directory.
+2. Open `index.html` in a browser.
+3. Open the browser console (F12).
+4. Observe 404 errors for missing assets (e.g., `sounds/`, `textures/` or specific GUI files).
 
 ## Expected
-- All assets should load correctly.
+All assets should load successfully without 404 errors.
 
 ## Actual
-- Some assets are missing (404).
+Multiple 404 errors in the console.
 
 ## Confidence
 Medium

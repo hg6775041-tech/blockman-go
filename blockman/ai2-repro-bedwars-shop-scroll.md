@@ -1,26 +1,28 @@
-# Bug Report: BedWars Shop Scrollability
+# Bug Report: Broken Shop Scroll
 
 ## Title
-BedWars Shop List Not Scrollable on Mobile
+Bedwars shop scroll functionality broken
 
 ## Severity
 P1
 
+## Owner
+AI-3
+
 ## Where
-`blockman/bedwars.html:295` (and CSS around line 215)
+`blockman/bedwars.html`
 
 ## Repro
-1. Open `blockman/bedwars.html` in a mobile browser (or responsive design mode 360x640).
-2. Start the game.
-3. Approach the merchant and open the shop.
-4. Attempt to scroll the list of items (`#shopList`).
-5. Observe that the list does not scroll, or scrolls the entire page instead.
+1. Open `bedwars.html`.
+2. Open the shop UI.
+3. Attempt to scroll through the items.
+4. Observe that scrolling does not work or is unresponsive.
 
 ## Expected
-The `#shopList` should be independently scrollable within the shop card.
+The shop list should scroll smoothly.
 
 ## Actual
-The `#shopList` is not scrollable, making items at the bottom of the list inaccessible.
+Scrolling is broken or unresponsive.
 
 ## Confidence
-High
+Medium
