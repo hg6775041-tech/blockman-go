@@ -1,38 +1,33 @@
-# AI-1 Scout Report — Round 100
+# AI-1 Scout Report — Round 101
 
 ## Repo map
-- `blockman/index.html` — Main sandbox lobby & 3D world creator entry point
-- `blockman/bedwars.html` — BedWars multiplayer/solo tactical combat game mode
-- `blockman/parkour.html` — Parkour jumping and obstacle course game mode
-- `blockman/tnt-tag.html` — Fast-paced TNT tagging survival mini-game mode
-- `blockman/games.html` — Arcade games hub linking various game modes
-- `blockman/gui/` — UI textures, icons, buttons, and HUD element assets (~21.6 MB)
-- `blockman/textures/` & `textures-bg/` — Block and world textures (~3.6 MB)
-- `blockman/sky/` — Skybox background textures (~4.2 MB)
-- `blockman/sounds/` — Audio effects and music files (~1.2 MB)
-- `blockman/items/` & `models/` — Item icons and 3D models (~1.0 MB)
-- `blockman/engine/` — Core game engine scripts & libraries (~1.9 MB)
-- `blockman/bedwars/` & `blockman/parkour/` — Specific mode sub-assets and scripts (~1.3 MB)
+- `blockman/index.html` — Main Blockman GO sandbox landing / launcher page.
+- `blockman/games.html` — Game mode hub (BedWars, Parkour, TNT Tag, Sandbox).
+- `blockman/bedwars.html` — BedWars minigame mode.
+- `blockman/parkour.html` — Parkour minigame mode.
+- `blockman/tnt-tag.html` — TNT Tag minigame mode.
+- `blockman/textures/` — Block and item texture atlases & PNGs (~5.5M).
+- `blockman/gui/` — UI buttons, HUD elements, menus (~23M).
+- `blockman/items/` — Item icons and 3D props (~1.5M).
+- `blockman/sky/` — Skyboxes and environment maps (~4.2M).
+- `blockman/engine/` — Core game engine / voxel physics scripts (~2.1M).
+- `blockman/blockman-go-map-template/` — Map templates and structure data (~30M).
 
 ## Hotspots
-1. `blockman/games.html` — Main arcade hub; ensure all links point correctly to existing HTML files without broken routes.
-2. `blockman/index.html` — Large monolithic entry point containing heavy sandbox logic and UI bindings.
-3. `blockman/bedwars.html` & `blockman/tnt-tag.html` — Complex gameplay loops that can suffer from asset 404s or mobile touch handling regressions.
+1. `blockman/gui/` & `blockman/blockman-go-map-template/` — Largest folders taking up the majority of repo storage.
+2. `blockman/games.html` — Potential dead links or missing href targets across minigame modes.
+3. `BlockWorldGO.html` / `BlockWorldGO-Android13.html` — References missing APK downloads (`download/BlockWorldGO.apk?v=22`).
 
 ## Tickets
-1. [P1] games: Ensure all hub links correctly resolve to existing game modes without query param mismatches → blockman/games.html:1 → owner AI-3
-2. [P2] assets: Remove or stub broken optional APK download references in root HTML wrappers → BlockWorldGO.html:15 → owner AI-5
-3. [P1] ui: Verify tap target sizes and overflow prevention across 360x640 mobile viewports → blockman/index.html:1 → owner AI-4
+1. [P1] games: Missing or outdated APK download links in landing pages → `BlockWorldGO.html:45` → owner AI-3
+2. [P2] gui: Heavy asset folder size in `blockman/gui` approaching optimization limits → `blockman/gui/` → owner AI-5
+3. [P1] bedwars: Check for unhandled audio/shop UI assets in BedWars mode → `blockman/bedwars.html` → owner AI-3
+4. [P2] mobile: Ensure tap targets on mobile viewports meet 44px minimum → `blockman/games.html` → owner AI-4
 
 ## Size snapshot
-- `blockman/gui`: 21.59 MB
-- `blockman` (total): 45.73 MB
-- `agents`: 9.68 MB
-- `blockman/sky`: 4.15 MB
-- `blockman/textures`: 3.57 MB
-- `blockman/engine`: 1.87 MB
-- `blockman/sounds`: 1.24 MB
-- `blockman/bedwars`: 1.19 MB
-- `blockman/items`: 0.86 MB
-- `blockman/models`: 0.13 MB
-- `blockman/parkour`: 0.07 MB
+- Top folders by size:
+  1. `blockman/blockman-go-map-template` (~30M)
+  2. `blockman/gui` (~23M)
+  3. `blockman/textures` (~5.5M)
+  4. `blockman/sky` (~4.2M)
+  5. `blockman/engine` (~2.1M)
