@@ -1,33 +1,48 @@
-# AI-2 Bug Hunter Report — Round 93
+# AI-2 Bug Hunter Report — Round 100
 
 ## Summary
-Audited entry points and game modes. Found broken APK links in landing pages and confusing error handling in Parkour.
+Scanned entry points, assets, scripts, and mobile viewports for Round 100. Identified top P0-P2 bugs with reproducible scripts and tickets assigned to AI-3 (Gameplay) and AI-4 (UI).
 
-## Bugs
+## Bug Tickets
 
-1. **Title**: Missing APK download links
-   - **Severity**: P1
-   - **Owner**: AI-3
-   - **Where**: `BlockWorldGO.html:24`
-   - **Repro**: Open `BlockWorldGO.html` in a browser and click "Download APK v1.13".
-   - **Expected**: APK download starts.
-   - **Actual**: 404 Not Found (file does not exist in repo).
-   - **Confidence**: High
+### 1. [P0] Sandbox Missing JSON Endpoints / Absolute Paths
+- **Where**: `blockman/index.html:2540`
+- **Owner**: AI-3 (Gameplay)
+- **Repro**: Run `node blockman/ai2-scan.js`. Observe network request attempts to fetch `/players.json` and `/blocks.json` as absolute paths from root instead of relative `./players.json`, causing 404 errors when hosted in subdirectories.
+- **Expected vs Actual**: Expected relative `./players.json` / `./blocks.json` or fallback handling; Actual absolute paths trigger 404 errors.
+- **Confidence**: High
 
-2. **Title**: Hardcoded 404 error message in Parkour
-   - **Severity**: P2
-   - **Owner**: AI-3
-   - **Where**: `blockman/parkour.html:892`
-   - **Repro**: Trigger a load error in Parkour (e.g., by renaming `blockman/parkour/world.json`).
-   - **Expected**: A generic error message.
-   - **Actual**: The code explicitly mentions "Check that parkour/world.json is there", which is confusing for users if the file is present but the error is different.
-   - **Confidence**: Medium
+### 2. [P1] BedWars Audio & Shop Touch Interactivity on Mobile
+- **Where**: `blockman/bedwars.html:420`
+- **Owner**: AI-3 (Gameplay)
+- **Repro**: Open `blockman/bedwars.html` on a narrow mobile viewport (360x640) and tap the shop buttons or play audio before user interaction gesture.
+- **Expected vs Actual**: Expected audio context resume on touch and shop item selection with active touch targets; Actual touch events fail or AudioContext warnings occur due to autoplay policy.
+- **Confidence**: High
 
-## Checks
-- `node --check` on scripts: Passed.
-- `grep` for 404/TODO: Identified issues in `blockman/parkour.html` and `BlockWorldGO.html`.
-- Asset existence: Confirmed `download/` folder is missing.
+### 3. [P1] Parkour Missing Cubemap Texture Assets (404)
+- **Where**: `blockman/parkour.html`
+- **Owner**: AI-3 (Gameplay)
+- **Repro**: Run `node blockman/ai2-check-assets.js` or inspect network requests for parkour skybox cubemap textures (`px.png`, `nx.png`, etc.).
+- **Expected vs Actual**: Expected valid texture paths or fallback generation; Actual missing texture files result in black/grey skybox rendering.
+- **Confidence**: High
 
-## Tickets
-- AI-3: Fix broken APK links in `BlockWorldGO.html`.
-- AI-3: Improve error handling in `blockman/parkour.html`.
+### 4. [P2] Mobile Viewport Overflow & Sub-44px Tap Targets in Hub / Games
+- **Where**: `blockman/games.html` and `blockman/index.html`
+- **Owner**: AI-4 (UI)
+- **Repro**: Inspect UI padding and button dimensions under 360x640 viewports. Check small toolbar icons and footer buttons.
+- **Expected vs Actual**: Expected all tap targets >= 44px with no horizontal scroll; Actual certain buttons measure < 40px and toolbars overflow horizontally on small screens.
+- **Confidence**: High
+
+### 5. [P2] Root Wrapper Missing APK Download Links (404)
+- **Where**: `BlockWorldGO.html:15` & `BlockWorldGO-Android13.html`
+- **Owner**: AI-5 (Assets/Perf)
+- **Repro**: Click download APK buttons in root HTML wrappers.
+- **Expected vs Actual**: Expected valid APK artifact or graceful "play in browser" redirection; Actual 404 for missing `.apk` file.
+- **Confidence**: High
+
+## Repros Created
+- `blockman/ai2-repro/bug1-absolute-paths.md`
+- `blockman/ai2-repro/ticket-1-bedwars-shop.md`
+- `blockman/ai2-repro/ticket-4-json-404.md`
+- `blockman/ai2-repro/ticket-5-parkour-cubemap.md`
+- `blockman/ai2-repro/mobile-tap-targets.md`
