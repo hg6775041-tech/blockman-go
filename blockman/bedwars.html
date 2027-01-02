@@ -1625,6 +1625,8 @@ function renderShop(){
   if (listEl) {
     listEl.style.overflowY = 'auto';
     listEl.style.maxHeight = '50vh';
+    listEl.style.overscrollBehavior = 'contain';
+    listEl.style.webkitOverflowScrolling = 'touch';
   }
 }
 function buyItem(id){
@@ -1741,12 +1743,11 @@ addEventListener('keydown',e=>{
   if(e.code==='Escape'){ if(!$('shop').hidden) closeShop(); else if(!$('menu').hidden) closeMenu(); else if(S.running&&!S.over) openMenu(); }
   if(/^Digit[1-9]$/.test(e.code) && live && !S.shopOpen){ hbSelect(+e.code.slice(5)-1); }
 });
-// Fix: ensure shop buttons are accessible
-const shopList = $('shopList');
-if (shopList) {
-  shopList.addEventListener('click', e => {
+const listEl = $('shopList');
+if (listEl) {
+  listEl.addEventListener('click', e => {
     const b = e.target.closest('.buy');
-    if (b) { e.stopPropagation(); buyItem(b.dataset.id); }
+    if (b && !b.disabled) { e.stopPropagation(); buyItem(b.dataset.id); }
   });
 }
 addEventListener('keyup',e=>{ keyDown[e.code]=false; });
