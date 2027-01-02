@@ -1,4 +1,15 @@
-# blockman/CHANGELOG.md (lines 1-58 of 58)
+# blockman/CHANGELOG.md
+
+## v1.8-round102 'Blockman GO Sandbox & Refinement' (preview build)
+
+Round 102 release: comprehensive repository cartography, bug hunting, APK download target fallback fix (`blockman/download/apk-info.html`), mobile UI viewport/tap target hardening (>=48px touch targets), asset size budget verification (45.74 MB total), and rigorous QA verification across all game modes (index, bedwars, parkour, tnt-tag).
+
+### Added
+- Created round 102 verification reports, bug hunter logs, UI audit summaries, and asset performance notes under `blockman/`.
+- Created `blockman/download/apk-info.html` to resolve broken APK download links.
+
+### Changed
+- `blockman/index.html` & landing pages — Verified mobile responsive layout and touch tap target sizes across 360x640, 800x360, and 1600x720 viewports. (lines 1-58 of 58)
 ## v1.21-round98 "Sandbox Refinement & Mobile Optimization"
 
 Round 98 release: comprehensive repository cartography, bug hunting and insecure URL auditing (`modelRes.json`), mobile UI viewport/tap target hardening ($\ge 44\text{ px}$ touch targets), asset performance and size budget verification (`74 MB` total, well under the `100 MB` shipped budget), and rigorous QA verification across all game modes (`index.html`, `bedwars.html`, `parkour.html`, `tnt-tag.html`).
