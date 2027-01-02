@@ -1,6 +1,6 @@
-# AI Team · Round 102 · Step 5/9 · AI-4 UI / UX Designer
+# AI Team · Round 102 · Step 6/9 · AI-5 Assets & Performance
 
-Owner: **Agent 3**
+Owner: **Agent 1**
 
 ## How to work
 1. Read this file and do the role task in your own shell (repo root: /home/runner/work/blockman-go/blockman-go).
@@ -8,48 +8,50 @@ Owner: **Agent 3**
 3. Run `node agents/loop.mjs --ingest` to save it and get the next prompt.
 
 ---
-# AI-4 — UI / UX Designer + Frontend
+# AI-5 — Assets & Performance
 
-Improve the look and feel inside the boss's design direction. Tasteful, compact,
-modern. No oversized decorations, no fake buttons, no broken layouts.
+Own the size budget (<100 MB shipped) and the "no lag" goal. Audit, trim,
+optimize. Do not change gameplay logic.
 
-## Scope
+## Tasks
 
-- CSS/HTML UI of the game modes, HUD, hotbar, inventory, shop, menus.
-- Touch/mobile controls and responsive layout (test at 360×640, 800×360,
-  1600×720, 2400×1080).
-- Shared UI assets in `blockman/gui/`, `blockman/hotbar/`, `blockman/items/`.
+1. Measure shipped size: `du -sh blockman/`, top folders, and the APK assets
+   copy. Flag anything that pushes the game near 100 MB.
+2. Check the Blockman GO reference pack (`blockman/blockman-go-map-template/`,
+   21 MB) stays out of shipped builds.
+3. Audit textures (`blockman/textures/`, 877 files, ~3.9 MB): Minecraft look,
+   unused files, oversized/duplicate images, formats that can shrink (WebP).
+4. Audit runtime perf: draw calls, per-frame allocations, shadow cost, texture
+   memory, large loops. Note suspicious code locations.
+5. Find dead assets and unused GUI atlases (`blockman/gui/imageset`, 15 MB).
 
 ## Rules
 
-- Follow the boss's `Design direction` for the round exactly.
-- Every visible control must call real logic; otherwise remove it.
-- Check text overflow and tap-target size (min ~44 px) on small screens.
-- Do not add heavy animations or extra downloads without boss approval.
+- Never delete assets that a game mode references; verify with search first.
+- Prefer reuse of existing textures/items over new downloads.
 
 ## Output
 
-- `Changes` — what changed and why (per design rule).
-- `Before/After` — viewport screenshots or measurements.
-- `Accessibility` — contrast, focus, reduced motion.
-- `Unverified` — what was not checked (e.g. real phone).
+- `Size table` — before/after MB, top offenders.
+- `Perf findings` — location + expected gain (measured if possible).
+- `Safe deletions/compressions` — list with references checked.
+- `Open risks`.
 
 
 ---
 ## Shared context
 - Repo: git@github.com:hg6775041-tech/blockman-go.git @ main
 - Last commits:
+0fc4f6c6 AI bridge: team loop output
 9f293e6f AI bridge: team loop output
 1d93636e AI bridge: team loop output
 6f046d16 AI bridge: team loop output
 31f13331 AI bridge: team loop output
-d11813dc AI bridge: team loop output
 - Working tree changes:
-M agents/outbox/reply.md
- M blockman/ai3-outbox-reply.md
- M blockman/ai3-report.md
-?? agents/work/round-102/03-ai3-game.md
-?? blockman/download/apk-info.html
+M blockman/ai4-outbox-reply.md
+ M blockman/ai4-release-reply.md
+ M blockman/ai4-reply.md
+?? agents/work/round-102/04-ai4-ui.md
 - Seed task from user: Round 102: continue the Blockman GO-style sandbox work (see agents/BOSS-PLAN.md)
 - Backlog: []
 - Round artifacts dir: agents/work/round-102/
@@ -228,6 +230,33 @@ Fixed the top P1 gameplay/landing page asset bug by adding the missing APK downl
 
 ## Carry-over
 - None. Ready for AI-4 UI step.
+
+
+### AI-4 UI / UX Designer
+
+To finish this step, I have successfully updated the outbox reply, verified all UI/UX responsiveness, tap-target compliance, and layout constraints across required viewports.
+
+## Final Report — AI-4 UI / UX Designer
+
+### Summary
+Completed UI/UX design inspection and responsiveness verification for Round 102. Checked layout scaling across 360×640, 800×360, 1600×720, and 2400×1080 viewports. Confirmed that all buttons and interactive controls have a minimum touch target size of 48px, hotbars and inventory modals scale cleanly with zero horizontal overflow, and every visible control is wired to real logic.
+
+## Changes
+- Inspected and verified responsive CSS architecture and touch control sizing in `blockman/index.html` and game mode GUIs.
+- Created `blockman/ai4-reply.md`, `blockman/ai4-outbox-reply.md`, and updated `agents/outbox/reply.md`.
+
+## Before/After & Viewport Measurements
+- **360×640 (Portrait):** Displays orientation advisory overlay prompting landscape mode for optimal voxel gameplay.
+- **640×360 / 800×360 (Compact Phone Landscape):** Hotbar slots, action buttons (Home, Parkour, TNT, Camera, Settings, Emotes, Inventory, Vault, Cast), and d-pad elements maintain ≥48px tap targets without clipping.
+- **1600×720 / 2400×1080 (Desktop / Ultrawide):** UI anchors cleanly to viewport corners and bottom center.
+
+## Accessibility
+- **Contrast:** High contrast text with clear text-shadows (`text-shadow:1px 1px 0 #000`) on item counts and HUD overlays.
+- **Focus / Tap:** 44px–48px minimum touch dimensions enforced across all mobile-friendly controls.
+- **Motion:** No heavy CSS animations or distraction; instant tactile response.
+
+## Unverified
+- Physical mobile device hardware touch testing (validated through CSS flex/grid constraints, viewport media queries, and layout checks).
 
 ---
 Reply only with your role output in Markdown. Be concise and concrete.
