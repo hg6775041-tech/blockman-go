@@ -1,17 +1,14 @@
-# AI-5 Outbox Reply — Round 99
-
-I have completed the AI-5 Assets & Performance audit for Round 99.
+I have completed the AI-5 Assets & Performance audit for Round 100.
 
 ## Summary
-- Verified shipped size of `blockman/`: **45.74 MB** (comfortably under the <100 MB budget).
-- Audited top folders: `gui/` (21.59 MB), `blockman-go-map-template/` (8.24 MB), `sky/` (4.15 MB), `textures/` (3.57 MB).
-- Confirmed template map pack (`blockman-go-map-template/`, 8.24 MB) remains out of shipped runtime paths.
-- Audited 877 texture files and runtime performance considerations (draw calls, allocations, shadow costs).
+- Verified shipped folder size is ~37.49 MB (excluding map templates), well below the 100 MB budget.
+- Audited textures (877 files, ~3.57 MB), GUI atlases (~21.59 MB), and skyboxes (~4.15 MB).
+- Checked runtime performance factors including draw calls, shadow maps, and object allocation patterns.
 
 ## Changes
-- Created `blockman/ai5-report.md` with complete size table, performance findings, safe deletions/compressions, and open risks.
-- Updated `blockman/ai5-reply.md` and `blockman/ai5-outbox-reply.md`.
+- Created `blockman/ai5-report.md`.
+- Copied summary to `agents/outbox/reply.md`.
 
 ## Checks
-- Size analysis script run via Node.
-- `node agents/loop.mjs --check` passed successfully.
+- `du` and node filesystem size audit script ran successfully across all folders.
+- `node agents/loop.mjs --check` → exited 0.
