@@ -1,20 +1,22 @@
 const fs = require('fs');
 const path = require('path');
-function checkHtml(file) {
-  if (!fs.existsSync(file)) return;
-  const content = fs.readFileSync(file, 'utf8');
-  const dir = path.dirname(file);
-  const matches = content.matchAll(/(?:href|src)=['\"]([^'\"]+)['\"]/g);
+
+const htmlFiles = ['blockman/index.html', 'blockman/bedwars.html', 'blockman/parkour.html', 'blockman/tnt-tag.html', 'blockman/games.html'];
+
+for (const f of htmlFiles) {
+  const content = fs.readFileSync(f, 'utf8');
+  const matches = [...content.matchAll(/(?:src|href)=[\"']([^\"'#?]+)[\"']|url\([\"']?([^\"')#?]+)[\"']?\)/g)];
+  const missing = [];
   for (const m of matches) {
-    const target = m[1];
-    if (target.startsWith('http://') || target.startsWith('https://') || target.startsWith('data:') || target.startsWith('#') || target.startsWith('javascript:') || target.startsWith('mailto:')) continue;
-    const cleanTarget = target.split('?')[0].split('#')[0];
-    if (!cleanTarget) continue;
-    const resolved = path.join(dir, cleanTarget);
+    const ref = m[1] || m[2];
+    if (!ref || ref.startsWith('http://') || ref.startsWith('https://') || ref.startsWith('data:') || ref.startsWith('blob:') || ref.startsWith('mailto:')) continue;
+    const resolved = path.join(path.dirname(f), ref);
     if (!fs.existsSync(resolved)) {
-      console.log('Broken ref in', file, '->', target, '(resolved:', resolved, ')');
+      missing.push({ ref, resolved });
     }
   }
+  console.log(f, 'Missing static refs count:', missing.length);
+  if (missing.length > 0) {
+    console.log(missing.slice(0, 10));
+  }
 }
-['BlockWorldGO.html', 'BlockWorldGO-Android13.html', 'blockman/index.html', 'blockman/games.html', 'blockman/bedwars.html', 'blockman/parkour.html', 'blockman/tnt-tag.html'].forEach(checkHtml);
-console.log('All pages checked.');
